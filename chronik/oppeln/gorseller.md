@@ -44,3 +44,19 @@ Gimpel'in tek başına net bir fotoğrafı bulunamadı; Commons'ta „Gimpel“ 
 | 16 | Renkli Tiger filmi (Tiger projesi) | elimizde | Gerekirse | Oppeln Panzer IV kullandı; az kullanılır |
 
 Oppeln'i bizzat gösteren film bulunamadı; 1936 dresajının filmi de yok (Riefenstahl ve haftalık haber filmleri dresajı çekmemiş). Dresaj sahneleri fotoğraflarla (4, 5, 6) ve 718'deki dresaj atıyla verilir.
+
+## Ek fotoğraflar (boşlukları doldurmak için)
+
+| Bölüm | Ne | Link |
+|---|---|---|
+| Harbiye | Hauptkadettenanstalt Lichterfelde, geçit töreni ve yoklama (Bundesarchiv) | https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-R27319,_Berlin,_Hauptkadettenanstalt,_Paradeaufstellung.jpg · https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_146-2007-0134,_Berlin,_Hauptkadettenanstalt,_Appell.jpg |
+| Birinci Dünya Savaşı | Ulanen, 1917 | https://commons.wikimedia.org/wiki/File:Hugo_Klein_-_Ulanen_bei_Sokal_1917.jpg · https://commons.wikimedia.org/wiki/File:Leonard_Winterowski_Ulanen_zu_Pferd_1917.jpg (resim olabilir, kontrol) |
+| Reichswehr süvarisi | Süvari manevrası; Reich Başkanlık Sarayı önünde engel biniciler (Bundesarchiv) | https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_102-10207,_Pretsch-Elbe,_Kavallerie-Man%C3%B6ver.jpg · https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_102-10920,_Springreiter_vor_dem_Reichspr%C3%A4sidentenpalais.jpg |
+| D-Day planörleri | Horsa planörü, 6 Haziran 1944 gecesi (IWM); iniş bölgesi N, 7 Haziran | https://commons.wikimedia.org/wiki/File:Airborne_troops_smile_from_the_door_of_their_Horsa_glider_as_they_prepare_to_fly_out_as_part_of_the_second_drop_on_Normandy_on_the_night_of_6th_June_1944._H39182.jpg · https://commons.wikimedia.org/wiki/File:Landing_zone_'N'_7_June_1944.jpg · https://commons.wikimedia.org/wiki/File:Operation_Mallard_gliders_and_tugs_flying_out_June_1944_IWM_CL_22.jpg |
+| Caen | Harap Caen, Temmuz 1944 (IWM) | https://commons.wikimedia.org/wiki/File:The_British_Army_in_Normandy,_July_1944_B6804.jpg · https://commons.wikimedia.org/wiki/File:Ruinedcaenconvoy.jpg |
+| Normandiya tankları | Vurulmuş Panzer IV, Villers-Bocage (Bundesarchiv) | https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_101I-738-0273-01A,_Villers-Bocage,_zerst%C3%B6rter_Panzer_IV.jpg · https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_146-1981-070-16,_Frankreich,_Panzer_IV.jpg |
+| Bundeswehr | Adenauer Andernach'ta Bundeswehr'i ziyaret ediyor (Bundesarchiv) | https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_146-2004-0092,_Andernach,_Adenauer_besucht_Bundeswehr.jpg |
+| Cornelius Ryan | Ryan portresi; Ryan ve Godfried Bomans 1966 | https://commons.wikimedia.org/wiki/File:Cornelius_E._Ryan.jpg · https://commons.wikimedia.org/wiki/File:Cornelius_Ryan_and_Godfried_Bomans_1966.jpg |
+| Gaißach | Köy kilisesi, manzara | https://commons.wikimedia.org/wiki/File:Kirche_Gai%C3%9Fach_-_2022-08-17_-_062a.jpg · https://commons.wikimedia.org/wiki/File:Steinbachtal_Gai%C3%9Fach_2.jpg |
+
+Bulunamayanlar: General Erich Marcks fotoğrafı (Commons aramasında çıkmadı), Gimpel'in tek fotoğrafı, 1964 Tokyo Kanada dresaj takımı, Oppeln'in 1945 ve savaş sonrası fotoğrafı.
