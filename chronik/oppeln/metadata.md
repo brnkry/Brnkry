@@ -5,7 +5,8 @@
 | Lang | `Oppeln_Lang.mp4` | 16:9, 5:51 | YouTube |
 | Lang 9:16 | `Oppeln_FB.mp4` | 9:16, 5:51 | Facebook |
 | Kurz | `Oppeln_Shorts_DE.mp4` | 9:16, 1:21 | YouTube Shorts, Instagram Reel |
-| Cover lang (A/B/C, je 2 Fotos) | `thumbnails/Oppeln_A1_Katastrophe.jpg`, `Oppeln_A2_…`, `Oppeln_B1_Olympiasieger.jpg`, `Oppeln_B2_…`, `Oppeln_C1_Bis_ans_Meer.jpg`, `Oppeln_C2_…` | 16:9 | YouTube lang |
+| Cover lang (empfohlen: D1/D2/D3, Pferd 1936 und Porträt 1944 mit Pfeilen) | `thumbnails/Oppeln_D1_Gold_dann_Panzer.jpg`, `Oppeln_D2_Erst_Olympiasieger.jpg`, `Oppeln_D3_Pferd_Panzer.jpg` | 16:9 | YouTube lang |
+| Cover lang, ältere Varianten (A/B/C) | `thumbnails/Oppeln_A1_Katastrophe.jpg`, `Oppeln_A2_…`, `Oppeln_B1_Olympiasieger.jpg`, `Oppeln_B2_…`, `Oppeln_C1_Bis_ans_Meer.jpg`, `Oppeln_C2_…` | 16:9 | YouTube lang |
 | Cover kurz | `chronicle/oppc/thumbs/DE_Oppeln_Short.jpg` („Katastrophe.“) | 9:16 | Shorts, Instagram, Facebook |
 | Untertitel lang | `untertitel/captions.de.srt`, `untertitel/captions.en_US.srt` | SRT | YouTube lang |
 | Untertitel kurz | `untertitel/short.de.srt`, `untertitel/short.en_US.srt` | SRT | YouTube Shorts |
@@ -17,7 +18,8 @@ Stimme: ElevenLabs, Thomas Schendel, eleven_v4. Fotos von Boran (teils koloriert
 **Titel und Cover**
 | | Titel | Cover |
 |---|---|---|
-| A (empfohlen) | „Katastrophe“: Das eine Wort, das Rommel vor dem D-Day hörte | `Oppeln_A1_Katastrophe.jpg` oder `Oppeln_A2_Katastrophe.jpg` |
+| D (empfohlen) | Vom Olympiasieger zum Panzerkommandeur: Hermann von Oppeln-Bronikowski | `Oppeln_D1_Gold_dann_Panzer.jpg` (oder D2, D3) |
+| A | „Katastrophe“: Das eine Wort, das Rommel vor dem D-Day hörte | `Oppeln_A1_Katastrophe.jpg` oder `Oppeln_A2_Katastrophe.jpg` |
 | B | Vom Olympiasieger zum Panzerkommandeur: Hermann von Oppeln-Bronikowski | `Oppeln_B1_Olympiasieger.jpg` oder `Oppeln_B2_Olympiasieger.jpg` |
 | C | Der einzige deutsche Gegenangriff am D-Day, der das Meer erreichte | `Oppeln_C1_Bis_ans_Meer.jpg` oder `Oppeln_C2_Bis_ans_Meer.jpg` |
 
