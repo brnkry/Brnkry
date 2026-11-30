@@ -147,7 +147,7 @@ def finish(cut, mix, WD, radios, labs, total, od, final):
             if t0 + D < S or t0 > S + d: continue
             lab_in += ['-loop', '1', '-t', f'{D:.2f}', '-itsoffset', f'{t0:.2f}', '-i', fn]
             fc += f";[{j2 + 1}:v]format=rgba,fade=in:st={t0:.2f}:d=0.6:alpha=1,fade=out:st={t0 + D - 0.6:.2f}:d=0.6:alpha=1[l{j2}];{prev}[l{j2}]overlay=0:0:eof_action=pass[o{j2}]"; prev = f'[o{j2}]'; j2 += 1
-        fc += f";{prev}subtitles={sub},fade=t=out:st={total - 1.0:.2f}:d=1.0,setpts=PTS-STARTPTS[v]"
+        fc += f";{prev}subtitles={sub},setpts=PTS-STARTPTS[v]"
         procs.append(subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-ss', f'{S:.3f}', '-t', f'{d:.3f}', '-i', cut, *lab_in, '-filter_complex', fc, '-map', '[v]',
             '-frames:v', str(int(round(d * FPS))), '-r', str(FPS), '-c:v', 'libx264', '-b:v', '5000k', '-maxrate', '7000k', '-bufsize', '14000k', '-preset', 'veryfast', '-pix_fmt', 'yuv420p', out]))
     for p in procs: p.wait()

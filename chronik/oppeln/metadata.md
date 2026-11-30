@@ -2,8 +2,8 @@
 
 | | Datei | Format | Wofür |
 |---|---|---|---|
-| Lang | `Oppeln_Lang.mp4` | 16:9, 5:51 | YouTube |
-| Lang 9:16 | `Oppeln_FB.mp4` | 9:16, 5:51 | Facebook |
+| Lang | `Oppeln_Lang.mp4` | 16:9, 5:49 | YouTube |
+| Lang 9:16 | `Oppeln_FB.mp4` | 9:16, 5:49 | Facebook |
 | Kurz | `Oppeln_Shorts_DE.mp4` | 9:16, 1:19 | YouTube Shorts, Instagram Reel |
 | Cover lang (empfohlen: D1/D2/D3, Pferd 1936 und Porträt 1944 mit Pfeilen) | `thumbnails/Oppeln_D1_Gold_dann_Panzer.jpg`, `Oppeln_D2_Erst_Olympiasieger.jpg`, `Oppeln_D3_Pferd_Panzer.jpg` | 16:9 | YouTube lang |
 | Cover lang, ältere Varianten (A/B/C) | `thumbnails/Oppeln_A1_Katastrophe.jpg`, `Oppeln_A2_…`, `Oppeln_B1_Olympiasieger.jpg`, `Oppeln_B2_…`, `Oppeln_C1_Bis_ans_Meer.jpg`, `Oppeln_C2_…` | 16:9 | YouTube lang |
