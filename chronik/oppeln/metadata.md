@@ -4,10 +4,10 @@
 |---|---|---|---|
 | Lang | `Oppeln_Lang.mp4` | 16:9, 5:51 | YouTube |
 | Lang 9:16 | `Oppeln_FB.mp4` | 9:16, 5:51 | Facebook |
-| Kurz | `Oppeln_Shorts_DE.mp4` | 9:16, 1:21 | YouTube Shorts, Instagram Reel |
+| Kurz | `Oppeln_Shorts_DE.mp4` | 9:16, 1:19 | YouTube Shorts, Instagram Reel |
 | Cover lang (empfohlen: D1/D2/D3, Pferd 1936 und Porträt 1944 mit Pfeilen) | `thumbnails/Oppeln_D1_Gold_dann_Panzer.jpg`, `Oppeln_D2_Erst_Olympiasieger.jpg`, `Oppeln_D3_Pferd_Panzer.jpg` | 16:9 | YouTube lang |
 | Cover lang, ältere Varianten (A/B/C) | `thumbnails/Oppeln_A1_Katastrophe.jpg`, `Oppeln_A2_…`, `Oppeln_B1_Olympiasieger.jpg`, `Oppeln_B2_…`, `Oppeln_C1_Bis_ans_Meer.jpg`, `Oppeln_C2_…` | 16:9 | YouTube lang |
-| Cover kurz | `chronicle/oppc/thumbs/DE_Oppeln_Short.jpg` („Katastrophe.“) | 9:16 | Shorts, Instagram, Facebook |
+| Cover kurz | `chronicle/oppc/thumbs/DE_Oppeln_Short_D1.jpg` (empfohlen) oder `DE_Oppeln_Short_D2.jpg`; älter: `DE_Oppeln_Short.jpg` | 9:16 | Shorts, Instagram, Facebook |
 | Untertitel lang | `untertitel/captions.de.srt`, `untertitel/captions.en_US.srt` | SRT | YouTube lang |
 | Untertitel kurz | `untertitel/short.de.srt`, `untertitel/short.en_US.srt` | SRT | YouTube Shorts |
 
@@ -90,7 +90,7 @@ Zweiter Weltkrieg, 2. Weltkrieg, WW2, D-Day, D-Day 1944, Normandie 1944, Landung
 ```
 **Cover:** `DE_Oppeln_Short.jpg`. **Untertitel:** `short.de.srt` und `short.en_US.srt`. „Verwandtes Video“: die lange Version.
 
-## 3. Instagram (Reel, kurze Version, Cover `DE_Oppeln_Short.jpg`)
+## 3. Instagram (Reel, kurze Version, Cover `DE_Oppeln_Short_D1.jpg`)
 ```
 Sein einziges Wort an Rommel: „Katastrophe.“
 
@@ -108,7 +108,7 @@ Hätte ein früher Angriff die Landung aufgehalten? 👇
 ```
 **Alternativtext:** `Kurzdoku über Hermann von Oppeln-Bronikowski, Olympiasieger im Dressurreiten 1936 und Panzerkommandeur am D-Day 1944.`
 
-## 4. Facebook (lange Version 9:16, Cover `DE_Oppeln_Short.jpg`)
+## 4. Facebook (lange Version 9:16, Cover `DE_Oppeln_Short_D1.jpg`)
 Kein Titel nötig. Text:
 ```
 Ein Olympiasieger im Dressurreiten führte am D-Day die deutschen Panzer: Hermann von Oppeln-Bronikowski.

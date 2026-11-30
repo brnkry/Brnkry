@@ -43,6 +43,6 @@ def make(name, port, pfx, l1, l2, chin):
     arrow(c, (s1[2] + 16, s1[1] + 6), (s1[2] + 140, s1[1] - 5), (370, 360))       # up to the rider on Gimpel
     arrow(c, (s2[0] - 16, s2[1] + 6), (chin[0] + 20, s2[1] + 10), chin)    # up to his face
     logo(c); c.convert('RGB').save(O + name, quality=94); print(name)
-make('Oppeln_D1_Gold_dann_Panzer.jpg', 24, .55, ('1936', 'OLYMPIA-GOLD'), ('1944', 'PANZER AM D-DAY'), (1000, 455))
-make('Oppeln_D2_Erst_Olympiasieger.jpg', 18, .5, ('ERST', 'OLYMPIASIEGER'), ('DANN', 'PANZERKOMMANDEUR'), (1010, 375))
-make('Oppeln_D3_Pferd_Panzer.jpg', 5, .5, ('1936', 'MIT DEM PFERD ZU GOLD'), ('1944', 'MIT PANZERN IN DEN D-DAY'), (935, 370))
+if __name__ == '__main__': make('Oppeln_D1_Gold_dann_Panzer.jpg', 24, .55, ('1936', 'OLYMPIA-GOLD'), ('1944', 'PANZER AM D-DAY'), (1000, 455))
+if __name__ == '__main__': make('Oppeln_D2_Erst_Olympiasieger.jpg', 18, .5, ('ERST', 'OLYMPIASIEGER'), ('DANN', 'PANZERKOMMANDEUR'), (1010, 375))
+if __name__ == '__main__': make('Oppeln_D3_Pferd_Panzer.jpg', 5, .5, ('1936', 'MIT DEM PFERD ZU GOLD'), ('1944', 'MIT PANZERN IN DEN D-DAY'), (935, 370))

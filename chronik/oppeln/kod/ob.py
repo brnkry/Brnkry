@@ -15,7 +15,7 @@ def ease(u): u = min(max(u, 0), 1); return u * u * (3 - 2 * u)
 def norm(w): return re.sub(r'[^a-zäöüßå0-9]', '', w.lower())
 T1 = 0.6
 WD = [(w[0], w[1] + T1, w[2] + T1) for w in json.load(open(E + 'p1/words.json'))]
-TOTAL = WD[-1][2] + 3.2
+TOTAL = WD[-1][2] + 1.0
 TOK = [norm(w[0]) for w in WD]
 def K(ph):
     if isinstance(ph, (int, float)): return float(ph)

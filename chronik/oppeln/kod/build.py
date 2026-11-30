@@ -70,9 +70,9 @@ def xfade(clips, out):
 def sound(out):
     if os.path.exists(out): return
     v = OUT + 'voice.wav'
-    run(['ffmpeg', '-v', 'error', '-y', '-i', E + 'p1/vcut.wav', '-af', f'aformat=sample_rates=48000:channel_layouts=stereo,adelay={int(T1 * 1000)}:all=1', '-t', f'{TOTAL:.3f}', '-c:a', 'pcm_s16le', v])
+    run(['ffmpeg', '-v', 'error', '-y', '-i', E + 'p1/vcut.wav', '-af', f'aformat=sample_rates=48000:channel_layouts=stereo,adelay={int(T1 * 1000)}:all=1,apad=whole_dur={TOTAL:.3f}', '-t', f'{TOTAL:.3f}', '-c:a', 'pcm_s16le', v])
     run(['ffmpeg', '-v', 'error', '-y', '-i', v, '-ss', '20', '-i', U + 't1/musik.mp3', '-filter_complex',
-         f'[1]atrim=0:{TOTAL:.3f},afade=t=in:d=3,afade=t=out:st={TOTAL - 6:.3f}:d=6,aformat=sample_rates=48000:channel_layouts=stereo,volume=0.14[mm];'
+         f'[1]atrim=0:{TOTAL:.3f},afade=t=in:d=3,afade=t=out:st={TOTAL - 5:.3f}:d=5,aformat=sample_rates=48000:channel_layouts=stereo,volume=0.14[mm];'
          '[0]asplit[v1][v2];[mm][v2]sidechaincompress=threshold=0.03:ratio=5:attack=30:release=900[md];'
          '[v1][md]amix=inputs=2:normalize=0:duration=first,loudnorm=I=-14:TP=-1.5:LRA=11[a]', '-map', '[a]', '-t', f'{TOTAL:.3f}', '-c:a', 'aac', '-b:a', '192k', out])
 if __name__ == '__main__':
