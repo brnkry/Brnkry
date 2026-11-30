@@ -47,9 +47,9 @@ Hätte ein früher Angriff am 6. Juni etwas geändert? Schreibt eure Meinung in 
 #ZweiterWeltkrieg #WW2 #Geschichte #DDay #Olympia1936
 ```
 
-**Tags** (YouTube-Zählung 496 von 500, ohne Kanalnamen, ohne Ortsnamen)
+**Tags** (YouTube-Zählung 496 von 500, mit dem Namen, ohne Kanalnamen)
 ```
-Zweiter Weltkrieg, 2. Weltkrieg, WW2, D-Day, D-Day 1944, Normandie 1944, Landung in der Normandie, Invasion 1944, Wehrmacht, Panzer, Panzer IV, Panzerdivision, Rommel, Erwin Rommel, Olympische Spiele 1936, Olympia 1936, Dressurreiten, Dressur, Pferde, Trakehner, Kavallerie, Reiter, Ritterkreuz, Deutsche Geschichte, Militärgeschichte, Geschichte, Dokumentation, Doku, Geschichte Doku, Kriegsgeschichte, Biografie, Ostfront, Stalingrad, Kursk, Olympiasieger, Pferdesport, Weltkrieg Doku, Deutsche Soldaten
+Hermann von Oppeln-Bronikowski, Oppeln-Bronikowski, Zweiter Weltkrieg, 2. Weltkrieg, WW2, D-Day, D-Day 1944, Normandie 1944, Landung in der Normandie, Invasion 1944, Wehrmacht, Panzer, Panzer IV, Panzerdivision, Rommel, Erwin Rommel, Olympische Spiele 1936, Olympia 1936, Dressurreiten, Dressur, Trakehner, Kavallerie, Ritterkreuz, Deutsche Geschichte, Militärgeschichte, Geschichte, Dokumentation, Doku, Geschichte Doku, Kriegsgeschichte, Biografie, Stalingrad, Kursk, Olympiasieger, Deutsche Soldaten
 ```
 
 **Untertitel:** YouTube Studio > Untertitel > Deutsch `captions.de.srt`, Englisch `captions.en_US.srt`, jeweils „Mit Zeitangaben“.
@@ -83,9 +83,9 @@ Hermann von Oppeln-Bronikowski gewann 1936 auf seinem Pferd Gimpel olympisches G
 #ZweiterWeltkrieg #WW2 #DDay #Olympia1936 #Shorts
 ```
 
-**Tags** (YouTube-Zählung 410 von 500)
+**Tags** (YouTube-Zählung 450 von 500)
 ```
-Zweiter Weltkrieg, 2. Weltkrieg, WW2, D-Day, D-Day 1944, Normandie 1944, Landung in der Normandie, Wehrmacht, Panzer, Rommel, Erwin Rommel, Olympische Spiele 1936, Olympia 1936, Dressurreiten, Dressur, Pferde, Trakehner, Kavallerie, Ritterkreuz, Deutsche Geschichte, Militärgeschichte, Geschichte, Dokumentation, Kriegsgeschichte, Biografie, Panzerdivision, Olympiasieger, Pferdesport, Invasion 1944, Panzer IV, Shorts
+Hermann von Oppeln-Bronikowski, Oppeln-Bronikowski, Zweiter Weltkrieg, 2. Weltkrieg, WW2, D-Day, D-Day 1944, Normandie 1944, Landung in der Normandie, Wehrmacht, Panzer, Rommel, Erwin Rommel, Olympische Spiele 1936, Olympia 1936, Dressurreiten, Dressur, Pferde, Trakehner, Kavallerie, Ritterkreuz, Deutsche Geschichte, Militärgeschichte, Geschichte, Dokumentation, Kriegsgeschichte, Biografie, Panzerdivision, Olympiasieger, Invasion 1944, Panzer IV, Shorts
 ```
 **Cover:** `DE_Oppeln_Short_D1.jpg` (oder D2). **Untertitel:** `short.de.srt` und `short.en_US.srt`. „Verwandtes Video“: die lange Version.
 
