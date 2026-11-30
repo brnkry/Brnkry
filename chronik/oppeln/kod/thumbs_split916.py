@@ -25,7 +25,7 @@ def make(name, port, pfx, l1, l2, chinf, FW=740, FX=320):
     s1 = T.st(c, (X0, 800), y1, T.anton(62), T.YEL, 'ld'); T.st(c, (X0, 910), t1, f, T.WHITE, 'ld')
     s2 = T.st(c, (X0, 1450), y2, T.anton(62), T.YEL, 'ld'); T.st(c, (X0, 1560), t2, f, T.WHITE, 'ld')
     T.arrow(c, (s1[2] + 18, s1[1] + 10), (s1[2] + 260, s1[1] - 10), (700, 560))       # up to the rider on Gimpel
-    T.arrow(c, (s2[2] + 18, s2[1] + 10), (chin[0] + 10, s2[1] + 10), chin)            # up to his chin
+    T.arrow(c, (s2[2] + 18, s2[1] + 10), (s2[2] + 150, s2[1] - 10), chin)            # up to his chin
     d = ImageDraw.Draw(c); fl = T.anton(70); x0, y0 = W / 2 - 100, 300
     d.rounded_rectangle((x0 - 18, y0 - 12, x0 + 200, y0 + 92), 10, fill=(8, 9, 11, 200)); d.text((x0, y0 + 40), 'C', font=fl, fill=T.WHITE, anchor='lm')
     bb = d.textbbox((x0 + 52, y0 + 40), 'DM', font=fl, anchor='lm'); d.rectangle((bb[0] - 6, bb[1] - 6, bb[2] + 6, bb[3] + 6), fill=T.YEL); d.text((x0 + 52, y0 + 40), 'DM', font=fl, fill=T.DARK, anchor='lm')
