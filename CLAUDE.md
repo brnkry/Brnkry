@@ -29,3 +29,9 @@ Yalnızca gamalı haçın kendisi küçük, yumuşak bir daireyle bulanıklaşt�
 - 1080p görüntüye kare kare karıştırılan toz katmanı gibi ağır filtreler kullanılmaz; eski film görünümü hafif filtrelerle verilir (eq, titreme, kumlanma, vinyet).
 - Uzun render başlarken süre tahmini verilir; ilerleme düzenli kontrol edilir, bir adım beklenenden uzun sürerse hemen incelenir (çıktı dosyası büyüyor mu, işlem takıldı mı). Boran sormadan sorun bulunur.
 
+
+## Teslim (büyük dosyalar)
+- 240 MB'tan büyük videolar `split -b 240m` ile parçalanır. Birleştirme komutu her zaman Masaüstü klasörüyle verilir:
+  - Mac: `cd ~/Desktop && cat X.part0 X.part1 > X.mp4`
+  - Windows: `cd %USERPROFILE%\Desktop && copy /b X.part0 + X.part1 X.mp4`
+- Shorts müziği: Documentary Show (`chronik/musik/documentary_show.mp3`, -14 LUFS; anlatım altında volume 0.09 + sidechain).
