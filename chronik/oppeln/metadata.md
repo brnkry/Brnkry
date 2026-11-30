@@ -15,13 +15,12 @@ Stimme: ElevenLabs, Thomas Schendel, eleven_v4. Fotos von Boran (teils koloriert
 
 ## 1. YouTube: lange Version (16:9)
 
-**Titel und Cover**
-| | Titel | Cover |
-|---|---|---|
-| D (empfohlen) | Vom Olympiasieger zum Panzerkommandeur: Hermann von Oppeln-Bronikowski | `Oppeln_D1_Gold_dann_Panzer.jpg` (oder D2, D3) |
-| A | „Katastrophe“: Das eine Wort, das Rommel vor dem D-Day hörte | `Oppeln_A1_Katastrophe.jpg` oder `Oppeln_A2_Katastrophe.jpg` |
-| B | Vom Olympiasieger zum Panzerkommandeur: Hermann von Oppeln-Bronikowski | `Oppeln_B1_Olympiasieger.jpg` oder `Oppeln_B2_Olympiasieger.jpg` |
-| C | Der einzige deutsche Gegenangriff am D-Day, der das Meer erreichte | `Oppeln_C1_Bis_ans_Meer.jpg` oder `Oppeln_C2_Bis_ans_Meer.jpg` |
+**Titel und Cover** (je Cover ein Titel, für „Test & Vergleich“)
+| Cover | Titel |
+|---|---|
+| `Oppeln_D1_Gold_dann_Panzer.jpg` („1936 Olympia-Gold / 1944 Panzer am D-Day“) | Erst Olympia-Gold, dann Panzer am D-Day: Hermann von Oppeln-Bronikowski |
+| `Oppeln_D2_Erst_Olympiasieger.jpg` („Erst Olympiasieger / Dann Panzerkommandeur“) | Vom Olympiasieger zum Panzerkommandeur: Die Geschichte von Hermann von Oppeln-Bronikowski |
+| `Oppeln_D3_Pferd_Panzer.jpg` („Mit dem Pferd zu Gold / Mit Panzern in den D-Day“) | Mit dem Pferd zu Olympia-Gold, mit Panzern in den D-Day |
 
 **Beschreibung**
 ```
