@@ -12,7 +12,7 @@ CY = 0.42                                   # vertical centre of landscape mater
 def pipe(out):
     return subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{WV}x{HV}', '-r', str(FPS), '-i', '-',
                              '-c:v', 'libx264', '-crf', '17', '-preset', 'veryfast', '-pix_fmt', 'yuv420p', out + '.part.mp4'], stdin=subprocess.PIPE)
-IMGCX = {0: .40, 1: .55, 3: .85, 4: .85, 6: .45, 7: .5, 9: .5, 10: .43, 11: .16, 13: .5, 14: .42, 15: .5, 16: .5, 17: .5, 19: .75, 20: .4, 24: .55, 25: .5, 26: .55, 27: .73}
+IMGCX = {0: .40, 1: .55, 3: .85, 4: .85, 6: .45, 7: .5, 9: .5, 10: .34, 11: .16, 13: .5, 14: .42, 15: .5, 16: .5, 17: .5, 19: .75, 20: .4, 24: .55, 25: .5, 26: .55, 27: .73}
 def frame_v(im, key=None):
     """9:16 canvas at 2x: every photo fills the frame; landscape photos are cropped around their subject (IMGCX), portraits keep the upper part"""
     w, h = im.size; W2, H2 = WV * 2, HV * 2

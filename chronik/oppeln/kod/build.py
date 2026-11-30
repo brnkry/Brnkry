@@ -27,7 +27,7 @@ SH = [
 LAB = [('Sein Name war', 'HERMANN VON OPPELN-BRONIKOWSKI', 'Olympiasieger und Panzerkommandeur'), ('Er wurde am 2.', 'BERLIN', '2. Januar 1899'),
        ('August 1936, das Maifeld', 'OLYMPIA 1936', 'Dressurreiten · Maifeld, Berlin'), ('Gimpel war ein Trakehner', 'GIMPEL', 'Trakehner aus Ostpreußen'),
        ('Im Oktober 1941 saß', 'OSTFRONT', 'Oktober 1941 · vor Tula'), ('Im November schlossen', 'STALINGRAD', 'November 1942'),
-       ('Am 1. Januar 1943', 'RITTERKREUZ', '1. Januar 1943'), ('Im Sommer kämpfte er', 'KURSK', 'Sommer 1943'), ('Ende 1943 kam er', '21. PANZER-DIVISION', 'Normandie · Ende 1943'),
+       ('Am 1. Januar 1943', 'RITTERKREUZ', '1. Januar 1943'), ('Ende 1943 kam er', '21. PANZER-DIVISION', 'Normandie · Ende 1943'),
        ('In der Nacht zum 6.', 'D-DAY', '6. Juni 1944'), ('Die Panzer mussten durch', 'CAEN', '6. Juni 1944'), ('Dann, kurz nach neun', 'LASTENSEGLER', '6. Juni 1944 · kurz nach 21 Uhr'),
        ('Im November übernahm', '20. PANZER-DIVISION', 'Ostfront · 1945'), ('Am 17. April 1945', 'SCHWERTER', '17. April 1945'), ('Am 19. September 1966', 'GAISSACH', '19. September 1966')]
 def _one(args):

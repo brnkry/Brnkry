@@ -26,7 +26,7 @@ def logo(c):
     d = ImageDraw.Draw(c); fl = anton(44); x0, y0 = 1144, 30
     d.rounded_rectangle((x0 - 12, y0 - 8, x0 + 120, y0 + 58), 6, fill=(8, 9, 11, 210)); d.text((x0, y0 + 25), 'C', font=fl, fill=WHITE, anchor='lm')
     bb = d.textbbox((x0 + 34, y0 + 25), 'DM', font=fl, anchor='lm'); d.rectangle((bb[0] - 4, bb[1] - 4, bb[2] + 4, bb[3] + 4), fill=YEL); d.text((x0 + 34, y0 + 25), 'DM', font=fl, fill=DARK, anchor='lm')
-def make(name, port, pfx, l1, l2):
+def make(name, port, pfx, l1, l2, chin):
     c = Image.new('RGBA', (W, H), (10, 10, 12, 255))
     horse = tone(cover(blur.load(0), 700, H, .08, .5, 1.0)).convert('RGBA')
     p = tone(cover(blur.load(port), 640, H, pfx, 0.0)).convert('RGBA')
@@ -40,9 +40,9 @@ def make(name, port, pfx, l1, l2):
     while max(f1.getlength(t1), f1.getlength(t2)) > 590: f1 = anton(f1.size - 2)
     s1 = st(c, (34, H - 112), y1, anton(54), YEL, 'ld'); b1 = st(c, (34, H - 26), t1, f1, WHITE, 'ld')
     s2 = st(c, (W - 30, H - 112), y2, anton(54), YEL, 'rd'); b2 = st(c, (W - 30, H - 26), t2, f1, WHITE, 'rd')
-    arrow(c, (s1[2] + 18, s1[1] + 4), (s1[2] + 200, s1[1] - 20), (360, 300))       # up to the rider on Gimpel
-    arrow(c, (s2[0] - 18, s2[1] + 4), (s2[0] - 150, s2[1] - 30), (W - 410, 345))    # up to his face
+    arrow(c, (s1[2] + 16, s1[1] + 6), (s1[2] + 140, s1[1] - 5), (370, 360))       # up to the rider on Gimpel
+    arrow(c, (s2[0] - 16, s2[1] + 6), (chin[0] + 20, s2[1] + 10), chin)    # up to his face
     logo(c); c.convert('RGB').save(O + name, quality=94); print(name)
-make('Oppeln_D1_Gold_dann_Panzer.jpg', 24, .55, ('1936', 'OLYMPIA-GOLD'), ('1944', 'PANZER AM D-DAY'))
-make('Oppeln_D2_Erst_Olympiasieger.jpg', 18, .5, ('ERST', 'OLYMPIASIEGER'), ('DANN', 'PANZERKOMMANDEUR'))
-make('Oppeln_D3_Pferd_Panzer.jpg', 5, .5, ('1936', 'MIT DEM PFERD ZU GOLD'), ('1944', 'MIT PANZERN IN DEN D-DAY'))
+make('Oppeln_D1_Gold_dann_Panzer.jpg', 24, .55, ('1936', 'OLYMPIA-GOLD'), ('1944', 'PANZER AM D-DAY'), (1000, 455))
+make('Oppeln_D2_Erst_Olympiasieger.jpg', 18, .5, ('ERST', 'OLYMPIASIEGER'), ('DANN', 'PANZERKOMMANDEUR'), (1010, 375))
+make('Oppeln_D3_Pferd_Panzer.jpg', 5, .5, ('1936', 'MIT DEM PFERD ZU GOLD'), ('1944', 'MIT PANZERN IN DEN D-DAY'), (935, 370))
