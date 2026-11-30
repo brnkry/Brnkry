@@ -31,7 +31,10 @@ VID = {'718': (AR + 'w718.mkv', (14, 30, 692, 480)), '719': (AR + '1944-06-14-Di
        '640': (AR + 'w640.mp4', C6), '642': (AR + 'w642.mkv', C7), '752': (AR + 'w752.mkv', C7), 'bav': (AR + '1936-08-04-Bavaria-Tonwoche-Sonderdienst32b.mkv', C7),
        'ufa': (AR + 'ufa311.mp4', C6), 'oly': (AR + 'tlshzlaydtvs.mp4', C6),
        '672': (BA + '1943-07-21-Die-Deutsche-Wochenschau-672.mkv', C7), '674': (BA + '1943-08-04-Die-Deutsche-Wochenschau-674.mkv', C7), '705': (BA + '1944-03-08-Die-Deutsche-Wochenschau-705.mkv', C7)}
-COLOR = set()
+HD = E + 'hd/'
+VID.update({'dd': (HD + 'dday.mp4', (160, 0, 960, 720)), 'k1': (HD + 'k1.mp4', None), 'k2': (HD + 'k2.mp4', None), 'k3': (HD + 'k3.mp4', None), 'k4': (HD + 'k4.mp4', None),
+            'b1': (HD + 'b1.mp4', None), 'b2': (HD + 'b2.mp4', None), 'b3': (HD + 'b3.mp4', None)})
+COLOR = {'dd', 'k1', 'k2', 'k3', 'k4', 'b1', 'b2', 'b3'}
 def load_img(src):
     if isinstance(src, int): return blur.load(src)
     return Image.open(src).convert('RGB')

@@ -13,13 +13,13 @@ def K(ph):
     assert h, ph; return WD[h[0]][1] - 0.15
 def t(m): a, b = m.split(':'); return int(a) * 60 + float(b)
 I, V = 'img', 'vid'
-SH = [(0, V, '722', t('7:32')), ('Es war der einzige', V, '719', t('11:56')), ('Die Panzer führte ein', I, 0), ('Sein Name war', I, 18),
-      ('1936 gewann er in', I, 10), ('Gold mit der deutschen', I, 27), ('Dann wurde aus dem', V, '725', t('3:30')), ('Er kämpfte vor Stalingrad', V, '642', t('4:00')),
+SH = [(0, V, 'dd', 184.0), ('Es war der einzige', V, 'k1', 0.0), ('Die Panzer führte ein', I, 0), ('Sein Name war', I, 18),
+      ('1936 gewann er in', I, 10), ('Gold mit der deutschen', I, 27), ('Dann wurde aus dem', V, 'b1', 10.0), ('Er kämpfte vor Stalingrad', V, 'b3', 30.0),
       ('1944 führte er das', I, 24), ('Im Mai fragte ihn', I, 4), ('Seine Antwort soll nur', I, 5), ('Am D-Day durften', V, '722', t('4:02')),
-      ('Erst am Nachmittag konnten', V, '719', t('14:34')), ('Am Abend erreichten Panzergrenadiere', V, '719', t('4:54')), ('Dann flogen Hunderte', I, 17),
+      ('Erst am Nachmittag konnten', V, '719', t('14:34')), ('Am Abend erreichten Panzergrenadiere', V, 'dd', 782.0), ('Dann flogen Hunderte', I, 17),
       ('und die Deutschen zogen', V, '719', t('8:31')), ('Die Chance war vorbei', V, '719', t('14:40')), ('Nach dem Krieg kehrte', V, '718', t('1:12')),
       ('und trainierte 1964', I, 22)]
-LAB = [('Sein Name war', 'OPPELN-BRONIKOWSKI', 'Olympiasieger 1936'), ('Gold mit der deutschen', 'OLYMPIA 1936', 'Gold im Dressurreiten'),
+LAB = [('Sein Name war', 'HERMANN VON OPPELN-BRONIKOWSKI', 'Olympiasieger 1936'), ('1936 gewann er in', 'OLYMPIA 1936', 'Gold im Dressurreiten'),
        ('Am D-Day durften', 'D-DAY', '6. Juni 1944')]
 def starts():
     st = [K(s[0]) for s in SH]; st[0] = 0.0
@@ -35,4 +35,4 @@ if __name__ == '__main__':
     if 'check' in sys.argv: sys.exit()
     c = vv.shots(SH, st, TOTAL, OD); vv.xfade(c, OD + 'cut.mp4', TOTAL, OD); print('cut ok', flush=True)
     sound(OD + 'mix.m4a'); print('sound ok', flush=True)
-    vv.finish(OD + 'cut.mp4', OD + 'mix.m4a', WD, [], [(K(p) + 0.4, b, s) for p, b, s in LAB], TOTAL, OD, E + 'Oppeln_Shorts_DE.mp4'); print('KS_DONE', flush=True)
+    vv.finish(OD + 'cut.mp4', OD + 'mix.m4a', WD, [], vv.lab_times(LAB, st, K), TOTAL, OD, E + 'Oppeln_Shorts_DE.mp4'); print('KS_DONE', flush=True)

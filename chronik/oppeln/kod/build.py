@@ -5,15 +5,15 @@ from ob import *
 I, V = 'img', 'vid'
 def t(m): a, b = m.split(':'); return int(a) * 60 + float(b)
 SH = [
- (0, V, '722', t('7:32')), ('Es war der einzige', V, '719', t('14:34')), ('Die Panzer dieses Angriffs', V, '719', t('11:56')), ('Nicht im Panzer, sondern', I, 0),
- ('Sein Name war', I, 18), ('Wochen vor der Landung', I, 4), ('Oppeln-Bronikowski antwortete mit', I, 22), ('Und dieses Wort sollte', V, '719', t('4:14')),
+ (0, V, 'dd', 184.0), ('Es war der einzige', V, 'k1', 0.0), ('Die Panzer dieses Angriffs', V, 'k2', 84.0), ('Nicht im Panzer, sondern', I, 0),
+ ('Sein Name war', I, 18), ('Wochen vor der Landung', I, 4), ('Oppeln-Bronikowski antwortete mit', I, 22), ('Und dieses Wort sollte', V, 'dd', 40.0),
  ('Er wurde am 2.', I, 13), ('Mit 13 Jahren kam', I, 9), ('Nach dem Krieg blieb', I, 7), ('Seine große Leidenschaft waren', I, 6),
  ('August 1936, das Maifeld', I, 16), ('29 Reiter aus elf', I, 25), ('Heinz Pollay auf Kronos', I, 26), ('Friedrich Gerhard auf Absinth', I, 27),
  ('Gimpel war ein Trakehner', I, 10), ('Am Ende stand die', V, 'bav', t('7:28')), ('Im Einzel wurde', I, 11), ('Doch die Zeit der', V, '718', t('1:34')),
- ('Die Kavallerie wurde zu', V, '725', t('3:30')), ('Im Oktober 1941 saß', V, '642', t('4:00')), ('Im Herbst 1942 übernahm', V, '640', t('17:20')),
- ('Im November schlossen', V, '642', t('3:24')), ('Seine Panzer stellten sich', V, '642', t('6:44')), ('Am 1. Januar 1943', I, 24), ('Im Sommer kämpfte er', V, '672', t('18:14')),
- ('Ende 1943 kam er', V, '725', t('11:20')), ('Er bekam ihr Panzerregiment', V, '719', t('12:04')), ('Nur nicht, wann und', V, '719', t('3:46')),
- ('Im Mai 1944 besuchte', I, 3), ('Er fragte Oppeln-Bronikowski, was', I, 5), ('Seine Antwort soll nur', V, '719', t('4:44')), ('In der Nacht zum 6.', V, '719', t('3:52')),
+ ('Die Kavallerie wurde zu', V, 'b1', 10.0), ('Im Oktober 1941 saß', V, 'b3', 30.0), ('Im Herbst 1942 übernahm', V, 'b2', 9.0),
+ ('Im November schlossen', V, 'b3', 48.0), ('Seine Panzer stellten sich', V, 'b1', 36.0), ('Am 1. Januar 1943', I, 24), ('Im Sommer kämpfte er', V, 'k3', 0.0),
+ ('Ende 1943 kam er', V, '725', t('11:20')), ('Er bekam ihr Panzerregiment', V, 'k1', 85.6), ('Nur nicht, wann und', V, 'dd', 24.0),
+ ('Im Mai 1944 besuchte', I, 3), ('Er fragte Oppeln-Bronikowski, was', I, 5), ('Seine Antwort soll nur', V, '719', t('4:44')), ('In der Nacht zum 6.', V, 'dd', 72.0),
  ('Die 21. Panzer-Division lag', V, '722', t('10:24')), ('Sie war die einzige', V, '725', t('11:28')), ('Doch ihr Kommandeur war', V, '722', t('4:02')),
  ('Und ohne Befehl durften', V, '722', t('4:30')), ('Erst am Vormittag kam', V, '725', t('11:40')), ('Die Panzer mussten durch', V, '725', t('10:44')),
  ('Erst am späten Nachmittag', V, '722', t('11:17')), ('General Marcks soll', V, '722', t('11:38')), ('Die Panzer rollten nach', V, '719', t('14:08')),

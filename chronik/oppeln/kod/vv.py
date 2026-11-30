@@ -12,7 +12,7 @@ CY = 0.42                                   # vertical centre of landscape mater
 def pipe(out):
     return subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{WV}x{HV}', '-r', str(FPS), '-i', '-',
                              '-c:v', 'libx264', '-crf', '17', '-preset', 'veryfast', '-pix_fmt', 'yuv420p', out + '.part.mp4'], stdin=subprocess.PIPE)
-IMGCX = {0: .40, 1: .55, 3: .85, 4: .85, 6: .45, 7: .5, 9: .5, 10: .34, 11: .16, 13: .5, 14: .42, 15: .5, 16: .5, 17: .5, 19: .75, 20: .4, 24: .55, 25: .5, 26: .55, 27: .73}
+IMGCX = {0: .40, 1: .55, 3: .85, 4: .85, 6: .45, 7: .5, 9: .5, 10: .34, 11: .16, 13: .5, 14: .42, 15: .5, 16: .5, 17: .5, 19: .75, 20: .4, 24: .55, 25: .5, 26: .55, 27: .88}
 def frame_v(im, key=None):
     """9:16 canvas at 2x: every photo fills the frame; landscape photos are cropped around their subject (IMGCX), portraits keep the upper part"""
     w, h = im.size; W2, H2 = WV * 2, HV * 2
@@ -107,19 +107,35 @@ def ass(WD, radios, out):
         L.append(f'Dialogue: 0,{ts(a)},{ts(b2)},Sub,,0,0,0,,{{\\fad(300,120)}}{t}')
     open(out, 'w').write('\n'.join(L) + '\n')
 def label_png(big, small, out):
+    """centred label; a long name goes onto two lines so it always fits the 9:16 frame"""
     GOLD, CREAM = (214, 190, 120), (236, 226, 204)
     im = Image.new('RGBA', (WV, HV), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
     fb = ImageFont.truetype(ee.LS + 'LiberationSerif-Bold.ttf', 54); fs = ImageFont.truetype(ee.LS + 'LiberationSerif-Italic.ttf', 36)
-    bs = ' '.join(big); wb = max(d.textlength(bs, font=fb), d.textlength(small, font=fs)); x = (WV - wb) / 2; y = 300
-    d.rectangle((x - 34, y - 28, x + wb + 34, y + 140), fill=(0, 0, 0, 90))
-    d.line((x, y - 10, x + wb, y - 10), fill=GOLD + (255,), width=2); d.text((x + (wb - d.textlength(bs, font=fb)) / 2, y), bs, font=fb, fill=CREAM + (255,))
-    d.text((x + (wb - d.textlength(small, font=fs)) / 2, y + 72), small, font=fs, fill=GOLD + (255,)); d.line((x, y + 124, x + wb, y + 124), fill=GOLD + (255,), width=2)
+    MAXW = WV - 200; sp = lambda t: ' '.join(t)
+    rows = [big]
+    if d.textlength(sp(big), font=fb) > MAXW and ' ' in big:
+        w_ = big.split(' '); k = min(range(1, len(w_)), key=lambda i: abs(len(' '.join(w_[:i])) - len(' '.join(w_[i:])))); rows = [' '.join(w_[:k]), ' '.join(w_[k:])]
+    while max(d.textlength(sp(r), font=fb) for r in rows) > MAXW: fb = ImageFont.truetype(ee.LS + 'LiberationSerif-Bold.ttf', fb.size - 2)
+    LH = int(fb.size * 1.25); wb = max(max(d.textlength(sp(r), font=fb) for r in rows), d.textlength(small, font=fs)); x = (WV - wb) / 2; y = 300
+    hb = LH * len(rows)
+    d.rectangle((x - 34, y - 28, x + wb + 34, y + hb + 86), fill=(0, 0, 0, 90))
+    d.line((x, y - 10, x + wb, y - 10), fill=GOLD + (255,), width=2)
+    for n, r in enumerate(rows): d.text((x + (wb - d.textlength(sp(r), font=fb)) / 2, y + n * LH), sp(r), font=fb, fill=CREAM + (255,))
+    d.text((x + (wb - d.textlength(small, font=fs)) / 2, y + hb + 18), small, font=fs, fill=GOLD + (255,)); d.line((x, y + hb + 70, x + wb, y + hb + 70), fill=GOLD + (255,), width=2)
     im.save(out)
+def lab_times(labs, st, K):
+    """label shown from 0.4 s after its phrase until 0.3 s before the next shot starts (3.0 to 6.4 s)"""
+    out = []
+    for p, b, s in labs:
+        t0 = K(p) + 0.4; nxt = min([x for x in st if x > t0 + 1.0] or [t0 + 6.4])
+        out.append((t0, b, s, max(3.0, min(6.4, nxt - 0.3 - t0))))
+    return out
 def finish(cut, mix, WD, radios, labs, total, od, final):
     """parallel finish in 8 chunks on the global timeline, then concat + sound"""
     sub = od + 'subs.ass'; ass(WD, radios, sub)
     L = []
-    for j, (t0, big, small) in enumerate(labs): fn = od + 'lab%02d.png' % j; label_png(big, small, fn); L.append((t0, fn))
+    for j, lb in enumerate(labs):
+        t0, big, small = lb[:3]; D = lb[3] if len(lb) > 3 else 6.4; fn = od + 'lab%02d.png' % j; label_png(big, small, fn); L.append((t0, fn, D))
     N = 8; seg = total / N; procs = []
     for k in range(N):
         S = k * seg; d = min(seg, total - S); out = od + f'fin_{k:02d}.mp4'
@@ -127,10 +143,10 @@ def finish(cut, mix, WD, radios, labs, total, od, final):
         fc = (f"[0:v]setpts=PTS+{S:.3f}/TB,eq=contrast=0.96:saturation=0.82:gamma_r=1.03:gamma_b=0.95,"
               "eq=brightness='0.008*sin(t*13.1)+0.006*sin(t*29.7)':eval=frame,noise=alls=6:allf=t,vignette=PI/4.8[n]")
         lab_in, prev, j2 = [], '[n]', 0
-        for t0, fn in L:
-            if t0 + 6.4 < S or t0 > S + d: continue
-            lab_in += ['-loop', '1', '-t', '6.4', '-itsoffset', f'{t0:.2f}', '-i', fn]
-            fc += f";[{j2 + 1}:v]format=rgba,fade=in:st={t0:.2f}:d=0.6:alpha=1,fade=out:st={t0 + 5.6:.2f}:d=0.6:alpha=1[l{j2}];{prev}[l{j2}]overlay=0:0:eof_action=pass[o{j2}]"; prev = f'[o{j2}]'; j2 += 1
+        for t0, fn, D in L:
+            if t0 + D < S or t0 > S + d: continue
+            lab_in += ['-loop', '1', '-t', f'{D:.2f}', '-itsoffset', f'{t0:.2f}', '-i', fn]
+            fc += f";[{j2 + 1}:v]format=rgba,fade=in:st={t0:.2f}:d=0.6:alpha=1,fade=out:st={t0 + D - 0.6:.2f}:d=0.6:alpha=1[l{j2}];{prev}[l{j2}]overlay=0:0:eof_action=pass[o{j2}]"; prev = f'[o{j2}]'; j2 += 1
         fc += f";{prev}subtitles={sub},fade=t=out:st={total - 2.0:.2f}:d=2.0,setpts=PTS-STARTPTS[v]"
         procs.append(subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-ss', f'{S:.3f}', '-t', f'{d:.3f}', '-i', cut, *lab_in, '-filter_complex', fc, '-map', '[v]',
             '-frames:v', str(int(round(d * FPS))), '-r', str(FPS), '-c:v', 'libx264', '-b:v', '5000k', '-maxrate', '7000k', '-bufsize', '14000k', '-preset', 'veryfast', '-pix_fmt', 'yuv420p', out]))

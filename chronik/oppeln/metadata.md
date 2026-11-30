@@ -11,7 +11,7 @@
 | Untertitel lang | `untertitel/captions.de.srt`, `untertitel/captions.en_US.srt` | SRT | YouTube lang |
 | Untertitel kurz | `untertitel/short.de.srt`, `untertitel/short.en_US.srt` | SRT | YouTube Shorts |
 
-Stimme: ElevenLabs, Thomas Schendel, eleven_v4. Fotos von Boran (teils koloriert), dazu die Mannschaftssieger 1936 aus dem Album „Olympia 1936“ Band 2. Archivfilm: Deutsche Wochenschau 718, 719, 722, 725 (Normandie 1944), 640, 642 (Winter 1942), 672 (Kursk), 752 (1945), Bavaria-Tonwoche 1936. Hakenkreuze nur dort klein weichgezeichnet, wo sie deutlich zu sehen sind. Quellen: `kaynaklar.md`.
+Stimme: ElevenLabs, Thomas Schendel, eleven_v4. Fotos von Boran (teils koloriert), dazu die Mannschaftssieger 1936 aus dem Album „Olympia 1936“ Band 2. Archivfilm: kolorierte HD-Aufnahmen (D-Day 1944, „World War II Battles in Color“: Kursk, Barbarossa), Deutsche Wochenschau 718, 719, 722, 725 (Normandie 1944), 640, 642 (Winter 1942), 672 (Kursk), 752 (1945), Bavaria-Tonwoche 1936. Hakenkreuze nur dort klein weichgezeichnet, wo sie deutlich zu sehen sind. Quellen: `kaynaklar.md`.
 
 ## 1. YouTube: lange Version (16:9)
 
