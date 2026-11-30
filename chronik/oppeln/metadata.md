@@ -67,7 +67,7 @@ Ein Olympiasieger im Dressurreiten, der am D-Day die Panzer führte. Was glaubt 
 ```
 Umfrage: „Hätte ein früher Angriff am 6. Juni die Landung aufgehalten?“ · Ja · Nein · Nur verzögert · Ich schaue erst das Video
 
-## 2. YouTube Shorts (9:16, 1:21)
+## 2. YouTube Shorts (9:16, 1:19)
 
 **Titel**
 - A: „Katastrophe“: Was er Rommel vor dem D-Day sagte
@@ -81,14 +81,14 @@ Hermann von Oppeln-Bronikowski gewann 1936 auf seinem Pferd Gimpel olympisches G
 
 ⚠️ Dieser Beitrag dient ausschließlich der historischen Bildung und Dokumentation. Er verfolgt keine ideologische, politische oder propagandistische Absicht.
 
-#ZweiterWeltkrieg #DDay #Olympia1936 #Shorts
+#ZweiterWeltkrieg #WW2 #DDay #Olympia1936 #Shorts
 ```
 
 **Tags** (YouTube-Zählung 410 von 500)
 ```
 Zweiter Weltkrieg, 2. Weltkrieg, WW2, D-Day, D-Day 1944, Normandie 1944, Landung in der Normandie, Wehrmacht, Panzer, Rommel, Erwin Rommel, Olympische Spiele 1936, Olympia 1936, Dressurreiten, Dressur, Pferde, Trakehner, Kavallerie, Ritterkreuz, Deutsche Geschichte, Militärgeschichte, Geschichte, Dokumentation, Kriegsgeschichte, Biografie, Panzerdivision, Olympiasieger, Pferdesport, Invasion 1944, Panzer IV, Shorts
 ```
-**Cover:** `DE_Oppeln_Short.jpg`. **Untertitel:** `short.de.srt` und `short.en_US.srt`. „Verwandtes Video“: die lange Version.
+**Cover:** `DE_Oppeln_Short_D1.jpg` (oder D2). **Untertitel:** `short.de.srt` und `short.en_US.srt`. „Verwandtes Video“: die lange Version.
 
 ## 3. Instagram (Reel, kurze Version, Cover `DE_Oppeln_Short_D1.jpg`)
 ```
