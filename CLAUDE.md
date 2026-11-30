@@ -34,4 +34,4 @@ Yalnızca gamalı haçın kendisi küçük, yumuşak bir daireyle bulanıklaşt�
 - 240 MB'tan büyük videolar `split -b 240m` ile parçalanır. Birleştirme komutu her zaman Masaüstü klasörüyle verilir:
   - Mac: `cd ~/Desktop && cat X.part0 X.part1 > X.mp4`
   - Windows: `cd %USERPROFILE%\Desktop && copy /b X.part0 + X.part1 X.mp4`
-- Shorts müziği: Documentary Show (`chronik/musik/documentary_show.mp3`, -14 LUFS; anlatım altında volume 0.09 + sidechain).
+- Shorts müziği: Documentary Show (`chronik/musik/documentary_show.mp3`, -14 LUFS; anlatım altında volume 0.12 + sidechain, müzik ilk saniyeden başlar (fade-in yok)).

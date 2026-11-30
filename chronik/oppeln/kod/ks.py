@@ -27,7 +27,7 @@ def starts():
     return st
 def sound(out):
     if os.path.exists(out): return
-    fl = (f"[0]aformat=sample_rates=48000:channel_layouts=stereo[v];[1]atrim=0:{TOTAL:.3f},afade=t=in:d=1.5,afade=t=out:st={TOTAL - 3:.3f}:d=3,aformat=sample_rates=48000:channel_layouts=stereo,volume=0.09[m];"
+    fl = (f"[0]aformat=sample_rates=48000:channel_layouts=stereo[v];[1]atrim=0:{TOTAL:.3f},afade=t=out:st={TOTAL - 3:.3f}:d=3,aformat=sample_rates=48000:channel_layouts=stereo,volume=0.12[m];"
           "[v]asplit[v1][v2];[m][v2]sidechaincompress=threshold=0.03:ratio=5:attack=30:release=900[md];[v1][md]amix=inputs=2:normalize=0:duration=longest,loudnorm=I=-14:TP=-1.5:LRA=11[a]")
     run(['ffmpeg', '-v', 'error', '-y', '-i', E + 'ks/vcut.wav', '-i', '/home/user/Brnkry/chronik/musik/documentary_show.mp3', '-filter_complex', fl, '-map', '[a]', '-t', f'{TOTAL:.3f}', '-c:a', 'aac', '-b:a', '192k', out])
 if __name__ == '__main__':
