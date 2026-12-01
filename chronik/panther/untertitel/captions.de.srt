@@ -1,0 +1,995 @@
+1
+00:00:00,600 --> 00:00:04,379
+Ende Juni 1943 verschob Hitler die größte Panzerschlacht
+
+2
+00:00:04,379 --> 00:00:07,830
+der Geschichte noch einmal um einige Tage.
+
+3
+00:00:07,880 --> 00:00:11,070
+Er wartete auf einen einzigen Panzertyp.
+
+4
+00:00:11,120 --> 00:00:13,760
+Als dieser endlich an der Front ankam, brannten
+
+5
+00:00:13,760 --> 00:00:16,990
+zwei Fahrzeuge schon beim Abladen vom Zug aus.
+
+6
+00:00:17,040 --> 00:00:19,838
+Fünf Tage nach Beginn der Schlacht waren von
+
+7
+00:00:19,838 --> 00:00:23,270
+200 dieser Panzer nur noch 10 einsatzbereit.
+
+8
+00:00:23,320 --> 00:00:25,360
+Sein Name war Panther.
+
+9
+00:00:25,520 --> 00:00:27,850
+Lange galt er als Opfer seiner eigenen Technik.
+
+10
+00:00:27,900 --> 00:00:30,960
+Doch ein Historiker fand Jahrzehnte später einen
+
+11
+00:00:30,960 --> 00:00:34,620
+Brief, der eine ganz andere Geschichte erzählt.
+
+12
+00:00:35,060 --> 00:00:38,400
+Herbst 1941, Ostfront.
+
+13
+00:00:38,480 --> 00:00:43,190
+Die deutschen Panzertruppen treffen auf einen Gegner, mit dem niemand gerechnet hat:
+
+14
+00:00:43,240 --> 00:00:45,400
+den sowjetischen T-34.
+
+15
+00:00:46,000 --> 00:00:50,450
+Breite Ketten, schräge Panzerplatten und eine starke Kanone.
+
+16
+00:00:50,500 --> 00:00:53,120
+Dazu kommt der schwere KW-1.
+
+17
+00:00:53,180 --> 00:00:57,420
+Die Granaten der deutschen Panzer III und IV prallen an ihnen ab.
+
+18
+00:00:57,620 --> 00:01:01,450
+Generaloberst Heinz Guderian verlangt eine Untersuchung.
+
+19
+00:01:01,500 --> 00:01:08,170
+Im November 1941 reist eine Kommission an die Front, um den T-34 zu studieren.
+
+20
+00:01:08,220 --> 00:01:09,360
+Ihr Ergebnis:
+
+21
+00:01:09,540 --> 00:01:12,314
+Deutschland braucht schnell einen neuen Panzer,
+
+22
+00:01:12,314 --> 00:01:16,220
+schwerer, stärker bewaffnet und mit schräger Panzerung.
+
+23
+00:01:16,480 --> 00:01:21,252
+Eigentlich arbeitete man schon seit 1938 an einem Nachfolger für Panzer
+
+24
+00:01:21,252 --> 00:01:25,570
+III und IV. Doch dieser Panzer sollte nur etwa 20 Tonnen wiegen.
+
+25
+00:01:25,620 --> 00:01:30,000
+Nach der Begegnung mit dem T-34 ist das zu wenig.
+
+26
+00:01:30,060 --> 00:01:32,890
+Die neue Vorgabe lautet 30 Tonnen.
+
+27
+00:01:32,940 --> 00:01:38,370
+Am Ende werden es fast 45. Zwei Firmen liefern Entwürfe.
+
+28
+00:01:38,420 --> 00:01:41,738
+Daimler-Benz baut fast eine Kopie des T-34, mit
+
+29
+00:01:41,738 --> 00:01:46,170
+Dieselmotor, Antrieb hinten und einem Turm weit vorne.
+
+30
+00:01:46,220 --> 00:01:49,830
+Die MAN in Nürnberg setzt auf eine deutsche Bauweise.
+
+31
+00:01:49,880 --> 00:01:52,590
+Hitler gefällt zuerst der Entwurf von Daimler-Benz.
+
+32
+00:01:52,640 --> 00:01:56,824
+Doch im Mai 1942 entscheidet eine Kommission für MAN, auch
+
+33
+00:01:56,824 --> 00:02:01,610
+weil für diesen Entwurf schon ein fertiger Turm existiert.
+
+34
+00:02:01,660 --> 00:02:03,400
+Hitler stimmt zu.
+
+35
+00:02:03,540 --> 00:02:09,870
+Am 15. Mai 1942 erfährt MAN, dass die Serienfertigung befohlen ist.
+
+36
+00:02:09,920 --> 00:02:13,060
+Der Panther ist also kein Nachbau des T-34.
+
+37
+00:02:13,420 --> 00:02:17,860
+Der Entwurf, der dem T-34 am ähnlichsten war, hat verloren.
+
+38
+00:02:18,320 --> 00:02:21,050
+Auf dem Papier ist der neue Panzer beeindruckend.
+
+39
+00:02:21,100 --> 00:02:28,160
+44,8 Tonnen schwer, fünf Mann Besatzung, ein Motor mit 700 PS.
+
+40
+00:02:28,260 --> 00:02:30,770
+Offiziell ist er ein mittlerer Panzer.
+
+41
+00:02:30,820 --> 00:02:34,350
+Doch er wiegt so viel wie die schweren Panzer anderer Länder.
+
+42
+00:02:34,400 --> 00:02:39,450
+Die Frontpanzerung ist 80 Millimeter dick und um 55 Grad geneigt.
+
+43
+00:02:39,500 --> 00:02:42,880
+Dadurch wirkt sie wie fast 140 Millimeter.
+
+44
+00:02:43,000 --> 00:02:45,250
+Das Herz des Panthers ist seine Kanone.
+
+45
+00:02:45,300 --> 00:02:49,871
+Die 7,5 Zentimeter KwK 42 ist extrem lang, und ihre
+
+46
+00:02:49,871 --> 00:02:55,550
+Granate verlässt das Rohr mit über 900 Metern pro Sekunde.
+
+47
+00:02:55,600 --> 00:03:00,690
+Auf 1000 Meter durchschlägt sie mehr als 110 Millimeter Panzerstahl.
+
+48
+00:03:00,740 --> 00:03:04,400
+Der T-34 hat an der Front nur 45 Millimeter.
+
+49
+00:03:04,640 --> 00:03:08,850
+Der Panther kann ihn also auf praktisch jede Kampfentfernung vernichten.
+
+50
+00:03:08,900 --> 00:03:12,250
+Umgekehrt hat der T-34 von vorne kaum eine Chance.
+
+51
+00:03:12,300 --> 00:03:17,490
+Seine Kanone ist viel schwächer, ihre Granate ist deutlich langsamer.
+
+52
+00:03:17,540 --> 00:03:20,070
+Doch der Panther hat eine Schwachstelle:
+
+53
+00:03:20,120 --> 00:03:21,250
+seine Seiten.
+
+54
+00:03:21,300 --> 00:03:23,710
+Dort ist er nur 40 Millimeter dick.
+
+55
+00:03:23,760 --> 00:03:27,330
+Und dazu kommen Probleme, die man auf dem Papier nicht sieht.
+
+56
+00:03:27,380 --> 00:03:31,110
+Die Laufrollen sind überlappend angeordnet, wie Schachteln.
+
+57
+00:03:31,160 --> 00:03:34,770
+Das macht die Fahrt ruhig, aber die Wartung zur Qual.
+
+58
+00:03:34,820 --> 00:03:38,730
+Um eine innere Rolle zu wechseln, müssen mehrere äußere abgebaut werden.
+
+59
+00:03:38,780 --> 00:03:42,910
+Im Winter frieren Schlamm und Eis über Nacht darin fest.
+
+60
+00:03:42,960 --> 00:03:45,635
+Die Seitenvorgelege, die die Kraft des Motors auf die
+
+61
+00:03:45,635 --> 00:03:48,690
+Ketten bringen, sind zu schwach für das hohe Gewicht.
+
+62
+00:03:48,740 --> 00:03:51,421
+Sie gehen ständig kaputt, und dieses Problem
+
+63
+00:03:51,421 --> 00:03:54,390
+wird bis Kriegsende nie wirklich gelöst.
+
+64
+00:03:54,440 --> 00:03:58,630
+Und undichte Kraftstoffpumpen lassen Benzin in den Motorraum laufen.
+
+65
+00:03:58,680 --> 00:04:00,650
+Der Raum ist schlecht belüftet.
+
+66
+00:04:00,700 --> 00:04:02,370
+Ein Funke genügt.
+
+67
+00:04:02,420 --> 00:04:05,310
+Trotzdem soll der Panther so schnell wie möglich an die Front.
+
+68
+00:04:05,360 --> 00:04:06,990
+Die Vorgabe:
+
+69
+00:04:07,040 --> 00:04:13,244
+250 Stück bis Mai 1943. Im Januar 1943 beginnt die Serienfertigung,
+
+70
+00:04:13,244 --> 00:04:20,110
+und am 9. Januar erhält die Panzerabteilung 51 ihre ersten Panther.
+
+71
+00:04:20,160 --> 00:04:23,090
+Doch die ersten Fahrzeuge sind voller Fehler.
+
+72
+00:04:23,140 --> 00:04:28,860
+Die ersten 250 haben sogar noch einen schwächeren Motor mit 650 PS.
+
+73
+00:04:28,960 --> 00:04:32,435
+Im Frühjahr müssen alle Panther zurück in die Werkstätten, nach
+
+74
+00:04:32,435 --> 00:04:36,460
+Falkensee bei Berlin und nach Nürnberg, um umgebaut zu werden.
+
+75
+00:04:36,510 --> 00:04:40,160
+Gleichzeitig plant die Wehrmacht ihre große Sommeroffensive:
+
+76
+00:04:40,210 --> 00:04:44,660
+Unternehmen Zitadelle, den Angriff auf den Frontbogen von Kursk.
+
+77
+00:04:44,710 --> 00:04:47,100
+Der Angriff war für Anfang Mai geplant.
+
+78
+00:04:47,150 --> 00:04:50,860
+Er wird verschoben, auf Juni, dann auf Juli.
+
+79
+00:04:50,910 --> 00:04:57,000
+Am 10. Mai 1943 sitzt Guderian bei einer Besprechung über die Panther-Produktion.
+
+80
+00:04:57,050 --> 00:04:59,930
+Nach seinen eigenen Erinnerungen fragt er Hitler, warum
+
+81
+00:04:59,930 --> 00:05:02,880
+man in diesem Jahr überhaupt im Osten angreifen wolle.
+
+82
+00:05:02,930 --> 00:05:05,583
+Und Hitler soll geantwortet haben, ihm sei jedes
+
+83
+00:05:05,583 --> 00:05:08,670
+Mal ganz flau im Magen, wenn er daran denke.
+
+84
+00:05:08,790 --> 00:05:12,520
+Ende Juni wird der Termin noch einmal um ein paar Tage verschoben.
+
+85
+00:05:12,570 --> 00:05:15,040
+Hitler will, dass die Panther dabei sind.
+
+86
+00:05:15,090 --> 00:05:17,920
+Die letzten Teile des Panther-Regiments treffen
+
+87
+00:05:17,920 --> 00:05:21,410
+erst am 4. Juli ein, am Abend vor der Schlacht.
+
+88
+00:05:21,490 --> 00:05:25,460
+Der Stab der Brigade, der sie führen soll, ist noch nicht einmal da.
+
+89
+00:05:25,510 --> 00:05:28,400
+Die Besatzungen haben ihre neuen Panzer kaum geübt.
+
+90
+00:05:28,450 --> 00:05:32,730
+Und zwei Panther brennen schon beim Abladen vom Zug aus.
+
+91
+00:05:33,030 --> 00:05:38,570
+5. Juli 1943. Unternehmen Zitadelle beginnt.
+
+92
+00:05:38,690 --> 00:05:43,620
+Auf deutscher Seite stehen rund 2700 Panzer und Sturmgeschütze.
+
+93
+00:05:43,670 --> 00:05:46,990
+Die Panther sind weniger als sieben Prozent davon.
+
+94
+00:05:47,170 --> 00:05:51,252
+Im Süden greifen rund 200 Panther an, eingeteilt in die
+
+95
+00:05:51,252 --> 00:05:57,270
+Panzerabteilungen 51 und 52, gemeinsam mit der Division Großdeutschland.
+
+96
+00:05:57,630 --> 00:06:00,820
+184 von ihnen sind an diesem Morgen einsatzbereit.
+
+97
+00:06:00,870 --> 00:06:04,260
+Schon am ersten Tag geht vieles schief.
+
+98
+00:06:04,310 --> 00:06:08,650
+Vor den Panthern liegt eine schlammige Schlucht, und sie ist vermint.
+
+99
+00:06:08,750 --> 00:06:12,160
+Panzer bleiben stecken, andere fahren auf Minen.
+
+100
+00:06:12,210 --> 00:06:15,800
+Sowjetische Artillerie schießt auf die stehenden Fahrzeuge.
+
+101
+00:06:15,850 --> 00:06:20,010
+Am Abend des ersten Tages haben die Panther kaum Gelände gewonnen.
+
+102
+00:06:20,150 --> 00:06:24,310
+Zwei Tage später, am 7. Juli, folgt der nächste Angriff.
+
+103
+00:06:24,390 --> 00:06:27,617
+Walter Rahn, Offizier der Panzerabteilung 52, sitzt
+
+104
+00:06:27,617 --> 00:06:31,060
+als Richtschütze im Panzer seines Kommandeurs.
+
+105
+00:06:31,110 --> 00:06:33,268
+Jahrzehnte später beschreibt er in einem
+
+106
+00:06:33,268 --> 00:06:36,350
+Brief an einen Historiker, was er erlebt hat.
+
+107
+00:06:36,570 --> 00:06:38,940
+Die Panther rollen auf eine Anhöhe zu.
+
+108
+00:06:38,990 --> 00:06:41,380
+Die ersten stoßen auf ein Minenfeld.
+
+109
+00:06:41,430 --> 00:06:43,100
+Niemand gibt Befehle.
+
+110
+00:06:43,150 --> 00:06:48,240
+Dann eröffnen T-34 das Feuer, bis zur Kanone im Boden eingegraben.
+
+111
+00:06:48,290 --> 00:06:53,120
+Die Richtschützen sehen nur das Mündungsfeuer, die aufgehende Sonne blendet sie.
+
+112
+00:06:53,170 --> 00:06:57,240
+Ein Panther nach dem anderen erhält Treffer, viele brennen aus.
+
+113
+00:06:57,290 --> 00:07:01,730
+Auch bei Rahns Kommandeurpanzer brennt nach einem Treffer von rechts der Motor.
+
+114
+00:07:02,010 --> 00:07:07,440
+Am Abend des 7. Juli sind von 200 Panthern nur noch 20 einsatzbereit.
+
+115
+00:07:07,490 --> 00:07:10,773
+Am nächsten Mittag hat die ganze Panzerbrigade, Panther und
+
+116
+00:07:10,773 --> 00:07:14,990
+Großdeutschland zusammen, nur noch 9 Panzer, die kämpfen können.
+
+117
+00:07:15,050 --> 00:07:17,860
+Im Kriegstagebuch steht ein knapper Satz:
+
+118
+00:07:17,910 --> 00:07:20,270
+Die eigenen Verluste sind schwer.
+
+119
+00:07:20,490 --> 00:07:23,200
+Am 10. Juli besucht Guderian selbst die Front.
+
+120
+00:07:23,250 --> 00:07:25,100
+Seine Bilanz:
+
+121
+00:07:25,150 --> 00:07:27,120
+10 Panther einsatzbereit.
+
+122
+00:07:27,170 --> 00:07:29,500
+25 Totalverluste.
+
+123
+00:07:29,550 --> 00:07:32,962
+100 müssen repariert werden, 56 davon wegen
+
+124
+00:07:32,962 --> 00:07:37,340
+Treffern und Minen, 44 wegen technischer Mängel.
+
+125
+00:07:37,390 --> 00:07:40,230
+Die Werkstätten arbeiten Tag und Nacht.
+
+126
+00:07:40,350 --> 00:07:44,520
+Am 20. Juli sind wieder 41 Panther einsatzbereit.
+
+127
+00:07:44,570 --> 00:07:47,220
+Doch 56 sind ausgebrannt.
+
+128
+00:07:47,270 --> 00:07:51,800
+Die Besatzungen melden 267 abgeschossene sowjetische Panzer.
+
+129
+00:07:51,850 --> 00:07:56,600
+Im Oberkommando des Heeres hält man solche Zahlen für deutlich zu hoch.
+
+130
+00:07:56,650 --> 00:07:59,400
+Und eine bekannte Geschichte stimmt gar nicht:
+
+131
+00:07:59,450 --> 00:08:01,878
+Bei der berühmten Panzerschlacht von Prochorowka
+
+132
+00:08:01,878 --> 00:08:04,350
+waren überhaupt keine Panther dabei.
+
+133
+00:08:04,450 --> 00:08:06,940
+Für viele war die Sache trotzdem klar:
+
+134
+00:08:06,990 --> 00:08:10,120
+Der Panther ist bei Kursk an seiner Technik gescheitert.
+
+135
+00:08:10,170 --> 00:08:14,310
+Doch der Historiker Roman Töppel kam zu einem anderen Ergebnis.
+
+136
+00:08:14,530 --> 00:08:17,340
+Den Anstoß gab ihm genau dieser Mann:
+
+137
+00:08:17,390 --> 00:08:18,140
+Walter Rahn.
+
+138
+00:08:18,190 --> 00:08:21,408
+Im Gespräch erklärte ihm Rahn, das Hauptproblem seien
+
+139
+00:08:21,408 --> 00:08:25,460
+nicht die technischen Mängel gewesen, sondern die Führung.
+
+140
+00:08:25,510 --> 00:08:27,720
+Die Brigadeführung stritt sich.
+
+141
+00:08:27,770 --> 00:08:32,000
+Der Brigadekommandeur, Oberst Decker, und der Kommandeur des Panzerregiments
+
+142
+00:08:32,000 --> 00:08:35,920
+Großdeutschland, Oberst Graf Strachwitz, gerieten aneinander.
+
+143
+00:08:35,970 --> 00:08:38,740
+Decker wurde am 6. Juli abgelöst.
+
+144
+00:08:38,790 --> 00:08:42,421
+Der Kommandeur der Panzerabteilung 52 lag krank in Deutschland,
+
+145
+00:08:42,421 --> 00:08:46,060
+und sein Vertreter verlor unter dem Artilleriefeuer die Nerven.
+
+146
+00:08:46,110 --> 00:08:51,850
+Graf Strachwitz, der die Panzer nun führte, griff an wie 1941:
+
+147
+00:08:52,090 --> 00:08:55,180
+schnell, frontal, ohne Flankenschutz.
+
+148
+00:08:55,230 --> 00:08:57,030
+Damals hatte das funktioniert.
+
+149
+00:08:57,270 --> 00:09:00,967
+Gegen ein tief gestaffeltes sowjetisches System aus Minenfeldern,
+
+150
+00:09:00,967 --> 00:09:05,040
+Panzerabwehr und eingegrabenen Panzern funktionierte es nicht.
+
+151
+00:09:05,090 --> 00:09:07,838
+Die meisten Panther wurden von der Seite getroffen,
+
+152
+00:09:07,838 --> 00:09:10,840
+genau dort, wo ihre Panzerung am dünnsten war.
+
+153
+00:09:10,890 --> 00:09:15,394
+Und auch die Panzer des Regiments Großdeutschland, mit bewährten
+
+154
+00:09:15,394 --> 00:09:20,720
+Typen, hatten am 7. Juli nur noch 32 von 135 Fahrzeugen einsatzbereit.
+
+155
+00:09:20,770 --> 00:09:24,350
+Alle 15 Tiger der Division waren ausgefallen.
+
+156
+00:09:24,450 --> 00:09:27,240
+Der Panther versagte bei Kursk nicht allein.
+
+157
+00:09:27,290 --> 00:09:29,270
+Er wurde schlecht eingesetzt.
+
+158
+00:09:29,670 --> 00:09:32,300
+Nach Kursk wird der Panther verbessert.
+
+159
+00:09:32,350 --> 00:09:37,880
+Auf die erste Version, die Ausführung D, folgen die Ausführungen A und G.
+
+160
+00:09:37,930 --> 00:09:41,580
+Die Reihenfolge der Buchstaben ist kein Fehler, sie verwirrt bis heute.
+
+161
+00:09:41,630 --> 00:09:45,180
+Ein Drehzahlbegrenzer soll die Motoren schonen.
+
+162
+00:09:45,230 --> 00:09:47,940
+Bessere Dichtungen sollen die Brände verhindern.
+
+163
+00:09:47,990 --> 00:09:54,540
+Im Februar 1944 befiehlt Hitler sogar, die römische Fünf aus dem Namen zu streichen.
+
+164
+00:09:54,590 --> 00:09:57,290
+Der Panzer heißt nun nur noch Panther.
+
+165
+00:09:57,390 --> 00:10:01,328
+Im September 1944 verschwindet auch der raue Zimmeritanstrich
+
+166
+00:10:01,328 --> 00:10:05,840
+gegen Haftminen, wegen eines Gerüchts, er könne Feuer fangen.
+
+167
+00:10:05,890 --> 00:10:07,740
+Das Gerücht war falsch.
+
+168
+00:10:07,790 --> 00:10:11,860
+Die Kinderkrankheiten werden weniger, ganz verschwinden sie nie.
+
+169
+00:10:11,910 --> 00:10:15,271
+Eine französische Untersuchung nach dem Krieg ergibt, dass
+
+170
+00:10:15,271 --> 00:10:19,280
+ein Panthermotor im Schnitt nur etwa 1000 Kilometer hielt.
+
+171
+00:10:19,330 --> 00:10:22,680
+Im Kampf ist der Panther nun ein gefährlicher Gegner.
+
+172
+00:10:22,730 --> 00:10:25,840
+Doch das eigentliche Problem liegt in den Fabriken.
+
+173
+00:10:25,890 --> 00:10:27,600
+Vier Firmen bauen ihn:
+
+174
+00:10:27,650 --> 00:10:31,534
+MAN in Nürnberg, Daimler-Benz in Berlin, die Maschinenfabrik
+
+175
+00:10:31,534 --> 00:10:35,180
+Niedersachsen in Hannover und Henschel in Kassel.
+
+176
+00:10:35,230 --> 00:10:37,760
+Geplant sind 600 Panther im Monat.
+
+177
+00:10:37,810 --> 00:10:42,238
+Erreicht werden höchstens 380, im Juli 1944. Bis
+
+178
+00:10:42,238 --> 00:10:46,720
+Kriegsende werden knapp 6000 Panther gebaut.
+
+179
+00:10:46,770 --> 00:10:51,770
+Die Sowjetunion baut im selben Krieg über 57.000 T-34.
+
+180
+00:10:52,070 --> 00:10:55,850
+Die USA bauen rund 49.000 Sherman.
+
+181
+00:10:55,950 --> 00:11:01,130
+Auf jeden Panther kommen also etwa neun T-34 und acht Sherman.
+
+182
+00:11:01,430 --> 00:11:08,057
+Und jeder Panther kostet über 117.000 Reichsmark, deutlich mehr als ein Panzer
+
+183
+00:11:08,057 --> 00:11:14,860
+IV. Am 1. September 1944 hat die Wehrmacht so viele Panther wie nie zuvor:
+
+184
+00:11:14,910 --> 00:11:20,010
+2304. Doch da ist der Krieg längst verloren.
+
+185
+00:11:20,590 --> 00:11:23,880
+1944 steht der Panther auch im Westen.
+
+186
+00:11:23,930 --> 00:11:28,500
+In der Normandie stellen Panther im Juli fast 40 Prozent der deutschen Panzer.
+
+187
+00:11:28,550 --> 00:11:31,964
+Fritz Bayerlein, Kommandeur der Panzer-Lehr-Division,
+
+188
+00:11:31,964 --> 00:11:35,850
+nennt ihn den besten Panzer seiner Gewichtsklasse.
+
+189
+00:11:35,970 --> 00:11:39,190
+Aber in den engen Heckenlandschaften der Normandie ist
+
+190
+00:11:39,190 --> 00:11:43,060
+er zu schwer, zu lang und an den Seiten zu verwundbar.
+
+191
+00:11:43,110 --> 00:11:45,691
+Die 75 Millimeter Kanone des Sherman kann die
+
+192
+00:11:45,691 --> 00:11:48,780
+Frontplatte des Panthers nicht durchschlagen.
+
+193
+00:11:48,830 --> 00:11:53,600
+Doch die Alliierten haben die Luftherrschaft, mehr Panzer und mehr Nachschub.
+
+194
+00:11:53,650 --> 00:11:56,671
+Nach dem Krieg entsteht der Mythos, es hätte fünf
+
+195
+00:11:56,671 --> 00:12:00,040
+Sherman gebraucht, um einen Panther zu stoppen.
+
+196
+00:12:00,090 --> 00:12:03,430
+In den Akten findet sich dafür keine Grundlage.
+
+197
+00:12:03,750 --> 00:12:08,710
+Im September 1944 zeigt sich, was Ausbildung bedeutet.
+
+198
+00:12:08,770 --> 00:12:13,354
+Bei Dompaire in Lothringen verliert die Panzerbrigade 112 gegen
+
+199
+00:12:13,354 --> 00:12:18,180
+die französische 2. Panzerdivision von General Leclerc 34 Panther.
+
+200
+00:12:18,230 --> 00:12:21,397
+Wenige Tage später, bei Arracourt, greifen zwei
+
+201
+00:12:21,397 --> 00:12:24,900
+weitere neue Panzerbrigaden mit Panthern an.
+
+202
+00:12:24,950 --> 00:12:28,620
+Viele Besatzungen hatten nur etwa zwei Wochen Ausbildung.
+
+203
+00:12:28,670 --> 00:12:34,180
+Dichter Nebel nimmt ihnen ihren größten Vorteil, die weite Reichweite ihrer Kanone.
+
+204
+00:12:34,230 --> 00:12:37,590
+Die Amerikaner fügen ihnen schwere Verluste zu.
+
+205
+00:12:37,930 --> 00:12:42,220
+Im Dezember 1944 beginnt die Ardennenoffensive.
+
+206
+00:12:42,270 --> 00:12:46,280
+Mitte Dezember stehen im Westen 471 Panther bereit.
+
+207
+00:12:46,330 --> 00:12:50,960
+Einen Monat später sind nur noch 97 einsatzbereit.
+
+208
+00:12:51,010 --> 00:12:53,970
+Und im Osten zeigt sich ein anderes Bild.
+
+209
+00:12:54,050 --> 00:13:01,290
+Ein Panzerregiment in der Ukraine verliert Anfang 1944 in drei Monaten 60 Panther.
+
+210
+00:13:01,390 --> 00:13:05,520
+37 davon sprengen die eigenen Besatzungen selbst.
+
+211
+00:13:05,570 --> 00:13:11,010
+Festgefahren, liegengeblieben, eingebrochen auf einer Brücke, ohne Bergefahrzeug.
+
+212
+00:13:11,450 --> 00:13:14,940
+Nur etwa sieben werden wirklich durch feindliche Treffer zerstört.
+
+213
+00:13:14,990 --> 00:13:17,755
+Wer das Schlachtfeld nicht halten kann, verliert
+
+214
+00:13:17,755 --> 00:13:21,350
+seine Panzer, auch wenn sie nicht getroffen werden.
+
+215
+00:13:21,690 --> 00:13:25,000
+Es gibt auch Panther, die für die andere Seite kämpfen.
+
+216
+00:13:25,050 --> 00:13:27,483
+Die Rote Armee setzt erbeutete Panther mit
+
+217
+00:13:27,483 --> 00:13:30,660
+eigenen Markierungen ein, bis sie ausfallen.
+
+218
+00:13:30,710 --> 00:13:36,760
+Und im August 1944 erbeuten polnische Aufständische in Warschau zwei Panther.
+
+219
+00:13:36,810 --> 00:13:38,680
+Einen nennen sie Magda.
+
+220
+00:13:38,730 --> 00:13:42,290
+Mit seiner Hilfe befreien sie das Lager Gęsiówka.
+
+221
+00:13:42,590 --> 00:13:45,650
+348 jüdische Häftlinge kommen frei.
+
+222
+00:13:46,030 --> 00:13:49,340
+6. März 1945. Köln.
+
+223
+00:13:49,390 --> 00:13:55,522
+Vor dem Dom steht ein Panther der Panzerbrigade 106. Ein amerikanischer Kameramann
+
+224
+00:13:55,522 --> 00:14:01,680
+filmt das Duell mit einem neuen amerikanischen Panzer, einem M26 Pershing.
+
+225
+00:14:01,730 --> 00:14:02,960
+Drei Treffer.
+
+226
+00:14:03,010 --> 00:14:04,340
+Der Panther brennt.
+
+227
+00:14:04,390 --> 00:14:06,500
+Vier Männer der Besatzung können aussteigen.
+
+228
+00:14:06,550 --> 00:14:12,060
+Die Aufnahmen gehören bis heute zu den bekanntesten Panzerbildern des Krieges.
+
+229
+00:14:12,110 --> 00:14:15,320
+Nach dem Krieg verschwindet der Panther nicht sofort.
+
+230
+00:14:15,370 --> 00:14:21,100
+Die französische Armee setzt erbeutete Panther noch bis Anfang der 1950er Jahre ein.
+
+231
+00:14:21,150 --> 00:14:25,020
+Bulgarien gräbt Panther als Bunker an seiner Grenze ein.
+
+232
+00:14:25,070 --> 00:14:30,317
+Schweden testet einen bis 1961. In Hannover lassen die Briten nach Kriegsende
+
+233
+00:14:30,317 --> 00:14:34,900
+einige Panther unter ihrer Aufsicht fertig bauen, um sie zu testen.
+
+234
+00:14:34,950 --> 00:14:39,020
+Einer davon steht heute im Tank Museum in Bovington.
+
+235
+00:14:39,070 --> 00:14:42,886
+Der Panther im Deutschen Panzermuseum Munster kam über Schweden zurück
+
+236
+00:14:42,886 --> 00:14:46,880
+nach Deutschland und fährt heute mit einem modernen Dieselmotor.
+
+237
+00:14:46,930 --> 00:14:50,620
+Etwa 28 Panther sind weltweit erhalten geblieben.
+
+238
+00:14:50,670 --> 00:14:56,540
+Einer tauchte noch 2015 auf, versteckt im Keller einer Villa in Schleswig-Holstein.
+
+239
+00:14:56,590 --> 00:14:59,510
+Die französische Armee nutzte die Kanone des
+
+240
+00:14:59,510 --> 00:15:02,380
+Panthers als Vorbild für den Panzer AMX-13.
+
+241
+00:15:02,430 --> 00:15:08,580
+Und 2022 stellt Rheinmetall in Paris einen neuen Kampfpanzer vor.
+
+242
+00:15:08,630 --> 00:15:09,600
+Sein Name:
+
+243
+00:15:09,650 --> 00:15:12,150
+Panther, KF51.
+
+244
+00:15:12,530 --> 00:15:16,280
+Der Panther war vielleicht einer der besten Panzer seiner Zeit.
+
+245
+00:15:16,330 --> 00:15:19,467
+Aber er kam zu spät, in zu kleinen Zahlen, und oft
+
+246
+00:15:19,467 --> 00:15:23,260
+in die Hände von Besatzungen, die ihn kaum kannten.
+
+247
+00:15:23,310 --> 00:15:26,780
+Bei Kursk wartete Hitler auf ihn wie auf eine Wunderwaffe.
+
+248
+00:15:26,830 --> 00:15:29,406
+Doch kein einzelner Panzer konnte einen Krieg
+
+249
+00:15:29,406 --> 00:15:32,810
+gewinnen, den Deutschland selbst begonnen hatte.

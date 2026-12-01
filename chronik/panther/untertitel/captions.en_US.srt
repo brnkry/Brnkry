@@ -1,0 +1,955 @@
+1
+00:00:00,600 --> 00:00:04,102
+At the end of June 1943, Hitler postponed the greatest
+
+2
+00:00:04,102 --> 00:00:07,830
+tank battle in history once again by a few days.
+
+3
+00:00:07,880 --> 00:00:11,070
+He was waiting for a single type of tank.
+
+4
+00:00:11,120 --> 00:00:13,918
+When it finally reached the front, two of them burned
+
+5
+00:00:13,918 --> 00:00:16,990
+out while still being unloaded from the train.
+
+6
+00:00:17,040 --> 00:00:19,936
+Five days after the battle began, only 10 of
+
+7
+00:00:19,936 --> 00:00:23,270
+200 of these tanks were ready for action.
+
+8
+00:00:23,320 --> 00:00:25,360
+Its name was Panther.
+
+9
+00:00:25,520 --> 00:00:27,850
+For a long time it was seen as a victim of its own technology.
+
+10
+00:00:27,900 --> 00:00:34,620
+But decades later a historian found a letter that tells a very different story.
+
+11
+00:00:35,060 --> 00:00:38,400
+Autumn 1941, the Eastern Front.
+
+12
+00:00:38,480 --> 00:00:43,190
+The German panzer troops meet an enemy no one had expected:
+
+13
+00:00:43,240 --> 00:00:45,400
+the Soviet T-34.
+
+14
+00:00:46,000 --> 00:00:50,450
+Wide tracks, sloped armour plates and a powerful gun.
+
+15
+00:00:50,500 --> 00:00:53,120
+On top of that comes the heavy KV-1.
+
+16
+00:00:53,180 --> 00:00:57,420
+The shells of the German Panzer III and IV bounce off them.
+
+17
+00:00:57,620 --> 00:01:01,450
+Colonel General Heinz Guderian demands an investigation.
+
+18
+00:01:01,500 --> 00:01:08,170
+In November 1941 a commission travels to the front to study the T-34.
+
+19
+00:01:08,220 --> 00:01:09,360
+Its conclusion:
+
+20
+00:01:09,540 --> 00:01:16,220
+Germany urgently needs a new tank, heavier, better armed and with sloped armour.
+
+21
+00:01:16,480 --> 00:01:20,984
+In fact, work on a successor to the Panzer III and IV had been going
+
+22
+00:01:20,984 --> 00:01:25,570
+on since 1938. But that tank was only meant to weigh about 20 tonnes.
+
+23
+00:01:25,620 --> 00:01:30,000
+After the encounter with the T-34, that is not enough.
+
+24
+00:01:30,060 --> 00:01:32,890
+The new requirement is 30 tonnes.
+
+25
+00:01:32,940 --> 00:01:38,370
+In the end it will be almost 45. Two companies submit designs.
+
+26
+00:01:38,420 --> 00:01:41,827
+Daimler-Benz builds almost a copy of the T-34, with a
+
+27
+00:01:41,827 --> 00:01:46,170
+diesel engine, rear drive and a turret placed far forward.
+
+28
+00:01:46,220 --> 00:01:49,830
+MAN in Nuremberg goes for a German layout.
+
+29
+00:01:49,880 --> 00:01:52,590
+At first Hitler prefers the Daimler-Benz design.
+
+30
+00:01:52,640 --> 00:01:56,630
+But in May 1942 a commission decides for MAN, partly
+
+31
+00:01:56,630 --> 00:02:01,610
+because a finished turret already exists for this design.
+
+32
+00:02:01,660 --> 00:02:03,400
+Hitler agrees.
+
+33
+00:02:03,540 --> 00:02:09,870
+On 15 May 1942 MAN learns that series production has been ordered.
+
+34
+00:02:09,920 --> 00:02:13,060
+So the Panther is not a copy of the T-34.
+
+35
+00:02:13,420 --> 00:02:17,860
+The design that was most like the T-34 lost.
+
+36
+00:02:18,320 --> 00:02:21,050
+On paper the new tank is impressive.
+
+37
+00:02:21,100 --> 00:02:28,160
+44.8 tonnes, a crew of five, a 700 horsepower engine.
+
+38
+00:02:28,260 --> 00:02:30,770
+Officially it is a medium tank.
+
+39
+00:02:30,820 --> 00:02:34,350
+But it weighs as much as other countries' heavy tanks.
+
+40
+00:02:34,400 --> 00:02:39,450
+The front armour is 80 millimetres thick and sloped at 55 degrees.
+
+41
+00:02:39,500 --> 00:02:42,880
+That makes it act like almost 140 millimetres.
+
+42
+00:02:43,000 --> 00:02:45,250
+The heart of the Panther is its gun.
+
+43
+00:02:45,300 --> 00:02:50,406
+The 7.5 centimetre KwK 42 is extremely long, and its shell
+
+44
+00:02:50,406 --> 00:02:55,550
+leaves the barrel at more than 900 metres per second.
+
+45
+00:02:55,600 --> 00:03:00,690
+At 1,000 metres it penetrates more than 110 millimetres of armour steel.
+
+46
+00:03:00,740 --> 00:03:04,400
+The T-34 has only 45 millimetres at the front.
+
+47
+00:03:04,640 --> 00:03:08,850
+So the Panther can destroy it at practically any combat range.
+
+48
+00:03:08,900 --> 00:03:12,250
+The other way round, the T-34 hardly stands a chance from the front.
+
+49
+00:03:12,300 --> 00:03:17,490
+Its gun is much weaker, and its shell is far slower.
+
+50
+00:03:17,540 --> 00:03:20,070
+But the Panther has a weak spot:
+
+51
+00:03:20,120 --> 00:03:21,250
+its sides.
+
+52
+00:03:21,300 --> 00:03:23,710
+There it is only 40 millimetres thick.
+
+53
+00:03:23,760 --> 00:03:27,330
+And then there are problems you cannot see on paper.
+
+54
+00:03:27,380 --> 00:03:31,110
+The road wheels overlap, interleaved like boxes.
+
+55
+00:03:31,160 --> 00:03:34,770
+That makes for a smooth ride, but maintenance becomes a torment.
+
+56
+00:03:34,820 --> 00:03:38,730
+To change an inner wheel, several outer ones have to be removed.
+
+57
+00:03:38,780 --> 00:03:42,910
+In winter, mud and ice freeze solid in them overnight.
+
+58
+00:03:42,960 --> 00:03:45,605
+The final drives, which carry the engine's power
+
+59
+00:03:45,605 --> 00:03:48,690
+to the tracks, are too weak for the great weight.
+
+60
+00:03:48,740 --> 00:03:51,330
+They break down constantly, and this problem is
+
+61
+00:03:51,330 --> 00:03:54,390
+never really solved before the end of the war.
+
+62
+00:03:54,440 --> 00:03:58,630
+And leaking fuel pumps let petrol run into the engine compartment.
+
+63
+00:03:58,680 --> 00:04:00,650
+The compartment is poorly ventilated.
+
+64
+00:04:00,700 --> 00:04:02,370
+One spark is enough.
+
+65
+00:04:02,420 --> 00:04:05,310
+Even so, the Panther is to reach the front as fast as possible.
+
+66
+00:04:05,360 --> 00:04:06,990
+The target:
+
+67
+00:04:07,040 --> 00:04:13,290
+250 by May 1943. Series production begins in January 1943, and
+
+68
+00:04:13,290 --> 00:04:20,110
+on 9 January Panzer Battalion 51 receives its first Panthers.
+
+69
+00:04:20,160 --> 00:04:23,090
+But the first vehicles are full of faults.
+
+70
+00:04:23,140 --> 00:04:28,860
+The first 250 even have a weaker engine with 650 horsepower.
+
+71
+00:04:28,960 --> 00:04:32,374
+In spring every Panther has to go back to the workshops,
+
+72
+00:04:32,374 --> 00:04:36,460
+to Falkensee near Berlin and to Nuremberg, to be rebuilt.
+
+73
+00:04:36,510 --> 00:04:40,160
+At the same time the Wehrmacht is planning its great summer offensive:
+
+74
+00:04:40,210 --> 00:04:44,660
+Operation Citadel, the attack on the Kursk salient.
+
+75
+00:04:44,710 --> 00:04:47,100
+The attack had been planned for early May.
+
+76
+00:04:47,150 --> 00:04:50,860
+It is postponed, to June, then to July.
+
+77
+00:04:50,910 --> 00:04:57,000
+On 10 May 1943 Guderian sits in a meeting about Panther production.
+
+78
+00:04:57,050 --> 00:04:59,871
+According to his own memoirs, he asks Hitler why
+
+79
+00:04:59,871 --> 00:05:02,880
+they want to attack in the East at all this year.
+
+80
+00:05:02,930 --> 00:05:05,415
+And Hitler is said to have answered that his
+
+81
+00:05:05,415 --> 00:05:08,670
+stomach turned every time he thought about it.
+
+82
+00:05:08,790 --> 00:05:12,520
+At the end of June the date is postponed once more by a few days.
+
+83
+00:05:12,570 --> 00:05:15,040
+Hitler wants the Panthers to be there.
+
+84
+00:05:15,090 --> 00:05:17,860
+The last elements of the Panther regiment only
+
+85
+00:05:17,860 --> 00:05:21,410
+arrive on 4 July, the evening before the battle.
+
+86
+00:05:21,490 --> 00:05:25,460
+The brigade staff that is meant to lead them has not even arrived.
+
+87
+00:05:25,510 --> 00:05:28,400
+The crews have hardly trained on their new tanks.
+
+88
+00:05:28,450 --> 00:05:32,730
+And two Panthers burn out while still being unloaded from the train.
+
+89
+00:05:33,030 --> 00:05:38,570
+5 July 1943. Operation Citadel begins.
+
+90
+00:05:38,690 --> 00:05:43,620
+On the German side there are about 2,700 tanks and assault guns.
+
+91
+00:05:43,670 --> 00:05:46,990
+The Panthers are less than seven percent of them.
+
+92
+00:05:47,170 --> 00:05:51,618
+In the south about 200 Panthers attack, divided into Panzer
+
+93
+00:05:51,618 --> 00:05:57,270
+Battalions 51 and 52, together with the Grossdeutschland Division.
+
+94
+00:05:57,630 --> 00:06:00,820
+184 of them are ready for action that morning.
+
+95
+00:06:00,870 --> 00:06:04,260
+On the very first day a lot goes wrong.
+
+96
+00:06:04,310 --> 00:06:08,650
+In front of the Panthers lies a muddy ravine, and it is mined.
+
+97
+00:06:08,750 --> 00:06:12,160
+Tanks get stuck, others run onto mines.
+
+98
+00:06:12,210 --> 00:06:15,800
+Soviet artillery fires on the stationary vehicles.
+
+99
+00:06:15,850 --> 00:06:20,010
+By the evening of the first day the Panthers have hardly gained any ground.
+
+100
+00:06:20,150 --> 00:06:24,310
+Two days later, on 7 July, the next attack follows.
+
+101
+00:06:24,390 --> 00:06:27,454
+Walter Rahn, an officer of Panzer Battalion
+
+102
+00:06:27,454 --> 00:06:31,060
+52, sits as gunner in his commander's tank.
+
+103
+00:06:31,110 --> 00:06:36,350
+Decades later he describes what he experienced in a letter to a historian.
+
+104
+00:06:36,570 --> 00:06:38,940
+The Panthers roll towards a hill.
+
+105
+00:06:38,990 --> 00:06:41,380
+The first ones run into a minefield.
+
+106
+00:06:41,430 --> 00:06:43,100
+Nobody gives orders.
+
+107
+00:06:43,150 --> 00:06:48,240
+Then T-34s open fire, dug in up to their guns.
+
+108
+00:06:48,290 --> 00:06:53,120
+The gunners see only the muzzle flashes, the rising sun blinds them.
+
+109
+00:06:53,170 --> 00:06:57,240
+One Panther after another is hit, many burn out.
+
+110
+00:06:57,290 --> 00:07:01,730
+In Rahn's command tank too, the engine catches fire after a hit from the right.
+
+111
+00:07:02,010 --> 00:07:07,440
+By the evening of 7 July only 20 of 200 Panthers are ready for action.
+
+112
+00:07:07,490 --> 00:07:10,714
+By the next midday the whole panzer brigade, Panthers and
+
+113
+00:07:10,714 --> 00:07:14,990
+Grossdeutschland together, has only 9 tanks left that can fight.
+
+114
+00:07:15,050 --> 00:07:17,860
+The war diary contains one terse sentence:
+
+115
+00:07:17,910 --> 00:07:20,270
+Our own losses are heavy.
+
+116
+00:07:20,490 --> 00:07:23,200
+On 10 July Guderian visits the front himself.
+
+117
+00:07:23,250 --> 00:07:25,100
+His tally:
+
+118
+00:07:25,150 --> 00:07:27,120
+10 Panthers ready for action.
+
+119
+00:07:27,170 --> 00:07:29,500
+25 total losses.
+
+120
+00:07:29,550 --> 00:07:33,242
+100 need repairs, 56 of them because of hits
+
+121
+00:07:33,242 --> 00:07:37,340
+and mines, 44 because of technical faults.
+
+122
+00:07:37,390 --> 00:07:40,230
+The workshops work day and night.
+
+123
+00:07:40,350 --> 00:07:44,520
+By 20 July, 41 Panthers are ready for action again.
+
+124
+00:07:44,570 --> 00:07:47,220
+But 56 have burned out.
+
+125
+00:07:47,270 --> 00:07:51,800
+The crews report 267 Soviet tanks destroyed.
+
+126
+00:07:51,850 --> 00:07:56,600
+The Army High Command considers such figures far too high.
+
+127
+00:07:56,650 --> 00:07:59,400
+And one well-known story is simply not true:
+
+128
+00:07:59,450 --> 00:08:04,350
+At the famous tank battle of Prokhorovka there were no Panthers at all.
+
+129
+00:08:04,450 --> 00:08:06,940
+For many, the matter was still clear:
+
+130
+00:08:06,990 --> 00:08:10,120
+The Panther failed at Kursk because of its technology.
+
+131
+00:08:10,170 --> 00:08:14,310
+But the historian Roman Töppel came to a different conclusion.
+
+132
+00:08:14,530 --> 00:08:17,340
+It was this very man who set him on the trail:
+
+133
+00:08:17,390 --> 00:08:18,140
+Walter Rahn.
+
+134
+00:08:18,190 --> 00:08:21,462
+In conversation Rahn told him that the main problem
+
+135
+00:08:21,462 --> 00:08:25,460
+had not been the technical faults, but the leadership.
+
+136
+00:08:25,510 --> 00:08:27,720
+The brigade command was at odds.
+
+137
+00:08:27,770 --> 00:08:31,435
+The brigade commander, Colonel Decker, and the commander of the
+
+138
+00:08:31,435 --> 00:08:35,920
+Grossdeutschland Panzer Regiment, Colonel Count Strachwitz, clashed.
+
+139
+00:08:35,970 --> 00:08:38,740
+Decker was relieved on 6 July.
+
+140
+00:08:38,790 --> 00:08:42,482
+The commander of Panzer Battalion 52 lay sick in Germany,
+
+141
+00:08:42,482 --> 00:08:46,060
+and his deputy lost his nerve under the artillery fire.
+
+142
+00:08:46,110 --> 00:08:51,850
+Count Strachwitz, who now led the tanks, attacked as in 1941:
+
+143
+00:08:52,090 --> 00:08:55,180
+fast, head-on, without flank protection.
+
+144
+00:08:55,230 --> 00:08:57,030
+Back then it had worked.
+
+145
+00:08:57,270 --> 00:09:01,207
+Against a deeply layered Soviet system of minefields,
+
+146
+00:09:01,207 --> 00:09:05,040
+anti-tank guns and dug-in tanks, it did not.
+
+147
+00:09:05,090 --> 00:09:10,840
+Most Panthers were hit from the side, exactly where their armour was thinnest.
+
+148
+00:09:10,890 --> 00:09:15,444
+And the tanks of the Grossdeutschland Regiment too, proven
+
+149
+00:09:15,444 --> 00:09:20,720
+types, had only 32 of 135 vehicles ready for action on 7 July.
+
+150
+00:09:20,770 --> 00:09:24,350
+All 15 of the division's Tigers were out of action.
+
+151
+00:09:24,450 --> 00:09:27,240
+The Panther did not fail at Kursk on its own.
+
+152
+00:09:27,290 --> 00:09:29,270
+It was badly used.
+
+153
+00:09:29,670 --> 00:09:32,300
+After Kursk the Panther is improved.
+
+154
+00:09:32,350 --> 00:09:37,880
+The first version, the Ausführung D, is followed by the Ausführungen A and G.
+
+155
+00:09:37,930 --> 00:09:41,580
+The order of the letters is not a mistake, it still confuses people today.
+
+156
+00:09:41,630 --> 00:09:45,180
+A rev limiter is meant to spare the engines.
+
+157
+00:09:45,230 --> 00:09:47,940
+Better seals are meant to prevent the fires.
+
+158
+00:09:47,990 --> 00:09:51,166
+In February 1944 Hitler even orders the Roman
+
+159
+00:09:51,166 --> 00:09:54,540
+numeral five to be dropped from the name.
+
+160
+00:09:54,590 --> 00:09:57,290
+The tank is now simply called Panther.
+
+161
+00:09:57,390 --> 00:10:01,390
+In September 1944 the rough Zimmerit coating against magnetic mines
+
+162
+00:10:01,390 --> 00:10:05,840
+disappears as well, because of a rumour that it could catch fire.
+
+163
+00:10:05,890 --> 00:10:07,740
+The rumour was false.
+
+164
+00:10:07,790 --> 00:10:11,860
+The teething troubles become fewer, but they never disappear completely.
+
+165
+00:10:11,910 --> 00:10:15,135
+A French study after the war finds that a Panther
+
+166
+00:10:15,135 --> 00:10:19,280
+engine lasted only about 1,000 kilometres on average.
+
+167
+00:10:19,330 --> 00:10:22,680
+In combat the Panther is now a dangerous opponent.
+
+168
+00:10:22,730 --> 00:10:25,840
+But the real problem lies in the factories.
+
+169
+00:10:25,890 --> 00:10:27,600
+Four companies build it:
+
+170
+00:10:27,650 --> 00:10:31,479
+MAN in Nuremberg, Daimler-Benz in Berlin, Maschinenfabrik
+
+171
+00:10:31,479 --> 00:10:35,180
+Niedersachsen in Hanover and Henschel in Kassel.
+
+172
+00:10:35,230 --> 00:10:37,760
+The plan is 600 Panthers a month.
+
+173
+00:10:37,810 --> 00:10:42,144
+At most 380 are reached, in July 1944. By the end
+
+174
+00:10:42,144 --> 00:10:46,720
+of the war just under 6,000 Panthers are built.
+
+175
+00:10:46,770 --> 00:10:51,770
+In the same war the Soviet Union builds more than 57,000 T-34s.
+
+176
+00:10:52,070 --> 00:10:55,850
+The USA builds about 49,000 Shermans.
+
+177
+00:10:55,950 --> 00:11:01,130
+So for every Panther there are about nine T-34s and eight Shermans.
+
+178
+00:11:01,430 --> 00:11:08,101
+And every Panther costs more than 117,000 Reichsmarks, much more than a Panzer
+
+179
+00:11:08,101 --> 00:11:14,860
+IV. On 1 September 1944 the Wehrmacht has more Panthers than ever before:
+
+180
+00:11:14,910 --> 00:11:20,010
+2,304. But by then the war is long lost.
+
+181
+00:11:20,590 --> 00:11:23,880
+In 1944 the Panther is in the West as well.
+
+182
+00:11:23,930 --> 00:11:28,500
+In Normandy in July, Panthers make up almost 40 percent of the German tanks.
+
+183
+00:11:28,550 --> 00:11:31,595
+Fritz Bayerlein, commander of the Panzer Lehr
+
+184
+00:11:31,595 --> 00:11:35,850
+Division, calls it the best tank in its weight class.
+
+185
+00:11:35,970 --> 00:11:39,189
+But in the narrow hedgerow country of Normandy it is
+
+186
+00:11:39,189 --> 00:11:43,060
+too heavy, too long and too vulnerable at the sides.
+
+187
+00:11:43,110 --> 00:11:48,780
+The Sherman's 75 millimetre gun cannot penetrate the Panther's front plate.
+
+188
+00:11:48,830 --> 00:11:53,600
+But the Allies have air superiority, more tanks and more supplies.
+
+189
+00:11:53,650 --> 00:12:00,040
+After the war the myth arises that it took five Shermans to stop one Panther.
+
+190
+00:12:00,090 --> 00:12:03,430
+There is no basis for it in the records.
+
+191
+00:12:03,750 --> 00:12:08,710
+In September 1944 it becomes clear what training means.
+
+192
+00:12:08,770 --> 00:12:13,702
+At Dompaire in Lorraine, Panzer Brigade 112 loses 34 Panthers
+
+193
+00:12:13,702 --> 00:12:18,180
+against General Leclerc's French 2nd Armoured Division.
+
+194
+00:12:18,230 --> 00:12:24,900
+A few days later, at Arracourt, two more new panzer brigades attack with Panthers.
+
+195
+00:12:24,950 --> 00:12:28,620
+Many crews had only about two weeks of training.
+
+196
+00:12:28,670 --> 00:12:34,180
+Thick fog takes away their greatest advantage, the long range of their gun.
+
+197
+00:12:34,230 --> 00:12:37,590
+The Americans inflict heavy losses on them.
+
+198
+00:12:37,930 --> 00:12:42,220
+In December 1944 the Ardennes offensive begins.
+
+199
+00:12:42,270 --> 00:12:46,280
+In mid-December 471 Panthers stand ready in the West.
+
+200
+00:12:46,330 --> 00:12:50,960
+A month later only 97 are ready for action.
+
+201
+00:12:51,010 --> 00:12:53,970
+And in the East a different picture emerges.
+
+202
+00:12:54,050 --> 00:13:01,290
+A panzer regiment in Ukraine loses 60 Panthers in three months in early 1944.
+
+203
+00:13:01,390 --> 00:13:05,520
+37 of them are blown up by their own crews.
+
+204
+00:13:05,570 --> 00:13:11,010
+Bogged down, broken down, fallen through a bridge, with no recovery vehicle.
+
+205
+00:13:11,450 --> 00:13:14,940
+Only about seven are really destroyed by enemy fire.
+
+206
+00:13:14,990 --> 00:13:21,350
+Whoever cannot hold the battlefield loses his tanks, even if they are not hit.
+
+207
+00:13:21,690 --> 00:13:25,000
+There are also Panthers that fight for the other side.
+
+208
+00:13:25,050 --> 00:13:30,660
+The Red Army uses captured Panthers with its own markings until they break down.
+
+209
+00:13:30,710 --> 00:13:36,760
+And in August 1944 Polish insurgents in Warsaw capture two Panthers.
+
+210
+00:13:36,810 --> 00:13:38,680
+They name one of them Magda.
+
+211
+00:13:38,730 --> 00:13:42,290
+With its help they liberate the Gęsiówka camp.
+
+212
+00:13:42,590 --> 00:13:45,650
+348 Jewish prisoners are freed.
+
+213
+00:13:46,030 --> 00:13:49,340
+6 March 1945. Cologne.
+
+214
+00:13:49,390 --> 00:13:54,896
+In front of the cathedral stands a Panther of Panzer Brigade 106. An
+
+215
+00:13:54,896 --> 00:14:01,680
+American cameraman films its duel with a new American tank, an M26 Pershing.
+
+216
+00:14:01,730 --> 00:14:02,960
+Three hits.
+
+217
+00:14:03,010 --> 00:14:04,340
+The Panther burns.
+
+218
+00:14:04,390 --> 00:14:06,500
+Four men of the crew manage to get out.
+
+219
+00:14:06,550 --> 00:14:12,060
+The footage is still among the best-known tank images of the war.
+
+220
+00:14:12,110 --> 00:14:15,320
+After the war the Panther does not disappear right away.
+
+221
+00:14:15,370 --> 00:14:21,100
+The French army uses captured Panthers until the early 1950s.
+
+222
+00:14:21,150 --> 00:14:25,020
+Bulgaria digs Panthers in as bunkers along its border.
+
+223
+00:14:25,070 --> 00:14:29,973
+Sweden tests one until 1961. In Hanover, after the war, the British
+
+224
+00:14:29,973 --> 00:14:34,900
+have a few Panthers completed under their supervision to test them.
+
+225
+00:14:34,950 --> 00:14:39,020
+One of them stands today in the Tank Museum at Bovington.
+
+226
+00:14:39,070 --> 00:14:42,750
+The Panther in the German Tank Museum in Munster came back to
+
+227
+00:14:42,750 --> 00:14:46,880
+Germany via Sweden and today runs on a modern diesel engine.
+
+228
+00:14:46,930 --> 00:14:50,620
+About 28 Panthers have survived worldwide.
+
+229
+00:14:50,670 --> 00:14:53,455
+One turned up as late as 2015, hidden in the
+
+230
+00:14:53,455 --> 00:14:56,540
+cellar of a villa in Schleswig-Holstein.
+
+231
+00:14:56,590 --> 00:15:02,380
+The French army used the Panther's gun as the model for the AMX-13 tank.
+
+232
+00:15:02,430 --> 00:15:08,580
+And in 2022 Rheinmetall presents a new main battle tank in Paris.
+
+233
+00:15:08,630 --> 00:15:09,600
+Its name:
+
+234
+00:15:09,650 --> 00:15:12,150
+Panther, KF51.
+
+235
+00:15:12,530 --> 00:15:16,280
+The Panther was perhaps one of the best tanks of its time.
+
+236
+00:15:16,330 --> 00:15:19,431
+But it came too late, in too small numbers, and
+
+237
+00:15:19,431 --> 00:15:23,260
+often into the hands of crews who barely knew it.
+
+238
+00:15:23,310 --> 00:15:26,780
+At Kursk Hitler waited for it like a wonder weapon.
+
+239
+00:15:26,830 --> 00:15:32,810
+But no single tank could win a war that Germany itself had started.
