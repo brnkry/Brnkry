@@ -78,7 +78,7 @@ Datei: `Panther_Shorts_DE.mp4` · Cover: `thumbnails/Panther_Short_A.jpg` („20
 
 **Titel**
 - A: Von 200 Panthern blieben nach fünf Tagen nur 10
-- B: Warum der Panther bei Kursk scheiterte
+- B: Warum scheiterte der Panther bei Kursk?
 
 **Beschreibung**
 ```
