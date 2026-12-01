@@ -92,6 +92,29 @@ def D():
     G = Image.new('RGBA', (W, H), (8, 9, 11, 0)); G.putalpha(Image.fromarray(g.astype(np.uint8))); c.alpha_composite(G)
     st(c, (44, 700), 'PANZERKAMPFWAGEN V', anton(62), YEL, 'ls')
     logo(c, x0=1144, y0=640); save(c, 'Panther_D_Akte_Panther.jpg')
+def A_en():
+    """Panthers on rail cars: the word PANTHER on the leading tank, an arrow from the headline to it"""
+    c = tone(cover(img(34), W, H, .5, .45, 1.05)).convert('RGBA'); shade(c, 'right', 0.45, 0.85, 225)
+    f = fit(['BUILT TO WIN', 'THE BATTLE OF KURSK'], 96, 560)
+    b1 = st(c, (W - 40, 120), 'BUILT TO WIN', f, WHITE, 'rt'); b2 = st(c, (W - 40, 120 + f.size + 16), 'THE BATTLE OF KURSK', f, YEL, 'rt')
+    st(c, (470, 470), 'PANTHER', anton(110), YEL, 'mm')
+    arrow(c, (b2[0] - 14, b2[1] + f.size * 0.45), (b2[0] - 160, b2[3] + 60), (640, 400))
+    logo(c, x0=40, y0=30); save(c, 'EN_Panther_A_Built_for_Kursk.jpg')
+def B_en():
+    """200 to 10: two Panthers in Italy (photo 16), the numbers on the left, a large plate, an arrow to the tank"""
+    c = tone(cover(img(16), W, H, .7, .5, 1.0)).convert('RGBA'); shade(c, 'left', 0.22, 0.62, 235)
+    f = anton(150); st(c, (44, 250), '200', f, WHITE, 'ls')
+    a = st(c, (44 + f.getlength('200') + 24, 250), '→', anton(110), YEL, 'ls')
+    b10 = st(c, (a[2] + 24, 250), '10', f, YEL, 'ls')
+    st(c, (48, 340), 'IN FIVE DAYS', anton(72), WHITE, 'ls')
+    d = ImageDraw.Draw(c); fp = anton(84); s1, s2 = 'THE DOWNFALL OF THE ', 'PANTHER'
+    x, y = 60, 470; w1 = fp.getlength(s1); bb = d.textbbox((x, y), s1 + s2, font=fp, anchor='ls'); px, py = 18, 10
+    sh = Image.new('RGBA', c.size, (0, 0, 0, 0)); ImageDraw.Draw(sh).rectangle((bb[0] - px + 6, bb[1] - py + 8, bb[2] + px + 6, bb[3] + py + 8), fill=(0, 0, 0, 190)); c.alpha_composite(sh.filter(ImageFilter.GaussianBlur(10)))
+    d = ImageDraw.Draw(c); d.rectangle((bb[0] - px, bb[1] - py, bb[2] + px, bb[3] + py), fill=YEL)
+    d.text((x, y), s1, font=fp, fill=DARK, anchor='ls'); d.text((x + w1, y), s2, font=fp, fill=RED, anchor='ls')
+    d.rectangle((bb[0] - px, bb[3] + py + 10, bb[0] - px + 140, bb[3] + py + 18), fill=RED)
+    arrow(c, (bb[2] - 60, bb[3] + py + 14), (bb[2] + 60, bb[3] + 140), (1010, 560))
+    logo(c); save(c, 'EN_Panther_B_200_to_10.jpg')
 def C_en():
     c = tone(cover(img(31), W, H, .5, .55, 1.08)).convert('RGBA'); shade(c, 'bottom', 0.42, 0.92, 235)
     f = fit(['THE BEST TANK OF THE WAR?'], 110, 1200)
