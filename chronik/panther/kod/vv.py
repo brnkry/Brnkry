@@ -23,7 +23,17 @@ def frame_v(im, key=None):
         cx = next((v for k, v in IMGCX.items() if (k == key) or (isinstance(k, str) and isinstance(key, str) and k in key)), 0.5)
         x0 = int(min(max(cx * im2.width - W2 / 2, 0), im2.width - W2)); y0 = (im2.height - H2) // 2
     return im2.crop((x0, y0, x0 + W2, y0 + H2))
+PAN = {}                                     # src -> (cx start, cx end): landscape photo panned left to right so the whole tank is seen
+def pan_shot(src, d, out):
+    im = load_img(src); s = HV * 2 / im.height; im = im.resize((int(im.width * s + 1), HV * 2), Image.LANCZOS); W2 = WV * 2
+    c0, c1 = PAN[src]; n = int(round(d * FPS)); p = pipe(out)
+    for f in range(n):
+        u = f / max(1, n - 1); u = u * 0.35 + ease(u) * 0.65; cx = c0 + (c1 - c0) * u
+        x = min(max(cx * im.width - W2 / 2, 0), im.width - W2)
+        p.stdin.write(im.transform((WV, HV), Image.AFFINE, (2, 0, x, 0, 2, 0), resample=Image.BILINEAR).tobytes())
+    p.stdin.close(); p.wait(); os.replace(out + '.part.mp4', out)
 def img_shot(src, d, out, zin):
+    if src in PAN: return pan_shot(src, d, out)
     S = frame_v(load_img(src), src); n = int(round(d * FPS)); p = pipe(out); z0, z1 = (1.0, 1.07) if zin else (1.07, 1.0)
     for f in range(n):
         z = z0 + (z1 - z0) * (ease(f / max(1, n - 1)) * 0.7 + f / max(1, n - 1) * 0.3); a = 2 / z

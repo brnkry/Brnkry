@@ -16,6 +16,7 @@ SH = [(0, V, 'w5', 214.0), ('Er wartete auf einen einzigen', I, 31), ('44,8 Tonn
       ('Schon am ersten Tag blieben', V, 'w3', 1096.0), ('Zwei Tage später rollten', V, 'c15', 140.0), ('Ein Panther nach dem anderen', V, 'w4', 1364.0),
       ('die meisten von der Seite', I, 25), ('Nach fünf Tagen waren', V, 'w3', 1312.0), ('Lange hieß es', I, 6),
       ('Doch ein Richtschütze', I, 24), ('Das eigentliche Problem war', V, 'w2', 613.0)]
+vv.PAN.update({31: (.16, .52), 25: (.17, .80), 14: (.16, .84), 3: (.45, .84), 6: (.32, .62), 24: (.28, .55)})
 vv.IMGCX.update({34: .45, 14: .42, 25: .45, 3: .7, 31: .32, 6: .45, 24: .35})
 vv.CX.update({('w5', 214.0): .5, ('w4', 1440.0): .5, ('c15', 186.0): .45, ('c15', 157.0): .55, ('w3', 1276.0): .5, ('c15', 74.0): .6, ('w3', 1096.0): .45, ('c15', 140.0): .5,
               ('w4', 1364.0): .55, ('w3', 1312.0): .5, ('w2', 613.0): .45})
