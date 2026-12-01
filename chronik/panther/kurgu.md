@@ -1,7 +1,7 @@
-# Panther: kurgu planı (16:9 uzun, ~10 dk) + Shorts
+# Panther: kurgu planı (16:9 uzun, ~16 dk) + Shorts
 
 Seslendirme: Thomas Schendel (eleven_v4). Müzik: uzun videoda mevcut belgesel müziği. Shorts'ta Documentary Show.
-Stil: önceki videolar gibi. Fotoğraflarda yavaş zoom, arşiv filmi, hafif eski film filtresi, altın renkli altyazı, sol üstte etiket. Bu sefer ek olarak düz renkli tank ikonlarıyla animasyonlar var (Jens Wehner'in videosundaki gibi, ama kendi tasarımımız).
+Stil: önceki videolar gibi. Fotoğraflarda yavaş zoom, arşiv filmi, hafif eski film filtresi, altın renkli altyazı, sol üstte etiket. Animasyon kuralı: sadece bilgi taşıyan, sade ve temiz grafikler (rakam kartı, harita, çubuk grafik, ikon sayımı). Süs animasyonu, karikatür, zıplayan şeyler yok. Her animasyonun örnek karesi render'dan önce Boran'a gösterilir.
 
 | # | Bölüm (yaklaşık süre) | Görüntü | Animasyon |
 |---|---|---|---|
