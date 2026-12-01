@@ -3,20 +3,20 @@
 | | Datei | Format | Wofür |
 |---|---|---|---|
 | Lang | `Panther_Lang.mp4` (aus `Panther_Lang.part0/1/2`) | 16:9, 15:33 | YouTube |
-| Cover lang | `thumbnails/Panther_A_Hitler_wartete.jpg`, `Panther_B_200_zu_10.jpg`, `Panther_C_Wunderwaffe.jpg`, `Panther_D_Panzerkampfwagen_V.jpg` | 16:9 | YouTube lang |
+| Cover lang | `thumbnails/Panther_A_Kursk_entscheiden.jpg`, `Panther_B_200_zu_10.jpg`, `Panther_C_Bester_Panzer.jpg`, `Panther_D_Akte_Panther.jpg` | 16:9 | YouTube lang |
 | Untertitel lang | `untertitel/captions.de.srt`, `untertitel/captions.en_US.srt` | SRT | YouTube lang |
 
 Stimme: ElevenLabs, Thomas Schendel, eleven_v4. Fotos: Bundesarchiv, NARA, IWM, Warschauer Aufstand (koloriert von Boran), Panzermuseum Munster (Wikimedia Commons, CC BY / CC BY-SA). Archivfilm: Deutsche Wochenschau 672, 673, 674 (Kursk 1943), Panther-Aufnahmen 1943 bis 1945, Großdeutschland 1944, kolorierte Kursk-Aufnahmen, Köln 6. März 1945 (US Army, Jim Bates), Rheinmetall KF51. Hauptquelle: Roman Töppel, VfZ 2009 (`research_notes/Panther/panther_facts.md`).
 
 ## 1. YouTube: lange Version (16:9)
 
-**Titel und Cover** (je Cover ein Titel, für „Test & Vergleich“)
+**Titel und Cover** (je Cover ein Titel, für „Test & Vergleich“; der Titel wiederholt nie den Text auf dem Cover)
 | Cover | Titel |
 |---|---|
-| `Panther_A_Hitler_wartete.jpg` („Hitler wartete auf diesen Panzer / Kursk 1943“) | Hitler wartete auf diesen Panzer: Der Panther bei Kursk 1943 |
-| `Panther_B_200_zu_10.jpg` („200 → 10 in fünf Tagen“) | Von 200 auf 10 in fünf Tagen: Was mit dem Panther wirklich geschah |
-| `Panther_C_Wunderwaffe.jpg` („Hitlers Wunderwaffe?“) | Hitlers Wunderwaffe? Die wahre Geschichte des Panther-Panzers |
-| `Panther_D_Panzerkampfwagen_V.jpg` („PANTHER / Panzerkampfwagen V“) | Panther: Die ganze Geschichte des Panzerkampfwagen V |
+| `Panther_A_Kursk_entscheiden.jpg` („Er sollte Kursk entscheiden“, PANTHER auf dem Panzer) | Der Panzer, auf den Hitler bei Kursk wartete |
+| `Panther_B_200_zu_10.jpg` („200 → 10 in fünf Tagen“) | Kursk 1943: Warum fast alle Panther ausfielen |
+| `Panther_C_Bester_Panzer.jpg` („Der beste Panzer des Krieges?“) | Wie gut war der Panther wirklich? Mythos und Wahrheit |
+| `Panther_D_Akte_Panther.jpg` („AKTE PANTHER / Panzerkampfwagen V“) | Der Panther-Panzer: Von Kursk bis vor den Kölner Dom |
 
 **Beschreibung**
 ```
@@ -72,9 +72,66 @@ Hitler verschob die größte Panzerschlacht der Geschichte, weil er auf einen ei
 ```
 Umfrage: „Was war der beste Panzer des Zweiten Weltkriegs?“ · Panther · Tiger · T-34 · Sherman
 
-## 2. Shorts, Instagram, Facebook
-Folgt mit dem Shorts-Video (1 bis 2 Stunden nach der langen Version). In jeder Beschreibung: Hinweis auf das ganze Video im Kanal.
+## 2. YouTube Shorts (9:16, 1:07)
+
+Datei: `Panther_Shorts_DE.mp4` · Cover: `thumbnails/Panther_Short_A.jpg` („200 Panther / 5 Tage später: 10“) oder `Panther_Short_B.jpg` („Er sollte Kursk entscheiden“)
+
+**Titel**
+- A: Von 200 Panthern blieben nach fünf Tagen nur 10
+- B: Warum der Panther bei Kursk scheiterte
+
+**Beschreibung**
+```
+Im Sommer 1943 wartete Hitler auf einen einzigen Panzer: den Panther. Bei Kursk griffen rund 200 Panther an, nach fünf Tagen waren nur noch 10 einsatzbereit. Lag es an der Technik? Ein Richtschütze, der dabei war, erzählte Jahrzehnte später etwas ganz anderes.
+
+🎬 Die ganze Geschichte des Panthers, von Kursk bis vor den Kölner Dom, seht ihr im vollständigen Video auf unserem Kanal.
+
+📸 Hinweis: Die historischen Originalaufnahmen wurden von uns restauriert, in der Qualität verbessert und koloriert. Spezifische sensible historische Symbole wurden dabei unkenntlich gemacht.
+
+⚠️ Dieser Beitrag dient ausschließlich der historischen Bildung und Dokumentation. Er verfolgt keine ideologische, politische oder propagandistische Absicht.
+
+#ZweiterWeltkrieg #WW2 #Panzer #Panther #Shorts
+```
+
+**Tags** (YouTube-Zählung 350 von 500)
+```
+Panther, Panther Panzer, Panzerkampfwagen V, Kursk, Schlacht bei Kursk, Kursk 1943, Unternehmen Zitadelle, Zweiter Weltkrieg, 2. Weltkrieg, WW2, Wehrmacht, Panzer, deutsche Panzer, Panzerschlacht, T-34, Ostfront, Militärgeschichte, Kriegsgeschichte, deutsche Geschichte, Geschichte, Dokumentation, Doku, Panzer Doku, Wunderwaffe, Panther vs T-34, Shorts
+```
+**Untertitel:** `untertitel/short.de.srt` und `short.en_US.srt`. **Verwandtes Video:** die lange Version.
+
+## 3. Instagram (Reel, Cover `Panther_Short_A.jpg`)
+```
+200 Panther griffen bei Kursk an. Fünf Tage später waren nur noch 10 einsatzbereit.
+
+Lange hieß es, der Panther sei an seiner eigenen Technik gescheitert. Doch ein Richtschütze, der dabei war, erzählte Jahrzehnte später etwas ganz anderes.
+
+🎬 Das vollständige Video seht ihr auf unserem YouTube-Kanal. Link im Profil!
+
+Technik oder Führung: Woran lag es? 👇
+
+📸 Hinweis: Die historischen Originalaufnahmen wurden von uns restauriert, in der Qualität verbessert und koloriert. Spezifische sensible historische Symbole wurden dabei unkenntlich gemacht.
+
+⚠️ Dieser Beitrag dient ausschließlich der historischen Bildung und Dokumentation. Er verfolgt keine ideologische, politische oder propagandistische Absicht.
+
+#ZweiterWeltkrieg #WW2 #Panzer #Panther #Kursk
+```
+
+## 4. Facebook (Reel, Cover `Panther_Short_A.jpg`)
+Kein Titel nötig. Text:
+```
+Hitler verschob die größte Panzerschlacht der Geschichte, weil er auf einen einzigen Panzer wartete: den Panther. Bei Kursk griffen rund 200 Panther an, nach fünf Tagen waren nur noch 10 einsatzbereit. Die meisten wurden von der Seite getroffen, wo ihre Panzerung nur 40 Millimeter dick war.
+
+🎬 Die ganze Geschichte des Panthers seht ihr im vollständigen Video auf unserem YouTube-Kanal.
+
+Technik oder Führung: Woran lag es wirklich? Schreibt es in die Kommentare! 👇
+
+📸 Hinweis: Die historischen Originalaufnahmen wurden von uns restauriert, in der Qualität verbessert und koloriert. Spezifische sensible historische Symbole wurden dabei unkenntlich gemacht.
+
+⚠️ Dieser Beitrag dient ausschließlich der historischen Bildung und Dokumentation. Er verfolgt keine ideologische, politische oder propagandistische Absicht.
+
+#ZweiterWeltkrieg #WW2 #Geschichte #Wehrmacht #Panzer #Panther #Kursk #Ostfront
+```
 
 ## Reihenfolge (Türkçe not)
 1. YouTube uzun video: kapak ve başlık eşleri (Test & Vergleich), iki SRT, bölümler açıklamada, sabitlenmiş yorum, topluluk gönderisi.
-2. 1-2 saat sonra Shorts (ilgili video: uzun video), ardından Instagram Reel ve Facebook.
+2. 1-2 saat sonra Shorts (ilgili video: uzun video, iki SRT), ardından Instagram Reel ve Facebook Reel (aynı Shorts videosu).

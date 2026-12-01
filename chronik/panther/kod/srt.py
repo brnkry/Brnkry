@@ -228,3 +228,28 @@ EN = [
 if __name__ == '__main__':
     DE = [' '.join(w[0] for w in s) for s in sents(WD)]
     build(DE, U + 'captions.de.srt'); build(EN, U + 'captions.en_US.srt')
+
+# ---------- Shorts ----------
+EN_SHORT = [
+"In the summer of 1943, Hitler postponed the greatest tank battle in history.",
+"He was waiting for a single tank:",
+"the Panther.",
+"44.8 tonnes, with a gun that could destroy a T-34 at practically any range.",
+"But two Panthers burned out while still being unloaded from the train.",
+"On 5 July 1943 the Battle of Kursk began.",
+"About 200 Panthers attacked.",
+"On the very first day they got stuck in a mined ravine.",
+"Two days later they rolled towards a hill, straight into dug-in T-34s.",
+"One Panther after another was hit, most of them from the side, where their armour was only 40 millimetres thick.",
+"After five days, only 10 of 200 Panthers were ready for action.",
+"For a long time it was said that the Panther had failed because of its own technology.",
+"But a gunner who was there told a historian something very different decades later:",
+"The real problem was the leadership.",
+]
+def short():
+    import json
+    E_ = '/tmp/claude-0/-home-user-Brnkry/20fcd4ae-a45e-586b-9e5a-d5e860e017bc/scratchpad/panther/'
+    global WD
+    WD = [tuple(w) for w in json.load(open(E_ + 'ks/words.json'))]
+    build([' '.join(w[0] for w in s) for s in sents(WD)], U + 'short.de.srt'); build(EN_SHORT, U + 'short.en_US.srt')
+if __name__ == '__main__' and 'short' in sys.argv: short()
