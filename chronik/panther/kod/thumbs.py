@@ -234,3 +234,29 @@ def behind_extra():
     behind(21, .5, .25, 1.15, 'THE PANTHER', 65, 'BEST TANK OF WW2?', 'EN_Panther_Gun_6b.jpg', center=True, subsize=92)
     behind(36, .5, .3, 1.15, 'LAST STAND', 40, 'THE PANTHER IN 1945', 'EN_Panther_Gun_7.jpg', center=True, subsize=86)
     behind('mun2', .5, .35, 1.1, 'STILL HERE', 30, 'ONLY 28 PANTHERS SURVIVE', 'EN_Panther_Gun_8.jpg', center=True, subsize=86)
+
+def SA_en():
+    c = base916(34, .40); band916(c, 1120, 1330)
+    st(c, (500, 820), 'PANTHER', anton(150), YEL, 'mm')
+    f = fitw('BUILT TO WIN', 120); b1 = st(c, (CXS, 1160), 'BUILT TO WIN', f, WHITE, 'mm'); b2 = st(c, (CXS, 1300), 'THE BATTLE OF KURSK', fitw('THE BATTLE OF KURSK', 140), YEL, 'mm')
+    arrow(c, (b1[2] - 10, b1[1] - 18), (b1[2] + 30, 930), (770, 800), w=12, head=40)
+    logo916(c); save(c, 'EN_Panther_Short_A_Kursk.jpg')
+def SB_en():
+    c = base916(14, .64); band916(c, 1000, 1400)
+    f = anton(190); w = f.getlength('200') + 40 + anton(140).getlength('→') + 40 + f.getlength('10'); x = CXS - w / 2
+    a = st(c, (x, 1100), '200', f, WHITE, 'ls'); b = st(c, (a[2] + 40, 1080), '→', anton(140), YEL, 'ls'); st(c, (b[2] + 40, 1100), '10', f, YEL, 'ls')
+    st(c, (CXS, 1200), 'IN FIVE DAYS', fitw('IN FIVE DAYS', 96), WHITE, 'mm')
+    d = ImageDraw.Draw(c); fp = fitw('THE DOWNFALL OF THE PANTHER', 76, 740); s1, s2 = 'THE DOWNFALL OF THE ', 'PANTHER'
+    tw = fp.getlength(s1 + s2); x = CXS - tw / 2; y = 1370; bb = d.textbbox((x, y), s1 + s2, font=fp, anchor='ls'); px, py = 18, 10
+    sh = Image.new('RGBA', c.size, (0, 0, 0, 0)); ImageDraw.Draw(sh).rectangle((bb[0] - px + 6, bb[1] - py + 8, bb[2] + px + 6, bb[3] + py + 8), fill=(0, 0, 0, 190)); c.alpha_composite(sh.filter(ImageFilter.GaussianBlur(10)))
+    d = ImageDraw.Draw(c); d.rectangle((bb[0] - px, bb[1] - py, bb[2] + px, bb[3] + py), fill=YEL)
+    d.text((x, y), s1, font=fp, fill=DARK, anchor='ls'); d.text((x + fp.getlength(s1), y), s2, font=fp, fill=RED, anchor='ls')
+    d.rectangle((bb[0] - px, bb[3] + py + 10, bb[0] - px + 140, bb[3] + py + 18), fill=RED)
+    arrow(c, (bb[2] + 10, bb[1] - py - 10), (bb[2] + 80, 860), (780, 720), w=12, head=40)
+    logo916(c); save(c, 'EN_Panther_Short_B_200_to_10.jpg')
+def SC_en():
+    c = base916(31, .30); band916(c, 1100, 1380)
+    st(c, (CXS, 1150), 'THE BEST TANK', fitw('THE BEST TANK', 130), WHITE, 'mm')
+    st(c, (CXS, 1285), 'OF WW2?', fitw('OF WW2?', 150), YEL, 'mm')
+    plate(c, (CXS, 1420), 'THE TRUE STORY', fitw('THE TRUE STORY', 70, 700), 'mm')
+    logo916(c); save(c, 'EN_Panther_Short_C_Best_Tank.jpg')
