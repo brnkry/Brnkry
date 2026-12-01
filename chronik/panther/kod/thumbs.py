@@ -194,3 +194,36 @@ def SC():
     st(c, (CXS, 1285), 'DES KRIEGES?', fitw('DES KRIEGES?', 150), YEL, 'mm')
     plate(c, (CXS, 1420), 'DIE WAHRE GESCHICHTE', fitw('DIE WAHRE GESCHICHTE', 70, 700), 'mm')
     logo916(c); save(c, 'Panther_Short_C_Bester_Panzer.jpg')
+
+# ---------- "word behind the gun" covers: big word behind the tank, the tank (cut out of the same photo) in front ----------
+def behind(n, fx, fy, zoom, word, wy, sub, name, wsize=270, wcol=YEL, top=150, wx=W / 2, maxw=1220):
+    im = img(n); m = Image.open(K + 'm%02d.png' % n).convert('L')
+    im.thumbnail((2000, 2000)); m = m.resize(im.size, Image.LANCZOS)
+    s = max(W / im.width, H / im.height) * zoom; bw, bh = int(im.width * s + 1), int(im.height * s + 1)
+    x0 = int((bw - W) * fx); y0 = int((bh - H) * fy)
+    ph = ImageEnhance.Contrast(ImageEnhance.Color(im.resize((bw, bh), Image.LANCZOS)).enhance(1.12)).enhance(1.1).crop((x0, y0, x0 + W, y0 + H)).convert('RGBA')
+    mk = m.resize((bw, bh), Image.LANCZOS).crop((x0, y0, x0 + W, y0 + H))
+    c = ph.copy()
+    g = np.clip(1 - np.arange(H)[:, None] / (wy + top), 0, 1).repeat(W, 1) * 150
+    G = Image.new('RGBA', (W, H), (8, 9, 11, 0)); G.putalpha(Image.fromarray(g.astype(np.uint8))); c.alpha_composite(G)
+    f = anton(wsize)
+    while f.getlength(word) > maxw: f = anton(f.size - 4)
+    T = Image.new('RGBA', (W, H), (0, 0, 0, 0)); ImageDraw.Draw(T).text((wx, wy), word, font=f, fill=wcol + (255,), anchor='mt')
+    sh = Image.new('RGBA', (W, H), (0, 0, 0, 0)); sh.paste((0, 0, 0, 170), (0, 0), T.getchannel('A')); c.alpha_composite(sh.filter(ImageFilter.GaussianBlur(12)), (4, 8)); c.alpha_composite(T)
+    tank = ph.copy(); tank.putalpha(mk); c.alpha_composite(tank)
+    g = np.clip((np.arange(H)[:, None] - (H - 160)) / 100, 0, 1).repeat(W, 1) * 220
+    G = Image.new('RGBA', (W, H), (8, 9, 11, 0)); G.putalpha(Image.fromarray(g.astype(np.uint8))); c.alpha_composite(G)
+    st(c, (44, 700), sub, fit([sub], 62, 1050), YEL, 'ls')
+    logo(c, x0=1144, y0=640); save(c, name)
+BEHIND = [  # n, fx, fy, zoom, (EN word, EN sub), (DE word, DE sub), word y
+    (14, .0, .35, 1.0, ('PANTHER', 'PANZERKAMPFWAGEN V'), ('PANTHER', 'PANZERKAMPFWAGEN V'), 70),
+    (16, .2, .0, 1.0, ('KURSK 1943', "THE PANTHER'S FIRST BATTLE"), ('KURSK 1943', 'DIE ERSTE SCHLACHT DES PANTHERS'), 165),
+    (17, .45, .2, 1.35, ('WONDER WEAPON?', 'THE TRUTH ABOUT THE PANTHER'), ('WUNDERWAFFE?', 'DIE WAHRHEIT ÜBER DEN PANTHER'), 150),
+    (13, .55, .25, 1.15, ('PANZER V', 'THE PANTHER STORY'), ('PANZER V', 'DIE GESCHICHTE DES PANTHERS'), 70),
+    (30, .5, .1, 1.1, ('PANTHER', 'BEST TANK OF WW2?'), ('PANTHER', 'BESTER PANZER DES KRIEGES?'), 10),
+    (21, .5, .25, 1.15, ('THE PANTHER', 'FROM KURSK TO COLOGNE'), ('DER PANTHER', 'VON KURSK BIS KÖLN'), 100)]
+def behind_all():
+    for k, (n, fx, fy, z, en, de, wy) in enumerate(BEHIND):
+        kw = dict(wx=430, maxw=800) if n == 14 else {}
+        behind(n, fx, fy, z, en[0], wy, en[1], 'EN_Panther_Gun_%d.jpg' % (k + 1), **kw)
+        behind(n, fx, fy, z, de[0], wy, de[1], 'Panther_Namlu_%d.jpg' % (k + 1), **kw)
