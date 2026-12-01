@@ -14,9 +14,9 @@ Stimme: ElevenLabs, Thomas Schendel, eleven_v4. Fotos: Bundesarchiv, NARA, IWM, 
 | Cover | Titel |
 |---|---|
 | `Panther_A_Kursk_entscheiden.jpg` („Er sollte Kursk entscheiden“, PANTHER auf dem Panzer) | Der Panzer, auf den Hitler bei Kursk wartete |
-| `Panther_B_200_zu_10.jpg` („200 → 10 in fünf Tagen“) | Kursk 1943: Warum fast alle Panther ausfielen |
+| `Panther_B_200_zu_10.jpg` („200 → 10 in fünf Tagen“) | Kursk 1943: Warum fielen fast alle Panther aus? |
 | `Panther_C_Bester_Panzer.jpg` („Der beste Panzer des Krieges?“) | Wie gut war der Panther wirklich? Mythos und Wahrheit |
-| `Panther_D_Akte_Panther.jpg` („AKTE PANTHER / Panzerkampfwagen V“) | Der Panther-Panzer: Von Kursk bis vor den Kölner Dom |
+| `Panther_D_Akte_Panther.jpg` („AKTE PANTHER / Panzerkampfwagen V“) | Die ganze Geschichte des berühmtesten deutschen Panzers |
 
 **Beschreibung**
 ```
@@ -78,7 +78,7 @@ Datei: `Panther_Shorts_DE.mp4` · Cover: `thumbnails/Panther_Short_A.jpg` („20
 
 **Titel**
 - A: Von 200 Panthern blieben nach fünf Tagen nur 10
-- B: Warum scheiterte der Panther bei Kursk?
+- B: Warum der Panther bei Kursk scheiterte
 
 **Beschreibung**
 ```
