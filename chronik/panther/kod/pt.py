@@ -12,19 +12,47 @@ LS = '/usr/share/fonts/truetype/liberation/'
 def run(c): subprocess.run(c, check=True)
 def ease(u): u = min(max(u, 0), 1); return u * u * (3 - 2 * u)
 def norm(w): return re.sub(r'[^a-zäöüßåę0-9]', '', w.lower())
-# narration: three parts with a short pause between them
-GAP = 0.9; T1 = 0.6; OFFS = []; WD = []; off = T1
-for p in ('p1', 'p2', 'p3'):
-    w = json.load(open(E + p + '/words.json')); OFFS.append(off)
-    WD += [(a, b + off, c + off) for a, b, c in w]; off = WD[-1][2] + GAP
+# narration: three parts with a short pause between them. PANTHER_LANG=en builds the English version on the same edit:
+# every cue is a German phrase; in English its time is carried over sentence by sentence (same position inside the matching sentence).
+LANG = os.environ.get('PANTHER_LANG', 'de')
+if LANG == 'en': OUT = E + 'build_en/'; os.makedirs(OUT + 'shots', exist_ok=True)
+FINAL = E + ('Panther_Long_EN.mp4' if LANG == 'en' else 'Panther_lang.mp4')
+PARTS = ('e1', 'e2', 'e3') if LANG == 'en' else ('p1', 'p2', 'p3')
+GAP = 0.9; T1 = 0.6
+def load(parts):
+    off, offs, wd = T1, [], []
+    for p in parts:
+        w = json.load(open(E + p + '/words.json')); offs.append(off)
+        wd += [(a, b + off, c + off) for a, b, c in w]; off = wd[-1][2] + GAP
+    return wd, offs
+WD_DE, OFFS_DE = load(('p1', 'p2', 'p3'))
+WD, OFFS = load(PARTS) if LANG == 'en' else (WD_DE, OFFS_DE)
 TOTAL = WD[-1][2] + 1.0
-TOK = [norm(w[0]) for w in WD]
+TOK = [norm(w[0]) for w in WD_DE]
+def sent_ranges(wd):
+    """sentence word ranges; a number or Roman numeral with a full stop (dates, 1961., IV., 2,304.) does not end a sentence"""
+    out, s = [], 0
+    for i, w in enumerate(wd):
+        if w[0][-1] in '.:?!' and not re.fullmatch(r'([0-9][0-9,]*|[IVX]+)\.', w[0]): out.append((s, i + 1)); s = i + 1
+    if s < len(wd): out.append((s, len(wd)))
+    return out
+def sent_ranges_from(lines, wd):
+    out, s = [], 0
+    for l in lines: n = len(l.split()); out.append((s, s + n)); s += n
+    assert s == len(wd), (s, len(wd)); return out
+SR_DE = sent_ranges(WD_DE)
+SR = sent_ranges_from([l for l in open(os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + '/script_en_sentences.txt').read().split('\n') if l.strip()], WD) if LANG == 'en' else SR_DE
+if LANG == 'en': assert len(SR_DE) == len(SR), (len(SR_DE), len(SR))
 def K(ph):
     if isinstance(ph, (int, float)): return float(ph)
     p = [norm(x) for x in ph.split()]
     h = [k for k in range(len(TOK) - len(p) + 1) if TOK[k:k + len(p)] == p]
     assert len(h) == 1, (ph, len(h))
-    return WD[h[0]][1] - 0.15
+    i = h[0]
+    if LANG != 'en': return WD_DE[i][1] - 0.15
+    s = next(n for n, (a, b) in enumerate(SR_DE) if a <= i < b); a, b = SR_DE[s]; f = (i - a) / (b - a)
+    a2, b2 = SR[s]; j = a2 + int(round(f * (b2 - a2))); j = min(j, b2 - 1)
+    return WD[j][1] - 0.15
 A = E + 'arch/'
 VID = {  # key: (file, content box x, y, w, h (None = full frame), colour)
     'c15': (A + 'comp15.webm', (40, 70, 1760, 990), False), 'gd': (A + 'gd1944.mp4', (72, 110, 1132, 600), False),

@@ -148,7 +148,7 @@ def sound(out):
     """voice parts on the timeline; music runs to the end (looped once with a crossfade), 5 s fade-out, no silence at the end"""
     if os.path.exists(out): return
     v = OUT + 'voice.wav'; ins, fl = [], []
-    for k, (p, o) in enumerate(zip(('p1', 'p2', 'p3'), OFFS)):
+    for k, (p, o) in enumerate(zip(PARTS, OFFS)):
         ins += ['-i', E + p + '/vcut.wav']; fl.append(f'[{k}]aformat=sample_rates=48000:channel_layouts=stereo,adelay={int(o * 1000)}:all=1[v{k}]')
     fl.append('[v0][v1][v2]amix=inputs=3:normalize=0,apad=whole_dur=%.3f[a]' % TOTAL)
     run(['ffmpeg', '-v', 'error', '-y', *ins, '-filter_complex', ';'.join(fl), '-map', '[a]', '-t', f'{TOTAL:.3f}', '-c:a', 'pcm_s16le', v])
@@ -169,3 +169,11 @@ if __name__ == '__main__':
     if 'shots' in sys.argv: sys.exit()
     xfade(c, OUT + 'cut.mp4'); print('cut ok', flush=True)
     sound(OUT + 'mix.m4a'); print('sound ok', flush=True)
+
+# ---------- English labels (same cues, timed on the English narration) ----------
+LAB_EN = {'PANTHER': ('PANTHER', 'Panzerkampfwagen V'), 'OSTFRONT': ('EASTERN FRONT', 'Autumn 1941'), 'VK 30.02': ('VK 30.02', 'designs by MAN and Daimler-Benz'),
+          'KURSK': ('KURSK', '5 July 1943'), 'WALTER RAHN': ('WALTER RAHN', 'Gunner · Panzer Battalion 52'), 'PROCHOROWKA': ('PROKHOROVKA', '12 July 1943'),
+          'NORMANDIE': ('NORMANDY', 'July 1944'), 'LOTHRINGEN': ('LORRAINE', 'Autumn 1944'), 'ARDENNEN': ('ARDENNES', 'December 1944'),
+          'WARSCHAU': ('WARSAW', 'August 1944'), 'KÖLN': ('COLOGNE', '6 March 1945'), 'MUNSTER': ('MUNSTER', 'German Tank Museum'),
+          'PANTHER KF51': ('PANTHER KF51', 'Rheinmetall · 2022')}
+if LANG == 'en': LAB = [(p,) + LAB_EN[b] for p, b, s in LAB]

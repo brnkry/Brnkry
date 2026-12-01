@@ -259,6 +259,45 @@ def a_left(d, t, D, m=None):
     c = ramp(t, M(m, 0, 4.0)); d.text((W / 2, 820), '2015: einer im Keller einer Villa in Schleswig-Holstein', font=F(44, False, True), fill=A(CREAM, c), anchor='mm')
 ANIM = {k[2:]: v for k, v in globals().items() if k.startswith('a_')}
 
+# ---------- English version: the same drawings with translated words (PANTHER_LANG=en) ----------
+import os as _os
+LANG = _os.environ.get('PANTHER_LANG', 'de')
+TR = {'KURSK · JULI 1943': 'KURSK · JULY 1943', 'einsatzbereite Panther': 'Panthers ready for action', '5. Juli': '5 July', '10. Juli 1943': '10 July 1943',
+      'DAS GEWICHT DES NEUEN PANZERS': 'THE WEIGHT OF THE NEW TANK', 'Planung seit 1938': 'Planned since 1938', 'Neue Vorgabe nach dem T-34': 'New requirement after the T-34',
+      'Am Ende': 'In the end', 'fast 45 t': 'almost 45 t', 'Gewicht': 'Weight', '44,8 t': '44.8 t', 'Besatzung': 'Crew', '5 Mann': '5 men', 'Motor': 'Engine',
+      '700 PS': '700 hp', 'Klasse': 'Class', 'offiziell mittlerer Panzer': 'officially a medium tank', 'FRONTPANZERUNG': 'FRONT ARMOUR',
+      'wirkt wie fast 140 mm': 'acts like almost 140 mm', 'AUF 1000 METER': 'AT 1,000 METRES', 'Die KwK 42 des Panthers durchschlägt': "The Panther's KwK 42 penetrates",
+      'mehr als 110 mm': 'more than 110 mm', 'Frontpanzerung des T-34': 'Front armour of the T-34', 'DIE SCHWACHSTELLE': 'THE WEAK SPOT',
+      '55° geneigt': 'sloped at 55°', 'Seite: 40 mm': 'Side: 40 mm', 'die dünnste Stelle': 'the thinnest point', 'UNTERNEHMEN ZITADELLE': 'OPERATION CITADEL',
+      'Anfang Mai 1943': 'Early May 1943', 'Juni 1943': 'June 1943', 'Juli 1943': 'July 1943', 'Der Angriff wird immer wieder verschoben': 'The attack is postponed again and again',
+      'DER FRONTBOGEN VON KURSK': 'THE KURSK SALIENT', 'sowjetisch': 'Soviet', 'deutsch': 'German', 'rund 200 Panther': 'about 200 Panthers',
+      'Panzerabteilung 51 und 52': 'Panzer Battalions 51 and 52', 'mit »Großdeutschland«': 'with Grossdeutschland', 'EINSATZBEREIT': 'READY FOR ACTION',
+      '7. Juli abends': '7 July, evening', '8. Juli mittags': '8 July, midday', 'KRIEGSTAGEBUCH': 'WAR DIARY',
+      '»Die eigenen Verluste sind schwer.«': '"Our own losses are heavy."', 'GUDERIANS BILANZ': "GUDERIAN'S TALLY", 'einsatzbereit': 'ready for action',
+      'Totalverluste': 'total losses', 'in Reparatur': 'under repair', '56 durch Treffer und Minen': '56 from hits and mines', '44 durch technische Mängel': '44 from technical faults',
+      'Historiker': 'Historian', 'REGIMENT GROSSDEUTSCHLAND · 7. JULI': 'GROSSDEUTSCHLAND REGIMENT · 7 JULY', '135 Panzer': '135 tanks',
+      '32 von 135 einsatzbereit': '32 of 135 ready for action', 'PANTHER PRO MONAT': 'PANTHERS PER MONTH', 'geplant': 'planned',
+      'höchstens erreicht (Juli 1944)': 'most ever reached (July 1944)', 'PRODUKTION BIS 1945': 'PRODUCTION TO 1945', 'knapp 6.000': 'just under 6,000',
+      'über 57.000': 'over 57,000', 'rund 49.000': 'about 49,000', 'Auf einen Panther kamen etwa neun T-34 und acht Sherman': 'For every Panther there were about nine T-34s and eight Shermans',
+      '1. September 1944': '1 September 1944', 'Panther im Bestand der Wehrmacht': 'Panthers in Wehrmacht service', '5 Sherman für einen Panther?': '5 Shermans for one Panther?',
+      'In den Akten findet sich dafür keine Grundlage': 'There is no basis for it in the records', 'UKRAINE · ANFANG 1944': 'UKRAINE · EARLY 1944',
+      'Panther in drei Monaten verloren': 'Panthers lost in three months', 'von der eigenen Besatzung gesprengt': 'blown up by their own crews',
+      'PANTHER IM WESTEN': 'PANTHERS IN THE WEST', 'Mitte Dezember 1944': 'Mid-December 1944', 'einen Monat später': 'a month later', 'bereit': 'ready',
+      'HEUTE ERHALTEN': 'SURVIVING TODAY', 'Panther weltweit': 'Panthers worldwide', '2015: einer im Keller einer Villa in Schleswig-Holstein': '2015: one in the cellar of a villa in Schleswig-Holstein'}
+FRAG = [('  Panzer der ganzen Brigade', '  tanks in the whole brigade'), ('  Panther', '  Panthers'), ('etwa ', 'about ')]
+def tr(t):
+    if LANG != 'en' or not isinstance(t, str): return t
+    if t in TR: return TR[t]
+    for a, b in FRAG:
+        if a in t: return t.replace(a, b)
+    return t
+class TDraw(ImageDraw.ImageDraw):
+    def text(self, xy, text, *a, **k): return super().text(xy, tr(text), *a, **k)
+    def textlength(self, text, *a, **k): return super().textlength(tr(text), *a, **k)
+if LANG == 'en':
+    _sp = sp
+    def sp(t): return _sp(tr(t))
+    def num(v): return f'{int(round(v)):,}'
 def anim_shot(name, bgsrc, bgvf, ss, d, out, kw=None):
     """kw: list of cue times (s, relative to the shot start)"""
     """bg: archive film (crop/scale in bgvf), blurred and darkened, keeps moving; animation drawn on top"""
@@ -273,7 +312,7 @@ def anim_shot(name, bgsrc, bgvf, ss, d, out, kw=None):
         if len(b) == W * H * 3: last = b
         bg = np.frombuffer(last, np.uint8).reshape(H, W, 3).astype(np.float32) * 0.58 * tint
         im = Image.fromarray(bg.clip(0, 255).astype(np.uint8)).convert('RGBA')
-        lay = Image.new('RGBA', (W, H), (0, 0, 0, 0)); fn(ImageDraw.Draw(lay), f / FPS, d, kw)
+        lay = Image.new('RGBA', (W, H), (0, 0, 0, 0)); fn(TDraw(lay), f / FPS, d, kw)
         pw.stdin.write(Image.alpha_composite(im, lay).convert('RGB').tobytes())
     pr.kill(); pw.stdin.close(); pw.wait()
     import os; os.replace(out + '.part.mp4', out)

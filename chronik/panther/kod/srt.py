@@ -225,7 +225,7 @@ EN = [
 "At Kursk Hitler waited for it like a wonder weapon.",
 "But no single tank could win a war that Germany itself had started.",
 ]
-if __name__ == '__main__':
+if __name__ == '__main__' and os.environ.get('PANTHER_LANG', 'de') != 'en' and 'short' not in sys.argv:
     DE = [' '.join(w[0] for w in s) for s in sents(WD)]
     build(DE, U + 'captions.de.srt'); build(EN, U + 'captions.en_US.srt')
 
@@ -253,3 +253,15 @@ def short():
     WD = [tuple(w) for w in json.load(open(E_ + 'ks/words.json'))]
     build([' '.join(w[0] for w in s) for s in sents(WD)], U + 'short.de.srt'); build(EN_SHORT, U + 'short.en_US.srt')
 if __name__ == '__main__' and 'short' in sys.argv: short()
+
+# ---------- English version of the film: SRT on the English narration (PANTHER_LANG=en) ----------
+def english_film():
+    import pt
+    S = [pt.WD[a:b] for a, b in pt.SR]; assert len(S) == len(EN); cues = []
+    for i, (s, e) in enumerate(zip(S, EN)):
+        a, b = s[0][1], s[-1][2]; nxt = S[i + 1][0][1] if i + 1 < len(S) else b + 1.5; b2 = min(b + 0.6, nxt - 0.05); p = split2(e)
+        if len(p) == 1: cues.append((a, b2, e))
+        else: m = a + (b - a) * len(p[0]) / len(e); cues += [(a, m, p[0]), (m, b2, p[1])]
+    out = U + 'Panther_EN_film.en.srt'
+    open(out, 'w').write('\n'.join(f'{k}\n{ts(a)} --> {ts(b)}\n{t}\n' for k, (a, b, t) in enumerate(cues, 1))); print(out, len(cues))
+if __name__ == '__main__' and 'en_film' in sys.argv: english_film()

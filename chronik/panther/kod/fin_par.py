@@ -27,5 +27,5 @@ for p in procs: p.wait()
 print('chunks', [p.returncode for p in procs], flush=True)
 open(OUT + 'list.txt', 'w').write(''.join(f"file '{OUT}{name}.mp4'\n" for _, _, name in SEG))
 run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', OUT + 'list.txt', '-i', OUT + 'mix.m4a', '-map', '0:v', '-map', '1:a', '-c', 'copy',
-     '-t', f'{TOTAL:.3f}', '-movflags', '+faststart', E + 'Panther_lang.mp4'])
+     '-t', f'{TOTAL:.3f}', '-movflags', '+faststart', FINAL])
 print('DONE', flush=True)
