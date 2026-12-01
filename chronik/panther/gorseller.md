@@ -32,6 +32,39 @@ Lizenzen: Bundesarchiv = CC BY-SA 3.0 DE (Bildnachweis „Bundesarchiv, Bild …
 | 26 | Zeichnung: VK 30.02 Entwürfe DB vs MAN | https://commons.wikimedia.org/wiki/File:Comparison_of_VK_3002_proposals.jpg |
 | 27 | Zeichnung Ausf. D | https://commons.wikimedia.org/wiki/File:Panther_D2.jpg |
 | 28 | Zeichnung Ausf. G | https://commons.wikimedia.org/wiki/File:Panther_G.jpg |
+| 29 | Panther-Soldat im Turm, Russland | https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_101I-694-0303-20A%2C_Russland%2C_Soldat_im_Panzer_V_%22Panther%22.jpg |
+| 30 | Getarnter Panther, Russland | https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_101I-726-0202-06A%2C_Russland%2C_Panzer_V_%22Panther%22_getarnt.jpg |
+| 31 | Panzersoldat Großdeutschland (Kursk-Division) | https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_101I-732-0137-07%2C_Ostpreussen%2C_Panzersoldat_der_Div._%C2%BBGro%C3%9Fdeutschland%C2%AB.jpg |
+| 32 | Panther-Kolonne, Rumänien | https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-J24359%2C_Rum%C3%A4nien%2C_Kolonne_von_Panzer_V_%28Panther%29.jpg |
+| 33 | Ungarn, Rückzug | https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_146-1989-105-13A%2C_Ungarn%2C_deutscher_R%C3%BCckzug.jpg |
+| 34 | Panther, Studioaufnahme | https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-H26258%2C_Panzer_V_%22Panther%22.jpg |
+| 35 | Panther, Übersicht | https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_146-1969-107-58%2C_Panzer_V_%22Panther%22.jpg |
+| 36 | Panzersoldaten neben Turm | https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_101I-490-3271-25A%2C_Panzersoldaten_neben_Panzerturm.jpg |
+| 37 | Nordfrankreich: Panther mit Infanterie (SS-Runen prüfen) | https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_101I-301-1955-18A%2C_Nordfrankreich%2C_Panzer_V_%28Panther%29_mit_Infanterie.jpg |
+| 38 | Nordfrankreich: Panther (SS-Runen prüfen) | https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_101I-296-1651-18%2C_Nordfrankreich%2C_Panzer_V_%28%22Panther%22%29.jpg |
+| 39 | Frankreich: Panther mit Besatzung (SS-Runen prüfen) | https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_101I-722-0407-35A%2C_Frankreich%2C_Panzer_V_%22Panther%22_mit_Panzersoldaten.jpg |
+| 40 | Italien: Panther in Ortschaft | https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_101I-313-1001-26%2C_Italien%2C_Panzer_V_%28Panther%29_in_Ortschaft.jpg |
+| 41 | Italien: getarnter Panther | https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_101I-313-1001-07%2C_Italien%2C_getarnter_Panzer_V_%28Panther%29.jpg |
+| 42 | Italien: Panther im Gelände | https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_101I-478-2164-28%2C_Italien%2C_Panzer_V_%28Panther%29_im_Gel%C3%A4nde.jpg |
+| 43 | Italien: Panther im Gelände 2 | https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_101I-478-2165-04A%2C_Italien%2C_Panzer_V_%28Panther%29_im_Gel%C3%A4nde.jpg |
+| 44 | Italien: Panzersoldat am Panther | https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_101I-478-2165-18A%2C_Italien%2C_Panzer_V_%28Panther%29%2C_Panzersoldat.jpg |
+| 45 | Italien: Turmluke (Detail) | https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_101I-478-2166-27%2C_Italien%2C_Panzer_V_%28Panther%29%2C_Turmluke.jpg |
+| 46 | Italien: Panther | https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_101I-476-2051-30A%2C_Italien%2C_Panzer_V_%28Panther%29.jpg |
+| 47 | Italien bei Nettuno: Panzerkolonne | https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_101I-311-0940-32%2C_Italien%2C_bei_Nettuno%2C_Panzerkolonne.jpg |
+| 48 | Frankreich, August 1944 (PD) | https://commons.wikimedia.org/wiki/File:German_Panzerkampfwagen_V_Panther_in_France%2C_16_August_1944_%28342-FH-3A16595-61373AC%29.jpg |
+| 49 | Normandie: umgestürzter Panther, Juli 1944 (PD) | https://commons.wikimedia.org/wiki/File:Overturned_German_Panzer_V_Panther_tank_in_France%2C_29_July_1944_%28342-FH-3A18313-A61340AC%29.jpg |
+| 50 | US-Soldaten am Panther, 19.7.1944 (PD) | https://commons.wikimedia.org/wiki/File:US_soldiers_with_a_German_Panther_tank_in_Northern_France%2C_19_July_1944_%28111-SC-191727%29.tif |
+| 51 | Normandie: britische Armee am Panther (IWM) | https://commons.wikimedia.org/wiki/File:The_British_Army_in_Normandy_1944_B7598.jpg |
+| 52 | Normandie, Panther-Wracks | https://commons.wikimedia.org/wiki/File:Panthers_Knocked-out_Normandy.jpg |
+| 53 | Normandie: Mont Ormel (Falaise) | https://commons.wikimedia.org/wiki/File:Mont_Ormel_tanks.jpg |
+| 54 | Ardennen: Grandménil (PD) | https://commons.wikimedia.org/wiki/File:Abandoned_German_Panzer_V_at_Grandm%C3%A9nil%2C_Belgium%2C_4_January_1945_%28111-SC-198588%29.jpg |
+| 55 | Ardennen: umgestürzt bei Houffalize (PD) | https://commons.wikimedia.org/wiki/File:Overturned_German_Panzer_V_Panther_tank_outside_Houffalize%2C_Belgium%2C_circa_in_February_1945_%28204840828%29.jpg |
+| 56 | Luxemburg: Marnach (PD) | https://commons.wikimedia.org/wiki/File:Destroyed_German_Panzer_V_Panther_tank_near_Marnach%2C_Luxembourg%2C_in_January_1945_%28342-FH-3A26681-116650AC%29.jpg |
+| 57 | Köln, brennender Panther 2 (PD) | https://commons.wikimedia.org/wiki/File:Burning_German_Panzer_V_Panther_tank_in_K%C3%B6ln%2C_Germany%2C_circa_in_March_1945_%28342-FH-3A19912-56711AC%29.jpg |
+| 58 | Zerstörter Motorraum (Motorbrand) | https://commons.wikimedia.org/wiki/File:Destroyed_Panther_Engine_Bay.jpg |
+| 59 | Budapest: Panther-Wrack (Fortepan, CC) | https://commons.wikimedia.org/wiki/File:Retek_utca_a_F%C3%A9ny_utc%C3%A1t%C3%B3l_a_Sz%C3%A9na_t%C3%A9r_fel%C3%A9_n%C3%A9zve._N%C3%A9met_Panther_t%C3%ADpus%C3%BA_harckocsi_roncsa._Fortepan_22259.jpg |
+| 60 | Warschau: Zug Wacek 2 | https://commons.wikimedia.org/wiki/File:Warsaw_Uprising_by_Deczkowki_-_Wacek_Platoon_-_15841.jpg |
+| 61 | Warschau: Jan Luniewski am Panther | https://commons.wikimedia.org/wiki/File:Warsaw_Uprising_by_Deczkowki_-_Jan_Luniewski_-_15893.jpg |
 
 ## Kategorien für weitere Auswahl (Museum heute, T-34, Guderian, Strachwitz, Pershing, KF51)
 

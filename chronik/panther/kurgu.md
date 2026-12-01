@@ -38,3 +38,21 @@ Stil: önceki videolar gibi. Fotoğraflarda yavaş zoom, arşiv filmi, hafif esk
 3. "37 von 60 sprengten sie selbst".
 4. "Ein Panther befreite 348 Häftlinge": Magda.
 5. "Das Duell vor dem Kölner Dom".
+
+## Görsel bütçesi (tekrar yok)
+16 dk ≈ 960 sn, ortalama sahne 6-7 sn → yaklaşık 145 sahne:
+- Animasyon: ~20 sahne (~160 sn)
+- Arşiv filmi: ~65 sahne (~7 dk)
+- Fotoğraf: ~60 sahne, her fotoğraf bir kez (gorseller.md: 61 fotoğraf)
+Kural: aynı fotoğraf ya da aynı film parçası iki kez kullanılmaz. Tek istisna: kapanışta açılışa bilinçli dönüş (200 → 10 sayacı).
+
+## Film kaynakları
+| Kaynak | İçerik | Kalite | Durum |
+|---|---|---|---|
+| NARA 18-SFP-9178 (archive.org) | Alman tankları ve subaylar, Nisan 1945 | 1080p | kamu malı (NARA) |
+| DVIDS 954455 | Köln düellosu, 6 Mart 1945 | ? | kamu malı |
+| Wochenschau 672 / 674 | Kursk 1943 | 720×544 | elimizde |
+| Wochenschau 719 / 722 / 725 / 726 | Normandiya 1944, 725'te Panther | 720×544 | elimizde |
+| "Panther und Tiger im Einsatz, GD 1944" (archive.org youtube-Mr99K-4smjo) | Großdeutschland, 1944 | 720p | yeniden yükleme, logo/filigran kontrol edilecek |
+| "15 minutes of Panther WW2 footage" (archive.org youtube-EhegS3iD78Q) | Panther derleme | 1080p | derleme kanalı, filigran ve kaynak kontrol edilecek; sadece temiz parçalar |
+| Commons: Panther Tank at the Saumur Tank Museum.ogv | Müzede çalışan Panther | ? | CC |
