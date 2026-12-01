@@ -252,7 +252,7 @@ def anim_shot(name, bgsrc, bgvf, ss, d, out, kw=None):
     """kw: list of cue times (s, relative to the shot start)"""
     """bg: archive film (crop/scale in bgvf), blurred and darkened, keeps moving; animation drawn on top"""
     n = int(round(d * FPS))
-    vf = bgvf + f'scale=960:540,gblur=sigma=7,scale={W}:{H}:flags=bilinear,fps={FPS},format=gray,format=rgb24'
+    vf = bgvf + f'scale=960:540,gblur=sigma=2.5,scale={W}:{H}:flags=bilinear,fps={FPS},format=gray,format=rgb24'
     pr = subprocess.Popen(['ffmpeg', '-v', 'error', '-ss', str(ss), '-i', bgsrc, '-t', f'{d + 1:.3f}', '-vf', vf, '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE)
     pw = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
                            '-c:v', 'libx264', '-crf', '16', '-preset', 'veryfast', '-pix_fmt', 'yuv420p', out + '.part.mp4'], stdin=subprocess.PIPE)
@@ -260,7 +260,7 @@ def anim_shot(name, bgsrc, bgvf, ss, d, out, kw=None):
     for f in range(n):
         b = pr.stdout.read(W * H * 3)
         if len(b) == W * H * 3: last = b
-        bg = np.frombuffer(last, np.uint8).reshape(H, W, 3).astype(np.float32) * 0.36 * tint
+        bg = np.frombuffer(last, np.uint8).reshape(H, W, 3).astype(np.float32) * 0.58 * tint
         im = Image.fromarray(bg.clip(0, 255).astype(np.uint8)).convert('RGBA')
         lay = Image.new('RGBA', (W, H), (0, 0, 0, 0)); fn(ImageDraw.Draw(lay), f / FPS, d, kw)
         pw.stdin.write(Image.alpha_composite(im, lay).convert('RGB').tobytes())
