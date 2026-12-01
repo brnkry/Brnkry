@@ -127,3 +127,47 @@ def S916(n, cx, l1, l2, sub, name, zoom=1.0):
 def shorts_covers():
     S916(34, .42, ('200 PANTHER', WHITE), ('5 TAGE SPÄTER: 10', YEL), 'KURSK 1943', 'Panther_Short_A.jpg', 1.0)
     S916(25, .40, ('ER SOLLTE KURSK', WHITE), ('ENTSCHEIDEN', YEL), 'DER PANTHER 1943', 'Panther_Short_B.jpg', 1.0)
+
+# ---------- Shorts covers like the long-video covers (9:16; text inside x 140..930, nothing below y 1560) ----------
+VW_, VH_ = 1080, 1920
+def base916(n, cx, cy=.5, zoom=1.0):
+    im = img(n); s = max(VW_ / im.width, VH_ / im.height) * zoom; im = im.resize((int(im.width * s + 1), int(im.height * s + 1)), Image.LANCZOS)
+    x0 = int(min(max(cx * im.width - VW_ / 2, 0), im.width - VW_)); y0 = int(min(max(cy * im.height - VH_ / 2, 0), im.height - VH_))
+    return tone(im.crop((x0, y0, x0 + VW_, y0 + VH_))).convert('RGBA')
+def band916(c, y0, y1, amax=225):
+    yy = np.arange(VH_)[:, None]; a = np.clip(np.minimum((yy - y0 + 180) / 180, (y1 + 180 - yy) / 180), 0, 1).repeat(VW_, 1) * amax
+    g = Image.new('RGBA', c.size, (6, 7, 9, 0)); g.putalpha(Image.fromarray(a.astype(np.uint8))); c.alpha_composite(g)
+def logo916(c):
+    d = ImageDraw.Draw(c); fl = anton(70); w1 = fl.getlength('C'); w2 = fl.getlength('DM'); x = VW_ / 2 - (w1 + 30 + w2) / 2; y = 300
+    d.rounded_rectangle((x - 20, y - 14, x + w1 + 30 + w2 + 26, y + 94), 10, fill=(8, 9, 11, 200)); d.text((x, y + 40), 'C', font=fl, fill=WHITE, anchor='lm')
+    bb = d.textbbox((x + w1 + 22, y + 40), 'DM', font=fl, anchor='lm'); d.rectangle((bb[0] - 6, bb[1] - 6, bb[2] + 6, bb[3] + 6), fill=YEL); d.text((x + w1 + 22, y + 40), 'DM', font=fl, fill=DARK, anchor='lm')
+CXS = 535                                     # text centre: the block 140..930 stays clear of the Shorts buttons
+def fitw(s, size, maxw=780):
+    f = anton(size)
+    while f.getlength(s) > maxw: f = anton(f.size - 4)
+    return f
+def SA():
+    c = base916(34, .40); band916(c, 1120, 1330)
+    st(c, (500, 820), 'PANTHER', anton(150), YEL, 'mm')
+    f = fitw('ER SOLLTE KURSK', 120); b1 = st(c, (CXS, 1160), 'ER SOLLTE KURSK', f, WHITE, 'mm'); b2 = st(c, (CXS, 1300), 'ENTSCHEIDEN', fitw('ENTSCHEIDEN', 140), YEL, 'mm')
+    arrow(c, (b1[2] - 10, b1[1] - 18), (b1[2] + 30, 930), (770, 800), w=12, head=40)
+    logo916(c); save(c, 'Panther_Short_A_Kursk.jpg')
+def SB():
+    c = base916(14, .64); band916(c, 1000, 1400)
+    f = anton(190); w = f.getlength('200') + 40 + anton(140).getlength('→') + 40 + f.getlength('10'); x = CXS - w / 2
+    a = st(c, (x, 1100), '200', f, WHITE, 'ls'); b = st(c, (a[2] + 40, 1080), '→', anton(140), YEL, 'ls'); st(c, (b[2] + 40, 1100), '10', f, YEL, 'ls')
+    st(c, (CXS, 1200), 'IN FÜNF TAGEN', fitw('IN FÜNF TAGEN', 96), WHITE, 'mm')
+    d = ImageDraw.Draw(c); fp = fitw('DAS DRAMA DES PANTHERS', 76, 740); s1, s2 = 'DAS DRAMA DES ', 'PANTHERS'
+    tw = fp.getlength(s1 + s2); x = CXS - tw / 2; y = 1370; bb = d.textbbox((x, y), s1 + s2, font=fp, anchor='ls'); px, py = 18, 10
+    sh = Image.new('RGBA', c.size, (0, 0, 0, 0)); ImageDraw.Draw(sh).rectangle((bb[0] - px + 6, bb[1] - py + 8, bb[2] + px + 6, bb[3] + py + 8), fill=(0, 0, 0, 190)); c.alpha_composite(sh.filter(ImageFilter.GaussianBlur(10)))
+    d = ImageDraw.Draw(c); d.rectangle((bb[0] - px, bb[1] - py, bb[2] + px, bb[3] + py), fill=YEL)
+    d.text((x, y), s1, font=fp, fill=DARK, anchor='ls'); d.text((x + fp.getlength(s1), y), s2, font=fp, fill=RED, anchor='ls')
+    d.rectangle((bb[0] - px, bb[3] + py + 10, bb[0] - px + 140, bb[3] + py + 18), fill=RED)
+    arrow(c, (bb[2] + 10, bb[1] - py - 10), (bb[2] + 80, 860), (780, 720), w=12, head=40)
+    logo916(c); save(c, 'Panther_Short_B_200_zu_10.jpg')
+def SC():
+    c = base916(31, .30); band916(c, 1100, 1380)
+    st(c, (CXS, 1150), 'DER BESTE PANZER', fitw('DER BESTE PANZER', 130), WHITE, 'mm')
+    st(c, (CXS, 1285), 'DES KRIEGES?', fitw('DES KRIEGES?', 150), YEL, 'mm')
+    plate(c, (CXS, 1420), 'DIE WAHRE GESCHICHTE', fitw('DIE WAHRE GESCHICHTE', 70, 700), 'mm')
+    logo916(c); save(c, 'Panther_Short_C_Bester_Panzer.jpg')

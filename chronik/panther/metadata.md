@@ -74,11 +74,14 @@ Umfrage: „Was war der beste Panzer des Zweiten Weltkriegs?“ · Panther · Ti
 
 ## 2. YouTube Shorts (9:16, 1:07)
 
-Datei: `Panther_Shorts_DE.mp4` · Cover: `thumbnails/Panther_Short_A.jpg` („200 Panther / 5 Tage später: 10“) oder `Panther_Short_B.jpg` („Er sollte Kursk entscheiden“)
+Datei: `Panther_Shorts_DE.mp4` (1:07)
 
-**Titel**
-- A: Von 200 Panthern blieben nach fünf Tagen nur 10
-- B: Warum der Panther bei Kursk scheiterte
+**Titel und Cover** (je Cover ein Titel; der Titel wiederholt nie den Text auf dem Cover)
+| Cover | Titel |
+|---|---|
+| `thumbnails/Panther_Short_A_Kursk.jpg` („Er sollte Kursk entscheiden“, PANTHER auf dem Panzer) | Von 200 Panthern blieben nach fünf Tagen nur 10 |
+| `thumbnails/Panther_Short_B_200_zu_10.jpg` („200 → 10 in fünf Tagen“) | Warum scheiterte der Panther bei Kursk? |
+| `thumbnails/Panther_Short_C_Bester_Panzer.jpg` („Der beste Panzer des Krieges?“) | Was bei Kursk wirklich schiefging |
 
 **Beschreibung**
 ```
@@ -99,7 +102,7 @@ Panther, Panther Panzer, Panzerkampfwagen V, Kursk, Schlacht bei Kursk, Kursk 19
 ```
 **Untertitel:** `untertitel/short.de.srt` und `short.en_US.srt`. **Verwandtes Video:** die lange Version.
 
-## 3. Instagram (Reel, Cover `Panther_Short_A.jpg`)
+## 3. Instagram (Reel, Cover `Panther_Short_A_Kursk.jpg`)
 ```
 200 Panther griffen bei Kursk an. Fünf Tage später waren nur noch 10 einsatzbereit.
 
@@ -116,7 +119,7 @@ Technik oder Führung: Woran lag es? 👇
 #ZweiterWeltkrieg #WW2 #Panzer #Panther #Kursk
 ```
 
-## 4. Facebook (Reel, Cover `Panther_Short_A.jpg`)
+## 4. Facebook (Reel, Cover `Panther_Short_A_Kursk.jpg`)
 Kein Titel nötig. Text:
 ```
 Hitler verschob die größte Panzerschlacht der Geschichte, weil er auf einen einzigen Panzer wartete: den Panther. Bei Kursk griffen rund 200 Panther an, nach fünf Tagen waren nur noch 10 einsatzbereit. Die meisten wurden von der Seite getroffen, wo ihre Panzerung nur 40 Millimeter dick war.
