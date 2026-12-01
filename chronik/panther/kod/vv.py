@@ -99,7 +99,7 @@ def ass(WD, radios, out):
     def ts(t): t = max(t, 0); return '%d:%02d:%05.2f' % (t // 3600, t % 3600 // 60, t % 60)
     L = ['[Script Info]', 'ScriptType: v4.00+', f'PlayResX: {WV}', f'PlayResY: {HV}', 'WrapStyle: 2', '', '[V4+ Styles]',
          'Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding',
-         'Style: Sub,Liberation Serif,62,&H2070C3CD,&H000000FF,&H9E000000,&H9E000000,-1,0,0,0,100,100,0,0,3,9,0,2,80,150,560,1',
+         'Style: Sub,Liberation Serif,62,&H2070C3CD,&H000000FF,&H9E000000,&H9E000000,-1,0,0,0,100,100,0,0,3,9,0,2,150,150,560,1'   # centred, clear of the Shorts buttons (x > 930),
          '', '[Events]', 'Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text']
     cs = chunks(WD)
     for i, (a, b, t) in enumerate(cs):

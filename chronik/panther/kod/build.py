@@ -9,7 +9,7 @@ SH = [
  # Hook
  (0, V, 'bsk', 0.5), ('Er wartete auf einen einzigen', I, 34), ('Als dieser endlich an der Front', I, 3),
  ('Fünf Tage nach Beginn der Schlacht', N, 'cnt200', 'w2', 943.0, ['nur noch 10']),
- ('Sein Name war Panther', I, 30), ('Doch ein Historiker fand', V, 'w4', 1360.0),
+ ('Sein Name war Panther', I, 30), ('Doch ein Historiker fand', I, 31),
  # 1941, T-34
  ('Herbst 1941, Ostfront', V, 'w2', 1086.0), ('den sowjetischen T-34', V, 'w4', 1440.0), ('Dazu kommt der schwere KW-1', V, 'w4', 1456.0),
  ('Die Granaten der deutschen Panzer III', V, 'w2', 976.0), ('Generaloberst Heinz Guderian verlangt', V, 'w3', 1164.0),
@@ -54,7 +54,7 @@ SH = [
  ('Für viele war die Sache', V, 'c15', 196.0), ('Doch der Historiker Roman Töppel', N, 'toeppel', 'w3', 1372.0, []),
  ('Im Gespräch erklärte ihm Rahn', V, 'w2', 1269.0), ('Die Brigadeführung stritt sich', I, 29), ('Oberst Graf Strachwitz, gerieten', V, 'c15', 84.0),
  ('Der Kommandeur der Panzerabteilung 52 lag', V, 'w2', 676.0), ('Graf Strachwitz, der die Panzer nun', V, 'c15', 147.0),
- ('Damals hatte das funktioniert', V, 'w2', 1126.0), ('Die meisten Panther wurden von der Seite', I, 31),
+ ('Damals hatte das funktioniert', V, 'w2', 1126.0), ('Die meisten Panther wurden von der Seite', V, 'c15', 220.0),
  ('Und auch die Panzer des Regiments', N, 'gd', 'w3', 1284.0, ['nur noch 32 von']),
  ('Alle 15 Tiger der Division', V, 'w4', 1291.0), ('Der Panther versagte bei Kursk', V, 'bsk', 136.0),
  # Verbesserungen
