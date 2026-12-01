@@ -37,6 +37,7 @@ def vf_crop(key):
     return 'crop=iw:iw*9/16,'
 IMG = E + 'img/'; CM = E + 'cm/'
 IMGCY = {}
+FIT = {39, 51, 52}                           # drawings: shown whole, never cropped, almost no zoom
 IMGBOX = {62: (0.30, 0.0, 1.0, 0.80)}            # crop (fractions) to drop a museum watermark                                   # vertical centre for 4:3 photos cropped to 16:9 (0..1)
 def load_img(src):
     if isinstance(src, int):
@@ -44,10 +45,10 @@ def load_img(src):
         if src in IMGBOX: w, h = im.size; b = IMGBOX[src]; im = im.crop((int(b[0] * w), int(b[1] * h), int(b[2] * w), int(b[3] * h)))
         return im
     return Image.open(CM + src).convert('RGB')
-def frame_src(im, cy=0.5):
+def frame_src(im, cy=0.5, fit=False):
     """16:9 canvas at 2x: landscape photos fill the frame, portraits sit on a blurred, darkened copy of themselves"""
     w, h = im.size; r = W / H
-    if w / h >= 1.2:
+    if w / h >= 1.2 and not fit:
         cw, ch = (w, w / r) if w / h < r else (h * r, h); x0 = (w - cw) / 2; y0 = min(max(cy * h - ch / 2, 0), h - ch)
         return im.crop((int(x0), int(y0), int(x0 + cw), int(y0 + ch))).resize((W * 2, H * 2), Image.LANCZOS)
     bg = im.resize((W * 2, int(h * W * 2 / w)), Image.LANCZOS); y0 = (bg.height - H * 2) // 2
@@ -58,7 +59,7 @@ def pipe(out):
     return subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
                              '-c:v', 'libx264', '-crf', '16', '-preset', 'veryfast', '-pix_fmt', 'yuv420p', out + '.part.mp4'], stdin=subprocess.PIPE)
 def img_shot(src, d, out, zin):
-    S = frame_src(load_img(src), IMGCY.get(src, 0.5)); n = int(round(d * FPS)); p = pipe(out); z0, z1 = (1.0, 1.08) if zin else (1.08, 1.0)
+    S = frame_src(load_img(src), IMGCY.get(src, 0.5), src in FIT); n = int(round(d * FPS)); p = pipe(out); zz = 1.025 if src in FIT else 1.08; z0, z1 = (1.0, zz) if zin else (zz, 1.0)
     for f in range(n):
         z = z0 + (z1 - z0) * ease(f / max(1, n - 1)) * 0.7 + (z1 - z0) * (f / max(1, n - 1)) * 0.3; a = 2 / z
         p.stdin.write(S.transform((W, H), Image.AFFINE, (a, 0, W - a * W / 2, 0, a, H - a * H / 2), resample=Image.BILINEAR).tobytes())

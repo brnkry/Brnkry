@@ -52,19 +52,30 @@ def num(v): return f'{int(round(v)):,}'.replace(',', '.')
 
 # ---------- animations: f(d, t, D, m) draws on an RGBA layer; t seconds since start, D shot length, m = cue times (s) from the narration ----------
 def M(m, i, dflt): return m[i] if m and len(m) > i else dflt
+def _big(name, w, grey=0.0, a=1.0):
+    """large cut-out Panther; grey 0..1 fades the colour out"""
+    import os
+    key = ('big', name, w, round(grey, 2), round(a, 1))
+    if key not in _P:
+        src = _P.get(name)
+        if src is None: src = _P[name] = Image.open(os.path.dirname(os.path.abspath(__file__)) + '/' + name).convert('RGBA')
+        im = src.resize((w, int(src.height * w / src.width)), Image.LANCZOS)
+        if grey > 0:
+            g = im.convert('L').convert('RGBA'); g.putalpha(im.getchannel('A'))
+            im = Image.blend(im, g, grey)
+            im = Image.eval(im.convert('RGB'), lambda v: int(v * (1 - 0.35 * grey))).convert('RGBA'); im.putalpha(src.resize(im.size, Image.LANCZOS).getchannel('A'))
+        if a < 1: im.putalpha(im.getchannel('A').point(lambda v: int(v * a)))
+        _P[key] = im
+    return _P[key]
 def a_cnt200(d, t, D, m=None):
-    """200 Panther icons fade in, then all but 10 turn grey while the counter runs 200 -> 10"""
+    """large photo of a Panther, beside it the count of ready Panthers falling from 200 to 10; the tank greys out with the count"""
     title(d, 'KURSK · JULI 1943', ramp(t, 0.1))
-    cols, s, x0, y0, gx, gy = 20, 0.56, 228, 215, 76, 60
-    t0 = M(m, 0, 1.6); k = ramp(t, t0, max(1.2, D - t0 - 1.6))
-    for i in range(200):
-        r, c = divmod(i, cols); a = ramp(t, 0.2 + i * 0.004, 0.35)
-        if a <= 0: continue
-        g = i >= 10 and k * 190 > (199 - i)
-        put(d, photo(70, 'grey' if g else 'gold', a), x0 + c * gx - 28, y0 + r * gy - 6)
-    a = ramp(t, 0.9); n = 200 - 190 * k
-    d.text((W / 2, 880), num(n), font=F(120), fill=A(GOLD if k > 0.99 else CREAM, a), anchor='mm')
-    note(d, 'einsatzbereite Panther', a, 990)
+    t0 = M(m, 0, 1.6); k = ramp(t, 0.9, max(1.2, t0 + 0.6 - 0.9))
+    put(d, _big('panther_cut.png', 1100, round(k * 0.8, 1), ramp(t, 0.2)), 40, 320)
+    a = ramp(t, 0.5); n = 200 - 190 * k
+    d.text((1450, 520), num(n), font=F(260), fill=A(GOLD if k > 0.99 else CREAM, a), anchor='mm')
+    d.text((1450, 700), 'einsatzbereite Panther', font=F(52, False), fill=A(CREAM, a), anchor='mm')
+    d.text((1450, 790), '5. Juli' if k < 0.5 else '10. Juli 1943', font=F(44, False, True), fill=A(GOLD, a), anchor='mm')
 def a_tons(d, t, D, m=None):
     title(d, 'DAS GEWICHT DES NEUEN PANZERS', ramp(t, 0.1))
     rows = [('Planung seit 1938', 20), ('Neue Vorgabe nach dem T-34', 30), ('Am Ende', 44.8)]
@@ -225,15 +236,15 @@ def a_myth(d, t, D, m=None):
     d.line((W / 2 - w / 2, 435, W / 2 - w / 2 + w * b, 435), fill=A(RED, b), width=8)
     d.text((W / 2, 620), 'In den Akten findet sich dafür keine Grundlage', font=F(50, False), fill=A(GOLD, ramp(t, t1 + 0.4)), anchor='mm')
 def a_cnt60(d, t, D, m=None):
+    """large photo of a Panther; 60 lost in three months, then 37 of them blown up by their own crews"""
     title(d, 'UKRAINE · ANFANG 1944', ramp(t, 0.1))
-    cols, s, x0, y0, gx, gy = 12, 0.85, 420, 250, 104, 84
-    k1 = ramp(t, M(m, 0, 3.0), 1.0)
-    for i in range(60):
-        r, c = divmod(i, cols); a = ramp(t, 0.3 + i * 0.012, 0.4)
-        if a <= 0: continue
-        put(d, photo(96, 'red' if (i < 37 and k1 * 37 > i) else 'gold', a), x0 + c * gx - 30, y0 + r * gy - 8)
-    d.text((W / 2, 810), '60 Panther in drei Monaten verloren', font=F(48), fill=A(CREAM, ramp(t, 0.8)), anchor='mm')
-    d.text((W / 2, 900), '37 von der eigenen Besatzung gesprengt', font=F(64), fill=A(RED, k1), anchor='mm')
+    k1 = ramp(t, M(m, 0, 3.0) - 0.3, 1.2)
+    put(d, _big('panther_mun.png', 620, round(k1 * 0.8, 1), ramp(t, 0.2)), 260, 300)
+    a = ramp(t, 0.5)
+    d.text((1460, 400), '60', font=F(200), fill=A(CREAM, a), anchor='mm')
+    d.text((1460, 530), 'Panther in drei Monaten verloren', font=F(44, False), fill=A(CREAM, a), anchor='mm')
+    d.text((1460, 720), num(37 * k1), font=F(200), fill=A(RED, k1), anchor='mm')
+    d.text((1460, 850), 'von der eigenen Besatzung gesprengt', font=F(44, False), fill=A(CREAM, k1), anchor='mm')
 def a_ard(d, t, D, m=None):
     title(d, 'PANTHER IM WESTEN', ramp(t, 0.1))
     rows = [('Mitte Dezember 1944', 471, CREAM, 'bereit'), ('einen Monat später', 97, RED, 'einsatzbereit')]

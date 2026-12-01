@@ -9,18 +9,18 @@ SH = [
  # Hook
  (0, V, 'bsk', 0.5), ('Er wartete auf einen einzigen', I, 34), ('Als dieser endlich an der Front', I, 3),
  ('Fünf Tage nach Beginn der Schlacht', N, 'cnt200', 'w2', 943.0, ['nur noch 10']),
- ('Sein Name war Panther', I, 25), ('Doch ein Historiker fand', V, 'w4', 1360.0),
+ ('Sein Name war Panther', I, 30), ('Doch ein Historiker fand', V, 'w4', 1360.0),
  # 1941, T-34
  ('Herbst 1941, Ostfront', V, 'w2', 1086.0), ('den sowjetischen T-34', V, 'w4', 1440.0), ('Dazu kommt der schwere KW-1', V, 'w4', 1456.0),
  ('Die Granaten der deutschen Panzer III', V, 'w2', 976.0), ('Generaloberst Heinz Guderian verlangt', V, 'w3', 1164.0),
  ('Im November 1941 reist', V, 'w2', 1052.0), ('Deutschland braucht schnell', V, 'c15', 270.0), ('Eigentlich arbeitete man schon', V, 'w3', 1024.0),
  ('Doch dieser Panzer sollte nur', N, 'tons', 'c15', 418.0, ['nur etwa 20 Tonnen', 'Die neue Vorgabe lautet', 'Am Ende werden es']),
  # DB vs MAN
- ('Zwei Firmen liefern', I, 39), ('Die MAN in Nürnberg', I, 30), ('Doch im Mai 1942 entscheidet', I, 51),
+ ('Zwei Firmen liefern', I, 39), ('Die MAN in Nürnberg', I, 23), ('Doch im Mai 1942 entscheidet', I, 51),
  ('Hitler stimmt zu', V, 'c15', 422.0), ('Der Panther ist also kein Nachbau', V, 'c15', 464.0),
  # Technik
  ('Auf dem Papier ist der neue', N, 'card', 'c15', 532.0, ['44,8 Tonnen', 'fünf Mann Besatzung', 'ein Motor mit 700', 'Offiziell ist er']),
- ('Doch er wiegt so viel', I, 14), ('Die Frontpanzerung ist 80', N, 'slope', 'gd', 132.0, ['Dadurch wirkt sie']),
+ ('Doch er wiegt so viel', V, 'gd', 178.0), ('Die Frontpanzerung ist 80', N, 'slope', 'gd', 132.0, ['Dadurch wirkt sie']),
  ('Das Herz des Panthers', I, 16), ('und ihre Granate verlässt', V, 'c15', 157.0),
  ('Auf 1000 Meter durchschlägt', N, 'pen', 'w2', 920.0, ['Auf 1000 Meter', 'Der T-34 hat an der Front']),
  ('Der Panther kann ihn also', V, 'c15', 116.0), ('Umgekehrt hat der T-34', V, 'w3', 1415.0),
@@ -78,7 +78,7 @@ SH = [
  ('Festgefahren, liegengeblieben', V, 'c15', 656.0), ('Nur etwa sieben werden', I, 54), ('Wer das Schlachtfeld nicht halten', I, 32),
  ('Es gibt auch Panther, die für', I, 1), ('Und im August 1944 erbeuten', I, 62), ('Einen nennen sie Magda', I, 60), ('348 jüdische Häftlinge', I, 61),
  # Köln
- ('März 1945. Köln', V, 'kd', 0.0), ('Vor dem Dom steht ein Panther', I, 37), ('Ein amerikanischer Kameramann filmt', V, 'kb', 53.0),
+ ('März 1945. Köln', V, 'kd', 0.0), ('Vor dem Dom steht ein Panther', I, 37), ('Ein amerikanischer Kameramann filmt', V, 'kb', 66.0),
  ('Drei Treffer', V, 'kd', 20.0), ('Die Aufnahmen gehören bis heute', I, 38),
  # Nach dem Krieg
  ('Nach dem Krieg verschwindet der Panther', I, 40), ('Die französische Armee setzt erbeutete', I, 21), ('Bulgarien gräbt Panther', I, 42),
