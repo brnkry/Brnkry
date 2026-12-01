@@ -27,7 +27,7 @@ def K(ph):
     return WD[h[0]][1] - 0.15
 A = E + 'arch/'
 VID = {  # key: (file, content box x, y, w, h (None = full frame), colour)
-    'c15': (A + 'comp15.webm', (40, 70, 1760, 990), False), 'gd': (A + 'gd1944.mp4', (72, 4, 1132, 712), False),
+    'c15': (A + 'comp15.webm', (40, 70, 1760, 990), False), 'gd': (A + 'gd1944.mp4', (72, 110, 1132, 600), False),
     'w2': (A + 'w672.webm', (228, 8, 1466, 1064), False), 'w3': (A + 'w673.webm', (228, 8, 1466, 1064), False), 'w4': (A + 'w674.webm', (228, 8, 1466, 1064), False),
     'kb': (A + 'koeln_bates.mov', (220, 0, 1480, 1080), False), 'kd': (A + 'koeln_dvids.mp4', None, False),
     'bsk': (A + 'bsk.mp4', (190, 80, 995, 560), True), 'tk': (A + 'tigerk.mp4', (180, 90, 1640, 923), True), 'kf': (A + 'kf51.mp4', (240, 0, 1440, 810), True)}
@@ -36,9 +36,13 @@ def vf_crop(key):
     if cr: x, y, w, h = cr; h2 = min(h, w * 9 / 16); w2 = h2 * 16 / 9; return f'crop={int(w2)}:{int(h2)}:{int(x + (w - w2) / 2)}:{int(y + (h - h2) / 2)},'
     return 'crop=iw:iw*9/16,'
 IMG = E + 'img/'; CM = E + 'cm/'
-IMGCY = {}                                   # vertical centre for 4:3 photos cropped to 16:9 (0..1)
+IMGCY = {}
+IMGBOX = {62: (0.30, 0.0, 1.0, 0.80)}            # crop (fractions) to drop a museum watermark                                   # vertical centre for 4:3 photos cropped to 16:9 (0..1)
 def load_img(src):
-    if isinstance(src, int): return Image.open(IMG + '%02d.jpg' % src).convert('RGB')
+    if isinstance(src, int):
+        im = Image.open(IMG + '%02d.jpg' % src).convert('RGB')
+        if src in IMGBOX: w, h = im.size; b = IMGBOX[src]; im = im.crop((int(b[0] * w), int(b[1] * h), int(b[2] * w), int(b[3] * h)))
+        return im
     return Image.open(CM + src).convert('RGB')
 def frame_src(im, cy=0.5):
     """16:9 canvas at 2x: landscape photos fill the frame, portraits sit on a blurred, darkened copy of themselves"""

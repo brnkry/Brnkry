@@ -3,7 +3,7 @@ import os, sys, subprocess
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from pt import *
 I, V, N = 'img', 'vid', 'ani'
-CMF = {'GUD1': 'gud1.jpg'}                                     # Commons photos: key -> file in cm/ (filled when downloaded)
+CMF = {}                                     # Commons photos: key -> file in cm/ (filled when downloaded)
 def C(k): return CMF.get(k, k)
 SH = [
  # Hook
@@ -12,7 +12,7 @@ SH = [
  ('Sein Name war Panther', I, 25), ('Doch ein Historiker fand', V, 'w4', 1360.0),
  # 1941, T-34
  ('Herbst 1941, Ostfront', V, 'w2', 1086.0), ('den sowjetischen T-34', V, 'w4', 1440.0), ('Dazu kommt der schwere KW-1', V, 'w4', 1456.0),
- ('Die Granaten der deutschen Panzer III', V, 'w2', 976.0), ('Generaloberst Heinz Guderian verlangt', I, 'GUD1'),
+ ('Die Granaten der deutschen Panzer III', V, 'w2', 976.0), ('Generaloberst Heinz Guderian verlangt', V, 'w3', 1164.0),
  ('Im November 1941 reist', V, 'w2', 1052.0), ('Deutschland braucht schnell', V, 'c15', 270.0), ('Eigentlich arbeitete man schon', V, 'w3', 1024.0),
  ('Doch dieser Panzer sollte nur', N, 'tons', 'c15', 418.0, ['nur etwa 20 Tonnen', 'Die neue Vorgabe lautet', 'Am Ende werden es']),
  # DB vs MAN
@@ -43,13 +43,13 @@ SH = [
  ('Panzer bleiben stecken', V, 'w2', 1235.0), ('Sowjetische Artillerie schießt', V, 'w4', 1304.0), ('Am Abend des ersten Tages', V, 'bsk', 80.0),
  ('Zwei Tage später, am 7. Juli', V, 'w3', 1276.0), ('Walter Rahn, Offizier', I, 19), ('Jahrzehnte später beschreibt er', V, 'c15', 180.0),
  ('Die Panther rollen auf eine Anhöhe', V, 'c15', 140.0), ('Dann eröffnen T-34 das Feuer', V, 'w4', 1342.0),
- ('Die Richtschützen sehen nur', V, 'bsk', 40.0), ('Ein Panther nach dem anderen', V, 'w4', 1364.0), ('Auch bei Rahns Kommandeurpanzer', V, 'w3', 1312.0),
+ ('Die Richtschützen sehen nur', V, 'bsk', 46.0), ('Ein Panther nach dem anderen', V, 'w4', 1364.0), ('Auch bei Rahns Kommandeurpanzer', V, 'w3', 1312.0),
  ('Am Abend des 7. Juli sind', N, 'days', 'w2', 1282.0, ['Am Abend des 7. Juli', 'nur noch 20', 'nur noch 9']),
  ('Im Kriegstagebuch steht', N, 'kdl', 'w4', 1416.0, ['Die eigenen Verluste']),
  ('Am 10. Juli besucht Guderian', V, 'w2', 1199.0),
  ('10 Panther einsatzbereit', N, 'gud', 'w4', 1428.0, ['10 Panther einsatzbereit', '25 Totalverluste', '100 müssen repariert', '56 davon wegen', '44 wegen technischer']),
  ('Die Werkstätten arbeiten Tag', V, 'w4', 1206.0), ('Am 20. Juli sind wieder 41', V, 'gd', 274.0), ('Doch 56 sind ausgebrannt', V, 'w3', 1438.0),
- ('Die Besatzungen melden 267', V, 'w3', 1399.0), ('Im Oberkommando des Heeres', V, 'w3', 984.0), ('Und eine bekannte Geschichte', V, 'bsk', 112.0),
+ ('Die Besatzungen melden 267', V, 'w3', 1399.0), ('Im Oberkommando des Heeres', V, 'w3', 1153.0), ('Und eine bekannte Geschichte', V, 'bsk', 112.0),
  # Töppel
  ('Für viele war die Sache', V, 'c15', 196.0), ('Doch der Historiker Roman Töppel', N, 'toeppel', 'w3', 1372.0, []),
  ('Im Gespräch erklärte ihm Rahn', V, 'w2', 1269.0), ('Die Brigadeführung stritt sich', I, 29), ('Oberst Graf Strachwitz, gerieten', V, 'c15', 84.0),
@@ -71,7 +71,7 @@ SH = [
  ('Aber in den engen Heckenlandschaften', I, 56), ('Die 75 Millimeter Kanone des Sherman', I, 47), ('Doch die Alliierten haben die Luftherrschaft', I, 41),
  ('Nach dem Krieg entsteht der Mythos', N, 'myth', 'kb', 94.0, ['In den Akten findet']),
  ('Im September 1944 zeigt sich', I, 48), ('Bei Dompaire in Lothringen', I, 45), ('Wenige Tage später, bei Arracourt', V, 'c15', 12.0),
- ('Viele Besatzungen hatten nur', I, 36), ('Dichter Nebel nimmt ihnen', V, 'tk', 96.0), ('Die Amerikaner fügen ihnen', I, 46),
+ ('Viele Besatzungen hatten nur', I, 36), ('Dichter Nebel nimmt ihnen', V, 'w2', 1352.0), ('Die Amerikaner fügen ihnen', I, 46),
  ('Im Dezember 1944 beginnt die Ardennenoffensive', I, 59), ('Mitte Dezember stehen im Westen', N, 'ard', 'c15', 607.0, ['Mitte Dezember stehen', 'Einen Monat später']),
  # Osten
  ('Und im Osten zeigt sich', V, 'c15', 699.0), ('Ein Panzerregiment in der Ukraine', N, 'cnt60', 'c15', 723.0, ['37 davon sprengen']),
@@ -82,21 +82,21 @@ SH = [
  ('Drei Treffer', V, 'kd', 20.0), ('Die Aufnahmen gehören bis heute', I, 38),
  # Nach dem Krieg
  ('Nach dem Krieg verschwindet der Panther', I, 40), ('Die französische Armee setzt erbeutete', I, 21), ('Bulgarien gräbt Panther', I, 42),
- ('Schweden testet einen', V, 'c15', 280.0), ('In Hannover lassen die Briten', I, 53), ('Einer davon steht heute im Tank Museum', I, 24), ('Der Panther im Deutschen Panzermuseum', V, 'c15', 307.0),
- ('Etwa 28 Panther sind', N, 'left', 'c15', 342.0, ['Einer tauchte noch']), ('Die französische Armee nutzte die Kanone', I, 49),
+ ('Schweden testet einen', V, 'c15', 280.0), ('In Hannover lassen die Briten', I, 53), ('Einer davon steht heute im Tank Museum', I, 24), ('Der Panther im Deutschen Panzermuseum', I, 'mun2.jpg'),
+ ('Etwa 28 Panther sind', N, 'left', 'c15', 342.0, ['Einer tauchte noch']), ('Die französische Armee nutzte die Kanone', I, 'mun3.jpg'),
  ('Und 2022 stellt Rheinmetall', V, 'kf', 20.0),
  # Schluss
  ('Der Panther war vielleicht einer', V, 'bsk', 56.0), ('Aber er kam zu spät', I, 58), ('Bei Kursk wartete Hitler', V, 'w4', 1354.0),
  ('Doch kein einzelner Panzer konnte', I, 0)]
 LAB = [('Sein Name war Panther', 'PANTHER', 'Panzerkampfwagen V'), ('Herbst 1941, Ostfront', 'OSTFRONT', 'Herbst 1941'),
-       ('Generaloberst Heinz Guderian verlangt', 'HEINZ GUDERIAN', 'Generaloberst'), ('Zwei Firmen liefern', 'VK 30.02', 'Entwürfe von MAN und Daimler-Benz'),
+       ('Zwei Firmen liefern', 'VK 30.02', 'Entwürfe von MAN und Daimler-Benz'),
        ('Auf deutscher Seite stehen', 'KURSK', '5. Juli 1943'), ('Walter Rahn, Offizier', 'WALTER RAHN', 'Richtschütze · Panzerabteilung 52'),
        ('Bei der berühmten Panzerschlacht', 'PROCHOROWKA', '12. Juli 1943'),
        ('In der Normandie stellen', 'NORMANDIE', 'Juli 1944'), 
        ('Bei Dompaire in Lothringen', 'LOTHRINGEN', 'Herbst 1944'), ('Im Dezember 1944 beginnt die Ardennenoffensive', 'ARDENNEN', 'Dezember 1944'),
        ('Und im August 1944 erbeuten', 'WARSCHAU', 'August 1944'), ('Vor dem Dom steht ein Panther', 'KÖLN', '6. März 1945'),
        
-       ('Panther, KF51', 'PANTHER KF51', 'Rheinmetall · 2022')]
+       ('Der Panther im Deutschen Panzermuseum', 'MUNSTER', 'Deutsches Panzermuseum'), ('Panther, KF51', 'PANTHER KF51', 'Rheinmetall · 2022')]
 def starts():
     st = [K(s[0]) for s in SH]; st[0] = 0.0
     for a, b, s in zip(st, st[1:], SH[1:]): assert b > a + 2.0, (s[0], round(b - a, 2))
