@@ -3,7 +3,7 @@ import os, sys, subprocess
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from pt import *
 I, V, N = 'img', 'vid', 'ani'
-CMF = {}                                     # Commons photos: key -> file in cm/ (filled when downloaded)
+CMF = {'GUD1': 'gud1.jpg'}                                     # Commons photos: key -> file in cm/ (filled when downloaded)
 def C(k): return CMF.get(k, k)
 SH = [
  # Hook
@@ -11,7 +11,7 @@ SH = [
  ('Fünf Tage nach Beginn der Schlacht', N, 'cnt200', 'w2', 943.0, ['nur noch 10']),
  ('Sein Name war Panther', I, 25), ('Doch ein Historiker fand', V, 'w4', 1360.0),
  # 1941, T-34
- ('Herbst 1941, Ostfront', V, 'w2', 1086.0), ('den sowjetischen T-34', V, 'w4', 1440.0), ('Dazu kommt der schwere KW-1', I, 'KV1'),
+ ('Herbst 1941, Ostfront', V, 'w2', 1086.0), ('den sowjetischen T-34', V, 'w4', 1440.0), ('Dazu kommt der schwere KW-1', V, 'w4', 1456.0),
  ('Die Granaten der deutschen Panzer III', V, 'w2', 976.0), ('Generaloberst Heinz Guderian verlangt', I, 'GUD1'),
  ('Im November 1941 reist', V, 'w2', 1052.0), ('Deutschland braucht schnell', V, 'c15', 270.0), ('Eigentlich arbeitete man schon', V, 'w3', 1024.0),
  ('Doch dieser Panzer sollte nur', N, 'tons', 'c15', 418.0, ['nur etwa 20 Tonnen', 'Die neue Vorgabe lautet', 'Am Ende werden es']),
@@ -33,7 +33,7 @@ SH = [
  ('Doch die ersten Fahrzeuge sind', V, 'gd', 120.0), ('Die ersten 250 haben sogar', V, 'c15', 186.0),
  ('Im Frühjahr müssen alle Panther', V, 'w4', 1227.0), ('Gleichzeitig plant die Wehrmacht', V, 'w2', 613.0),
  ('Der Angriff war für Anfang Mai', N, 'cal', 'w2', 630.0, ['Der Angriff war für', 'auf Juni', 'dann auf Juli']),
- ('Am 10. Mai 1943 sitzt', I, 'GUD2'), ('Nach seinen eigenen Erinnerungen', V, 'w2', 1164.0), ('Und Hitler soll geantwortet', V, 'w2', 806.0),
+ ('Am 10. Mai 1943 sitzt', V, 'w2', 1164.0), ('Nach seinen eigenen Erinnerungen', V, 'w4', 1187.0), ('Und Hitler soll geantwortet', V, 'w2', 806.0),
  ('Ende Juni wird der Termin', V, 'w3', 956.0), ('Die letzten Teile des Panther-Regiments', V, 'w3', 962.0), ('Der Stab der Brigade', V, 'w3', 948.0),
  ('Die Besatzungen haben ihre neuen', I, 18), ('Und zwei Panther brennen schon', V, 'w4', 1494.0),
  # Kursk
@@ -52,7 +52,7 @@ SH = [
  ('Die Besatzungen melden 267', V, 'w3', 1399.0), ('Im Oberkommando des Heeres', V, 'w3', 984.0), ('Und eine bekannte Geschichte', V, 'bsk', 112.0),
  # Töppel
  ('Für viele war die Sache', V, 'c15', 196.0), ('Doch der Historiker Roman Töppel', N, 'toeppel', 'w3', 1372.0, []),
- ('Im Gespräch erklärte ihm Rahn', V, 'w4', 1187.0), ('Die Brigadeführung stritt sich', I, 29), ('Oberst Graf Strachwitz, gerieten', I, 'STRACH'),
+ ('Im Gespräch erklärte ihm Rahn', V, 'w2', 1269.0), ('Die Brigadeführung stritt sich', I, 29), ('Oberst Graf Strachwitz, gerieten', V, 'c15', 84.0),
  ('Der Kommandeur der Panzerabteilung 52 lag', V, 'w2', 676.0), ('Graf Strachwitz, der die Panzer nun', V, 'c15', 147.0),
  ('Damals hatte das funktioniert', V, 'w2', 1126.0), ('Die meisten Panther wurden von der Seite', I, 31),
  ('Und auch die Panzer des Regiments', N, 'gd', 'w3', 1284.0, ['nur noch 32 von']),
@@ -62,12 +62,12 @@ SH = [
  ('Im Februar 1944 befiehlt Hitler', I, 26), ('Der Panzer heißt nun nur', I, 13), ('Im September 1944 verschwindet', I, 27),
  ('Das Gerücht war falsch', V, 'c15', 506.0), ('Eine französische Untersuchung nach', I, 5),
  # Fabriken
- ('Im Kampf ist der Panther nun', V, 'c15', 233.0), ('Doch das eigentliche Problem liegt', I, 53), ('MAN in Nürnberg, Daimler-Benz in Berlin', I, 22),
+ ('Im Kampf ist der Panther nun', V, 'c15', 233.0), ('Doch das eigentliche Problem liegt', I, 22), ('MAN in Nürnberg, Daimler-Benz in Berlin', I, 11),
  ('Geplant sind 600 Panther', N, 'plan', 'c15', 757.0, ['Geplant sind 600', 'Erreicht werden höchstens']),
  ('Bis Kriegsende werden knapp', N, 'prod', 'gd', 220.0, ['Bis Kriegsende werden', 'Die Sowjetunion baut', 'Die USA bauen', 'Auf jeden Panther kommen']),
  ('Und jeder Panther kostet', I, 33), ('Am 1. September 1944 hat', N, 'peak', 'gd', 252.0, ['2304']),
  # Westen
- ('1944 steht der Panther auch im Westen', I, 10), ('In der Normandie stellen', I, 57), ('Fritz Bayerlein, Kommandeur', I, 'BAYER'),
+ ('1944 steht der Panther auch im Westen', I, 10), ('In der Normandie stellen', I, 57), ('Fritz Bayerlein, Kommandeur', I, 12),
  ('Aber in den engen Heckenlandschaften', I, 56), ('Die 75 Millimeter Kanone des Sherman', I, 47), ('Doch die Alliierten haben die Luftherrschaft', I, 41),
  ('Nach dem Krieg entsteht der Mythos', N, 'myth', 'kb', 94.0, ['In den Akten findet']),
  ('Im September 1944 zeigt sich', I, 48), ('Bei Dompaire in Lothringen', I, 45), ('Wenige Tage später, bei Arracourt', V, 'c15', 12.0),
@@ -81,9 +81,9 @@ SH = [
  ('März 1945. Köln', V, 'kd', 0.0), ('Vor dem Dom steht ein Panther', I, 37), ('Ein amerikanischer Kameramann filmt', V, 'kb', 53.0),
  ('Drei Treffer', V, 'kd', 20.0), ('Die Aufnahmen gehören bis heute', I, 38),
  # Nach dem Krieg
- ('Nach dem Krieg verschwindet der Panther', I, 40), ('Die französische Armee setzt erbeutete', I, 'SAU'), ('Bulgarien gräbt Panther', I, 42),
- ('Schweden testet einen', V, 'c15', 280.0), ('Einer davon steht heute im Tank Museum', I, 'BOV'), ('Der Panther im Deutschen Panzermuseum', I, 'MUN'),
- ('Etwa 28 Panther sind', N, 'left', 'c15', 309.0, ['Einer tauchte noch']), ('Die französische Armee nutzte die Kanone', I, 'AMX'),
+ ('Nach dem Krieg verschwindet der Panther', I, 40), ('Die französische Armee setzt erbeutete', I, 21), ('Bulgarien gräbt Panther', I, 42),
+ ('Schweden testet einen', V, 'c15', 280.0), ('In Hannover lassen die Briten', I, 53), ('Einer davon steht heute im Tank Museum', I, 24), ('Der Panther im Deutschen Panzermuseum', V, 'c15', 307.0),
+ ('Etwa 28 Panther sind', N, 'left', 'c15', 342.0, ['Einer tauchte noch']), ('Die französische Armee nutzte die Kanone', I, 49),
  ('Und 2022 stellt Rheinmetall', V, 'kf', 20.0),
  # Schluss
  ('Der Panther war vielleicht einer', V, 'bsk', 56.0), ('Aber er kam zu spät', I, 58), ('Bei Kursk wartete Hitler', V, 'w4', 1354.0),
@@ -91,11 +91,11 @@ SH = [
 LAB = [('Sein Name war Panther', 'PANTHER', 'Panzerkampfwagen V'), ('Herbst 1941, Ostfront', 'OSTFRONT', 'Herbst 1941'),
        ('Generaloberst Heinz Guderian verlangt', 'HEINZ GUDERIAN', 'Generaloberst'), ('Zwei Firmen liefern', 'VK 30.02', 'Entwürfe von MAN und Daimler-Benz'),
        ('Auf deutscher Seite stehen', 'KURSK', '5. Juli 1943'), ('Walter Rahn, Offizier', 'WALTER RAHN', 'Richtschütze · Panzerabteilung 52'),
-       ('Oberst Graf Strachwitz, gerieten', 'GRAF STRACHWITZ', 'Panzerregiment Großdeutschland'), ('Bei der berühmten Panzerschlacht', 'PROCHOROWKA', '12. Juli 1943'),
-       ('In der Normandie stellen', 'NORMANDIE', 'Juli 1944'), ('Fritz Bayerlein, Kommandeur', 'FRITZ BAYERLEIN', 'Panzer-Lehr-Division'),
+       ('Bei der berühmten Panzerschlacht', 'PROCHOROWKA', '12. Juli 1943'),
+       ('In der Normandie stellen', 'NORMANDIE', 'Juli 1944'), 
        ('Bei Dompaire in Lothringen', 'LOTHRINGEN', 'Herbst 1944'), ('Im Dezember 1944 beginnt die Ardennenoffensive', 'ARDENNEN', 'Dezember 1944'),
        ('Und im August 1944 erbeuten', 'WARSCHAU', 'August 1944'), ('Vor dem Dom steht ein Panther', 'KÖLN', '6. März 1945'),
-       ('Einer davon steht heute im Tank Museum', 'BOVINGTON', 'The Tank Museum'), ('Der Panther im Deutschen Panzermuseum', 'MUNSTER', 'Deutsches Panzermuseum'),
+       
        ('Panther, KF51', 'PANTHER KF51', 'Rheinmetall · 2022')]
 def starts():
     st = [K(s[0]) for s in SH]; st[0] = 0.0
@@ -112,7 +112,8 @@ def _one(args):
 def jobs():
     st = starts(); J = []
     for i, s in enumerate(SH):
-        t1 = st[i + 1] if i + 1 < len(SH) else TOTAL; J.append((i, s, t1 - st[i] + XF, OUT + 'shots/%03d.mp4' % i, st[i]))
+        t1 = st[i + 1] if i + 1 < len(SH) else TOTAL; d = t1 - st[i] + XF; h = __import__('hashlib').md5(repr((s, round(d, 3), round(st[i], 3))).encode()).hexdigest()[:10]
+        J.append((i, s, d, OUT + 'shots/%03d_%s.mp4' % (i, h), st[i]))
     return J
 def shots():
     from multiprocessing import Pool

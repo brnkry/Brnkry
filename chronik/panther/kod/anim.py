@@ -109,20 +109,27 @@ def a_pen(d, t, D, m=None):
         d.text((260, y - 50), n, font=F(44, False), fill=A(CREAM, ramp(t, t0 - 0.2)))
         d.rectangle((260, y, 260 + max(4, L), y + 90), fill=A(c, min(1, b * 3))); d.text((290 + L, y + 45), s, font=F(56), fill=A(CREAM, b), anchor='lm')
 def a_side(d, t, D, m=None):
-    """real Panther: front plate marked gold (80 mm), hull side marked red (40 mm)"""
+    """real Panther (photo Bundesarchiv 101I-476-2051-30A, cut out): front plate gold, hull side red, labels with leader lines"""
+    import os
     title(d, 'DIE SCHWACHSTELLE', ramp(t, 0.1))
-    a = ramp(t, 0.3); w = 1500; x0, y0 = 330, 200; f = w / 1600
-    put(d, photo(w, 'gold', a), x0, y0)
+    if 'front' not in _P: _P['front'] = Image.open(os.path.dirname(os.path.abspath(__file__)) + '/panther_front.png').convert('RGBA')
+    a = ramp(t, 0.3); w = 1450; f = w / 2752 * 1.376; x0, y0 = 60, 230
+    key = ('front', w, round(a, 1))
+    if key not in _P:
+        im = _P['front'].resize((w, int(_P['front'].height * w / 1600)), Image.LANCZOS)
+        if a < 1: im.putalpha(im.getchannel('A').point(lambda v: int(v * a)))
+        _P[key] = im
+    put(d, _P[key], x0, y0)
     P = lambda pts: [(x0 + x * f, y0 + y * f) for x, y in pts]
-    b = ramp(t, 1.0)
-    fr = P([(297, 473), (465, 465), (471, 576), (302, 581)])
-    d.polygon(fr, fill=A(GOLD, b * 0.45), outline=A(GOLD, b))
-    d.text((fr[0][0] - 60, (fr[0][1] + fr[3][1]) / 2 + 150), 'Front: 80 mm', font=F(52), fill=A(GOLD, b), anchor='rm')
-    d.line((fr[0][0] - 50, (fr[0][1] + fr[3][1]) / 2 + 150, fr[3][0] + 20, fr[3][1] - 10), fill=A(GOLD, b), width=3)
-    c = ramp(t, M(m, 0, 2.6))
-    sd = P([(963, 513), (1252, 481), (1444, 562), (1452, 610), (963, 618)])
-    d.polygon(sd, fill=A(RED, c * 0.5), outline=A(RED, c))
-    d.text((W / 2 + 330, 1000), 'Seite: nur 40 mm', font=F(64), fill=A(RED, c), anchor='mm')
+    def mark(poly, col, k, lab, sub, lx, ly, anchor, ex, ey):
+        if k <= 0: return
+        lay = Image.new('RGBA', (W, H), (0, 0, 0, 0)); ImageDraw.Draw(lay).polygon(poly, fill=A(col, 0.38 * k)); d._image.alpha_composite(lay)
+        d.line(poly + [poly[0]], fill=A(col, k), width=4, joint='curve')
+        cx = sum(p[0] for p in poly) / len(poly); cy = sum(p[1] for p in poly) / len(poly)
+        d.ellipse((cx - 9, cy - 9, cx + 9, cy + 9), fill=A(col, k)); d.line((cx, cy, ex, ey), fill=A(col, k), width=3)
+        d.text((lx, ly - 8), lab, font=F(60), fill=A(col, k), anchor=anchor + 'b'); d.text((lx, ly + 10), sub, font=F(38, False), fill=A(CREAM, k), anchor=anchor + 't')
+    mark(P([(690, 515), (1450, 585), (1185, 655), (1180, 840), (535, 815)]), GOLD, ramp(t, 1.0), 'Front: 80 mm', '55° geneigt', 50, 600, 'l', 390, 600)
+    mark(P([(1462, 592), (1990, 605), (1990, 800), (1468, 805)]), RED, ramp(t, M(m, 0, 2.6)), 'Seite: 40 mm', 'die dünnste Stelle', 1560, 560, 'l', 1555, 560)
 def a_cal(d, t, D, m=None):
     title(d, 'UNTERNEHMEN ZITADELLE', ramp(t, 0.1))
     items = ['Anfang Mai 1943', 'Juni 1943', 'Juli 1943']
