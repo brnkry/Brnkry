@@ -231,6 +231,6 @@ def behind_all():
         behind(n, fx, fy, z, de[0], wy, de[1], 'Panther_Namlu_%d.jpg' % (k + 1), **kw)
 
 def behind_extra():
-    behind(21, .5, .25, 1.15, 'THE PANTHER', 15, 'BEST TANK OF WW2?', 'EN_Panther_Gun_6b.jpg', center=True, subsize=92)
+    behind(21, .5, .25, 1.15, 'THE PANTHER', 65, 'BEST TANK OF WW2?', 'EN_Panther_Gun_6b.jpg', center=True, subsize=92)
     behind(36, .5, .3, 1.15, 'LAST STAND', 40, 'THE PANTHER IN 1945', 'EN_Panther_Gun_7.jpg', center=True, subsize=86)
     behind('mun2', .5, .35, 1.1, 'STILL HERE', 30, 'ONLY 28 PANTHERS SURVIVE', 'EN_Panther_Gun_8.jpg', center=True, subsize=86)
