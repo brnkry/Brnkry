@@ -95,8 +95,13 @@ def D():
 def C_en():
     c = tone(cover(img(31), W, H, .5, .55, 1.08)).convert('RGBA'); shade(c, 'bottom', 0.42, 0.92, 235)
     f = fit(['THE BEST TANK OF THE WAR?'], 110, 1200)
-    st(c, (W / 2, 560), 'THE BEST TANK OF THE WAR?', f, WHITE, 'ms')
-    plate(c, (W / 2, 650), 'THE TRUE STORY OF THE PANTHER', anton(50), 'ms'); logo(c, 'P'); save(c, 'EN_Panther_C_Best_Tank.jpg')
+    st(c, (W / 2, 548), 'THE BEST TANK OF THE WAR?', f, WHITE, 'ms')
+    d = ImageDraw.Draw(c); fp = anton(64); s1, s2 = 'THE TRUE STORY OF THE ', 'PANTHER'
+    tw = fp.getlength(s1 + s2); x = W / 2 - tw / 2; y = 668; bb = d.textbbox((x, y), s1 + s2, font=fp, anchor='ls'); px, py = 18, 10
+    sh = Image.new('RGBA', c.size, (0, 0, 0, 0)); ImageDraw.Draw(sh).rectangle((bb[0] - px + 6, bb[1] - py + 8, bb[2] + px + 6, bb[3] + py + 8), fill=(0, 0, 0, 190)); c.alpha_composite(sh.filter(ImageFilter.GaussianBlur(10)))
+    d = ImageDraw.Draw(c); d.rectangle((bb[0] - px, bb[1] - py, bb[2] + px, bb[3] + py), fill=YEL)
+    d.text((x, y), s1, font=fp, fill=DARK, anchor='ls'); d.text((x + fp.getlength(s1), y), s2, font=fp, fill=RED, anchor='ls')
+    logo(c); save(c, 'EN_Panther_C_Best_Tank.jpg')
 if __name__ == '__main__':
     for fn in (A, B, C, D): fn()
 
