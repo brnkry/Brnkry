@@ -7,8 +7,7 @@ sub = OUT + 'subs.ass'; ass(sub)
 labs = []; ST = starts()
 for j, (ph, big, small) in enumerate(LAB):
     t0 = K(ph) + 0.4; fn = OUT + 'lab%02d.png' % j; label_png(big, small, fn); nxt = min([x for x in ST if x > t0 + 1.0] or [t0 + 6.4]); labs.append((t0, fn, max(3.0, min(6.4, nxt - 0.3 - t0))))
-L4 = TOTAL / 4
-SEG = [(q * L4 / 4, L4 / 4, f'fin_00{chr(97 + q)}') for q in range(4)] + [(L4, L4, 'fin_01')] + [(2 * L4 + q * L4 / 4, L4 / 4, f'fin_02{chr(97 + q)}') for q in range(4)] + [(3 * L4 + q * (TOTAL - 3 * L4) / 4, (TOTAL - 3 * L4) / 4, f'fin_03{chr(97 + q)}') for q in range(4)]
+NS = 12; SEG = [(k * TOTAL / NS, TOTAL / NS, f'fin_{k:02d}') for k in range(NS)]   # equal chunks so no core waits on one long part
 procs = []
 for S, d, name in SEG:
     out = OUT + name + '.mp4'
