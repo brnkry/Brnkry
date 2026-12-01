@@ -56,3 +56,22 @@ Kural: aynı fotoğraf ya da aynı film parçası iki kez kullanılmaz. Tek isti
 | "Panther und Tiger im Einsatz, GD 1944" (archive.org youtube-Mr99K-4smjo) | Großdeutschland, 1944 | 720p | yeniden yükleme, logo/filigran kontrol edilecek |
 | "15 minutes of Panther WW2 footage" (archive.org youtube-EhegS3iD78Q) | Panther derleme | 1080p | derleme kanalı, filigran ve kaynak kontrol edilecek; sadece temiz parçalar |
 | Commons: Panther Tank at the Saumur Tank Museum.ogv | Müzede çalışan Panther | ? | CC |
+
+## Boran notları (animasyon onayı sonrası)
+- Animasyon tarzı onaylandı (200→10 sayacı, teknik kart, üretim çubukları).
+- Animasyonların arka planı DURAĞAN DEĞİL: arkada bulanık ve karartılmış video akmaya devam eder.
+- Kurgu görüntü ve video ağırlıklı; animasyonlar ek.
+- Yalnızca HD videolar; renklendirilmiş videolara da bakılır.
+- Aynı video parçası 2 dakika içinde tekrar edilmez. Tekrar gerekiyorsa farklı bölüm, farklı kırpma ve en az 2 dakika ara; mümkünse hiç tekrar yok.
+
+## Video envanteri (HD, scratchpad/panther/arch)
+| Dosya | Çözünürlük | Renk | Kullanılabilir bölüm | Not |
+|---|---|---|---|---|
+| w672.webm (DW 672, 21.7.43) | 1080p 4:3 | S/B | ~600 s sonrası Zitadelle: tank kolonları, Stuka, patlamalar, yanan T-34 | temiz, altyazı yok |
+| w673.webm (DW 673, 28.7.43) | 1080p 4:3 | S/B | ~900 s sonrası: Kursk haritası (~935 s), panzerler, yanan sovyet tankları | temiz |
+| w674.webm (DW 674, 4.8.43) | 1080p 4:3 | S/B | ~1250 s sonrası: Tiger, topçu, tahrip olmuş T-34 | temiz |
+| comp15.webm | 1080p | S/B | 0:30-4:50, 6:40-9:35, kar 9:40-11:55, 12:10-13:00 | sağ üst logo kırpılır |
+| gd1944.mp4 | 720p | S/B | 0:20-4:55 Großdeutschland Panther | |
+| koeln_bates.mov, koeln_dvids.mp4 | 1080p | S/B | Köln düellosu | |
+| bsk.mp4 | 720p sinemaskop | RENKLİ | Kursk alanı, gün batımı kolonları, yanan tank | sol üst "BLITZKRIEG" logosu kırpılır; SS kamuflajı olan kareler kullanılmaz; Content ID riski |
+| tigerk.mp4 | 1080p (büyütülmüş) | RENKLİ | Kursk Tiger, alan, yanan araçlar | sol üst logo kırpılır; Content ID riski |
