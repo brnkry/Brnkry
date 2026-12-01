@@ -92,6 +92,11 @@ def D():
     G = Image.new('RGBA', (W, H), (8, 9, 11, 0)); G.putalpha(Image.fromarray(g.astype(np.uint8))); c.alpha_composite(G)
     st(c, (44, 700), 'PANZERKAMPFWAGEN V', anton(62), YEL, 'ls')
     logo(c, x0=1144, y0=640); save(c, 'Panther_D_Akte_Panther.jpg')
+def C_en():
+    c = tone(cover(img(31), W, H, .5, .55, 1.08)).convert('RGBA'); shade(c, 'bottom', 0.42, 0.92, 235)
+    f = fit(['THE BEST TANK OF THE WAR?'], 110, 1200)
+    st(c, (W / 2, 560), 'THE BEST TANK OF THE WAR?', f, WHITE, 'ms')
+    plate(c, (W / 2, 650), 'THE TRUE STORY OF THE PANTHER', anton(50), 'ms'); logo(c, 'P'); save(c, 'EN_Panther_C_Best_Tank.jpg')
 if __name__ == '__main__':
     for fn in (A, B, C, D): fn()
 

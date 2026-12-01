@@ -11,13 +11,13 @@ def K(ph):
     p = [norm(x) for x in ph.split()]; h = [k for k in range(len(TOK) - len(p) + 1) if TOK[k:k + len(p)] == p]
     assert len(h) == 1, (ph, len(h)); return WD[h[0]][1] - 0.15
 I, V = 'img', 'vid'
-SH = [(0, V, 'sr', 44.0), ('Er wartete auf einen einzigen', I, 25), ('44,8 Tonnen schwer', I, 14), ('die einen T-34 auf praktisch', V, 'w4', 1440.0),
+SH = [(0, V, 'w5', 214.0), ('Er wartete auf einen einzigen', I, 31), ('44,8 Tonnen schwer', I, 14), ('die einen T-34 auf praktisch', V, 'w4', 1440.0),
       ('Doch schon beim Abladen', I, 3), ('Am 5. Juli 1943 begann', V, 'w3', 1276.0), ('Rund 200 Panther griffen', V, 'c15', 74.0),
       ('Schon am ersten Tag blieben', V, 'w3', 1096.0), ('Zwei Tage später rollten', V, 'c15', 140.0), ('Ein Panther nach dem anderen', V, 'w4', 1364.0),
-      ('die meisten von der Seite', I, 31), ('Nach fünf Tagen waren', V, 'w3', 1312.0), ('Lange hieß es', I, 6),
+      ('die meisten von der Seite', I, 25), ('Nach fünf Tagen waren', V, 'w3', 1312.0), ('Lange hieß es', I, 6),
       ('Doch ein Richtschütze', I, 24), ('Das eigentliche Problem war', V, 'w2', 613.0)]
-vv.IMGCX.update({34: .45, 14: .42, 25: .45, 3: .7, 31: .5, 6: .45, 24: .35})
-vv.CX.update({('sr', 44.0): .55, ('w4', 1440.0): .5, ('c15', 186.0): .45, ('c15', 157.0): .55, ('w3', 1276.0): .5, ('c15', 74.0): .6, ('w3', 1096.0): .45, ('c15', 140.0): .5,
+vv.IMGCX.update({34: .45, 14: .42, 25: .45, 3: .7, 31: .32, 6: .45, 24: .35})
+vv.CX.update({('w5', 214.0): .5, ('w4', 1440.0): .5, ('c15', 186.0): .45, ('c15', 157.0): .55, ('w3', 1276.0): .5, ('c15', 74.0): .6, ('w3', 1096.0): .45, ('c15', 140.0): .5,
               ('w4', 1364.0): .55, ('w3', 1312.0): .5, ('w2', 613.0): .45})
 LAB = [('den Panther', 'PANTHER', 'Panzerkampfwagen V'), ('Am 5. Juli 1943 begann', 'KURSK', '5. Juli 1943'),
        ('Nach fünf Tagen waren', '200 → 10', 'einsatzbereite Panther')]

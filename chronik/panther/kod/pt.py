@@ -31,7 +31,8 @@ VID = {  # key: (file, content box x, y, w, h (None = full frame), colour)
     'w2': (A + 'w672.webm', (228, 8, 1466, 1064), False), 'w3': (A + 'w673.webm', (228, 8, 1466, 1064), False), 'w4': (A + 'w674.webm', (228, 8, 1466, 1064), False),
     'kb': (A + 'koeln_bates.mov', (220, 0, 1480, 1080), False), 'kd': (A + 'koeln_dvids.mp4', None, False),
     'bsk': (A + 'bsk.mp4', (190, 80, 995, 560), True), 'tk': (A + 'tigerk.mp4', (180, 90, 1640, 923), True), 'kf': (A + 'kf51.mp4', (240, 0, 1440, 810), True),
-    'sr': (A + 'saumur_run.webm', None, True)}                 # Saumur Panther running (Militracks 2019), colour 1080p
+    'sr': (A + 'saumur_run.webm', None, True),
+    'w5': (A + 'w725.webm', (228, 8, 1466, 1064), False)}      # DW 725 (27.7.1944): Panther demonstration                 # Saumur Panther running (Militracks 2019), colour 1080p
 def vf_crop(key):
     src, cr, col = VID[key]
     if cr: x, y, w, h = cr; h2 = min(h, w * 9 / 16); w2 = h2 * 16 / 9; return f'crop={int(w2)}:{int(h2)}:{int(x + (w - w2) / 2)}:{int(y + (h - h2) / 2)},'
