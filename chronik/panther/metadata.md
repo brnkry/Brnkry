@@ -122,7 +122,7 @@ Technik oder Führung: Woran lag es? 👇
 ## 4. Facebook (Reel, Cover `Panther_Short_A_Kursk.jpg`)
 Kein Titel nötig. Text:
 ```
-Hitler verschob die größte Panzerschlacht der Geschichte, weil er auf einen einzigen Panzer wartete: den Panther. Bei Kursk griffen rund 200 Panther an, nach fünf Tagen waren nur noch 10 einsatzbereit. Die meisten wurden von der Seite getroffen, wo ihre Panzerung nur 40 Millimeter dick war.
+Der Panther sollte die größte Panzerschlacht der Geschichte entscheiden. Für ihn wurde der Angriff bei Kursk sogar verschoben. Am 5. Juli 1943 griffen rund 200 Panther an, nach fünf Tagen waren nur noch 10 einsatzbereit. Die meisten wurden von der Seite getroffen, wo ihre Panzerung nur 40 Millimeter dick war.
 
 🎬 Die ganze Geschichte des Panthers seht ihr im vollständigen Video auf unserem YouTube-Kanal.
 
