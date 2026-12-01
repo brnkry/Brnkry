@@ -196,8 +196,9 @@ def SC():
     logo916(c); save(c, 'Panther_Short_C_Bester_Panzer.jpg')
 
 # ---------- "word behind the gun" covers: big word behind the tank, the tank (cut out of the same photo) in front ----------
-def behind(n, fx, fy, zoom, word, wy, sub, name, wsize=270, wcol=YEL, top=150, wx=W / 2, maxw=1220):
-    im = img(n); m = Image.open(K + 'm%02d.png' % n).convert('L')
+def behind(n, fx, fy, zoom, word, wy, sub, name, wsize=270, wcol=YEL, top=150, wx=W / 2, maxw=1220, center=False, subsize=62):
+    if isinstance(n, str): im = Image.open(E + 'cm/' + n + '.jpg').convert('RGB'); m = Image.open(K + 'm' + n + '.png').convert('L')
+    else: im = img(n); m = Image.open(K + 'm%02d.png' % n).convert('L')
     im.thumbnail((2000, 2000)); m = m.resize(im.size, Image.LANCZOS)
     s = max(W / im.width, H / im.height) * zoom; bw, bh = int(im.width * s + 1), int(im.height * s + 1)
     x0 = int((bw - W) * fx); y0 = int((bh - H) * fy)
@@ -213,7 +214,8 @@ def behind(n, fx, fy, zoom, word, wy, sub, name, wsize=270, wcol=YEL, top=150, w
     tank = ph.copy(); tank.putalpha(mk); c.alpha_composite(tank)
     g = np.clip((np.arange(H)[:, None] - (H - 160)) / 100, 0, 1).repeat(W, 1) * 220
     G = Image.new('RGBA', (W, H), (8, 9, 11, 0)); G.putalpha(Image.fromarray(g.astype(np.uint8))); c.alpha_composite(G)
-    st(c, (44, 700), sub, fit([sub], 62, 1050), YEL, 'ls')
+    if center: st(c, (W / 2, 698), sub, fit([sub], subsize, 1000), YEL, 'ms')
+    else: st(c, (44, 700), sub, fit([sub], subsize, 1050), YEL, 'ls')
     logo(c, x0=1144, y0=640); save(c, name)
 BEHIND = [  # n, fx, fy, zoom, (EN word, EN sub), (DE word, DE sub), word y
     (14, .0, .35, 1.0, ('PANTHER', 'PANZERKAMPFWAGEN V'), ('PANTHER', 'PANZERKAMPFWAGEN V'), 70),
@@ -227,3 +229,9 @@ def behind_all():
         kw = dict(wx=430, maxw=800) if n == 14 else {}
         behind(n, fx, fy, z, en[0], wy, en[1], 'EN_Panther_Gun_%d.jpg' % (k + 1), **kw)
         behind(n, fx, fy, z, de[0], wy, de[1], 'Panther_Namlu_%d.jpg' % (k + 1), **kw)
+
+def behind_extra():
+    behind(30, .5, .1, 1.1, 'PANTHER', 10, 'BEST TANK OF WW2?', 'EN_Panther_Gun_5b.jpg', center=True, subsize=92)
+    behind(21, .5, .25, 1.15, 'THE PANTHER', 100, 'BEST TANK OF WW2?', 'EN_Panther_Gun_6b.jpg', center=True, subsize=92)
+    behind(36, .5, .3, 1.15, 'LAST STAND', 40, 'THE PANTHER IN 1945', 'EN_Panther_Gun_7.jpg', center=True, subsize=86)
+    behind('mun2', .5, .35, 1.1, 'STILL HERE', 30, 'ONLY 28 PANTHERS SURVIVE', 'EN_Panther_Gun_8.jpg', center=True, subsize=86)
