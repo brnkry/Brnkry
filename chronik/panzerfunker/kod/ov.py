@@ -92,7 +92,7 @@ def backing():
     a = np.broadcast_to(np.maximum(top, bot), (H, W)).copy()
     L = Image.new('RGBA', (W, H), (8, 8, 10, 0)); L.putalpha(Image.fromarray((a * 255).astype(np.uint8))); return L
 def overlay(t):
-    can = backing().copy(); title(can, t); hook(can, t); subs(can, t); return can
+    can = backing().copy(); title(can, t); subs(can, t); return can   # hook question removed (Boran)
 if __name__ == '__main__':
     if sys.argv[1] == 'p':
         ts = [float(x) for x in sys.argv[2:]]; P = Image.new('RGB', (len(ts) * 360, 640))
