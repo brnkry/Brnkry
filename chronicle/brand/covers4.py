@@ -109,6 +109,7 @@ JOBS = {
  'wunderlich': ('wund/code', 'cov', (0.5, 0.0, 1.0), ('C', 'DM'), [('73 JAHRE', 150, 'w'), ('IM WRACK', 160, 'y')], 'DER PILOT, DEN EIN SCHÜLER FAND', 76, S + 'wund/thumbs/DE_Wunderlich.jpg'),
  'ehrler': ('ehrc/code', 'cov', (0.5, 0.25, 1.0), ('C', 'DM'), [('„WIR SEHEN UNS', 130, 'w'), ('IN WALHALLA!“', 140, 'y')], 'HEINRICH EHRLERS LETZTE WORTE', 76, S + 'ehrc/thumbs/DE_Ehrler_Short.jpg'),
  'baeke': ('baekc/code', 'cov', (0.5, 0.22, 1.0), ('C', 'DM'), [('ER WAR ZAHNARZT', 120, 'w'), ('DANN PANZERGENERAL', 120, 'y')], 'DR. FRANZ BÄKE', 84, S + 'baekc/thumbs/DE_Baeke_Short.jpg'),
+ 'juutilainen': ('juuc/code', 'cov', (0.56, 0.5, 1.0), ('C', 'DM'), [('ILMARI JUUTILAINEN', 120, 'w'), ('437 FEINDFLÜGE', 140, 'y')], 'KEIN JÄGER TRAF IHN JE', 84, S + 'juuc/thumbs/DE_Juutilainen.jpg'),
  'oppeln': ('oppc/code', 'cov', (0.5, 0.0, 1.0), ('C', 'DM'), [('SEIN WORT AN ROMMEL', 100, 'w'), ('„KATASTROPHE.“', 140, 'y')], 'HERMANN VON OPPELN-BRONIKOWSKI', 72, S + 'oppc/thumbs/DE_Oppeln_Short.jpg'),
 }
 if __name__ == '__main__':

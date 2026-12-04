@@ -249,8 +249,8 @@ def lt(t, j): return t - (SCN[j][0] - PRE)
 
 # ---------- scenes on the table ----------
 def s_lieksa(c, t, ox, oy):
-    enter(c, SP('13', 520, 11, cap='Lieksa'), t, (370, 600), -3, ox, oy, (2, 3, 0.08), main=True)
-    later(c, SP('07', 480, 12), t, ws('Pilot') - 0.1, (760, 860), 5, ox, oy, (1, 0.2))
+    enter(c, SP('07', 640, 11), t, (430, 600), -3, ox, oy, (2, 3, 0.08), main=True)
+    later(c, FP('crew', max(0, t - ws('Pilot')), 500, 12), t, ws('Pilot') - 0.1, (770, 880), 5, ox, oy, (1, 0.2))
 def s_offizier(c, t, ox, oy):
     enter(c, SP('21', 760, 21), t, (540, 560), 2, ox, oy, (-2, 3, -0.08), main=True)
 def s_winter(c, t, ox, oy):
