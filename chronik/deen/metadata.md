@@ -23,9 +23,9 @@ Kanntet ihr diese Geschichte? Schreibt es in die Kommentare! 👇
 ⚠️ Dieser Beitrag dient ausschließlich der historischen Bildung und Dokumentation. Er verfolgt keine ideologische, politische oder propagandistische Absicht.
 ```
 
-**Tags** (YouTube-Zählung etwa 478 von 500)
+**Tags** (YouTube-Zählung etwa 484 von 500)
 ```
-Loyce Deen, Loyce Edward Deen, Seebestattung, Bestattung auf See, Seemannsgrab, USS Essex, Flugzeugträger, TBM Avenger, Grumman Avenger, Torpedobomber, Pazifikkrieg, Pazifik 1944, Zweiter Weltkrieg, 2. Weltkrieg, WW2, US Navy, Marinegeschichte, Militärgeschichte, Weltkrieg in Farbe, Geschichte in Farbe, kolorierte Aufnahmen, Kriegsgeschichte, Marineflieger, Luftkrieg, Dokumentation, Geschichte, Burial at Sea, Pacific War, WW2 in Color
+Loyce Deen, Loyce Edward Deen, Seebestattung, Bestattung auf See, Seemannsgrab, USS Essex, Flugzeugträger, TBM Avenger, Grumman Avenger, Torpedobomber, Pazifikkrieg, Pazifik 1944, Zweiter Weltkrieg, 2. Weltkrieg, WW2, US Navy, Marinegeschichte, Militärgeschichte, Weltkrieg in Farbe, Geschichte in Farbe, kolorierte Aufnahmen, Kriegsgeschichte, Marineflieger, Luftkrieg, Dokumentation, Geschichte, Burial at Sea, Pacific War, WW2 in Color, Trauerfeier, Pazifik Doku, Weltkrieg Doku
 ```
 
 **Angepinnter Kommentar**
