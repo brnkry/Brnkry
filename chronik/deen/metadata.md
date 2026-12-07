@@ -61,6 +61,11 @@ Kanntet ihr diese Geschichte? Schreibt es in die Kommentare! 👇
 
 #ZweiterWeltkrieg #WW2 #Geschichte #Pazifikkrieg #USNavy #Flugzeugträger #TBMAvenger #USSEssex
 ```
+**Facebook-Tags** (Meta Business Suite > Tags, ohne #)
+```
+Zweiter Weltkrieg, WW2, Pazifikkrieg, US Navy, USS Essex, Flugzeugträger, TBM Avenger, Torpedobomber, Seebestattung, Bestattung auf See, Loyce Deen, Marinegeschichte, Militärgeschichte, Geschichte in Farbe, Weltkrieg in Farbe, Dokumentation, Burial at Sea, Pacific War, World War II
+```
+
 Audiospuren (Meta Business Suite > Untertitel und Übersetzungen, Meta-AI-Übersetzung AUS): Englisch `social/dub/Deen_audio_en.m4a`, Spanisch `_es`, Portugiesisch (Brasilien) `_pt`. Untertitel: `social/dub/Deen_FB.de.srt`, `.en.srt`, `.es.srt`, `.pt.srt`.
 
 ## Instagram (Reel)
