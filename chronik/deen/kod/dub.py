@@ -36,13 +36,13 @@ def mix(lang, out):
         d = int(s * 1000)
         fc.append(f"[1:a]atrim={max(0,a-0.04)}:{b+0.06},asetpts=PTS-STARTPTS,afade=in:d=0.03,afade=out:st={b-a+0.03}:d=0.07,adelay={d}|{d}[s{i}]"); labs.append(f"[s{i}]")
     fc.append("".join(labs) + f"amix=inputs={len(labs)}:normalize=0,loudnorm=I=-15:TP=-2,aresample=48000,aformat=channel_layouts=stereo,apad,asplit[vo][sc]")
-    fc.append("[0:a]aresample=48000,aformat=channel_layouts=stereo,loudnorm=I=-19:TP=-3[bed0]")
+    fc.append("[0:a]aresample=48000,aformat=channel_layouts=stereo,loudnorm=I=-19:TP=-3,apad=whole_dur=69.7[bed0]")
     fc.append("[bed0][sc]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=400[bed]")
-    fc.append("[bed][vo]amix=inputs=2:normalize=0:duration=first,alimiter=limit=0.95[a]")
+    fc.append("[bed][vo]amix=inputs=2:normalize=0:duration=first,alimiter=limit=0.95,atrim=0:69.7[a]")
     subprocess.run(['ffmpeg','-v','error','-y','-i','clean.mp4','-i',f'vo_{lang}.mp3','-filter_complex',';'.join(fc),'-map','[a]','-c:a','aac','-b:a','256k',out], check=True)
     print(lang, 'last sentence ends', round(at[-1] + SEG[lang][-1][1] - SEG[lang][-1][0], 2), 'shifts', [round(x - t, 2) for x, t in zip(at, TARGET) if x - t > 0.01])
 os.makedirs(f'{OUT}/social/dub', exist_ok=True); os.makedirs(f'{OUT}/untertitel', exist_ok=True)
-for l in ('en', 'es', 'pt'):
+for l in ('de', 'en', 'es', 'pt'):
     mix(l, f'{OUT}/social/dub/Deen_audio_{l}.m4a')
 for l in ('de', 'en', 'es', 'pt'):
     srt(l, 'de', f'{OUT}/untertitel/Deen_YT.{l}.srt')       # timed to the German voice (YouTube video)
