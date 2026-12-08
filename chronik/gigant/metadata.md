@@ -1,12 +1,12 @@
 # Messerschmitt Me 323 Gigant: Upload-Paket
 
-Video: `out/Gigant_DE.mp4` (9:16, 1080x1920, 1:59). Cover: `thumbnails/DE_Gigant.jpg` ("ME 323 GIGANT / EIN PANZERWAGEN IM BAUCH").
+Video: `out/Gigant_DE.mp4` (9:16, 1080x1920, 1:59). Cover: `thumbnails/Gigant.jpg` ("MESSERSCHMITT / ME 323", ohne deutschen Text).
 Quelle: World War Aviation (Restaurierung, Kolorierung), Nutzung mit Genehmigung. Einziger Bildtext: Namenskarte "MESSERSCHMITT ME 323 / GIGANT" (6,4 bis 11 s).
 Untertitel (YouTube und Facebook gleich, auf die deutsche Stimme getaktet): `untertitel/Gigant.de_DE.srt`, `.en_US.srt`, `.es_LA.srt`, `.pt_BR.srt`.
 Audiospuren: `social/dub/Gigant_audio_en.m4a`, `_es`, `_pt` (je 118,77 s, exakt Videolänge).
 
 ## YouTube Shorts
-**Titel** (Cover sagt "ME 323 GIGANT", Titel sagt etwas anderes)
+**Titel** (Cover sagt "MESSERSCHMITT ME 323", Titel sagt etwas anderes)
 - A: Das größte Transportflugzeug des Zweiten Weltkriegs (51 Zeichen) ★
 - B: Sechs Motoren und ein Bug, der sich öffnete (43 Zeichen)
 - C: Messerschmitt Me 323 in Farbe: Der Riese über dem Mittelmeer (60 Zeichen)
@@ -36,7 +36,7 @@ In ihren Bauch passte ein Panzerwagen, doch gegen Jäger war sie fast wehrlos. R
 **Einstellungen:** Kategorie Bildung · Sprache Deutsch · "Veränderte oder synthetische Inhalte": Ja (kolorierte Aufnahme, KI-Stimme) · nicht für Kinder · Untertitel: die vier Dateien oben · falls "Audiospur hinzufügen" verfügbar: EN/ES/PT-Spuren.
 
 ## YouTube Community-Beitrag
-Bild: `thumbnails/DE_Gigant.jpg`
+Bild: `thumbnails/Gigant.jpg`
 ```
 55 Meter Spannweite, sechs Motoren, und vorne öffnete sich der Bug wie ein Scheunentor. Die Messerschmitt Me 323 Gigant, in Farbe.
 
