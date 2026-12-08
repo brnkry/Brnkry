@@ -101,5 +101,5 @@ if __name__ == '__main__':
         os.makedirs(f'{OUT}/social/dub', exist_ok=True); os.makedirs(f'{OUT}/untertitel', exist_ok=True)
         for l in SEG:
             mix(l, SEG[l], f'{OUT}/social/dub/Gigant_audio_{l}.m4a')
-            srt(l, SEG['de'], f'{OUT}/untertitel/Gigant_YT.{l}.srt', TEMPO['de'])
-            srt(l, SEG[l], f'{OUT}/social/dub/Gigant_FB.{l}.srt', TEMPO[l])
+            loc = {'de': 'de_DE', 'en': 'en_US', 'es': 'es_LA', 'pt': 'pt_BR'}[l]
+            srt(l, SEG['de'], f'{OUT}/untertitel/Gigant.{loc}.srt', TEMPO['de'])   # one set for YouTube and Facebook, timed to the German voice
