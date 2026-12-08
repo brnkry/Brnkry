@@ -10,10 +10,12 @@ TXT = {k: [l.strip() for l in open(f'{OUT}/kod/text_{k}.txt') if l.strip()] for 
 
 ALIAS = {('es', 12): 'que'}   # 'Cabían' transcribed as 'que habían'
 
+FIX = {('en', 1): 'vo_en_s2.mp3'}   # re-recorded line: 'Gigant' spoken with a hard G (Gee-gahnt)
+
 def norm(w): return re.sub(r'[^\wäöüßáéíóúâêôãõç]', '', w.lower())
 
-def load(lang):
-    a = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', f'vo_{lang}.mp3', '-ac', '1', '-ar', '48000', '-f', 'f32le', '-'],
+def load(lang, f=None):
+    a = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', f or f'vo_{lang}.mp3', '-ac', '1', '-ar', '48000', '-f', 'f32le', '-'],
                                      capture_output=True).stdout, np.float32)
     hop = 480; n = len(a) // hop
     rms = np.sqrt((a[:n * hop].reshape(n, hop) ** 2).mean(1) + 1e-12)
@@ -51,6 +53,10 @@ def segments(lang):
         on = np.where(db[ia:ib] > thr)[0]
         s = (ia + on[0]) / 100 - 0.04; e = (ia + on[-1]) / 100 + 0.14
         seg.append((round(max(a, s), 2), round(min(b, e), 2)))
+    for (l, i), f in FIX.items():
+        if l == lang:
+            d = load(l, f); on = np.where(d > d.max() - 40)[0]
+            seg[i] = (round(on[0] / 100 - 0.04, 2), round(on[-1] / 100 + 0.14, 2))
     return seg
 
 def place(seg, T=1.0):
@@ -75,12 +81,13 @@ def mix(lang, seg, out):
     T = TEMPO[lang]; at = place(seg, T); fc = []; labs = []
     for i, ((a, b), s) in enumerate(zip(seg, at)):
         d = int(s * 1000); L = (b - a) / T
-        fc.append(f"[1:a]atrim={a}:{b},asetpts=PTS-STARTPTS,atempo={T},afade=in:d=0.02,afade=out:st={L-0.06:.3f}:d=0.06,adelay={d}|{d}[s{i}]"); labs.append(f"[s{i}]")
+        src = 2 + sorted(k[1] for k in FIX if k[0] == lang).index(i) if (lang, i) in FIX else 1
+        fc.append(f"[{src}:a]atrim={a}:{b},asetpts=PTS-STARTPTS,atempo={T},afade=in:d=0.02,afade=out:st={L-0.06:.3f}:d=0.06,adelay={d}|{d}[s{i}]"); labs.append(f"[s{i}]")
     fc.append("".join(labs) + f"amix=inputs={len(labs)}:normalize=0,loudnorm=I=-15:TP=-2,aresample=48000,aformat=channel_layouts=stereo,apad,asplit[vo][sc]")
     fc.append(f"[0:a]aresample=48000,aformat=channel_layouts=stereo,loudnorm=I=-19:TP=-3,apad=whole_dur={DUR}[bed0]")
     fc.append("[bed0][sc]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=400[bed]")
     fc.append(f"[bed][vo]amix=inputs=2:normalize=0:duration=first,alimiter=limit=0.95,atrim=0:{DUR}[a]")
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', CLEAN, '-i', f'vo_{lang}.mp3', '-filter_complex', ';'.join(fc),
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', CLEAN, '-i', f'vo_{lang}.mp3', *sum([['-i', FIX[k]] for k in sorted(FIX) if k[0] == lang], []), '-filter_complex', ';'.join(fc),
                     '-map', '[a]', '-c:a', 'aac', '-b:a', '256k', out], check=True)
 
 if __name__ == '__main__':
