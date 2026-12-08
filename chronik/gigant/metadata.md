@@ -122,3 +122,47 @@ Você conhecia este avião? Conte nos comentários! 👇
 
 #SegundaGuerraMundial #WW2 #História #Aviação #Luftwaffe #Messerschmitt #Me323
 ```
+
+## YouTube Übersetzungen (Untertitel > Sprache hinzufügen > Titel und Beschreibung)
+
+**English**
+- Titel: The Largest Transport Aircraft of World War II
+```
+#WW2 #Luftwaffe #Me323
+
+Six engines, a 55 metre wingspan and a nose that opened like two barn doors: the Messerschmitt Me 323 Gigant was the largest land-based transport aircraft to fly in the Second World War. Developed from the Me 321 cargo glider, it carried vehicles, guns and soldiers across the Mediterranean to North Africa. Slow and lightly armed, it became an easy target: on 22 April 1943, more than half of a formation of 27 aircraft was lost over the Strait of Sicily. About 200 were built, and not a single complete example survives.
+
+Did you know this aircraft? Tell us in the comments! 👇
+
+📸 Note: Restoration and colorization by World War Aviation, used with kind permission. The colorization is an approximation.
+
+⚠️ This post is for historical education and documentation only. It has no ideological, political or propagandistic intent.
+```
+
+**Español**
+- Titel: El mayor avión de transporte de la Segunda Guerra Mundial
+```
+#SegundaGuerraMundial #Luftwaffe #Me323
+
+Seis motores, 55 metros de envergadura y un morro que se abría como dos grandes puertas: el Messerschmitt Me 323 Gigant fue el mayor avión de transporte terrestre que voló en la Segunda Guerra Mundial. Nacido del planeador de carga Me 321, llevó vehículos, cañones y soldados a través del Mediterráneo hasta el norte de África. Lento y apenas armado, se convirtió en un blanco fácil: el 22 de abril de 1943, más de la mitad de una formación de 27 aviones se perdió sobre el estrecho de Sicilia. Se construyeron unos 200 y no se conserva ningún ejemplar completo.
+
+¿Conocías este avión? ¡Cuéntanos en los comentarios! 👇
+
+📸 Nota: Restauración y colorización de World War Aviation, usadas con su amable permiso. La colorización es una aproximación.
+
+⚠️ Esta publicación tiene fines exclusivamente educativos e históricos. No persigue ninguna intención ideológica, política ni propagandística.
+```
+
+**Português (Brasil)**
+- Titel: O maior avião de transporte da Segunda Guerra Mundial
+```
+#SegundaGuerraMundial #Luftwaffe #Me323
+
+Seis motores, 55 metros de envergadura e um nariz que se abria como dois grandes portões: o Messerschmitt Me 323 Gigant foi o maior avião de transporte terrestre a voar na Segunda Guerra Mundial. Derivado do planador de carga Me 321, levou veículos, canhões e soldados pelo Mediterrâneo até o norte da África. Lento e pouco armado, tornou-se um alvo fácil: em 22 de abril de 1943, mais da metade de uma formação de 27 aviões foi perdida sobre o estreito da Sicília. Foram construídos cerca de 200, e nenhum exemplar completo sobreviveu.
+
+Você conhecia este avião? Conte nos comentários! 👇
+
+📸 Nota: Restauração e colorização de World War Aviation, usadas com gentil permissão. A colorização é uma aproximação.
+
+⚠️ Esta publicação tem fins exclusivamente educativos e históricos. Não tem nenhuma intenção ideológica, política ou propagandística.
+```
