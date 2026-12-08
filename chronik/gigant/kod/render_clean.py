@@ -4,7 +4,7 @@ sys.path.insert(0, __file__.rsplit('/', 1)[0])
 from wm_rm import WM
 SRC, WMF, OUT, A, B = sys.argv[1], sys.argv[2], sys.argv[3], int(sys.argv[4]), int(sys.argv[5])
 LB = (769, 1009)            # letterbox frames
-SW = (2874, 2921)           # tail swastika frames (95.8 to 97.37 s)
+SW = (1, 0)                 # no symbol blur (Boran: not needed for this video)
 wm = WM(WMF)
 x0, x1, y0, y1 = wm.parts[1][0]
 wwm = cv2.dilate(wm.parts[1][3].astype(np.uint8) * 255, np.ones((7, 7), np.uint8))
