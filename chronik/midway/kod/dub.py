@@ -33,17 +33,20 @@ def segments(lang):
                 best = j - 1; break
         if best is None: sys.exit(f'{lang}: no boundary before line {i + 2} ({f[0]})')
         p = best + 1
-        ia, ib = int(Wd[best][2] * 100) - 5, int(Wd[best + 1][1] * 100) + 5
+        # whisper word times drift: search a wide window around the boundary for the longest real silence
+        ia = max(int(Wd[best][1] * 100) + 10, int(Wd[best][2] * 100) - 40)
+        ib = min(int(Wd[best + 2][1] * 100) if best + 2 < len(Wd) else len(db), int(Wd[best + 1][1] * 100) + 80)
         q = list(db[ia:ib] < thr) + [False]; runs = []; st = None
         for x, v in enumerate(q):
             if v and st is None: st = x
             if not v and st is not None: runs.append((x - st, st, x)); st = None
+        if not runs or max(runs)[0] < 12: print(f'WARN {lang} line {i + 2}: silence only {max(runs)[0] if runs else 0}0 ms')
         k = ia + (max(runs)[1] + max(runs)[2]) // 2 if runs else (ia + ib) // 2
         cuts.append(k / 100)
     cuts.append(len(db) / 100); seg = []
     for a, b in zip(cuts[:-1], cuts[1:]):
         ia, ib = int(a * 100), int(b * 100); on = np.where(db[ia:ib] > thr)[0]
-        seg.append((round(max(a, (ia + on[0]) / 100 - 0.04), 2), round(min(b, (ia + on[-1]) / 100 + 0.14), 2)))
+        seg.append((round(max(a, (ia + on[0]) / 100 - 0.10), 2), round(min(b, (ia + on[-1]) / 100 + 0.25), 2)))
     return seg
 
 SEG = {l: segments(l) for l in LANGS}
