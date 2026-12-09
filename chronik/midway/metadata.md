@@ -64,6 +64,56 @@ Kanntet ihr diese Aufnahmen? Schreibt es in die Kommentare! 👇
 
 #ZweiterWeltkrieg #WW2 #Geschichte #Militärgeschichte #Marinegeschichte #Pazifikkrieg #Flugzeugträger #Midway
 ```
+**Facebook-Tags** (ohne #, Feld "Tags")
+```
+Zweiter Weltkrieg, WW2, World War II, Schlacht um Midway, Battle of Midway, Midway 1942, Pazifikkrieg, Pacific War, Flugzeugträger, Aircraft Carrier, US Navy, Seeschlacht, Marinegeschichte, Militärgeschichte, Naval History, Military History, John Ford, Originalaufnahmen, WW2 in Color, Dokumentation
+```
+
+**Facebook English**
+```
+Five minutes in June 1942 changed the war in the Pacific.
+
+Japan wanted to lure the American aircraft carriers into a trap at Midway. But the Americans had partly broken the Japanese naval code. On June 4th, dive bombers from the Enterprise and the Yorktown came out of the clouds just as the aircraft on the Japanese carriers were being refueled and rearmed. Akagi, Kaga and Soryu were burning, and later the Hiryu as well. Japan lost four carriers and more than 3,000 men, the United States about 300. The color footage was shot by film director John Ford, who was wounded while filming.
+
+Had you seen this footage before? Tell us in the comments! 👇
+
+📸 Note: Original color footage from "The Battle of Midway" (John Ford, 1942), US National Archives, public domain. Not colorized.
+
+⚠️ This post is for historical education and documentation only. It has no ideological, political or propagandistic intent.
+
+#WorldWarII #WW2 #History #MilitaryHistory #NavalHistory #PacificWar #AircraftCarrier #Midway
+```
+
+**Facebook Español**
+```
+Cinco minutos de junio de 1942 cambiaron la guerra en el Pacífico.
+
+Japón quiso atraer a los portaaviones estadounidenses a una trampa en Midway. Pero los estadounidenses habían descifrado en parte el código naval japonés. El 4 de junio, los bombarderos en picado del Enterprise y del Yorktown salieron de las nubes justo cuando en los portaaviones japoneses se reabastecían y rearmaban los aviones. El Akagi, el Kaga y el Soryu ardían, y más tarde también el Hiryu. Japón perdió cuatro portaaviones y más de 3.000 hombres; Estados Unidos, unos 300. Las imágenes en color las filmó el director John Ford, que resultó herido mientras grababa.
+
+¿Habías visto estas imágenes? ¡Cuéntanos en los comentarios! 👇
+
+📸 Nota: Imágenes originales en color de "The Battle of Midway" (John Ford, 1942), Archivos Nacionales de EE. UU., dominio público. Sin colorizar.
+
+⚠️ Esta publicación tiene fines exclusivamente educativos e históricos. No persigue ninguna intención ideológica, política ni propagandística.
+
+#SegundaGuerraMundial #WW2 #Historia #HistoriaMilitar #HistoriaNaval #GuerraDelPacífico #Portaaviones #Midway
+```
+
+**Facebook Português (Brasil)**
+```
+Cinco minutos em junho de 1942 mudaram a guerra no Pacífico.
+
+O Japão quis atrair os porta-aviões americanos para uma armadilha em Midway. Mas os americanos tinham quebrado em parte o código naval japonês. Em 4 de junho, os bombardeiros de mergulho do Enterprise e do Yorktown saíram das nuvens justamente quando, nos porta-aviões japoneses, os aviões estavam sendo reabastecidos e rearmados. O Akagi, o Kaga e o Soryu pegaram fogo, e mais tarde também o Hiryu. O Japão perdeu quatro porta-aviões e mais de 3.000 homens; os Estados Unidos, cerca de 300. As imagens coloridas foram filmadas pelo diretor John Ford, que foi ferido enquanto filmava.
+
+Você já tinha visto estas imagens? Conte nos comentários! 👇
+
+📸 Nota: Imagens coloridas originais de "The Battle of Midway" (John Ford, 1942), Arquivos Nacionais dos EUA, domínio público. Não colorizadas.
+
+⚠️ Esta publicação tem fins exclusivamente educativos e históricos. Não tem nenhuma intenção ideológica, política ou propagandística.
+
+#SegundaGuerraMundial #WW2 #História #HistóriaMilitar #HistóriaNaval #GuerraDoPacífico #PortaAviões #Midway
+```
+
 Audiospuren (Meta Business Suite > Untertitel und Übersetzungen, Meta-AI-Übersetzung AUS): Englisch `Midway_audio_en.m4a`, Spanisch `_es`, Portugiesisch (Brasilien) `_pt`. Untertitel: die vier `.srt` oben.
 
 ## Instagram (Reel)
