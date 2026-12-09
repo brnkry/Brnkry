@@ -48,7 +48,7 @@ subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i
 MUS = '/home/user/Brnkry/chronik/musik/documentary_show.mp3'
 fc = (f"[1:a]atrim=start=2.27,asetpts=PTS-STARTPTS,aloop=loop=-1:size=2e9,atrim=0:{END},volume=0.12[m];"
       f"[0:a]apad=whole_dur={END},asplit[v][sc];[m][sc]sidechaincompress=threshold=0.03:ratio=4:attack=20:release=400[md];"
-      f"[v][md]amix=inputs=2:normalize=0,afade=t=out:st={END-2.5}:d=2.5,atrim=0:{END}[a]")
+      f"[v][md]amix=inputs=2:normalize=0,afade=t=out:st={END-2.5}:d=2.5,atrim=0:{END},loudnorm=I=-14:TP=-1.5:LRA=11[a]")
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', f'{W}/vo_de.mp3', '-i', MUS, '-filter_complex', fc, '-map', '[a]',
                 '-c:a', 'aac', '-b:a', '192k', f'{W}/mix_de.m4a'], check=True)
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', f'{W}/video.mp4', '-i', f'{W}/mix_de.m4a', '-map', '0:v', '-map', '1:a',
