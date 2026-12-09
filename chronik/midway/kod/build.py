@@ -54,7 +54,7 @@ if 'nopic' not in sys.argv:
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', f'{W}/clips/list.txt', '-c', 'copy', f'{W}/video.mp4'], check=True)
     json.dump(SHOTS, open(f'{W}/shots.json', 'w'))
 # audio per language: sentences placed at T, music under it with sidechain ducking
-MUS = f'{W}/music.mp3'
+MUS = f'{W}/music_ext.wav'  # looped with crossfade to exactly END, never silent
 def mix(l):
     seg = TL['SEG'][l]; ins = ['-i', f'{W}/v_{l}.mp3', '-i', MUS]; parts = []
     for i, (a, b) in enumerate(seg):
