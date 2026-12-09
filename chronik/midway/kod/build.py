@@ -55,6 +55,8 @@ if 'nopic' not in sys.argv:
     json.dump(SHOTS, open(f'{W}/shots.json', 'w'))
 # audio per language: sentences placed at T, music under it with sidechain ducking
 MUS = f'{W}/music_ext.wav'  # looped with crossfade to exactly END, never silent
+VDUR = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f'{W}/video.mp4'],
+                            capture_output=True, text=True).stdout)   # audio is padded to the exact picture length
 def mix(l):
     seg = TL['SEG'][l]; ins = ['-i', f'{W}/v_{l}.mp3', '-i', MUS]; parts = []
     for i, (a, b) in enumerate(seg):
@@ -64,7 +66,7 @@ def mix(l):
          f"amix=inputs={len(seg)}:normalize=0,apad=whole_dur={END},atrim=0:{END},asplit[v][sc];" \
          f"[1:a]loudnorm=I=-14,volume=0.14,apad=whole_dur={END},atrim=0:{END}[m];" \
          f"[m][sc]sidechaincompress=threshold=0.03:ratio=4:attack=20:release=400[md];" \
-         f"[v][md]amix=inputs=2:normalize=0,afade=t=out:st={END-2.5}:d=2.5,loudnorm=I=-14:TP=-1.5:LRA=11,atrim=0:{END}[a]"
+         f"[v][md]amix=inputs=2:normalize=0,afade=t=out:st={END-2.5}:d=2.5,loudnorm=I=-14:TP=-1.5:LRA=11,apad=whole_dur={VDUR},atrim=0:{VDUR}[a]"
     subprocess.run(['ffmpeg', '-v', 'error', '-y', *ins, '-filter_complex', fc, '-map', '[a]', '-ar', '48000',
                     '-c:a', 'aac', '-b:a', '192k', f'{W}/Midway_audio_{l}.m4a'], check=True)
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', f'{W}/video.mp4', '-i', f'{W}/Midway_audio_{l}.m4a', '-map', '0:v', '-map', '1:a',
