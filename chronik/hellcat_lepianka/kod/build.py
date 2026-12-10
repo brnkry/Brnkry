@@ -1,11 +1,10 @@
 """Hellcat Lepianka: picture (Boran's clip without its text bands and "WW2" mark, blurred fill, light old-film look,
 approach and touchdown slowed to 0.6x so the narration meets the landing), voice clean-up, the clip's own sound
-plus Documentary Show under the voice, four mixes, SRTs.
+under the voice (no music), four mixes, SRTs.
 Run: build.py WORKDIR   (needs land.mp4, v_*.mp3, timeline.json in WORKDIR)"""
 import json, subprocess, sys, os, textwrap
 from concurrent.futures import ThreadPoolExecutor
 W = sys.argv[1]; K = '/home/user/Brnkry/chronik/hellcat_lepianka/kod'; R = '/home/user/Brnkry/chronik/hellcat_lepianka'
-MUS = '/home/user/Brnkry/chronik/musik/documentary_show.mp3'
 TL = json.load(open(f'{W}/timeline.json')); T, SEG = TL['T'], TL['SEG']
 SRC = f'{W}/land.mp4'; CORES = os.cpu_count()
 SLOW_END, SPEED = 6.5, 0.6          # source 0 to 6.5 s (approach, touchdown, slide) runs at 0.6x
@@ -38,13 +37,11 @@ def mix(l):
         parts.append(f"[0:a]atrim={a}:{b},asetpts=PTS-STARTPTS,afade=t=in:d=0.03,afade=t=out:st={b-a-0.06:.3f}:d=0.06,"
                      f"adelay={int(T[i]*1000)}:all=1[s{i}]")
     fc = ';'.join(parts) + ';' + ''.join(f'[s{i}]' for i in range(len(seg))) + \
-         f"amix=inputs={len(seg)}:normalize=0,apad=whole_dur={VDUR},atrim=0:{VDUR},asplit=3[v][sc1][sc2];" \
-         f"[1:a]loudnorm=I=-14,volume=0.12,atrim=0:{VDUR},afade=t=out:st={VDUR-1.5}:d=1.5[m];" \
-         f"[2:a]loudnorm=I=-16,volume=0.20,apad=whole_dur={VDUR},atrim=0:{VDUR}[x];" \
-         f"[m][sc1]sidechaincompress=threshold=0.03:ratio=4:attack=20:release=400[md];" \
+         f"amix=inputs={len(seg)}:normalize=0,apad=whole_dur={VDUR},atrim=0:{VDUR},asplit=2[v][sc2];" \
+         f"[1:a]loudnorm=I=-16,volume=0.28,apad=whole_dur={VDUR},atrim=0:{VDUR}[x];" \
          f"[x][sc2]sidechaincompress=threshold=0.02:ratio=6:attack=20:release=400[xd];" \
-         f"[v][md][xd]amix=inputs=3:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11,apad=whole_dur={VDUR},atrim=0:{VDUR}[a]"
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', f'{W}/vc_{l}.wav', '-i', MUS, '-i', f'{W}/clip_sfx.wav', '-filter_complex', fc,
+         f"[v][xd]amix=inputs=2:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11,apad=whole_dur={VDUR},atrim=0:{VDUR}[a]"
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', f'{W}/vc_{l}.wav', '-i', f'{W}/clip_sfx.wav', '-filter_complex', fc,
                     '-map', '[a]', '-ar', '48000', '-c:a', 'aac', '-b:a', '192k', f'{W}/Hellcat_audio_{l}.m4a'], check=True)
     TXT = [x.strip() for x in open(f'{K}/text_{l}.txt') if x.strip()]
     ts = lambda s: f"{int(s//3600):02}:{int(s//60%60):02}:{int(s%60):02},{int(round(s%1*1000))%1000:03}"
