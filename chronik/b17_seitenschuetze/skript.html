@@ -150,8 +150,8 @@ let cur='de';try{cur=localStorage.getItem('b17lang')||'de'}catch(e){}
 function show(k){cur=k;try{localStorage.setItem('b17lang',k)}catch(e){}
  tabs.innerHTML=Object.keys(N).map(x=>`<button type="button" data-k="${x}" aria-pressed="${x===k}">${N[x]}</button>`).join('');
  rows.innerHTML=L.map((r,i)=>`<tr><td class="t" data-l="Zaman">${r.t}</td><td data-l="">${esc(r[k])}</td><td class="s" data-l="">${esc(r.s)}</td></tr>`).join('');
- const p=L.map(r=>r[k]).join(' ');para.textContent=p;
- cnt.textContent=`${p.split(/\s+/).length} kelime. Zamanlar Almanca okumaya göre tahmini; kesin zamanlar kayıttan sonra sese göre ayarlanır.`}
+ const p='[calm] [deep] [serious] '+L.map(r=>r[k]).join(' ');para.textContent=p;
+ cnt.textContent=`${p.split(/\s+/).length-3} kelime. Baştaki [calm] [deep] [serious] etiketleri ElevenLabs v3 içindir, okunmaz. Zamanlar Almanca okumaya göre tahmini; kesin zamanlar kayıttan sonra sese göre ayarlanır.`}
 tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.k)});
 show(N[cur]?cur:'de');
 document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{const t=document.getElementById(b.dataset.target).textContent;try{await navigator.clipboard.writeText(t);b.textContent='Kopyalandı'}catch(e){b.textContent='Elle seç ve kopyala'}setTimeout(()=>b.textContent='Kopyala',1800)}));
