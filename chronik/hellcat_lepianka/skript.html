@@ -1,0 +1,164 @@
+<title>Hellcat Bauchlandung</title>
+<meta name="claude:search" content="Bir YouTube Shorts videosu için senaryo sayfası: 14 Ekim 1944'te USS Hornet'e tekerleksiz inen F6F Hellcat ve pilotu Tadeusz Lepianka. Video analizi, kurgu zaman çizelgesi, Almanca, İngilizce, İspanyolca ve Portekizce cümle cümle metin, çekim önerileri, müzik önerisi, doğrulama notları ve kaynaklar. Senaryo, çekim listesi, script.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a production sheet Boran reads and copies from
+   IDEA a carrier flight deck: wood planks, navy grey, yellow deck-crew jerseys
+   PICTURE the edit timeline: original clip vs 1944 Kodachrome inserts, line by line
+   COLOUR deck wood ground band, navy ink, signal yellow accent, red for fire/danger
+   TYPE Oswald display + Inter text
+   LAYOUT laptop: title band, timeline full width, two panels, script table; phone stacked */
+:root{color-scheme:light dark;--bg:light-dark(#f7f6f2,#0f1216);--ink:light-dark(#13181f,#e9edf1);--mute:light-dark(#4f5964,#9eabb7);--navy:light-dark(#22303f,#1a2633);--navyink:#eef2f6;--yel:light-dark(#b88400,#f2c230);--yel2:light-dark(#fbefc8,#3a3114);--kod:light-dark(#2f7d8c,#5fb4c4);--clip:light-dark(#8a5a2b,#c99360);--red:light-dark(#c8321f,#ff6a52);--line:light-dark(#dcd9d0,#29323c);--card:light-dark(#ffffff,#151b21)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,52px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--navy);color:var(--navyink);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2.2rem)}
+h1{font:700 clamp(34px,6vw,56px)/1.05 Oswald,Impact,sans-serif;letter-spacing:-.01em;margin:0 0 10px}
+h2{font:700 clamp(24px,3.2vw,32px)/1.1 Oswald,Impact,sans-serif;margin:0 0 14px}
+h3{font-size:17px;margin:0 0 6px}
+.lead{font-size:18px;max-width:70ch;margin:0}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px;margin-top:22px}
+.facts div{border-top:2px solid var(--yel);padding-top:8px}
+.facts b{display:block;font:700 28px/1.1 Oswald,Impact,sans-serif;white-space:nowrap}
+.facts span{font-size:14px;opacity:.9}
+.tl{display:flex;gap:3px;height:64px;margin-top:6px}
+.tl div{border-radius:4px;color:#fff;font:600 13px/1.2 Inter,sans-serif;padding:6px;overflow:hidden;display:flex;align-items:flex-end}
+.tl .c{background:var(--clip)}.tl .k{background:var(--kod)}
+.axis{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:4px}
+.key{display:flex;flex-wrap:wrap;gap:16px;font-size:14px;margin-top:10px}
+.key i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px}
+.cap{font-size:14px;color:var(--mute);margin:8px 0 0}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px}
+ul{padding-left:20px;margin:6px 0}li{margin:4px 0}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.tabs button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 18px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+th{text-align:left;font-size:13px;color:var(--mute);font-weight:600;padding:8px 10px;border-bottom:2px solid var(--ink)}
+td{padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+td.t{white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:700}
+td.s{font-size:14px;color:var(--mute);width:36%}
+.tag{display:inline-block;font-size:12px;font-weight:700;color:#fff;border-radius:3px;padding:1px 6px;margin-right:6px}
+.para{background:var(--yel2);border-radius:8px;padding:16px;line-height:1.65}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:22px 0 8px}
+.copy{font:600 14px Inter,sans-serif;min-height:40px;padding:0 14px;border-radius:6px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.6 Inter,sans-serif;background:var(--yel2);border-radius:8px;padding:16px;margin:0}
+.warn{border-left:4px solid var(--red);padding-left:12px}
+a{color:var(--kod)}
+@media(max-width:600px){.tl div{font-size:0;padding:0}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:4px 0}.stack td.s{width:auto}}
+</style>
+
+<section class="band top"><div class="wrap">
+<h1>Tekerleksiz, yaralı, güvertede</h1>
+<p class="lead">Attığın video: 14 Ekim 1944'te USS Hornet'e gövde üstü inen F6F Hellcat. Pilot ENS Tadeusz Lepianka, VF-11 "Sundowners". Bilgiler USS Hornet Müzesi'nin gemi kayıtlarına dayanan açıklamasından; kesin olmayan hiçbir şey metne girmedi.</p>
+<div class="facts">
+<div><b>~55 sn</b><span>hedef süre</span></div>
+<div><b>11</b><span>cümle</span></div>
+<div><b>17:49</b><span>iniş saati</span></div>
+<div><b>No. 35</b><span>BuNo 58596</span></div>
+</div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>Kurgu: orijinal klip ve 1944 renkli ekler</h2>
+<div class="tl" id="tl"></div>
+<div class="axis"><span>0:00</span><span>0:15</span><span>0:30</span><span>0:45</span><span>0:55</span></div>
+<div class="key"><span><i style="background:var(--clip)"></i>Senin klibin (renklendirilmiş, 25 sn)</span><span><i style="background:var(--kod)"></i>Gerçek renkli 1944 Kodachrome, 720p (NARA, kamu malı)</span></div>
+<p class="cap">İniş klibi açılışta kanca olarak gösterilir, sonra hikâye geriye döner, ardından klip kaldığı yerden devam eder. Ekler genel taşıyıcı görüntüleridir (USS Yorktown, 1944); ekranda Lepianka ya da Hornet diye sunulmaz.</p>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap two">
+<div class="panel">
+<h3>Attığın video ne gösteriyor</h3>
+<ul>
+<li>720×1280, 25,4 sn. Ortada renklendirilmiş görüntü, üstte "HELLCAT / BELLY LANDING", altta Hellcat çizimi ve "PILOT TADEUSZ "TED" LEPIANKA" yazısı; sol üstte "WW2" filigranı.</li>
+<li>Akış: güverte, alçak yaklaşma, gövde üstü temas (~5. sn), uçak durur, gövdede "3?" numarası seçiliyor (kayıtta F-35), ekip koşar, motora söndürücü sıkılır.</li>
+<li>Ses: anlatım yok, yalnızca müzik. Üst ve alt yazılar kesilip yerine bulanık arka plan konur.</li>
+</ul>
+</div>
+<div class="panel">
+<h3>Aynı olayın daha iyi kopyası</h3>
+<ul>
+<li><b>USS Hornet Müzesi'nin kendi videosu</b>, 1080p, 80 sn: "F6F Hellcat (VF-11) Sundowners Crash Landing on USS Hornet (CV-12)". Bizim klibin kaynağı büyük olasılıkla bu; 3 kat uzun.</li>
+<li class="warn">YouTube buradan indirmeye izin vermedi (bot doğrulaması). FDownloader ile indirip Drive'daki VIDEOO klasörüne atarsan ek sahnelerin çoğunu bununla değiştiririm. Renkli mi siyah beyaz mı, indirince bakacağım.</li>
+<li>Bulamazsak plan hazır: Kodachrome ekleri yeterli.</li>
+</ul>
+</div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>Senaryo</h2>
+<div class="tabs" id="tabs"></div>
+<div class="scroll"><table class="stack"><thead><tr><th>Zaman</th><th>Metin</th><th>Görüntü</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="row"><h3 style="margin:0">ElevenLabs için düz metin (tek paragraf)</h3><button class="copy" data-target="para">Kopyala</button></div>
+<div class="para" id="para"></div>
+<p class="cap" id="cnt"></p>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap two">
+<div>
+<h2>Müzik</h2>
+<p style="margin-top:0">B-17'deki üretilmiş parça tuhaf durdu. Bu sefer önerim: kanalın sabit Shorts müziği <b>Documentary Show</b> (anlatım altında 0.12 + sidechain, ilk saniyeden başlar). Denenmiş, telifsiz, ve bu sakin, ciddi hikâyeye oturuyor. Yeni bir parça istersen aşağıdaki prompt B-17'nin endüstriyel sertliği olmadan daha gergin ve sade:</p>
+<div class="row" style="margin-top:0"><h3 style="margin:0">ElevenLabs müzik promptu (yedek)</h3><button class="copy" data-target="mus">Kopyala</button></div>
+<pre id="mus">Tense, restrained cinematic underscore for a World War II documentary with voice-over. Steady 80 BPM pulse from low strings playing short repeated notes, soft timpani on the downbeats, a warm low brass pad underneath. Builds slowly with rising tension toward the middle, then settles into a calm, sober resolution for the last fifteen seconds. Keep the midrange clear for a narrator: no lead melody, no vocals, no choir, no synth, no electric guitar, no sudden drops or silences. Instrumental only, about 60 seconds, ends on a held low chord.</pre>
+</div>
+<div class="panel">
+<h3>Doğrulama notları</h3>
+<ul>
+<li><b>Pilot, birlik, gemi, tarih, saat:</b> ENS Tadeusz Lepianka, USNR, VF-11, USS Hornet (CV-12), 14 Ekim 1944, 17:49, "without landing gear". Kaynak: USS Hornet Müzesi.</li>
+<li><b>Yaralar:</b> yüzde ve sol önkolda şarapnel parçası yaraları, düşman uçaklarına karşı bir görevde.</li>
+<li><b>Uçak:</b> F6F, BuNo 58596, numara 35; 22°55'K 123°44'D'de denize atıldı (jettisoned). Konum Tayvan'ın doğusu.</li>
+<li><b>Bağlam:</b> 12 ile 16 Ekim arası Formoza Hava Muharebesi; VF-11 Ekim 1944'te Hornet'te.</li>
+<li><b>"Hayatta kaldı":</b> kayıt onu ölü değil yaralı olarak geçiriyor; yine de net bir ifade istersen 9. cümleyi "Lepianka was recorded as wounded" yaparız.</li>
+<li class="warn"><b>Kullanmadım:</b> "Ted" lakabı (yalnızca videodaki yazıda var, kaynak yok); iniş takımının neden açılmadığı (kayıtta yok); yaraya neyin sebep olduğu (uçaksavar mı, düşman uçağı mı belli değil).</li>
+</ul>
+<h3 style="margin-top:14px">Kaynaklar</h3>
+<ul style="font-size:14px">
+<li><a href="https://www.youtube.com/watch?v=6VDtRPUVIOA">USS Hornet Museum: F6F Hellcat (VF-11) Crash Landing on USS Hornet</a></li>
+<li><a href="https://en.wikipedia.org/wiki/VF-111">VF-11 / VF-111 Sundowners</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Formosa_Air_Battle">Formosa Air Battle</a></li>
+<li><a href="https://history.navy.mil/about-us/leadership/director/directors-corner/h-grams/h-gram-038/h-038-2.html">NHHC H-Gram 038</a></li>
+<li><a href="https://archive.org/details/NPC-2651">NARA 76500 (NPC-2651), Fighting Lady ekleri</a> · <a href="https://archive.org/details/NPC-2661">NARA 76505 (NPC-2661)</a></li>
+</ul>
+</div>
+</div></section>
+
+<script>
+{
+const C='c',K='k';
+const L=[
+{t:'0:00',d:5.5,v:C,s:'Klip 0:00–5:5: güverte, alçak yaklaşma, temas',de:'14. Oktober 1944. Ein Hellcat-Jäger kehrt zum Flugzeugträger Hornet zurück, doch sein Fahrwerk bleibt eingefahren.',en:'October 14, 1944. A Hellcat fighter is coming back to the carrier Hornet, but its landing gear stays up.',es:'14 de octubre de 1944. Un caza Hellcat regresa al portaaviones Hornet, pero su tren de aterrizaje no baja.',pt:'14 de outubro de 1944. Um caça Hellcat volta ao porta-aviões Hornet, mas o trem de pouso não desce.'},
+{t:'0:06',d:5,v:K,s:'NPC-2651 ~5:35: güvertede Hellcat sırası, sarı kazaklı ekip',de:'Im Cockpit sitzt Leutnant zur See Tadeusz Lepianka von der Jagdstaffel VF-11, den Sundowners.',en:'In the cockpit is Ensign Tadeusz Lepianka of Fighting Squadron 11, the Sundowners.',es:'En la cabina va el alférez Tadeusz Lepianka, del Escuadrón de Caza 11, los Sundowners.',pt:'Na cabine está o segundo-tenente Tadeusz Lepianka, do Esquadrão de Caça 11, os Sundowners.'},
+{t:'0:11',d:6,v:K,s:'NPC-2661 0:55–1:15: Hellcat kolu bulutların üstünde',de:'An diesem Tag kämpften die amerikanischen Träger östlich von Formosa, dem heutigen Taiwan, gegen japanische Flugzeuge.',en:'That day, the American carriers were fighting Japanese aircraft east of Formosa, today\'s Taiwan.',es:'Ese día, los portaaviones estadounidenses combatían contra aviones japoneses al este de Formosa, la actual Taiwán.',pt:'Naquele dia, os porta-aviões americanos combatiam aviões japoneses a leste de Formosa, a atual Taiwan.'},
+{t:'0:17',d:5.5,v:K,s:'NPC-2651 ~3:30: iki Hellcat uçuşta, yakın',de:'Bei einem Einsatz gegen feindliche Flugzeuge trafen Splitter Lepianka im Gesicht und am linken Unterarm.',en:'On a mission against enemy aircraft, shell fragments hit Lepianka in the face and the left forearm.',es:'En una misión contra aviones enemigos, la metralla lo hirió en la cara y en el antebrazo izquierdo.',pt:'Numa missão contra aviões inimigos, estilhaços o atingiram no rosto e no antebraço esquerdo.'},
+{t:'0:23',d:4,v:K,s:'NPC-2651 ~5:52: uçak adanın yanından geçer, deniz',de:'Jetzt muss er verwundet und ohne Räder auf einem fahrenden Schiff landen.',en:'Now, wounded and without wheels, he has to land on a moving ship.',es:'Ahora, herido y sin ruedas, tiene que aterrizar en un barco en movimiento.',pt:'Agora, ferido e sem rodas, ele precisa pousar num navio em movimento.'},
+{t:'0:27',d:6,v:C,s:'Klip 4:0–10:0: temas tekrar, kayma, uçak durur',de:'Um 17 Uhr 49 setzt die Hellcat auf dem Bauch auf und rutscht über das Holzdeck.',en:'At 5:49 in the evening, the Hellcat touches down on its belly and slides across the wooden deck.',es:'A las cinco y cuarenta y nueve de la tarde, el Hellcat toca la cubierta con la panza y se desliza sobre la madera.',pt:'Às cinco e quarenta e nove da tarde, o Hellcat toca o convés de barriga e desliza sobre a madeira.'},
+{t:'0:33',d:6,v:C,s:'Klip 10:0–17:0: ekip koşarak gelir',de:'Sofort rennt die Deckmannschaft los. Ein heißer Motor und auslaufender Treibstoff können in Sekunden Feuer fangen.',en:'The deck crew runs to it at once. A hot engine and leaking fuel can catch fire in seconds.',es:'La tripulación de cubierta corre hacia el avión. Un motor caliente y combustible derramado pueden incendiarse en segundos.',pt:'A equipe do convés corre até o avião. Um motor quente e combustível vazando podem pegar fogo em segundos.'},
+{t:'0:39',d:5,v:C,s:'Klip 17:0–25:0: söndürücü bulutu, kokpitteki adamlar',de:'Sie richten Löscher auf den Motor, andere klettern zum Cockpit.',en:'They aim extinguishers at the engine while others climb up to the cockpit.',es:'Apuntan los extintores al motor mientras otros suben a la cabina.',pt:'Eles apontam extintores para o motor enquanto outros sobem até a cabine.'},
+{t:'0:44',d:4,v:C,s:'Klibin son karesi yavaşlatılmış tutulur',de:'Lepianka überlebte. Seine Hellcat mit der Nummer 35 flog nie wieder.',en:'Lepianka survived. His Hellcat, number 35, never flew again.',es:'Lepianka sobrevivió. Su Hellcat, el número 35, nunca volvió a volar.',pt:'Lepianka sobreviveu. Seu Hellcat, o número 35, nunca mais voou.'},
+{t:'0:48',d:3,v:K,s:'NPC-2651 ~6:00: açık deniz, su sıçraması',de:'Die Besatzung stieß sie über Bord ins Meer.',en:'The crew pushed it over the side into the sea.',es:'La tripulación lo arrojó por la borda al mar.',pt:'A tripulação o empurrou pela borda para o mar.'},
+{t:'0:51',d:5,v:K,s:'NPC-2651 ~5:40: kalkışa hazır Hellcatler; NPC-2661 0:50 gün batımı ile biter',de:'Auf einem Träger im Krieg zählte jeder Meter Deck. Ein Wrack durfte die nächsten Landungen nicht blockieren.',en:'On a carrier at war, every yard of deck counted. A wreck could not be allowed to block the next landings.',es:'En un portaaviones en guerra, cada metro de cubierta contaba. Un avión destrozado no podía bloquear los siguientes aterrizajes.',pt:'Num porta-aviões em guerra, cada metro de convés contava. Um avião destruído não podia bloquear os próximos pousos.'}
+];
+const N={de:'Deutsch',en:'English',es:'Español',pt:'Português'};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tot=L.reduce((a,r)=>a+r.d,0);
+document.getElementById('tl').innerHTML=L.map((r,i)=>`<div class="${r.v}" style="flex:${r.d}" title="${esc(r.s)}">${i+1}</div>`).join('');
+const tabs=document.getElementById('tabs'),rows=document.getElementById('rows'),para=document.getElementById('para'),cnt=document.getElementById('cnt');
+let cur='de';try{cur=localStorage.getItem('hclang')||'de'}catch(e){}
+function show(k){cur=k;try{localStorage.setItem('hclang',k)}catch(e){}
+ tabs.innerHTML=Object.keys(N).map(x=>`<button type="button" data-k="${x}" aria-pressed="${x===k}">${N[x]}</button>`).join('');
+ rows.innerHTML=L.map(r=>`<tr><td class="t">${r.t}</td><td>${esc(r[k])}</td><td class="s"><span class="tag" style="background:var(--${r.v==='c'?'clip':'kod'})">${r.v==='c'?'Klip':'1944'}</span>${esc(r.s)}</td></tr>`).join('');
+ const p='[calm] [deep] [serious] '+L.map(r=>r[k]).join(' ');para.textContent=p;
+ cnt.textContent=`${p.split(/\s+/).length-3} kelime. Baştaki etiketler ElevenLabs v3 içindir, okunmaz. Zamanlar tahmini (toplam ~${Math.round(tot)} sn); kesin kurgu kayıttan sonra sese göre yapılır.`}
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.k)});
+show(N[cur]?cur:'de');
+document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{const t=document.getElementById(b.dataset.target).textContent;try{await navigator.clipboard.writeText(t);b.textContent='Kopyalandı'}catch(e){b.textContent='Elle seç ve kopyala'}setTimeout(()=>b.textContent='Kopyala',1800)}));
+}
+</script>
