@@ -1,0 +1,178 @@
+<title>B-17 Seitenschütze</title>
+<meta name="claude:search" content="Bir YouTube Shorts videosu için senaryo sayfası: B-17 bombardıman uçağının açık pencereli bel nişancıları. Referans video analizi, uçuş profili grafiği, Almanca, İngilizce, İspanyolca ve Portekizce cümle cümle metin, çekim önerileri, ElevenLabs müzik promptu ve kaynaklar. Senaryo, çekim listesi, script.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Saira+Stencil+One&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a production sheet Boran reads and copies from
+   IDEA a USAAF mission briefing card: stencil letters, olive drab, ice blue for the cold
+   PICTURE mission profile: altitude climbing to 8 km while the cabin temperature falls to minus 40
+   COLOUR ice white ground, near-black ink, olive drab band, frost blue accent, signal red for danger
+   TYPE Saira Stencil One display + Inter text
+   LAYOUT laptop: title band, profile chart full width, then script table with language switch; phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#f6f9fb,#0d1216);--ink:light-dark(#111518,#e8eef2);--mute:light-dark(#4d5a63,#9fb0bb);--od:light-dark(#4a5232,#5d6840);--odink:#f1f3e6;--ice:light-dark(#2b7fb8,#6fb7e6);--ice2:light-dark(#d9ecf8,#16303f);--red:light-dark(#c8321f,#ff6a52);--line:light-dark(#d5dde2,#26323a);--card:light-dark(#ffffff,#131a1f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--od);color:var(--odink);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2.2rem)}
+h1{font:400 clamp(34px,6vw,58px)/1.05 'Saira Stencil One',Impact,sans-serif;letter-spacing:-.01em;margin:0 0 10px}
+h2{font:400 clamp(24px,3.2vw,34px)/1.1 'Saira Stencil One',Impact,sans-serif;margin:0 0 14px}
+h3{font-size:17px;margin:0 0 6px}
+.lead{font-size:18px;max-width:68ch;margin:0}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px;margin-top:22px}
+.facts div{border-top:2px solid color-mix(in srgb,var(--odink) 45%,transparent);padding-top:8px}
+.facts b{display:block;font:400 30px/1.1 'Saira Stencil One',Impact,sans-serif;white-space:nowrap}
+.facts span{font-size:14px;opacity:.9}
+.fig{position:relative;min-height:360px;background:var(--card);border:1px solid var(--line);border-radius:8px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.cap{font-size:14px;color:var(--mute);margin:8px 0 0}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px}
+ul{padding-left:20px;margin:6px 0}li{margin:4px 0}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.tabs button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 18px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--ice);border-color:var(--ice);color:#fff}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+th{text-align:left;font-size:13px;color:var(--mute);font-weight:600;padding:8px 10px;border-bottom:2px solid var(--ink)}
+td{padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+td.t{white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:700;color:var(--ice)}
+td.s{font-size:14px;color:var(--mute);width:34%}
+.para{background:var(--ice2);border-radius:8px;padding:16px;font-size:16px;line-height:1.65}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:22px 0 8px}
+.copy{font:600 14px Inter,sans-serif;min-height:40px;padding:0 14px;border-radius:6px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.copy:active{transform:translateY(1px)}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.6 Inter,sans-serif;background:var(--ice2);border-radius:8px;padding:16px;margin:0}
+.warn{border-left:4px solid var(--red);padding-left:12px}
+a{color:var(--ice)}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:4px 0}.stack td.s{width:auto}}
+</style>
+
+<section class="band top"><div class="wrap">
+<h1>Eksi 40 derece, pencere açık</h1>
+<p class="lead">B-17'nin bel nişancıları için anlatımlı bir Shorts senaryosu. Referans video yalnızca müzik ve tek bir üst yazıyla ilerliyor; biz aynı görsel ritmi koruyup üstüne anlatım ve yeni müzik koyuyoruz.</p>
+<div class="facts">
+<div><b>~65 sn</b><span>hedef süre</span></div>
+<div><b>12</b><span>cümle</span></div>
+<div><b>~2 sn</b><span>çekim başına</span></div>
+<div><b>4 dil</b><span>DE · EN · ES · PT</span></div>
+</div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>Bir görevde soğuk ne kadar artıyordu</h2>
+<div class="fig" id="prof"></div>
+<p class="cap">Temsili görev profili (yuvarlanmış tipik değerler): uçak yaklaşık 7.600 metreye çıktıkça açık pencerenin önündeki hava eksi 40 dereceye düşer. Eksi 40, hem Celsius hem Fahrenheit'ta aynı sayıdır; bu yüzden İngilizce kitlede de aynen söylenebilir.</p>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap two">
+<div class="panel">
+<h3>Referans video ne yapıyor</h3>
+<ul>
+<li>1080×1920, 61,7 sn. Ortada kare görüntü, üstte ve altta siyah bant.</li>
+<li>Üstte sabit yazı: "−40° and wind blasting through an open window. The B-17 waist gunner's job". Altta sarı "WW2".</li>
+<li>Anlatım yok. Ses tamamen Rammstein "Sonne" (telifli), dakikada 60 vuruşluk ağır bir yürüyüş temposu.</li>
+<li>Yaklaşık 30 kesme, ortalama 2 saniyede bir, kesmeler vuruşa denk geliyor.</li>
+<li>Renklendirilmiş B-17 ve B-26 görüntüleri: bel nişancısı, oksijen maskesi, iz bırakan yanan uçak, nişangâh, uçaksavar patlaması, kol bombardımanı.</li>
+</ul>
+</div>
+<div class="panel">
+<h3>Bizim versiyonumuz</h3>
+<ul>
+<li>Tam ekran 9:16, altyazılı; siyah bantlı kare düzen istersen o da olur.</li>
+<li>Ana kaynak: William Wyler'ın 1944 yapımı "The Memphis Belle" belgeseli. Görüntüleri gerçek renkli 16 mm film, US National Archives'ta ve kamu malı. Midway'deki John Ford filmi gibi, renklendirme gerekmez.</li>
+<li>Yardımcı kaynak: "Target for Today" (1944, siyah beyaz), yalnızca gerekirse.</li>
+<li>Kesmeler müziğin vuruşuna oturur; kahramanlaştırma yok, soğuk ve tehlike anlatılır.</li>
+<li>Gamalı haç: Alman avcıları ya da yer görüntüsü girerse kontrol edilir.</li>
+</ul>
+</div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>Senaryo</h2>
+<div class="tabs" id="tabs"></div>
+<div class="scroll"><table class="stack"><thead><tr><th>Zaman</th><th>Metin</th><th>Görüntü önerisi</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="row"><h3 style="margin:0">ElevenLabs için düz metin (tek paragraf)</h3><button class="copy" data-target="para">Kopyala</button></div>
+<div class="para" id="para"></div>
+<p class="cap" id="cnt"></p>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap two">
+<div>
+<div class="row" style="margin-top:0"><h2 style="margin:0">Müzik promptu</h2><button class="copy" data-target="mus">Kopyala</button></div>
+<pre id="mus">Dark cinematic industrial march for a World War II documentary under voice-over. Slow, heavy, steady pulse at 60 BPM with a halftime feel. Deep distorted low synth and a palm-muted baritone guitar ostinato, booming war drums on every beat, sparse cold metallic hits, a low wordless choir pad in the background. Starts restrained and builds gradually to a powerful but controlled peak, then holds that energy. Keep the midrange open for a narrator: no lead melody, no vocals, no lyrics, no guitar solo, no sudden drops, breaks or silences. Instrumental only, about 75 seconds, ends on one sustained final hit.</pre>
+<p class="cap">Model: eleven_music_v2_5. Sanatçı ya da şarkı adı yazılmaz, ElevenLabs bunu reddeder. Karışımda müzik anlatımın altında kısılır (sidechain); Midway'de olduğu gibi sona kadar kesintisiz çalar, gerekirse döngüyle uzatılır.</p>
+</div>
+<div class="panel">
+<h3>Doğrulama notları</h3>
+<ul>
+<li><b>Eksi 40 / açık pencere:</b> kaynaklar 7.600 ile 8.500 metrede eksi 40 ile eksi 50 arası veriyor. Metinde güvenli alt sınır kullanıldı.</li>
+<li><b>Isıtmalı tulumlar ve donan maskeler:</b> müze ve dönem el kitabında var.</li>
+<li><b>1943, her birliğe ekipman subayı:</b> 8. Hava Ordusu Mart 1943'te her birliğe kişisel ekipman subayı atadı, gerekçe soğuk ve oksijen sorunları.</li>
+<li class="warn"><b>Kullanmadım:</b> "Donma, düşman ateşinden çok yaralıya yol açtı" iddiası tek bir anı kaynağına dayanıyor, resmî tablo bulunamadı.</li>
+<li><b>26.000:</b> 8. Hava Ordusu'nun savaş boyunca ölü sayısı için yaygın olarak verilen yuvarlak rakam.</li>
+</ul>
+<h3 style="margin-top:14px">Kaynaklar</h3>
+<ul style="font-size:14px">
+<li><a href="https://www.nationalmuseum.af.mil/Visit/Museum-Exhibits/Fact-Sheets/Display/Article/1519644/bomber-crew-protection">National Museum of the USAF: Bomber Crew Protection</a></li>
+<li><a href="https://www.armyaircorpsmuseum.org/waist_gunner.cfm">Army Air Corps Museum: Waist Gunner</a></li>
+<li><a href="https://b17queenofthesky.com/waistgun.htm">B-17 Queen of the Sky: Waist guns</a></li>
+<li><a href="https://www.gutenberg.org/files/66809/66809-0.txt">Dönem el kitabı (Project Gutenberg 66809)</a></li>
+<li><a href="https://ibiblio.org/hyperwar/AAF/VII/AAF-VII-13.html">The Army Air Forces in WWII, Cilt VII, Bölüm 13</a></li>
+<li><a href="https://archive.org/details/MedicalSupportOfTheAAFInWWII">Medical Support of the AAF in WWII (1955)</a></li>
+</ul>
+</div>
+</div></section>
+
+<script>
+{
+const L=[
+{t:'0:00',s:'Açık bel penceresinde nişancı, rüzgâr yüzüne vuruyor',de:'Minus 40 Grad, und das Fenster steht offen.',en:'Minus 40 degrees, and the window is wide open.',es:'Cuarenta grados bajo cero, y la ventana está abierta.',pt:'Quarenta graus abaixo de zero, e a janela está aberta.'},
+{t:'0:04',s:'Bel penceresinden görülen B-17 kolu',de:'Das war der Arbeitsplatz der Seitenschützen einer B-17.',en:'This was where the waist gunners of a B-17 worked.',es:'Este era el puesto de los artilleros laterales de un B-17.',pt:'Este era o posto dos artilheiros laterais de um B-17.'},
+{t:'0:08',s:'Kontreyl izleri, bulutların üstü, iki çekim',de:'In fast acht Kilometern Höhe pfiff der eisige Fahrtwind mit über 250 Kilometern pro Stunde durch die offene Luke.',en:'Nearly five miles up, the icy slipstream roared through the open hatch at more than 150 miles an hour.',es:'A casi ocho kilómetros de altura, el viento helado entraba por la escotilla abierta a más de 250 kilómetros por hora.',pt:'A quase oito quilômetros de altitude, o vento gelado entrava pela escotilha aberta a mais de 250 quilômetros por hora.'},
+{t:'0:15',s:'Gövde içi, iki bel makineli tüfeği karşılıklı',de:'Zwei Männer standen hier Rücken an Rücken, jeder an einem schweren Maschinengewehr.',en:'Two men stood here back to back, each at a heavy machine gun.',es:'Aquí había dos hombres espalda con espalda, cada uno con una ametralladora pesada.',pt:'Dois homens ficavam aqui de costas um para o outro, cada um com uma metralhadora pesada.'},
+{t:'0:20',s:'Uzun kol uçuşu, saat ya da güneşin yeri',de:'Stundenlang, oft acht Stunden und mehr.',en:'For hours, often eight hours or more.',es:'Durante horas, a menudo ocho horas o más.',pt:'Por horas, muitas vezes oito horas ou mais.'},
+{t:'0:23',s:'Kalın eldiven, kablolu tulum yakın plan',de:'Ihre elektrisch beheizten Anzüge fielen oft aus.',en:'Their electrically heated suits often failed.',es:'Sus trajes con calefacción eléctrica fallaban con frecuencia.',pt:'Seus trajes com aquecimento elétrico falhavam com frequência.'},
+{t:'0:27',s:'Silah mekanizmasına uzanan el',de:'Wer die Handschuhe auszog, um eine Ladehemmung zu beheben, riskierte, dass die Haut am Metall festfror.',en:'Anyone who took off his gloves to clear a jammed gun risked his skin freezing to the metal.',es:'Quien se quitaba los guantes para desatascar el arma se arriesgaba a que la piel se le quedara pegada al metal congelado.',pt:'Quem tirava as luvas para destravar a arma corria o risco de a pele grudar no metal congelado.'},
+{t:'0:34',s:'Oksijen maskesi yakın plan',de:'Selbst der Atem wurde zur Gefahr: Er gefror in der Sauerstoffmaske und konnte sie verstopfen.',en:'Even breathing became a danger: the moisture froze inside the oxygen mask and could block it.',es:'Incluso respirar era un peligro: la humedad se congelaba dentro de la máscara de oxígeno y podía obstruirla.',pt:'Até respirar era perigoso: a umidade congelava dentro da máscara de oxigênio e podia entupi-la.'},
+{t:'0:40',s:'Kulaklık ve laringofonla konuşan mürettebat; sonra hareketsiz bir an',de:'Darum meldeten sich die Männer regelmäßig über die Bordsprechanlage. Wer nicht antwortete, war vielleicht schon bewusstlos.',en:'So the men checked in regularly over the intercom. Anyone who did not answer might already be unconscious.',es:'Por eso los hombres se reportaban con regularidad por el intercomunicador. Quien no respondía, quizá ya había perdido el conocimiento.',pt:'Por isso, os homens se comunicavam regularmente pelo interfone. Quem não respondia talvez já estivesse inconsciente.'},
+{t:'0:47',s:'Üste dönüş, ekipman giyen mürettebat, yerde',de:'Erfrierungen und Sauerstoffunfälle wurden 1943 so häufig, dass die 8. US-Luftflotte in jeder Einheit einen eigenen Offizier für die Schutzausrüstung einsetzte.',en:'By 1943, frostbite and oxygen failures were so common that the Eighth Air Force put an officer in every unit in charge of protective equipment.',es:'En 1943, las congelaciones y los fallos de oxígeno eran tan frecuentes que la Octava Fuerza Aérea puso en cada unidad a un oficial a cargo del equipo de protección.',pt:'Em 1943, congelamentos e falhas de oxigênio eram tão comuns que a Oitava Força Aérea colocou em cada unidade um oficial responsável pelo equipamento de proteção.'},
+{t:'0:55',s:'Kapalı pencereli geç B-17G, dışarıdan',de:'Erst spätere B-17 bekamen geschlossene Fenster aus Plexiglas.',en:'Only later B-17s got closed windows made of Plexiglas.',es:'Solo los B-17 posteriores tuvieron ventanas cerradas de plexiglás.',pt:'Só os B-17 posteriores ganharam janelas fechadas de acrílico.'},
+{t:'0:59',s:'Uçaksavar arasında uzaklaşan kol, son kare 2,5 sn tutulur',de:'Bis Kriegsende kamen in der 8. US-Luftflotte rund 26.000 Männer ums Leben.',en:'By the end of the war, around 26,000 men of the Eighth Air Force had been killed.',es:'Hasta el final de la guerra murieron unos 26.000 hombres de la Octava Fuerza Aérea.',pt:'Até o fim da guerra, cerca de 26 mil homens da Oitava Força Aérea morreram.'}
+];
+const N={de:'Deutsch',en:'English',es:'Español',pt:'Português'};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tabs=document.getElementById('tabs'),rows=document.getElementById('rows'),para=document.getElementById('para'),cnt=document.getElementById('cnt');
+let cur='de';try{cur=localStorage.getItem('b17lang')||'de'}catch(e){}
+function show(k){cur=k;try{localStorage.setItem('b17lang',k)}catch(e){}
+ tabs.innerHTML=Object.keys(N).map(x=>`<button type="button" data-k="${x}" aria-pressed="${x===k}">${N[x]}</button>`).join('');
+ rows.innerHTML=L.map((r,i)=>`<tr><td class="t" data-l="Zaman">${r.t}</td><td data-l="">${esc(r[k])}</td><td class="s" data-l="">${esc(r.s)}</td></tr>`).join('');
+ const p=L.map(r=>r[k]).join(' ');para.textContent=p;
+ cnt.textContent=`${p.split(/\s+/).length} kelime. Zamanlar Almanca okumaya göre tahmini; kesin zamanlar kayıttan sonra sese göre ayarlanır.`}
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.k)});
+show(N[cur]?cur:'de');
+document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{const t=document.getElementById(b.dataset.target).textContent;try{await navigator.clipboard.writeText(t);b.textContent='Kopyalandı'}catch(e){b.textContent='Elle seç ve kopyala'}setTimeout(()=>b.textContent='Kopyala',1800)}));
+const fig=document.getElementById('prof');
+const P=[[0,0,15],[0.5,1.5,5],[1,3.5,-10],[1.5,6,-28],[2,7.6,-40],[5.5,7.6,-40],[6,6,-28],[6.8,3,-8],[7.5,1,6],[8,0,12]];
+function draw(){const W=fig.clientWidth,H=fig.clientHeight,ml=W<520?40:56,mr=W<520?44:60,mt=34,mb=40,w=W-ml-mr,h=H-mt-mb;
+ const x=t=>ml+t/8*w,ya=a=>mt+h-a/9*h,yt=c=>mt+(20-c)/70*h;
+ const area=`M${x(0)},${ya(0)} `+P.map(p=>`L${x(p[0])},${ya(p[1])}`).join(' ')+` L${x(8)},${ya(0)}Z`;
+ const temp=P.map((p,i)=>`${i?'L':'M'}${x(p[0])},${yt(p[2])}`).join(' ');
+ let g='';for(let t=0;t<=8;t+=(W<520?2:1))g+=`<text x="${x(t)}" y="${H-14}" text-anchor="middle" font-size="13" fill="var(--mute)">${t} sa</text>`;
+ for(const a of [0,3,6,9])g+=`<line x1="${ml}" x2="${ml+w}" y1="${ya(a)}" y2="${ya(a)}" stroke="var(--line)"/><text x="${ml-8}" y="${ya(a)+4}" text-anchor="end" font-size="13" fill="var(--mute)">${a} km</text>`;
+ for(const c of [20,0,-20,-40])g+=`<text x="${ml+w+8}" y="${yt(c)+4}" font-size="13" fill="var(--ice)">${c}°</text>`;
+ fig.innerHTML=`<svg viewBox="0 0 ${W} ${H}"><defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--od)" stop-opacity=".55"/><stop offset="1" stop-color="var(--od)" stop-opacity=".12"/></linearGradient></defs>
+ <rect x="${x(2)}" y="${mt}" width="${x(5.5)-x(2)}" height="${h}" fill="var(--ice2)"/>
+ ${g}<path d="${area}" fill="url(#ga)" stroke="var(--od)" stroke-width="2"/>
+ <path d="${temp}" fill="none" stroke="var(--ice)" stroke-width="4" stroke-linejoin="round"/>
+ <circle cx="${x(3.75)}" cy="${yt(-40)}" r="6" fill="var(--red)"/>
+ <text x="${x(3.75)}" y="${yt(-40)-14}" text-anchor="middle" font-size="14" font-weight="700" fill="var(--red)" style="paint-order:stroke;stroke:var(--card);stroke-width:4px">−40° pencerede</text>
+ <text x="${x(2)+8}" y="${mt+18}" font-size="13" font-weight="600" fill="var(--ink)" style="paint-order:stroke;stroke:var(--ice2);stroke-width:4px">${W<520?'Hedef bölgesi':'Seyir irtifası, hedef bölgesi'}</text>
+ <text x="${x(0.25)}" y="${ya(0)-10}" font-size="13" fill="var(--od)" font-weight="700">İrtifa</text>
+ <text x="${x(0.6)}" y="${yt(5)-10}" font-size="13" fill="var(--ice)" font-weight="700">Sıcaklık</text></svg>`}
+const ro=new ResizeObserver(draw);ro.observe(fig);
+}
+</script>
