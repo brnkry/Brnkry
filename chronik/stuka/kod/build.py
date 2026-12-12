@@ -33,9 +33,10 @@ CUTS = [
  (62.36, 65.96, 'fb', 29.53, 33.13),  # Sirenen abgebaut
  (65.96, 68.70, 'fb', 45.00, 47.74),  # kosteten Geschwindigkeit
  (68.70, 71.20, 'fb', 48.43, 50.93),  # an den Ton gewöhnt
- (71.20, 89.15, 'muzik', 0.00, 17.95),# Hype-Ende, nur Musik
+ (71.20, 87.72, 'muzik', 1.43, 17.95),# Hype-Ende ab der Panzerexplosion, nur Musik
 ]
-SFXVOL = {'rare': 0.55, 'cdm': 0.30, 'fb': 0.30}
+SFXVOL = {'rare': 0.32, 'cdm': 0.14, 'fb': 0.15}
+XF = 0.7                     # dissolve into the music clip (no zoom, no shake), whoosh into it, low boom on the explosion
 FILM = ("eq=contrast=1.06:saturation=0.92:brightness='0.01*sin(2*PI*t*6.1)':eval=frame,noise=alls=7:allf=t,vignette=angle=PI/5")
 
 def seg(i):
@@ -57,22 +58,29 @@ if __name__ == '__main__':
     todo = [i for i, c in enumerate(CUTS) if not only or c[2] in only.split(',')]
     with Pool(CORES) as p:
         for i in p.imap_unordered(seg, todo): print('seg', i, flush=True)
-    open(f'{W}/list.txt', 'w').write(''.join(f"file 'seg{i:02}.mp4'\n" for i in range(len(CUTS))))
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', f'{W}/list.txt', '-c', 'copy', f'{W}/video.mp4'], check=True)
-    END = CUTS[-1][1]; VO = CUTS[-1][0]
-    # clip sound: each piece at its level, music clip full; voice ducks the clip sound
+    n = len(CUTS) - 1                               # pieces under the voice; the last one is the music clip
+    open(f'{W}/list.txt', 'w').write(''.join(f"file 'seg{i:02}.mp4'\n" for i in range(n)))
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', f'{W}/list.txt', '-c', 'copy', f'{W}/video_a.mp4'], check=True)
+    A = CUTS[n - 1][1]; OFF = A - XF; MB = CUTS[-1][1] - CUTS[-1][0]; END = OFF + MB
+    # voice part: clip sound per piece, strongly ducked under a compressed, lifted voice
     parts, ins = [], []
-    for i, (a, b, clip, s, e) in enumerate(CUTS):
-        ins += ['-i', f'{W}/seg{i:02}.wav']
-        vol = 1.0 if clip == 'muzik' else SFXVOL[clip]
-        parts.append(f"[{i}:a]volume={vol},adelay={int(a*1000)}:all=1[s{i}]")
-    n = len(CUTS)
-    fc = ';'.join(parts) + ';' + ''.join(f'[s{i}]' for i in range(n)) + f"amix=inputs={n}:normalize=0,apad=whole_dur={END},atrim=0:{END}[fx];"
-    fc += (f"[{n}:a]aresample=48000,highpass=f=70,apad=whole_dur={END},atrim=0:{END},asplit=2[vo][sc];"
-           f"[fx][sc]sidechaincompress=threshold=0.02:ratio=5:attack=20:release=350[fxd];"
-           f"[vo][fxd]amix=inputs=2:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11,atrim=0:{END}[a]")
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', *ins, '-i', f'{W}/v_de.mp3', '-filter_complex', fc, '-map', '[a]',
-                    '-ar', '48000', '-c:a', 'aac', '-b:a', '192k', f'{W}/audio_de.m4a'], check=True)
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', f'{W}/video.mp4', '-i', f'{W}/audio_de.m4a', '-map', '0:v', '-map', '1:a',
-                    '-c', 'copy', '-shortest', f'{W}/Stuka_DE.mp4'], check=True)
+    for i, (a, b, clip, s0, e0) in enumerate(CUTS[:n]):
+        ins += ['-i', f'{W}/seg{i:02}.wav']; parts.append(f"[{i}:a]volume={SFXVOL[clip]},adelay={int(a*1000)}:all=1[s{i}]")
+    fc = ';'.join(parts) + ';' + ''.join(f'[s{i}]' for i in range(n)) + f"amix=inputs={n}:normalize=0,apad=whole_dur={A},atrim=0:{A}[fx];"
+    fc += (f"[{n}:a]aresample=48000,highpass=f=80,acompressor=threshold=-22dB:ratio=3:attack=8:release=120:makeup=2,volume=1.4,"
+           f"apad=whole_dur={A},atrim=0:{A},asplit=2[vo][sc];"
+           f"[fx][sc]sidechaincompress=threshold=0.012:ratio=10:attack=15:release=300[fxd];"
+           f"[vo][fxd]amix=inputs=2:normalize=0,afade=t=out:st={OFF}:d={XF}[pa];"
+           # music clip from the dissolve on, a whoosh rising into it and a low boom on the explosion
+           f"[{n+1}:a]volume=0.85,afade=t=in:d=0.25,adelay={int(OFF*1000)}:all=1[mu];"
+           f"anoisesrc=d=1.1:c=pink:a=0.5,bandpass=f=900:w=1400,afade=t=in:d=1.0:curve=exp,afade=t=out:st=1.0:d=0.1,volume=0.5,adelay={int((OFF-0.85)*1000)}:all=1[wh];"
+           f"anoisesrc=d=1.6:c=brown:a=0.9,lowpass=f=160,afade=t=out:d=1.6:curve=exp,volume=1.6,adelay={int((OFF+0.1)*1000)}:all=1[bo];"
+           f"sine=f=46:d=1.2,afade=t=out:d=1.2:curve=exp,volume=0.6,adelay={int((OFF+0.1)*1000)}:all=1[sb];"
+           f"[pa][mu][wh][bo][sb]amix=inputs=5:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11,apad=whole_dur={END},atrim=0:{END}[a]")
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', *ins, '-i', f'{W}/v_de.mp3', '-i', f'{W}/seg{n:02}.wav', '-filter_complex', fc,
+                    '-map', '[a]', '-ar', '48000', '-c:a', 'aac', '-b:a', '192k', f'{W}/audio_de.m4a'], check=True)
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', f'{W}/video_a.mp4', '-i', f'{W}/seg{n:02}.mp4', '-i', f'{W}/audio_de.m4a',
+                    '-filter_complex', f"[0:v][1:v]xfade=transition=fade:duration={XF}:offset={OFF:.3f},format=yuv420p[v]",
+                    '-map', '[v]', '-map', '2:a', '-c:v', 'libx264', '-preset', 'medium', '-crf', '21', '-maxrate', '16M', '-bufsize', '32M',
+                    '-threads', str(CORES), '-c:a', 'copy', '-movflags', '+faststart', f'{W}/Stuka_DE.mp4'], check=True)
     print('done', END)
