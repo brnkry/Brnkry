@@ -1,0 +1,76 @@
+"""Stuka (CDM 9:16): cut list on Boran's voice (v_de.mp3), four source clips without their text bands and logos,
+16:9 sharp band over a blurred fill (lighter than before: sigma 30, -0.07), light film look,
+clip sound under the voice (no added music), the music clip as a voiceless hard ending.
+Run: build.py SRC_DIR WORK_DIR   (SRC_DIR: cdm.mp4 rare.mp4 fb.mp4 muzik.mp4; WORK_DIR: v_de.mp3)"""
+import subprocess, sys, os, json
+from multiprocessing import Pool
+SRC, W = sys.argv[1], sys.argv[2]; CORES = os.cpu_count()
+# 16:9 crops inside each clip's picture band (text, logos and marks outside)
+CROP = {'cdm': 'crop=720:405:0:470', 'rare': 'crop=658:370:20:310', 'fb': 'crop=720:405:0:418', 'muzik': 'crop=1387:780:26:890'}
+# (out start, out end, clip, in start, in end) on the voice clock; out lengths sum to the timeline
+CUTS = [
+ (0.00, 4.40, 'rare', 0.60, 4.67),    # Dieses Geräusch ... Absicht (siren, formation, dive, sight)
+ (4.40, 12.28, 'cdm', 0.30, 8.18),    # Die Junkers Ju 87 ... Fahrwerk ... Fahrtwind
+ (12.28, 13.24, 'rare', 4.67, 5.63),  # Je steiler
+ (13.24, 15.17, 'cdm', 21.77, 23.70), # und schneller sie stürzte
+ (15.17, 16.52, 'rare', 15.40, 16.40),# desto lauter heulten sie
+ (16.52, 20.08, 'rare', 10.60, 13.00),# Jericho-Trompete
+ (20.08, 22.88, 'rare', 9.03, 10.60), # Wer es am Boden hörte
+ (22.88, 23.58, 'rare', 13.00, 13.70),# dass der Angriff kommt
+ (23.58, 24.40, 'cdm', 23.70, 24.52), # noch bevor
+ (24.40, 26.10, 'rare', 13.73, 15.40),# die erste Bombe fiel
+ (26.10, 29.60, 'fb', 2.00, 5.50),    # fast senkrecht auf ihr Ziel
+ (29.60, 33.40, 'rare', 5.83, 8.70),  # Luftbremsen
+ (33.40, 36.20, 'fb', 7.40, 10.20),   # In rund 450 Metern
+ (36.20, 37.80, 'fb', 15.50, 17.10),  # löste sich die Bombe
+ (37.80, 39.88, 'cdm', 24.70, 26.27), # Automatik fing ab
+ (39.88, 43.58, 'cdm', 17.00, 20.70), # Fliehkraft
+ (43.58, 45.66, 'cdm', 9.00, 11.08),  # Doch die Stuka war langsam
+ (45.66, 51.34, 'fb', 35.07, 40.75),  # Über England 1940
+ (51.34, 54.44, 'fb', 41.93, 45.00),  # Ab 1943
+ (54.44, 57.74, 'fb', 0.00, 2.00),    # Ju 87 G
+ (57.74, 62.36, 'fb', 24.73, 29.35),  # Kanonen, Jagd auf Panzer
+ (62.36, 65.96, 'fb', 29.53, 33.13),  # Sirenen abgebaut
+ (65.96, 68.70, 'fb', 45.00, 47.74),  # kosteten Geschwindigkeit
+ (68.70, 71.20, 'fb', 48.43, 50.93),  # an den Ton gewöhnt
+ (71.20, 89.15, 'muzik', 0.00, 17.95),# Hype-Ende, nur Musik
+]
+SFXVOL = {'rare': 0.55, 'cdm': 0.30, 'fb': 0.30}
+FILM = ("eq=contrast=1.06:saturation=0.92:brightness='0.01*sin(2*PI*t*6.1)':eval=frame,noise=alls=7:allf=t,vignette=angle=PI/5")
+
+def seg(i):
+    a, b, clip, s, e = CUTS[i]; dur = b - a; sp = (e - s) / dur
+    v = (f"[0:v]trim={s}:{e},setpts=(PTS-STARTPTS)/{sp:.5f},fps=30,{CROP[clip]},setsar=1,split[x][y];"
+         f"[y]scale=-2:1920,crop=1080:1920,gblur=sigma=30,eq=brightness=-0.07:saturation=0.95[bg];"
+         f"[x]scale=1080:608:flags=lanczos,unsharp=5:5:0.5[fg];[bg][fg]overlay=0:656,{FILM},trim=0:{dur:.3f},format=yuv420p[v]")
+    at = []; r = sp
+    while r < 0.5: at.append('atempo=0.5'); r /= 0.5
+    at.append(f'atempo={r:.5f}')
+    au = f"[0:a]atrim={s}:{e},asetpts=PTS-STARTPTS,{','.join(at)},aresample=48000,apad,atrim=0:{dur:.3f},afade=t=in:d=0.04,afade=t=out:st={dur-0.06:.3f}:d=0.06[a]"
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', f'{SRC}/{clip}.mp4', '-filter_complex', v + ';' + au,
+                    '-map', '[v]', '-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-threads', '1', '-r', '30', f'{W}/seg{i:02}.mp4',
+                    '-map', '[a]', '-ac', '2', f'{W}/seg{i:02}.wav'], check=True)
+    return i
+
+if __name__ == '__main__':
+    with Pool(CORES) as p:
+        for i in p.imap_unordered(seg, range(len(CUTS))): print('seg', i, flush=True)
+    open(f'{W}/list.txt', 'w').write(''.join(f"file 'seg{i:02}.mp4'\n" for i in range(len(CUTS))))
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', f'{W}/list.txt', '-c', 'copy', f'{W}/video.mp4'], check=True)
+    END = CUTS[-1][1]; VO = CUTS[-1][0]
+    # clip sound: each piece at its level, music clip full; voice ducks the clip sound
+    parts, ins = [], []
+    for i, (a, b, clip, s, e) in enumerate(CUTS):
+        ins += ['-i', f'{W}/seg{i:02}.wav']
+        vol = 1.0 if clip == 'muzik' else SFXVOL[clip]
+        parts.append(f"[{i}:a]volume={vol},adelay={int(a*1000)}:all=1[s{i}]")
+    n = len(CUTS)
+    fc = ';'.join(parts) + ';' + ''.join(f'[s{i}]' for i in range(n)) + f"amix=inputs={n}:normalize=0,apad=whole_dur={END},atrim=0:{END}[fx];"
+    fc += (f"[{n}:a]aresample=48000,highpass=f=70,apad=whole_dur={END},atrim=0:{END},asplit=2[vo][sc];"
+           f"[fx][sc]sidechaincompress=threshold=0.02:ratio=5:attack=20:release=350[fxd];"
+           f"[vo][fxd]amix=inputs=2:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11,atrim=0:{END}[a]")
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', *ins, '-i', f'{W}/v_de.mp3', '-filter_complex', fc, '-map', '[a]',
+                    '-ar', '48000', '-c:a', 'aac', '-b:a', '192k', f'{W}/audio_de.m4a'], check=True)
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', f'{W}/video.mp4', '-i', f'{W}/audio_de.m4a', '-map', '0:v', '-map', '1:a',
+                    '-c', 'copy', '-shortest', f'{W}/Stuka_DE.mp4'], check=True)
+    print('done', END)
