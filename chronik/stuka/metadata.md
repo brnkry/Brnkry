@@ -3,7 +3,7 @@
 Video: `Stuka_DE.mp4` (9:16, 1080x1920, 1:39). Seslendirme 0:00 bis 1:22 (siren ve patlama anlarında duruyor), ardından müzikli final (tank patlaması), seslendirmesiz.
 Bild: kolorierte historische Aufnahmen + CDM-Ausschnitte. Ton: Sprecher, Originalton der Clips, am Ende Musik des Schlussclips.
 Untertitel: `untertitel/Stuka.de_DE.srt`, `.en_US.srt`, `.es_LA.srt`, `.pt_BR.srt`. Audiospuren: `Stuka_audio_en.m4a`, `_es`, `_pt` (exakt Videolänge, gleiche Schnitte).
-Cover: `thumbnails/Stuka.jpg` ("DIE STUKA / HEULTE MIT ABSICHT / DIE JERICHO-TROMPETE", covers4.py Job "stuka"). Offen: Story-Video.
+Cover: `thumbnails/Stuka.jpg` ("DAS HEULEN / KAM ZUERST / DANN FIEL DIE BOMBE", Soldaten blicken zum Himmel, covers4.py Job "stuka"). Offen: Story-Video.
 
 ## YouTube Shorts
 **Titel**
@@ -79,3 +79,47 @@ Kanntet ihr diese Geschichte? 👇
 ## Seslendirme metinleri (ElevenLabs, düz metin)
 - EN: `script_en.txt` · ES: `script_es.txt` · PT: `script_pt.txt`
 - Okunuş için: EN "Ju eighty-seven", ES "Yu ochenta y siete", PT "Iú oitenta e sete"; sayılar yazıyla. Altyazıda "Ju 87" yazılır.
+
+## YouTube: Übersetzungen (Titel und Beschreibung, "Sprachen" > "Übersetzung hinzufügen")
+
+### Englisch
+**Titel:** The Jericho Trumpet: Why the Stuka Howled on Purpose
+```
+The howl of the Ju 87 was no side effect. The Stuka carried small sirens on its landing gear, driven by the airflow: the so-called Jericho Trumpet. In an almost vertical dive they grew louder and louder, before the bomb even fell. Dive brakes kept its speed in check, and after the release at around 450 meters an automatic system pulled the aircraft out of the dive.
+
+But the Stuka was slow: after heavy losses over England it was withdrawn from the attacks there in 1940. From 1943 the Ju 87 G flew with two 3.7 cm cannons against tanks. Many units later removed the sirens because they cost speed.
+
+Did you know the story of the Jericho Trumpet? Tell us in the comments! 👇
+
+📸 Note: Colourised historical footage. The colourisation is an approximation.
+
+⚠️ This video is intended solely for historical education and documentation. It has no ideological, political or propaganda purpose.
+```
+
+### Spanisch
+**Titel:** La Trompeta de Jericó: por qué el Stuka aullaba a propósito
+```
+El aullido del Ju 87 no era un efecto secundario. El Stuka llevaba pequeñas sirenas en el tren de aterrizaje, accionadas por el viento: la llamada Trompeta de Jericó. En un picado casi vertical sonaban cada vez más fuerte, incluso antes de que cayera la bomba. Los frenos de picado controlaban la velocidad y, tras soltar la bomba a unos 450 metros, un sistema automático sacaba al avión del picado.
+
+Pero el Stuka era lento: tras grandes pérdidas sobre Inglaterra fue retirado de los ataques allí en 1940. A partir de 1943 voló el Ju 87 G, con dos cañones de 3,7 cm contra tanques. Más tarde, muchas unidades desmontaron las sirenas porque restaban velocidad.
+
+¿Conocías la historia de la Trompeta de Jericó? ¡Cuéntanos en los comentarios! 👇
+
+📸 Nota: Imágenes históricas coloreadas. El coloreado es una aproximación.
+
+⚠️ Este video tiene un fin exclusivamente educativo y documental sobre la historia. No persigue ningún fin ideológico, político ni propagandístico.
+```
+
+### Portugiesisch (Brasilien)
+**Titel:** A Trombeta de Jericó: por que o Stuka uivava de propósito
+```
+O uivo do Ju 87 não era um efeito colateral. O Stuka levava pequenas sirenes no trem de pouso, acionadas pelo vento: a chamada Trombeta de Jericó. Em um mergulho quase vertical, elas ficavam cada vez mais altas, antes mesmo de a bomba cair. Freios de mergulho controlavam a velocidade e, depois de soltar a bomba a cerca de 450 metros, um sistema automático tirava o avião do mergulho.
+
+Mas o Stuka era lento: após grandes perdas sobre a Inglaterra, foi retirado dos ataques ali em 1940. A partir de 1943, o Ju 87 G voou com dois canhões de 3,7 cm contra tanques. Mais tarde, muitas unidades removeram as sirenes porque custavam velocidade.
+
+Você conhecia a história da Trombeta de Jericó? Conte nos comentários! 👇
+
+📸 Nota: Imagens históricas colorizadas. A colorização é uma aproximação.
+
+⚠️ Este vídeo tem finalidade exclusivamente educativa e de documentação histórica. Não possui nenhuma intenção ideológica, política ou propagandística.
+```
