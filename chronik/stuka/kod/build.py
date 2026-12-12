@@ -6,7 +6,7 @@ import subprocess, sys, os, json
 from multiprocessing import Pool
 SRC, W = sys.argv[1], sys.argv[2]; CORES = os.cpu_count()
 # 16:9 crops inside each clip's picture band (text, logos and marks outside)
-CROP = {'cdm': 'crop=720:405:0:470', 'rare': 'crop=658:370:20:310', 'fb': 'crop=720:405:0:418', 'muzik': 'crop=1387:780:26:890'}
+CROP = {'cdm': 'crop=720:405:0:470', 'rare': 'crop=586:330:67:330', 'fb': 'crop=720:405:0:418', 'muzik': 'crop=1387:780:26:890'}
 # (out start, out end, clip, in start, in end) on the voice clock; out lengths sum to the timeline
 CUTS = [
  (0.00, 4.40, 'rare', 0.60, 4.67),    # Dieses Geräusch ... Absicht (siren, formation, dive, sight)
@@ -53,8 +53,10 @@ def seg(i):
     return i
 
 if __name__ == '__main__':
+    only = os.environ.get('ONLY')          # e.g. ONLY=rare re-renders just that clip's pieces
+    todo = [i for i, c in enumerate(CUTS) if not only or c[2] in only.split(',')]
     with Pool(CORES) as p:
-        for i in p.imap_unordered(seg, range(len(CUTS))): print('seg', i, flush=True)
+        for i in p.imap_unordered(seg, todo): print('seg', i, flush=True)
     open(f'{W}/list.txt', 'w').write(''.join(f"file 'seg{i:02}.mp4'\n" for i in range(len(CUTS))))
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', f'{W}/list.txt', '-c', 'copy', f'{W}/video.mp4'], check=True)
     END = CUTS[-1][1]; VO = CUTS[-1][0]
