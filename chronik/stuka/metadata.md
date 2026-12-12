@@ -1,8 +1,9 @@
 # Stuka: Jericho-Trompete | Upload-Paket
 
-Video: `Stuka_DE.mp4` (9:16, 1080x1920, 1:27). Seslendirme 0:00 bis 1:11, ardından müzikli final (tank patlaması), seslendirmesiz.
+Video: `Stuka_DE.mp4` (9:16, 1080x1920, 1:39). Seslendirme 0:00 bis 1:22 (siren ve patlama anlarında duruyor), ardından müzikli final (tank patlaması), seslendirmesiz.
 Bild: kolorierte historische Aufnahmen + CDM-Ausschnitte. Ton: Sprecher, Originalton der Clips, am Ende Musik des Schlussclips.
-Offen (nach den EN/ES/PT-Stimmen): Untertitel de_DE/en_US/es_LA/pt_BR, Audiospuren EN/ES/PT, Story-Video, Cover (covers4.py).
+Untertitel: `untertitel/Stuka.de_DE.srt`, `.en_US.srt`, `.es_LA.srt`, `.pt_BR.srt`. Audiospuren: `Stuka_audio_en.m4a`, `_es`, `_pt` (exakt Videolänge, gleiche Schnitte).
+Offen: Story-Video, Cover (covers4.py).
 
 ## YouTube Shorts
 **Titel**
@@ -32,7 +33,7 @@ Stuka, Ju 87, Junkers Ju 87, Jericho-Trompete, Sturzkampfflugzeug, Sturzkampfbom
 ```
 Viele Stuka-Einheiten bauten die Sirenen später wieder ab: Sie kosteten Geschwindigkeit, und die Soldaten am Boden kannten den Ton längst. Welches Flugzeug sollen wir als Nächstes zeigen? 👇
 ```
-**Einstellungen:** Kategorie Bildung · Sprache Deutsch · "Veränderte oder synthetische Inhalte": Ja (kolorierte Aufnahmen, KI-Stimme) · nicht für Kinder · Untertitel und Audiospuren nach Fertigstellung.
+**Einstellungen:** Kategorie Bildung · Sprache Deutsch · "Veränderte oder synthetische Inhalte": Ja (kolorierte Aufnahmen, KI-Stimme) · nicht für Kinder · Untertitel: die vier Dateien oben · "Audiospur hinzufügen": EN/ES/PT-Spuren.
 
 ## YouTube Community-Beitrag
 Bild: Cover (`thumbnails/Stuka.jpg`, folgt)
