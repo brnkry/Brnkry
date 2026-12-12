@@ -1,6 +1,6 @@
-# Stuka: Jericho-Trompete – Upload-Paket
+# Stuka: Jericho-Trompete | Upload-Paket
 
-Video: `Stuka_DE.mp4` (9:16, 1080x1920, 1:27). Seslendirme 0:00–1:11, ardından müzikli final (tank patlaması), seslendirmesiz.
+Video: `Stuka_DE.mp4` (9:16, 1080x1920, 1:27). Seslendirme 0:00 bis 1:11, ardından müzikli final (tank patlaması), seslendirmesiz.
 Bild: kolorierte historische Aufnahmen + CDM-Ausschnitte. Ton: Sprecher, Originalton der Clips, am Ende Musik des Schlussclips.
 Offen (nach den EN/ES/PT-Stimmen): Untertitel de_DE/en_US/es_LA/pt_BR, Audiospuren EN/ES/PT, Story-Video, Cover (covers4.py).
 
@@ -30,7 +30,7 @@ Stuka, Ju 87, Junkers Ju 87, Jericho-Trompete, Sturzkampfflugzeug, Sturzkampfbom
 
 **Angepinnter Kommentar**
 ```
-Viele Stuka-Einheiten bauten die Sirenen später wieder ab: Sie kosteten rund 20 km/h, und die Soldaten am Boden kannten den Ton längst. Welches Flugzeug sollen wir als Nächstes zeigen? 👇
+Viele Stuka-Einheiten bauten die Sirenen später wieder ab: Sie kosteten Geschwindigkeit, und die Soldaten am Boden kannten den Ton längst. Welches Flugzeug sollen wir als Nächstes zeigen? 👇
 ```
 **Einstellungen:** Kategorie Bildung · Sprache Deutsch · "Veränderte oder synthetische Inhalte": Ja (kolorierte Aufnahmen, KI-Stimme) · nicht für Kinder · Untertitel und Audiospuren nach Fertigstellung.
 
