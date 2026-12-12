@@ -3,7 +3,7 @@
 Video: `Stuka_DE.mp4` (9:16, 1080x1920, 1:39). Seslendirme 0:00 bis 1:22 (siren ve patlama anlarında duruyor), ardından müzikli final (tank patlaması), seslendirmesiz.
 Bild: kolorierte historische Aufnahmen + CDM-Ausschnitte. Ton: Sprecher, Originalton der Clips, am Ende Musik des Schlussclips.
 Untertitel: `untertitel/Stuka.de_DE.srt`, `.en_US.srt`, `.es_LA.srt`, `.pt_BR.srt`. Audiospuren: `Stuka_audio_en.m4a`, `_es`, `_pt` (exakt Videolänge, gleiche Schnitte).
-Offen: Story-Video, Cover (covers4.py).
+Cover: `thumbnails/Stuka.jpg` ("DIE STUKA / HEULTE MIT ABSICHT / DIE JERICHO-TROMPETE", covers4.py Job "stuka"). Offen: Story-Video.
 
 ## YouTube Shorts
 **Titel**
@@ -36,7 +36,7 @@ Viele Stuka-Einheiten bauten die Sirenen später wieder ab: Sie kosteten Geschwi
 **Einstellungen:** Kategorie Bildung · Sprache Deutsch · "Veränderte oder synthetische Inhalte": Ja (kolorierte Aufnahmen, KI-Stimme) · nicht für Kinder · Untertitel: die vier Dateien oben · "Audiospur hinzufügen": EN/ES/PT-Spuren.
 
 ## YouTube Community-Beitrag
-Bild: Cover (`thumbnails/Stuka.jpg`, folgt)
+Bild: `thumbnails/Stuka.jpg`
 ```
 Dieses Geräusch war keine Nebenwirkung. Es war Absicht. Die Jericho-Trompete der Ju 87 Stuka, jetzt im neuen Short. 👇
 ```
