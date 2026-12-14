@@ -17,7 +17,7 @@ def tank(w):
     im = ImageEnhance.Brightness(im).enhance(0.72)
     return im.convert('RGB')
 
-TC = (0, 30, 640, 440); BLUR = 1.6; TW, TY = 1180, 150
+TC = (0, 30, 640, 440); BLUR = 1.6; TW, TY = 1180, 210
 def b2(name):
     can = Image.new('RGBA', (W, H), BG + (255,))
     T = tank(TW); th = T.height
@@ -35,12 +35,12 @@ def b2(name):
     a[(xs < edge + 2)] = 255
     M.putalpha(Image.fromarray(a)); can.alpha_composite(M)
     stripes(can, 930, w=40, tilt=220)
-    text(can, (W - 70, 105), 'DIE ERSTE WOCHE', qb(54), PW, anchor='rm')
-    text(can, (W - 70, 175), 'DES ZWEITEN WELTKRIEGS', qb(54), PW, anchor='rm')
-    text(can, (70, 950), 'ANGRIFF', anton(190), WHITE, anchor='lm')
-    fa = anton(190); xp = W - 70 - ImageDraw.Draw(can).textlength('POLEN', font=fa)
-    text(can, (W - 70, 950), 'POLEN', fa, PR, anchor='rm')
-    text(can, (xp - 40, 950), 'AUF', fa, WHITE, anchor='rm')
+    for i, t in enumerate(['DIE ERSTE WOCHE', 'DES ZWEITEN', 'WELTKRIEGS']):
+        text(can, (W - 60, 95 + i * 92), t, qb(82), PW, anchor='rm')
+    text(can, (880, 950), 'ANGRIFF', anton(190), WHITE, anchor='rm')
+    fa = anton(190); xp = 1110 + ImageDraw.Draw(can).textlength('AUF', font=fa) + 40
+    text(can, (1110, 950), 'AUF', fa, WHITE, anchor='lm')
+    text(can, (xp, 950), 'POLEN', fa, PR, anchor='lm')
     save(grain(can), name)
 
 b2('Woche1_B_Angriff_auf_Polen')
