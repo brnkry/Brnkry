@@ -2,7 +2,7 @@
 # Intro-Musik (Steigerung endet vor „Der Zweite Weltkrieg hat begonnen“) + Fortsetzung (nahtlose 80-s-Schleife),
 # Schreibmaschine Anschlag für Anschlag synchron zum Text, ein Uhrticken pro Tag synchron zu den rollenden Ziffern.
 # python3 audio_t1.py VOICE_INTRO48 VOICE_TAG1_48 VOICE_TAG2_4_48 VOICE_TAG5_7_48 MUSIC_INTRO48(st) MUSIC_CONT48(st) SFXDIR TICK48 OUTDIR WORDS_INTRO WORDS_T1 WORDS_T2 WORDS_T5
-# Atemgeräusche zwischen den Wörtern werden um 12 dB abgesenkt (weich, nie in Wörter hinein).
+# Stimmen bleiben unbearbeitet (keine Absenkung zwischen den Wörtern).
 import sys, numpy as np
 sys.path.insert(0, __import__('os').path.dirname(__file__))
 from tl import CUTS, OFF, N, quote_times, P0, TAG1_0, DUR, T2, SPL1, SPL2, date_ticks, VOICE_END, T3, SPL3, SPL4, SPL5, ENDG, ENDS, ENDTV
@@ -18,6 +18,7 @@ def words(p):
 def debreath(v, wp):
     """abgeschaltet: Pegelsenkung zwischen Wörtern klang zerhackt"""
     return v
+Ns = int(DUR*sr)
 def put(dst, src, t):
     i = int(round(t*sr)); j = min(len(dst), i+len(src))
     if j > i: dst[i:j] += src[:j-i]
