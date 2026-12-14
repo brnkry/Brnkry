@@ -77,26 +77,41 @@ def view_map(lon, lat, skm):
         if w > 0.002: layers.append((c, A, p0, w))
         rem -= w
         if rem <= 0.002: break
-    img = np.zeros((H, W, 3), np.float32); ws = 0
-    for c, A, p0, w in layers:
-        # trilinear: zwei Mip-Stufen weich mischen (kein Schärfesprung, kein Flimmern)
-        lf = min(3.0, max(0.0, math.log2(0.8/A)))
-        l0 = int(math.floor(lf)); fr = lf - l0; l1 = min(3, l0+1)
-        a0 = warp(c.mip[l0], A*2**l0, (p0[0]/2**l0, p0[1]/2**l0)).astype(np.float32)
-        if fr > 0.01 and l1 != l0:
-            a1 = warp(c.mip[l1], A*2**l1, (p0[0]/2**l1, p0[1]/2**l1)).astype(np.float32)
-            a0 = a0*(1-fr) + a1*fr
-        img += a0*w
-    img /= 255
-    dom = max(layers, key=lambda x: x[3])
-    c, A, p0, w = dom
-    ids = warp(c.ids, A, p0, cv2.INTER_NEAREST)
-    sph = {k: warp(v, A, p0).astype(np.float32)/255 for k, v in c.sph.items()}
     def scr(glon, glat):
         x = y = 0
         for c, A, p0, w in layers:
             q = c.pr(glon, glat); x += (W/2 + (q[0]-p0[0])*A)*w; y += (H/2 + (q[1]-p0[1])*A)*w
         return (x, y)
+    # Jede Leinwand wird auf die gemeinsame (gemischte) Geometrie scr() entzerrt: keine doppelten Linien beim Überblenden
+    Ms = []
+    if len(layers) == 1:
+        c, A, p0, w = layers[0]
+        Ms.append(np.float64([[A, 0, W/2-A*p0[0]], [0, A, H/2-A*p0[1]], [0, 0, 1]]))
+    else:
+        km = W/2*skm*1.35; dla = km/111.2; dlo = km/(111.2*max(0.2, math.cos(math.radians(lat))))
+        G = [(lon+dlo*i/4, min(84, max(-84, lat+dla*j/4))) for i in range(-4, 5) for j in range(-4, 5)]
+        dst = np.float64([scr(*g) for g in G])
+        for c, A, p0, w in layers:
+            src = np.float64([c.pr(*g) for g in G])
+            Ms.append(cv2.findHomography(src, dst, 0)[0])
+    def wp(im, M, l, interp=cv2.INTER_LINEAR):
+        M2 = M @ np.diag([2.0**l, 2.0**l, 1.0])
+        return cv2.warpPerspective(im, M2, (W, H), flags=interp, borderMode=cv2.BORDER_CONSTANT, borderValue=0)
+    img = np.zeros((H, W, 3), np.float32)
+    for (c, A, p0, w), M in zip(layers, Ms):
+        # trilinear: zwei Mip-Stufen weich mischen (kein Schärfesprung, kein Flimmern)
+        lf = min(3.0, max(0.0, math.log2(0.8/A)))
+        l0 = int(math.floor(lf)); fr = lf - l0; l1 = min(3, l0+1)
+        a0 = wp(c.mip[l0], M, l0).astype(np.float32)
+        if fr > 0.01 and l1 != l0:
+            a1 = wp(c.mip[l1], M, l1).astype(np.float32)
+            a0 = a0*(1-fr) + a1*fr
+        img += a0*w
+    img /= 255
+    di = max(range(len(layers)), key=lambda i: layers[i][3])
+    c, M = layers[di][0], Ms[di]
+    ids = wp(c.ids, M, 0, cv2.INTER_NEAREST)
+    sph = {k: wp(v, M, 0).astype(np.float32)/255 for k, v in c.sph.items()}
     return img, ids, sph, scr
 # ---------------------------------------------------------------- Globus (vorgerendert, mit Archiv-Mosaik dahinter)
 GLOBE_T0, GLOBE_T1, XF = 9.0, 22.0, 2.0           # Intro-Globus; Überblendung zur Karte XF s vor GLOBE_T1
@@ -448,7 +463,7 @@ PLPINS = [(17.6, 52.95), (17.1, 52.2), (19.6, 52.85), (18.2, 51.7), (19.0, 50.75
 # ---------------------------------------------------------------- Flaggen-Pins
 FLP = {k: Image.open(f'{WK}/flagpng/{v}.png').convert('RGB') for k, v in
        {'DE': 'Flag_of_Germany_(1935–1945)', 'PL': 'Flag_of_Poland', 'GB': 'Flag_of_the_United_Kingdom', 'IT': 'Flag_of_Italy_(1861–1946)',
-        'SU': 'Flag_of_the_Soviet_Union_(1936–1955)', 'FR': 'Flag_of_France'}.items()}
+        'SU': 'Flag_of_the_Soviet_Union_(1936–1955)', 'FR': 'Flag_of_France', 'SK': 'Flag_of_Slovakia_(1939–1945)'}.items()}
 def pin_sprite(k, w=34):
     w *= 2; h = int(w*0.62)
     fl = FLP[k].resize((w, h), Image.LANCZOS).convert('RGBA')
@@ -459,6 +474,16 @@ def pin_sprite(k, w=34):
     a = np.array(im).astype(np.float32)/255; a[..., :3] *= a[..., 3:4]
     return a
 PINS = {k: pin_sprite(k) for k in FLP}
+# Flaggen an Hauptstädten, nur wenn das Land im Text handelt (Text entscheidet)
+FLAGS = [('SU', 37.62, 57.0, T(6.9), T(9.8)), ('DE', 13.4, 53.6, T(5.8), T(9.8)), ('GB', -1.5, 53.3, T(26.5), T(29.4)),
+         ('IT', 12.8, 43.3, T(29.8), T(34.2)), ('PL', 21.0, 53.25, T(26.9), T(29.4)), ('FR', 2.4, 47.6, T(54.3), T(55.8)),
+         ('GB', -1.5, 53.3, T(53.6), T(55.6)),
+         ('SK', 19.3, 49.05, T1(19.9), T1(22.4)),                                                     # Slowakei schickt Truppen
+         ('GB', -1.5, 53.3, T1(113.8), T1(119.8)), ('FR', 2.4, 47.6, T1(114.3), T1(119.8)),             # London und Paris verlangen Rückzug
+         ('IT', 12.8, 43.3, T1(125.5), T1(129.8)),                                                     # Italien nicht kriegführend
+         ('GB', -1.5, 53.3, T2(29.9), T2(33.2)), ('IT', 12.8, 43.3, T2(37.5), T2(40.0)),
+         ('GB', -1.5, 53.3, T2(79.7), T2(82.4)), ('FR', 2.4, 47.6, T2(82.8), T2(85.4)),                 # Kriegserklärungen
+         ('GB', -1.5, 53.3, T2(155.1), T2(158.2))]
 PINS_BIG = {k: pin_sprite(k, 54) for k in FLP}
 # ---------------------------------------------------------------- Karten/Infotafeln
 def card(lines, width=560, pad=26, accent=(168, 58, 70)):
@@ -610,9 +635,17 @@ def media_x(i, a0, a1, g):
     for t in ts:
         x, y = sxy(t, *g); pts.append((x, y, 60.0))
         for ap, w, b0, b1, r0, r1, st in ARROWS:
-            if b0 < t < r1:
+            if b0 - 1.0 < t < r1 + 0.5:
                 Q = catmull(list(ap), 8)
-                for q in Q: x, y = sxy(t, *q); pts.append((x, y, 1.5))
+                for q in Q: x, y = sxy(t, *q); pts.append((x, y, 6.0))
+        # sichtbare Städte und genannte Länder nicht verdecken
+        for n, (lo, la) in CITY.items():
+            if cvis(n, t) > 0:
+                x, y = sxy(t, lo, la); wt = 14.0 + (30.0 if glow_at(n, t) > 0 else 0)
+                pts.append((x, y, wt)); pts.append((x + 70, y, wt*0.6))
+        fw_, _ = focus_at(t)
+        for k_ in fw_:
+            if k_ in LAB: x, y = sxy(t, LAB[k_][1], LAB[k_][2]); pts.append((x, y, 20.0))
     rects = [(W-520, 0, W, 150)] + [(cx-300, cy-90, cx+300, cy+90) for c0, c1, cx, cy, _ in CARDS if c0 < a1 and c1 > a0]
     pw, ph = MH*720/540 + 60, MH + 110
     best = None
@@ -688,11 +721,11 @@ def catmull(Q, n=24):
             C.append(tuple(0.5*((2*p1[j])+(-p0[j]+p2[j])*t+(2*p0[j]-5*p1[j]+4*p2[j]-p3[j])*t2+(-p0[j]+3*p1[j]-3*p2[j]+p3[j])*t3) for j in range(2)))
     C.append(Q[-1]); return C
 def arrow_poly(C, w, prog, S=2):
+    """Pfeilumriss; alles stetig (Kopfansatz exakt interpoliert, kein Springen zwischen Stützpunkten)"""
     acc = [0]
     for i in range(1, len(C)): acc.append(acc[-1]+math.hypot(C[i][0]-C[i-1][0], C[i][1]-C[i-1][1]))
     Ltot = acc[-1]*prog
     if Ltot < 4: return None
-    # Kurve bis Ltot abschneiden
     D = [C[0]]
     for i in range(1, len(C)):
         if acc[i] <= Ltot: D.append(C[i])
@@ -700,19 +733,45 @@ def arrow_poly(C, w, prog, S=2):
             u = (Ltot-acc[i-1])/(acc[i]-acc[i-1]); D.append((C[i-1][0]+(C[i][0]-C[i-1][0])*u, C[i-1][1]+(C[i][1]-C[i-1][1])*u)); break
     acc = [0]
     for i in range(1, len(D)): acc.append(acc[-1]+math.hypot(D[i][0]-D[i-1][0], D[i][1]-D[i-1][1]))
-    hl = min(34*S, acc[-1]*0.6); end = acc[-1]-hl
+    L = acc[-1]
+    if L < 2: return None
+    def at(sv):
+        sv = min(max(sv, 0.0), L)
+        j = max(1, min(len(D)-1, int(np.searchsorted(acc, sv))))
+        seg = acc[j]-acc[j-1]; u = 0 if seg <= 1e-9 else (sv-acc[j-1])/seg
+        return (D[j-1][0]+(D[j][0]-D[j-1][0])*u, D[j-1][1]+(D[j][1]-D[j-1][1])*u)
+    hl = min(34*S, L*0.6); end = L-hl
+    sv = [x for x in acc if x < end] + [end]
     left, right = [], []
-    n = len(D)
-    for i in range(n):
-        if acc[i] > end: break
-        j = min(i+1, n-1); i0 = max(i-1, 0)
-        a = math.atan2(D[j][1]-D[i0][1], D[j][0]-D[i0][0])
-        ww = (w*0.35 + w*0.65*(acc[i]/max(end, 1)))*S/2
-        left.append((D[i][0]-math.sin(a)*ww, D[i][1]+math.cos(a)*ww)); right.append((D[i][0]+math.sin(a)*ww, D[i][1]-math.cos(a)*ww))
-    if not left: return None
-    k = len(left)-1; a = math.atan2(D[-1][1]-D[k][1], D[-1][0]-D[k][0]); B = w*1.25*S
-    head = [(D[k][0]-math.sin(a)*B, D[k][1]+math.cos(a)*B), D[-1], (D[k][0]+math.sin(a)*B, D[k][1]-math.cos(a)*B)]
+    for s_ in sv:
+        p = at(s_); q0 = at(s_-2*S); q1 = at(s_+2*S)
+        a = math.atan2(q1[1]-q0[1], q1[0]-q0[0])
+        ww = (w*0.35 + w*0.65*(s_/max(end, 1)))*S/2
+        left.append((p[0]-math.sin(a)*ww, p[1]+math.cos(a)*ww)); right.append((p[0]+math.sin(a)*ww, p[1]-math.cos(a)*ww))
+    base = at(end); tip = D[-1]; a = math.atan2(tip[1]-base[1], tip[0]-base[0]); B = w*1.25*S
+    head = [(base[0]-math.sin(a)*B, base[1]+math.cos(a)*B), tip, (base[0]+math.sin(a)*B, base[1]-math.cos(a)*B)]
     return left + head + right[::-1]
+def _vec_layer(items):
+    """Pfeile mit cv2 (Subpixel, Kantenglättung) in 2x; Schatten in 1x. -> (rgb premult, alpha, schatten)"""
+    S = 2
+    rgb = np.zeros((H*S, W*S, 3), np.float32); al = np.zeros((H*S, W*S), np.float32); sh = np.zeros((H, W), np.float32)
+    for poly, st in items:
+        P = np.array(poly, np.float64)
+        x0, y0 = np.floor(P.min(0)).astype(int) - 8; x1, y1 = np.ceil(P.max(0)).astype(int) + 8
+        x0, y0 = max(0, x0), max(0, y0); x1, y1 = min(W*S, x1), min(H*S, y1)
+        if x1 <= x0 or y1 <= y0: continue
+        Pi = np.round((P - [x0, y0])*16).astype(np.int32)
+        mf = np.zeros((y1-y0, x1-x0), np.float32); cv2.fillPoly(mf, [Pi], 1.0, cv2.LINE_AA, shift=4)
+        ml = np.zeros_like(mf); cv2.polylines(ml, [Pi], True, 1.0, thickness=2*S, lineType=cv2.LINE_AA, shift=4)
+        if st == 'plan': fc, fa, lc, la = np.array(WHITE)/255, 70/255, np.array(WHITE)/255, 235/255
+        else: fc, fa, lc, la = np.array(WHITE)/255, 245/255, np.array((30, 30, 32))/255, 1.0
+        R = rgb[y0:y1, x0:x1]; A = al[y0:y1, x0:x1]
+        for m, c, a in ((mf*fa, fc, None), (np.clip(ml, 0, 1)*la, lc, None)):
+            R *= (1-m)[..., None]; R += m[..., None]*c; A *= (1-m); A += m
+        # Schatten (1x, versetzt)
+        Ps = np.round((P/S + [4, 6])*16).astype(np.int32)
+        cv2.fillPoly(sh, [Ps], 120/255, cv2.LINE_AA, shift=4)
+    return rgb, al, sh
 def draw_vec(img, t, scr, zoomk):
     """Pfeile + Paktlinie in 2x-Überlagerung"""
     items = []
@@ -726,18 +785,21 @@ def draw_vec(img, t, scr, zoomk):
         lp = ease((t-T(15.3))/2.6)*(1-ss(t, T(24.0), T(24.6)))
     if not items and lp is None: return img
     S = 2
-    ov = Image.new('RGBA', (W*S, H*S), (0, 0, 0, 0)); d = ImageDraw.Draw(ov)
-    shl = Image.new('RGBA', (W*S, H*S), (0, 0, 0, 0)); sd = ImageDraw.Draw(shl)
     ws = min(1.6, max(0.55, zoomk))
+    polys = []
     for pts, w, prog, st in items:
         Q = [tuple(v*S for v in scr(*p)) for p in pts]
-        poly = arrow_poly(catmull(Q), w*ws, prog, S)
-        if not poly: continue
-        sd.polygon([(x+4*S, y+6*S) for x, y in poly], fill=(0, 0, 0, 120))
-        if st == 'plan':
-            d.polygon(poly, fill=(240, 238, 232, 70), outline=(240, 238, 232, 235), width=2*S)
-        else:
-            d.polygon(poly, fill=WHITE+(245,), outline=(30, 30, 32, 255), width=2*S)
+        poly = arrow_poly(catmull(Q, 40), w*ws, prog, S)
+        if poly: polys.append((poly, st))
+    if polys:
+        rgb, al, sh = _vec_layer(polys)
+        sh = cv2.GaussianBlur(sh, (0, 0), 5)
+        img = img*(1-sh[..., None])
+        rgb = cv2.resize(rgb, (W, H), interpolation=cv2.INTER_AREA); al = cv2.resize(al, (W, H), interpolation=cv2.INTER_AREA)
+        img = img*(1-al[..., None]) + rgb
+    if lp is None or lp <= 0: return img
+    ov = Image.new('RGBA', (W*S, H*S), (0, 0, 0, 0)); d = ImageDraw.Draw(ov)
+    shl = Image.new('RGBA', (W*S, H*S), (0, 0, 0, 0)); sd = ImageDraw.Draw(shl)
     if lp is not None and lp > 0:
         import importlib
         pts = LINE_GEO
@@ -828,8 +890,10 @@ def date_layer(img, t):
         seq = [day]; pos = 0; m0 = mon
     k = 2
     f = font(sz*k)
-    rest = f' {mon} 1939'
-    restw = f.getlength(rest)
+    restw_new = f.getlength(f' {mon} 1939'); restw_old = f.getlength(f' {m0} 1939')
+    mfr_ = ss(roll, 0.55, 1.0) if (prev is not None and m0 != mon and roll < 1) else 1.0
+    restw = max(restw_new, restw_old)
+    restw_eff = restw_old + (restw_new - restw_old)*mfr_
     dw = max(f.getlength(f'{d}.') for d in seq)
     tw = dw + restw
     Hh = int(sz*k*1.6)
@@ -859,7 +923,9 @@ def date_layer(img, t):
     arr[..., :3] *= arr[..., 3:4]
     hh, ww = arr.shape[:2]
     xr, yc = W-56, 44 + small*0.8
-    x0 = int(xr - ww + 20); y0 = int(yc - hh/2)
+    fx_ = xr - (20*k + dw + restw_eff)/2; x0 = int(math.floor(fx_)); y0 = int(yc - hh/2)
+    if fx_ - x0 > 0.02:     # subpixel, damit das Gleiten nicht stuft
+        arr = cv2.warpAffine(arr, np.float32([[1, 0, fx_ - x0], [0, 1, 0]]), (ww, hh), flags=cv2.INTER_LINEAR); al = arr[..., 3].copy()
     def comp(a_rgb, a_a, ox, oy, add=False):
         xa, ya = max(0, ox), max(0, oy); xb, yb = min(W, ox+ww), min(H, oy+hh)
         if xb <= xa or yb <= ya: return
@@ -1071,7 +1137,7 @@ def render(fi):
         x, y = scr(lon, lat)
         if not (-400 < x < W+400 and -300 < y < H+300): continue
         g = glow_at(key, t) if key in LAB else 0
-        fw, _ = focus_at(t) if ids is not None else ({}, 0)
+        fw, fdim = focus_at(t) if ids is not None else ({}, 0)
         sc = zl/2*(1+0.06*g)
         # Label bleibt im eigenen Land: Breite (km) begrenzen
         if key in FIT and key != 'DZ':
@@ -1084,7 +1150,7 @@ def render(fi):
         vis *= 1 - dz
         if vis <= 0.003: continue
         aa = vis*(al/255)
-        if fw and key in LAB and key not in fw: aa *= 0.55
+        if key in LAB: aa *= 1 - 0.45*min(1.0, fdim/0.5)*(1 - fw.get(key, 0))
         if g > 0: blit(img, glow, x, y, sc, rot, aa*g*(0.8+0.2*math.sin(t*5)), add=False)
         blit(img, base, x, y, sc, rot, aa)
     # Städte
@@ -1098,9 +1164,7 @@ def render(fi):
         if g > 0: blit(img, glow, x, y, sc*(1+0.05*g), 0, v*g)
         blit(img, base, x, y, sc*(1+0.05*g), 0, v)
     # Fahnen: GB/IT/PL/DE/SU an Hauptstädten bei Nennung
-    for k_, lon, lat, a0, a1 in [('SU', 37.62, 57.0, T(6.9), T(9.8)), ('DE', 13.4, 53.6, T(5.8), T(9.8)), ('GB', -1.5, 53.3, T(26.5), T(29.4)),
-                                 ('IT', 12.8, 43.3, T(29.8), T(34.2)), ('PL', 21.0, 53.25, T(26.9), T(29.4)), ('FR', 2.4, 47.6, T(54.3), T(55.8)),
-                                 ('GB', -1.5, 53.3, T(53.6), T(55.6))]:
+    for k_, lon, lat, a0, a1 in FLAGS:
         v = win(t, a0, a1, 0.35, 0.4)
         if v > 0 and visible(lon, lat):
             x, y = scr(lon, lat); pop = 1 + 0.25*(1-ss(t, a0, a0+0.35))
@@ -1118,7 +1182,7 @@ def render(fi):
         a0 = T(19.4) + i*0.15
         v = float(ss(t, a0, a0+0.3)*(1-ss(t, T(36.4), T(37.0)))) + float(ss(t, T(66.5)+i*0.12, T(66.9)+i*0.12)*(1-ss(t, T(72.3), T(72.9))))
         v += float(ss(t, T(105.2)+i*0.1, T(105.6)+i*0.1)*(1-ss(t, P0-0.3+i*0.05, P0+0.5+i*0.05)))
-        v += float(ss(t, T1(0.2)+i*0.1, T1(0.6)+i*0.1)*(1-ss(t, T1(113.4), T1(114.2))))
+        v += float(ss(t, T1(0.2)+i*0.1, T1(0.6)+i*0.1)*(1-ss(t, T1(12.9)+i*0.06, T1(13.6)+i*0.06)))   # Tag 1: nur beim Aufmarsch
         if v > 0:
             x, y = scr(lon, lat); blit(img, PINS['DE'], x, y, 0.5*min(1.3, max(0.8, zk**0.4)), 0, min(1, v))
     # Pfeile, Paktlinie

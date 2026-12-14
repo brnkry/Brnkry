@@ -1,18 +1,38 @@
 # Ton Intro + Tag 1-4: Stimmen (Intro mit kurzen Satzpausen, Tage unverändert, Pausen für die Tagestafeln),
 # Intro-Musik (Steigerung endet vor „Der Zweite Weltkrieg hat begonnen“) + Fortsetzung (nahtlose 80-s-Schleife),
 # Schreibmaschine Anschlag für Anschlag synchron zum Text, ein Uhrticken pro Tag synchron zu den rollenden Ziffern.
-# python3 audio_t1.py VOICE_INTRO48 VOICE_TAG1_48 VOICE_TAG2_4_48 MUSIC_INTRO48(st) MUSIC_CONT48(st) SFXDIR TICK48 OUTDIR
+# python3 audio_t1.py VOICE_INTRO48 VOICE_TAG1_48 VOICE_TAG2_4_48 VOICE_TAG5_7_48 MUSIC_INTRO48(st) MUSIC_CONT48(st) SFXDIR TICK48 OUTDIR WORDS_INTRO WORDS_T1 WORDS_T2 WORDS_T5
+# Atemgeräusche zwischen den Wörtern werden um 12 dB abgesenkt (weich, nie in Wörter hinein).
 import sys, numpy as np
 sys.path.insert(0, __import__('os').path.dirname(__file__))
-from tl import CUTS, OFF, N, quote_times, P0, TAG1_0, DUR, T2, SPL1, SPL2, date_ticks, VOICE_END
+from tl import CUTS, OFF, N, quote_times, P0, TAG1_0, DUR, T2, SPL1, SPL2, date_ticks, VOICE_END, T3, SPL3, SPL4, SPL5, ENDG, ENDS, ENDTV
 sr = 48000
-VI, VT, V2, MI, MC, SFX, TK, OUT = sys.argv[1:9]
+VI, VT, V2, V5, MI, MC, SFX, TK, OUT = sys.argv[1:10]
+WJ = sys.argv[10:14]
+import json
+def words(p):
+    w = json.load(open(p)); out = []
+    for x in w:
+        nums = [y for y in x if not isinstance(y, str)]; out.append((float(nums[0]), float(nums[1])))
+    return sorted(out)
+def debreath(v, wp):
+    ws = words(wp); g = np.ones(len(v), np.float32); f = int(0.03*sr)
+    for (a0, a1), (b0, b1) in zip(ws, ws[1:]):
+        s0, s1 = a1 + 0.07, b0 - 0.07
+        if s1 - s0 < 0.12: continue
+        i, j = int(s0*sr), int(s1*sr)
+        seg = v[i:j]
+        if not len(seg) or 20*np.log10(np.sqrt((seg**2).mean()) + 1e-9) < -58: continue
+        k = 10**(-12/20)
+        g[i:j] = np.minimum(g[i:j], k)
+        g[i:i+f] = np.minimum(g[i:i+f], np.linspace(1, k, f)); g[j-f:j] = np.minimum(g[j-f:j], np.linspace(k, 1, f))
+    return v*g
 Ns = int(DUR*sr)
 def put(dst, src, t):
     i = int(round(t*sr)); j = min(len(dst), i+len(src))
     if j > i: dst[i:j] += src[:j-i]
 # Stimme Intro mit Pausen
-v = np.fromfile(VI, np.float32); parts = []; prev = 0
+v = debreath(np.fromfile(VI, np.float32), WJ[0]); parts = []; prev = 0
 for c, p in CUTS:
     seg = v[int(prev*sr):int(c*sr)].copy(); f = int(0.012*sr)   # weiche Schnitte, keine Klicks
     if prev > 0: seg[:f] *= np.linspace(0, 1, f)
@@ -20,11 +40,15 @@ for c, p in CUTS:
     parts.append(seg); parts.append(np.zeros(int(p*sr), np.float32)); prev = c
 parts.append(v[int(prev*sr):])
 va = np.zeros(Ns, np.float32); put(va, np.concatenate(parts), OFF)
-vb = np.zeros(Ns, np.float32); put(vb, np.fromfile(VT, np.float32), TAG1_0)
+vb = np.zeros(Ns, np.float32); put(vb, debreath(np.fromfile(VT, np.float32), WJ[1]), TAG1_0)
 # Tag 2-4: an den Tagesgrenzen auseinander (Pause für die Tafel)
-v2 = np.fromfile(V2, np.float32); vc = np.zeros(Ns, np.float32)
+v2 = debreath(np.fromfile(V2, np.float32), WJ[2]); vc = np.zeros(Ns, np.float32)
 for s0, s1 in ((0, SPL1), (SPL1, SPL2), (SPL2, len(v2)/sr)):
     put(vc, v2[int(s0*sr):int(s1*sr)], T2(s0))
+# Tag 5-7: Tagesgrenzen + Pause vor „Am nächsten Morgen“
+v5 = debreath(np.fromfile(V5, np.float32), WJ[3])
+for s0, s1 in ((0, SPL3), (SPL3, SPL4), (SPL4, SPL5), (SPL5, len(v5)/sr)):
+    put(vc, v5[int(s0*sr):int(s1*sr)], T3(s0))
 # Musik 1: die Steigerung endet kurz vor „Der Zweite Weltkrieg …“ (Stimme 89.02 s), Ausklang darunter, dann weg
 m = np.fromfile(MI, np.float32).reshape(-1, 2)
 st = max(0, int(np.argmax(np.abs(m).max(1) > 0.003)) - int(0.01*sr)); m = m[st:]
@@ -44,7 +68,9 @@ while len(seq) < Ns - int(C0*sr):
     seq = np.concatenate([seq, nxt[x:]])
 fi = int(1.2*sr); seq[:fi] *= np.linspace(0, 1, fi)[:, None]
 mb = np.zeros((Ns, 2), np.float32); i0 = int(C0*sr); n = min(len(seq), Ns-i0); mb[i0:i0+n] = seq[:n]
-fo = int(3.0*sr); mb[Ns-fo:] *= np.linspace(1, 0, fo)[:, None]
+# Schluss: unter dem Globus etwas zurück, mit der Bildröhre aus
+e0, e1, e2 = int(ENDG*sr), int(ENDTV*sr), int((ENDTV+0.35)*sr)
+mb[e0:e1] *= np.linspace(1, 0.7, e1-e0)[:, None]; mb[e1:e2] *= np.linspace(0.7, 0, e2-e1)[:, None]; mb[e2:] = 0
 print('intro music at', round(M0, 2), 'cont starts', round(C0, 2))
 # Schreibmaschine: einzelne Anschläge aus tw1
 tw = np.fromfile(f'{SFX}/tw1.raw', np.float32)
@@ -67,5 +93,11 @@ def one(o):
 TICK, TOCK = one(0.06), one(0.41)
 for j, (tt, kind) in enumerate(date_ticks()):
     put(fx, (TICK if j % 2 == 0 else TOCK)*(0.22 if kind == 'tick' else 0.07), tt - 0.012)
+# Bildröhre aus: kurzes, leises Absinken (Hochton + Knacken + Rauschen)
+rng2 = np.random.default_rng(5); L = int(0.5*sr); tt_ = np.arange(L)/sr
+tone = np.sin(2*np.pi*np.cumsum(np.linspace(9000, 2500, L))/sr)*np.exp(-tt_*7)*0.035
+noise = rng2.normal(0, 1, L).astype(np.float32)*np.exp(-tt_*14)*0.05
+click = np.zeros(L, np.float32); click[:int(0.004*sr)] = np.hanning(int(0.008*sr))[:int(0.004*sr)]*0.25
+put(fx, (tone + noise + click).astype(np.float32), ENDTV)
 for name, a in (('voice_a', va), ('voice_b', vb), ('voice_c', vc), ('music_a', ma), ('music_b', mb), ('fx', fx)):
     a.astype(np.float32).tofile(f'{OUT}/{name}.raw')

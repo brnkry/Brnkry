@@ -7,7 +7,7 @@ OFF = 9.5
 WO = json.load(open(f'{_d}/words_old.json')); WN = json.load(open(f'{_d}/words_new.json'))
 # Schnitte in der neuen Stimme (Stillemitte, Pause s)
 # nur an Satzenden, kurz (Boran: keine Pausen mitten im Satz, insgesamt kürzer)
-CUTS = [(3.25, .4), (8.40, 1.0), (12.88, .8), (15.98, .6), (20.25, 1.0), (28.80, .8), (31.72, .4), (34.42, .5),
+CUTS = [(3.18, .4), (8.40, 1.0), (12.70, .8), (15.98, .6), (20.25, 1.0), (28.80, .8), (31.72, .4), (34.42, .5),
         (41.40, 1.0), (49.55, .6), (53.40, 1.0), (57.37, .6), (58.50, .25), (61.25, .6), (65.47, .8), (72.33, 1.0),
         (77.27, 1.2), (79.57, 1.2), (84.59, 1.2), (88.70, 1.0)]
 OLD_CUTS = [9.68, 14.88, 18.90, 24.17, 34.25, 37.77, 40.98, 49.13, 58.81, 63.30, 68.24, 72.84, 78.05, 86.08, 91.91, 94.86, 100.82, 106.08]
@@ -57,11 +57,24 @@ DAY2_0 = TAG1_0 + TAG1_LEN + DG
 def T2(v): return DAY2_0 + v + DG*(v >= SPL1) + DG*(v >= SPL2)
 # Tagestafeln: (Beginn der Pause, Tag, Wochentag)
 DAYCARDS = [(TAG1_0 + TAG1_LEN, 2, 'SAMSTAG'), (DAY2_0 + SPL1, 3, 'SONNTAG'), (DAY2_0 + SPL2 + DG, 4, 'MONTAG')]
-DUR = T2(TAG2_LEN) + 3.5
+# ---- Tag 5, 6, 7 (eine Stimmdatei): Tagesgrenzen + kurze Pause vor „Am nächsten Morgen“ (Datum rollt auf den 8.)
+TAG5_LEN = 144.51
+SPL3, SPL4, SPL5, DE8 = 35.66, 81.75, 140.0, 1.2
+DAY5_0 = T2(TAG2_LEN) + 0.4 + DG
+def T3(v): return DAY5_0 + v + DG*(v >= SPL3) + DG*(v >= SPL4) + DE8*(v >= SPL5)
+DAYCARDS += [(T2(TAG2_LEN) + 0.4, 5, 'DIENSTAG'), (DAY5_0 + SPL3, 6, 'MITTWOCH'), (DAY5_0 + SPL4 + DG, 7, 'DONNERSTAG')]
+VE3 = T3(TAG5_LEN)
+# ---- Schluss: Datum zur Mitte, Karte fährt zum Globus zurück, Globus schrumpft, Bildröhre aus
+END0 = VE3 + 0.4                 # Datum wandert zur Mitte (1.2 s)
+ENDZ = END0 + 1.8                # Karte zoomt heraus
+ENDG = ENDZ + 3.0                # Globus ganz im Bild (D = 6)
+ENDS = ENDG + 0.5                # Globus schrumpft schnell
+ENDTV = ENDS + 1.1               # Bildröhre aus
+DUR = ENDTV + 1.4
 # ---- Datumswechsel (oben rechts): Ziffern rollen, ein Uhrticken pro Tag
 DATES = [  # (Start Übergang, Tag, Monat, Wochentag) ; erster ohne Vorgänger
  (9.3, 23, 'AUGUST', 'MITTWOCH'), (N(20.25)+0.15, 25, 'AUGUST', 'FREITAG'), (N(53.40)+0.1, 31, 'AUGUST', 'DONNERSTAG'),
- (N(72.33)+0.15, 1, 'SEPTEMBER', 'FREITAG')] + [(g+0.5, d, 'SEPTEMBER', wd) for g, d, wd in DAYCARDS]
+ (N(72.33)+0.15, 1, 'SEPTEMBER', 'FREITAG')] + [(g+0.5, d, 'SEPTEMBER', wd) for g, d, wd in DAYCARDS] + [(T3(SPL5) - DE8 - 0.4, 8, 'SEPTEMBER', 'FREITAG')]
 TRD = 2.4  # Dauer Übergang
 PEAK = 1.15  # Puls-Höhepunkt nach Übergangsbeginn (Geigen-Riser endet hier)
 def _ss(x, a, b):
