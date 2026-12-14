@@ -43,6 +43,14 @@ Bir ülke anlatılırken o ülke öne çıkar, diğerleri soluklaşır. Yanda bi
 - Klipler: UFA Tonwoche 471 (archive.org 1939-09-14-UfA-Tonwoche-471), Castle Films "War in Europe" 1940 (archive.org 51424-war-in-europe-mos, Periscope filigranı kırpıldı 496:372:179:0), Universal 803. Stutthof, Bromberg ve Tschenstochau katliamı için görüntü yok: harita + kart.
 - Render: 12 parça `FR=a:b` + `xargs -P4`, miks `t2/mix.sh` (iki geçişli doğrusal loudnorm).
 
+## Tag 5-7 + 1. hafta sonu (Aralık 2026)
+- Ses: `ww2_wbw_t5_6_7.mp3` (144.5 sn), SPL3 35.66 / SPL4 81.75 gün kartları, SPL5 140.0'da 1.2 sn ara ve tarih 8 Eylül'e yuvarlanır ("Am nächsten Morgen"). `tl.py`: `T3`, `END0..ENDTV`, toplam 10:23.
+- Kapanış: tarih ortaya gelip büyür, harita küreye uzaklaşır (arka planda mozaik), tarih küreden önce kaybolur, küre hızla küçülür, TV kapanışı (`tv_off`). Küre kareleri `CAMS=` ile döküm, 15000 üstü kareler `globe_v2.py` (ONLYTRANS=1) ile `t1/render/trans`'a.
+- Genel düzeltmeler: harita katmanları homografi ile aynı geometriye oturtulur (çift çizgi ve zoom bozulması bitti), nefes sesleri kelime aralarında -12 dB (`debreath`), ay değişiminde tarih genişliği yumuşak, etiket parlaklığı yumuşak geçer, oklar cv2 vektör (şekil değiştirmez), medya paneli şehir/ülke etiketlerini kapatmaz, sabit panel tarafı için `(lon, lat, 'L'/'R')`. Bayraklar yalnızca ilgili cümlede (FLAGS listesi).
+- 1 Eylül tarih geçişi "Wenige Stunden später"de kalır: "1. September, 4.45 Uhr" emrin saldırı zamanıdır, Gleiwitz akşamı hâlâ 31 Ağustos.
+- Klipler: UFA Tonwoche 472 (archive.org 1939-09-20-UfA-Tonwoche-472) ve öncekiler. Görüntüsü olmayanlar (Krakau, Bromberg infazları, Güney Afrika, Barking Creek, Heydrich): harita animasyonu + kart (radar yayları, Varşova'dan doğuya oklar, Saar oku).
+- Yazı tipinde Ś ve Ł yok: RYDZ-SMIGLY, MLAWA.
+
 ## Veri indirme (yeni makinede)
 ```
 # Sınırlar ve kıyılar
