@@ -1,4 +1,4 @@
-# Der Zweite Weltkrieg Tag für Tag, Folge 1 | Upload-Paket
+# Der Zweite Weltkrieg Woche für Woche, Woche 1 | Upload-Paket
 
 Video: `tag1_7.mp4` (16:9, 1920x1080, 10:23). Intro (23. bis 31. August 1939) + Tag 1 bis Tag 7 (1. bis 7. September 1939), Karte mit Grenzen von 1939, Archivfilme, Sprecher (KI-Stimme), Musik.
 Untertitel: `untertitel/TagFuerTag_Woche1.de_DE.srt`, `.en_US.srt`, `.es_LA.srt`, `.pt_BR.srt` (synchron zu den Wortzeiten der Stimme; EN/ES/PT übersetzen auch das Hitler-Zitat am Anfang, das nur auf Deutsch im Bild steht).
@@ -23,14 +23,14 @@ Die meistgeklickten Videos zum Thema auf Deutsch:
 Muster: (1) Karte + "jeden Tag / Tag für Tag" ist der stärkste Klickbringer im Thema; (2) Datum "1. September 1939" vorne im Titel und groß im Bild; (3) wenige, große Wörter, SW-Archiv; (4) Neugier durch Kontrast (Mythos/Wahrheit). Daraus die drei Varianten A (Karte), B (Archiv + Datum + kleine Karte), C (Kontrast 12 Stunden / 7 Tage).
 
 ## YouTube
-**Titel** (Serienschema: Thema | Der Zweite Weltkrieg, Woche N)
-Angriff auf Polen | Der Zweite Weltkrieg, Woche 1
+**Titel** (Serienschema: Thema | Woche N (Startdatum))
+So begann der Zweite Weltkrieg | Woche 1 (1. September 1939)
 
 **Beschreibung**
 ```
 Als Deutschland am 1. September 1939 Polen überfällt, steht die Welt bereits am Abgrund eines neuen Weltkriegs. Was in den sieben Tagen danach geschah, zeigen wir Tag für Tag.
 
-Der Zweite Weltkrieg, Tag für Tag. Folge 1: vom Hitler-Stalin-Pakt am 23. August bis zum 7. September 1939.
+Der Zweite Weltkrieg, Woche für Woche. Woche 1: vom Hitler-Stalin-Pakt am 23. August bis zum 7. September 1939.
 
 Auf einer Karte Europas mit den Grenzen von 1939 verfolgen wir jeden Tag der ersten Kriegswoche: den inszenierten Überfall auf den Sender Gleiwitz, die ersten Schüsse auf die Westerplatte, den Angriff auf Polen aus Norden, Westen und Süden, die Kriegserklärungen Großbritanniens und Frankreichs, die Versenkung der Athenia, den ersten Bombenangriff der Royal Air Force, die Neutralität der USA und die Kapitulation der Westerplatte nach sieben statt zwölf Stunden. Wir zeigen auch, was hinter der Front geschah: die Erschießungen in Bromberg und Tschenstochau und die ersten Häftlinge in Stutthof.
 
@@ -52,7 +52,7 @@ Sachlich erzählt und nach Quellen geprüft. Auch die Legenden kommen vor: Einen
 09:08 Tag 7: Die Westerplatte kapituliert (7. September)
 09:59 Bilanz der ersten Woche
 
-▶️ Playlist "Der Zweite Weltkrieg Tag für Tag": alle Folgen in der richtigen Reihenfolge.
+▶️ Playlist "Der Zweite Weltkrieg Woche für Woche": alle Wochen in der richtigen Reihenfolge.
 
 📸 Hinweis: Die historischen Originalaufnahmen in diesem Dokumentarfilm wurden von uns restauriert und in der Qualität verbessert. Die Karten sind eine eigene Darstellung mit den Grenzen von 1939.
 
@@ -61,26 +61,26 @@ Sachlich erzählt und nach Quellen geprüft. Auch die Legenden kommen vor: Einen
 #Geschichte #ZweiterWeltkrieg #Dokumentation
 ```
 
-**Tags** (YouTube-Zählung 496 von 500)
+**Tags** (YouTube-Zählung 490 von 500; erster Tag = Hauptsuchbegriff, dann Titelphrase, Schreibvarianten, Thema, Seriensuche, englische Varianten)
 ```
-Zweiter Weltkrieg, 2. Weltkrieg, Überfall auf Polen, Polenfeldzug, 1. September 1939, Kriegsbeginn 1939, Beginn Zweiter Weltkrieg, Zweiter Weltkrieg Doku, Zweiter Weltkrieg Karte, Zweiter Weltkrieg Tag für Tag, Westerplatte, Blitzkrieg, Hitler-Stalin-Pakt, Sender Gleiwitz, Überfall auf den Sender Gleiwitz, Wehrmacht, Kriegserklärung 1939, Chamberlain, Churchill, deutsche Geschichte, Militärgeschichte, Geschichte Doku, Dokumentation, WW2, World War 2, Invasion of Poland, 1939, Geschichte
+Zweiter Weltkrieg, So begann der Zweite Weltkrieg, Beginn Zweiter Weltkrieg, 2. Weltkrieg, 2 Weltkrieg, Zweiter Weltkrieg Doku, Zweiter Weltkrieg Dokumentation, Zweiter Weltkrieg Woche für Woche, Zweiter Weltkrieg Karte, Kriegsbeginn 1939, 1. September 1939, Überfall auf Polen, Polenfeldzug, Angriff auf Polen, Hitler, Hitler-Stalin-Pakt, Westerplatte, Blitzkrieg, Wehrmacht, deutsche Geschichte, Geschichte Doku, Militärgeschichte, WW2, WWII, World War 2, Invasion of Poland, 1939
 ```
 
 **Angepinnter Kommentar**
 ```
-Die Westerplatte sollte 12 Stunden halten. Es wurden 7 Tage. Welcher Tag dieser ersten Woche hat euch am meisten überrascht? Folge 2 (8. bis 14. September 1939) ist in Arbeit. 👇
+Die Westerplatte sollte 12 Stunden halten. Es wurden 7 Tage. Welcher Tag dieser ersten Woche hat euch am meisten überrascht? Woche 2 (8. bis 14. September 1939) ist in Arbeit. 👇
 ```
-**Einstellungen:** Kategorie Bildung · Sprache Deutsch · "Veränderte oder synthetische Inhalte": Ja (KI-Stimme) · nicht für Kinder · Untertitel: die vier SRT-Dateien · Kapitel automatisch über die Beschreibung · Playlist unten anlegen und das Video als Folge 1 hinzufügen · Endbildschirm: Abo + Playlist.
+**Einstellungen:** Kategorie Bildung · Sprache Deutsch · "Veränderte oder synthetische Inhalte": Ja (KI-Stimme) · nicht für Kinder · Untertitel: die vier SRT-Dateien · Kapitel automatisch über die Beschreibung · Playlist unten anlegen und das Video als Woche 1 hinzufügen · Endbildschirm: Abo + Playlist.
 
 ## Playlist
-**Titel:** Der Zweite Weltkrieg Tag für Tag
+**Titel:** Der Zweite Weltkrieg Woche für Woche
 ```
-Der Zweite Weltkrieg, Woche für Woche und Tag für Tag erzählt, vom 1. September 1939 an. Jede Folge zeigt eine Woche auf einer Karte mit den Grenzen der Zeit: Fronten, Entscheidungen in Berlin, London, Paris, Moskau und Washington und was hinter der Front geschah. Sachlich, nach Quellen, in der richtigen Reihenfolge.
+Der Zweite Weltkrieg, Woche für Woche erzählt, vom 1. September 1939 an. Jedes Video ist eine Kriegswoche: Tag für Tag auf einer Karte mit den Grenzen der Zeit, mit den Fronten, den Entscheidungen in Berlin, London, Paris, Moskau und Washington und dem, was hinter der Front geschah. Sachlich, nach Quellen geprüft, Woche 1 zuerst.
 
 ⚠️ Diese Playlist dient ausschließlich der historischen Bildung und Dokumentation. Sie verfolgt keine ideologische, politische oder propagandistische Absicht.
 ```
-Übersetzungen des Playlist-Titels: EN "World War II Day by Day" · ES "La Segunda Guerra Mundial día a día" · PT "A Segunda Guerra Mundial dia a dia".
-Einstellungen: öffentlich, Sortierung manuell (Folge 1 oben), "Neue Videos oben hinzufügen" aus.
+Übersetzungen des Playlist-Titels: EN "World War II, Week after Week" · ES "La Segunda Guerra Mundial semana a semana" · PT "A Segunda Guerra Mundial semana a semana".
+Einstellungen: öffentlich, Sortierung manuell (Woche 1 oben), "Neue Videos oben hinzufügen" aus.
 
 ## YouTube Community-Beitrag
 Bild: Thumbnail
@@ -127,11 +127,11 @@ Welcher Tag hat euch überrascht? 👇
 Kapitelzeiten und Hinweise wie im Original, Kapitelnamen übersetzt.
 
 ### Englisch
-**Titel:** Attack on Poland | World War II, Week 1
+**Titel:** How World War II Began | Week 1 (1 September 1939)
 ```
 When Germany invades Poland on 1 September 1939, the world is already on the brink of a new world war. We follow what happened in the seven days after, day by day.
 
-World War II, day by day. Episode 1: from the Hitler-Stalin Pact on 23 August to 7 September 1939.
+World War II, week by week. Week 1: from the Hitler-Stalin Pact on 23 August to 7 September 1939.
 
 On a map of Europe with the borders of 1939, we follow every day of the first week of the war: the staged attack on the Gleiwitz radio station, the first shots at the Westerplatte, the invasion of Poland from the north, west and south, the declarations of war by Britain and France, the sinking of the Athenia, the first bombing raid of the Royal Air Force, American neutrality and the surrender of the Westerplatte after seven days instead of twelve hours. We also show what happened behind the front: the shootings in Bromberg and Częstochowa and the first prisoners at Stutthof.
 
@@ -157,11 +157,11 @@ Told factually and checked against sources. The legends are covered too: Polish 
 ```
 
 ### Spanisch
-**Titel:** Ataque a Polonia | La Segunda Guerra Mundial, semana 1
+**Titel:** Así empezó la Segunda Guerra Mundial | Semana 1 (1 de septiembre de 1939)
 ```
 Cuando Alemania invade Polonia el 1 de septiembre de 1939, el mundo ya está al borde de una nueva guerra mundial. Seguimos día a día lo que ocurrió en los siete días siguientes.
 
-La Segunda Guerra Mundial, día a día. Episodio 1: del pacto Hitler-Stalin del 23 de agosto al 7 de septiembre de 1939.
+La Segunda Guerra Mundial, semana a semana. Semana 1: del pacto Hitler-Stalin del 23 de agosto al 7 de septiembre de 1939.
 
 En un mapa de Europa con las fronteras de 1939 seguimos cada día de la primera semana de la guerra: el falso ataque a la emisora de Gleiwitz, los primeros disparos contra la Westerplatte, la invasión de Polonia desde el norte, el oeste y el sur, las declaraciones de guerra de Gran Bretaña y Francia, el hundimiento del Athenia, el primer bombardeo de la Royal Air Force, la neutralidad de Estados Unidos y la rendición de la Westerplatte tras siete días en lugar de doce horas. También mostramos lo que ocurrió tras el frente: los fusilamientos en Bromberg y Częstochowa y los primeros prisioneros de Stutthof.
 
@@ -187,11 +187,11 @@ Contado con rigor y contrastado con las fuentes. También aparecen las leyendas:
 ```
 
 ### Portugiesisch (Brasilien)
-**Titel:** Ataque à Polônia | A Segunda Guerra Mundial, semana 1
+**Titel:** Assim começou a Segunda Guerra Mundial | Semana 1 (1º de setembro de 1939)
 ```
 Quando a Alemanha invade a Polônia em 1º de setembro de 1939, o mundo já está à beira de uma nova guerra mundial. Acompanhamos dia a dia o que aconteceu nos sete dias seguintes.
 
-A Segunda Guerra Mundial, dia a dia. Episódio 1: do pacto Hitler-Stalin, em 23 de agosto, a 7 de setembro de 1939.
+A Segunda Guerra Mundial, semana a semana. Semana 1: do pacto Hitler-Stalin, em 23 de agosto, a 7 de setembro de 1939.
 
 Em um mapa da Europa com as fronteiras de 1939, acompanhamos cada dia da primeira semana da guerra: o falso ataque à emissora de Gleiwitz, os primeiros tiros contra a Westerplatte, a invasão da Polônia pelo norte, oeste e sul, as declarações de guerra da Grã-Bretanha e da França, o naufrágio do Athenia, o primeiro bombardeio da Royal Air Force, a neutralidade dos Estados Unidos e a rendição da Westerplatte depois de sete dias, e não doze horas. Também mostramos o que aconteceu atrás da frente: os fuzilamentos em Bromberg e Częstochowa e os primeiros prisioneiros de Stutthof.
 
