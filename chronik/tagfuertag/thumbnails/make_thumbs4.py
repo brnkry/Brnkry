@@ -4,7 +4,7 @@
 import sys
 sys.argv += []  # SRC/OUT werden von make_thumbs3 gelesen
 import numpy as np
-from PIL import Image, ImageDraw, ImageFilter, ImageEnhance
+from PIL import Image, ImageDraw, ImageFilter, ImageEnhance, ImageFont
 import importlib.util
 spec = importlib.util.spec_from_file_location('t3', __file__.replace('make_thumbs4', 'make_thumbs3'))
 src = open(spec.origin).read().split('\na(); b(); c()')[0]
@@ -18,7 +18,7 @@ def tank(w):
     return im.convert('RGB')
 
 TC = (0, 30, 640, 440); BLUR = 1.6; TW, TY = 1180, 210
-def cine_stripes(can, x0, tilt, ww=30, wr=54, gap=10, seed=7):
+def cine_stripes(can, x0, tilt, ww=42, wr=42, gap=10, seed=7):
     """filmischer Trenner: gerissene Kanten, Textur, gedämpftes Elfenbein und tiefes Rot mit Glühen"""
     rng = np.random.default_rng(seed)
     def wob(amp, sm):
@@ -49,6 +49,27 @@ def cine_stripes(can, x0, tilt, ww=30, wr=54, gap=10, seed=7):
     out = np.dstack([np.clip(rgb / np.maximum(a, 1e-3)[..., None], 0, 255), a * 255]).astype(np.uint8)
     can.alpha_composite(Image.fromarray(out, 'RGBA'))
 
+CZ = '/home/user/Brnkry/chronik/fonts/Cinzel-Black.ttf'; CZB = '/home/user/Brnkry/chronik/fonts/Cinzel-Bold.ttf'
+def cz(n, bold=False): return ImageFont.truetype(CZB if bold else CZ, n)
+def ctext(can, xy, s, font, top, bot, anchor='ls', track=0):
+    """Filmtitel: Verlauf von oben nach unten, weicher Schatten, leichtes Glühen"""
+    L = Image.new('L', can.size, 0); d = ImageDraw.Draw(L)
+    wid = sum(d.textlength(c, font=font) for c in s) + track * (len(s) - 1)
+    x, y = xy
+    if anchor[0] == 'r': x -= wid
+    elif anchor[0] == 'm': x -= wid / 2
+    for c in s:
+        d.text((x, y), c, font=font, fill=255, anchor='l' + anchor[1]); x += d.textlength(c, font=font) + track
+    bb = L.getbbox(); m = np.array(L, np.float32) / 255
+    t = np.clip((np.arange(H)[:, None] - bb[1]) / max(1, bb[3] - bb[1]), 0, 1)
+    rgb = np.array(top, np.float32) * (1 - t)[..., None] + np.array(bot, np.float32) * t[..., None]
+    rgb = np.broadcast_to(rgb, (H, W, 3))
+    sh = Image.new('RGBA', can.size, (0, 0, 0, 0)); sh.putalpha(Image.fromarray((m * 230).astype(np.uint8)))
+    can.alpha_composite(sh.filter(ImageFilter.GaussianBlur(18)), (6, 10))
+    gl = Image.new('RGBA', can.size, tuple(int(v) for v in top) + (0,)); gl.putalpha(Image.fromarray((m * 70).astype(np.uint8)))
+    can.alpha_composite(gl.filter(ImageFilter.GaussianBlur(22)))
+    can.alpha_composite(Image.fromarray(np.dstack([rgb, m * 255]).astype(np.uint8), 'RGBA'))
+
 SX = 850
 def b2(name):
     can = Image.new('RGBA', (W, H), BG + (255,))
@@ -66,13 +87,18 @@ def b2(name):
     edge = SX + 40 + (H - yy) * 220 / H   # links vom Streifen
     a[(xs < edge + 2)] = 255
     M.putalpha(Image.fromarray(a)); can.alpha_composite(M)
+    D = Image.new('RGBA', (W, H), BG + (0,)); yy2 = np.arange(H)[:, None] * np.ones((1, W))
+    D.putalpha(Image.fromarray((np.clip((yy2 - 780) / 300, 0, 1) * 140).astype(np.uint8))); can.alpha_composite(D)
     cine_stripes(can, SX, 220)
+    IV1, IV2 = (246, 240, 226), (196, 186, 166); R1, R2 = (214, 34, 48), (150, 12, 26)
     for i, t in enumerate(['DIE ERSTE WOCHE', 'DES ZWEITEN', 'WELTKRIEGS']):
-        text(can, (W - 60, 95 + i * 92), t, qb(82), PW, anchor='rm')
-    text(can, (SX - 60, 950), 'ANGRIFF', anton(190), WHITE, anchor='rm')
-    fa = anton(190); xp = SX + 165 + ImageDraw.Draw(can).textlength('AUF', font=fa) + 40
-    text(can, (SX + 165, 950), 'AUF', fa, WHITE, anchor='lm')
-    text(can, (xp, 950), 'POLEN', fa, PR, anchor='lm')
+        ctext(can, (W - 60, 120 + i * 84), t, cz(64, True), IV1, IV2, anchor='rs', track=4)
+    fa = cz(132)
+    ctext(can, (SX - 60, 1000), 'ANGRIFF', fa, IV1, IV2, anchor='rs', track=2)
+    xa = SX + 150
+    ctext(can, (xa, 1000), 'AUF', fa, IV1, IV2, anchor='ls', track=2)
+    xp = xa + ImageDraw.Draw(can).textlength('AUF', font=fa) + 4 + 44
+    ctext(can, (xp, 1000), 'POLEN', fa, R1, R2, anchor='ls', track=2)
     save(grain(can), name)
 
 b2('Woche1_B_Angriff_auf_Polen')
