@@ -2,7 +2,7 @@
 
 Video: `tag1_7.mp4` (16:9, 1920x1080, 10:23). Intro (23. bis 31. August 1939) + Tag 1 bis Tag 7 (1. bis 7. September 1939), Karte mit Grenzen von 1939, Archivfilme, Sprecher (KI-Stimme), Musik.
 Untertitel: `untertitel/TagFuerTag_Woche1.de_DE.srt`, `.en_US.srt`, `.es_LA.srt`, `.pt_BR.srt` (synchron zu den Wortzeiten der Stimme; EN/ES/PT übersetzen auch das Hitler-Zitat am Anfang, das nur auf Deutsch im Bild steht).
-Thumbnails: `thumbnails/make_thumbs4.py` → `Woche1_B_Angriff_auf_Polen` ★ (Schrift Saira Extra Condensed, Serienkennung oben rechts Quarterback, Wochenzeile kursiv: nur die Wochenzahl wechselt, `b2(name, font, week)`; links Hitler, rechts unscharf Panzer beim Übergang über die Zora, Polen 1939, LOC cph.3b45301; oben rechts "Die erste Woche des Zweiten Weltkriegs", kein Datum). Alternativen aus `make_thumbs3.py`: `Woche1_A_Welt_am_Abgrund`, `Woche1_C_Polen_1939` (1920x1080 + 1280x720). Hitler als Redner (SW-Archivfoto, Library of Congress), Polens Farben Weiß und Rot als Trennstreifen (keine Flagge), drei bis vier große Wörter. Armbinde unscharf.
+Thumbnail: `thumbnails/make_thumbs4.py` → `Woche1_Angriff_auf_Polen` (1920x1080 + 1280x720). Links Hitler als Redner (LOC cph.3a49682, Armbinde unscharf), rechts unscharf Panzer beim Übergang über die Zora, Polen 1939 (LOC cph.3b45301), dazwischen ein gerissener Streifen in Polens Farben (keine Flagge). Titel "ANGRIFF" / "AUF POLEN" und Serienkennung oben rechts in Quarterback; nur die kursive Zeile "DIE ERSTE WOCHE" wechselt pro Folge (`b2(name, 'quarterback', week=N)`).
 
 ## Recherche (YouTube, Dezember 2026, Suche hl=de gl=DE)
 Die meistgeklickten Videos zum Thema auf Deutsch:
@@ -23,12 +23,8 @@ Die meistgeklickten Videos zum Thema auf Deutsch:
 Muster: (1) Karte + "jeden Tag / Tag für Tag" ist der stärkste Klickbringer im Thema; (2) Datum "1. September 1939" vorne im Titel und groß im Bild; (3) wenige, große Wörter, SW-Archiv; (4) Neugier durch Kontrast (Mythos/Wahrheit). Daraus die drei Varianten A (Karte), B (Archiv + Datum + kleine Karte), C (Kontrast 12 Stunden / 7 Tage).
 
 ## YouTube
-**Titel**
-- B: Angriff auf Polen: Die erste Woche des Zweiten Weltkriegs, Tag für Tag (70 Zeichen) ★ (Thumbnail B)
-- A: Die Welt am Abgrund: Hitlers Angriff auf Polen im September 1939 (64 Zeichen) (Thumbnail A)
-- C: Polen 1939: Wie der Zweite Weltkrieg begann, Tag für Tag (56 Zeichen) (Thumbnail C)
-
-Test & Compare: alle drei Thumbnails mit Titel A hochladen (YouTube "Testen und vergleichen"), nach 2 Wochen den Gewinner behalten.
+**Titel** (Serienschema: Thema | Der Zweite Weltkrieg, Woche N)
+Angriff auf Polen | Der Zweite Weltkrieg, Woche 1
 
 **Beschreibung**
 ```
@@ -87,7 +83,7 @@ Der Zweite Weltkrieg, Woche für Woche und Tag für Tag erzählt, vom 1. Septemb
 Einstellungen: öffentlich, Sortierung manuell (Folge 1 oben), "Neue Videos oben hinzufügen" aus.
 
 ## YouTube Community-Beitrag
-Bild: Thumbnail B (Angriff auf Polen)
+Bild: Thumbnail
 ```
 Als Deutschland am 1. September 1939 Polen überfällt, steht die Welt am Abgrund. 23. August 1939: Ein Pakt in Moskau. 1. September: die ersten Schüsse. 7. September: Die Westerplatte gibt auf, nach sieben Tagen statt zwölf Stunden. Die erste Woche des Zweiten Weltkriegs, Tag für Tag auf der Karte, jetzt als neue Folge. 👇
 ```
@@ -131,7 +127,7 @@ Welcher Tag hat euch überrascht? 👇
 Kapitelzeiten und Hinweise wie im Original, Kapitelnamen übersetzt.
 
 ### Englisch
-**Titel:** The Attack on Poland: The First Week of World War II, Day by Day
+**Titel:** Attack on Poland | World War II, Week 1
 ```
 When Germany invades Poland on 1 September 1939, the world is already on the brink of a new world war. We follow what happened in the seven days after, day by day.
 
@@ -161,7 +157,7 @@ Told factually and checked against sources. The legends are covered too: Polish 
 ```
 
 ### Spanisch
-**Titel:** El ataque a Polonia: la primera semana de la Segunda Guerra Mundial, día a día
+**Titel:** Ataque a Polonia | La Segunda Guerra Mundial, semana 1
 ```
 Cuando Alemania invade Polonia el 1 de septiembre de 1939, el mundo ya está al borde de una nueva guerra mundial. Seguimos día a día lo que ocurrió en los siete días siguientes.
 
@@ -191,7 +187,7 @@ Contado con rigor y contrastado con las fuentes. También aparecen las leyendas:
 ```
 
 ### Portugiesisch (Brasilien)
-**Titel:** O ataque à Polônia: a primeira semana da Segunda Guerra Mundial, dia a dia
+**Titel:** Ataque à Polônia | A Segunda Guerra Mundial, semana 1
 ```
 Quando a Alemanha invade a Polônia em 1º de setembro de 1939, o mundo já está à beira de uma nova guerra mundial. Acompanhamos dia a dia o que aconteceu nos sete dias seguintes.
 

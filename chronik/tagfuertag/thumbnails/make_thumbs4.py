@@ -71,7 +71,7 @@ def ctext(can, xy, s, font, top, bot, anchor='ls', track=0):
     can.alpha_composite(Image.fromarray(np.dstack([rgb, m * 255]).astype(np.uint8), 'RGBA'))
 
 FD = '/home/user/Brnkry/chronik/fonts/'
-TITLE_FONTS = {'saira': 'SairaXC800.ttf', 'bebas': 'BebasNeue.ttf'}
+TITLE_FONTS = {}   # Titel in Quarterback (wie die Serienkennung)
 WOCHE = ['ERSTE', 'ZWEITE', 'DRITTE', 'VIERTE', 'FÜNFTE', 'SECHSTE', 'SIEBTE', 'ACHTE', 'NEUNTE', 'ZEHNTE']
 
 def series_tag(can, n):
@@ -133,7 +133,4 @@ def b2(name, tf='saira', week=1, tr=-3):
     ctext(can, (xp, 1000), 'POLEN', fa, R1, R2, anchor='ls', track=tr)
     save(grain(can), name)
 
-if len(sys.argv) > 3:   # Vergleich: Saira enger / Quarterback
-    b2('var_saira', 'saira'); b2('var_quarterback', 'quarterback', tr=2)
-else:
-    b2('Woche1_B_Angriff_auf_Polen', 'saira')
+b2('Woche1_Angriff_auf_Polen', 'quarterback', week=1, tr=2)
