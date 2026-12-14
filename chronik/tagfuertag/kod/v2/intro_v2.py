@@ -4,7 +4,7 @@
 import sys, os, json, math, numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from tl import T, N, OFF, VOICE_END, QUOTE, quote_times, P0, SEG1, SEG2, SEG3, TITLE0, TITLE1, TAG1_0, DUR, T1, DATES, TRD, PEAK, T2, DAYCARDS, DG, DAY2_0
+from tl import T, N, OFF, VOICE_END, QUOTE, quote_times, P0, SEG1, SEG2, SEG3, TITLE0, TITLE1, TAG1_0, DUR, T1, DATES, TRD, PEAK, T2, DAYCARDS, DG, DAY2_0, T3, TAG2_LEN, VE3, END0, ENDZ, ENDG, ENDS, ENDTV
 WK, CV, ARCH, MED, OUT = sys.argv[1:6]
 PART, NP = int(sys.argv[6]), int(sys.argv[7])
 ONLY = [float(x) for x in sys.argv[8:]]
@@ -164,13 +164,25 @@ KEYS = [
  (T2(130.4), -9.0, 55.8, S1*0.42), (T2(149.6), -9.2, 55.8, S1*0.37), (T2(151.2), 14.8, 52.9, S2*0.70), (T2(154.2), 14.9, 52.9, S2*0.66),
  # ---- Tag 4
  (T2(155.0), 4.5, 54.0, S1*0.40), (T2(163.8), 5.0, 54.0, S1*0.36), (T2(165.0), 7.6, 53.8, S1*0.27), (T2(174.4), 7.8, 53.8, S1*0.25),
- (T2(175.6), 19.12, 50.81, S2*0.30), (T2(184.6), 19.12, 50.81, S2*0.26), (T2(186.4), 15.0, 48.0, S1*0.70), (DUR, 15.0, 48.0, S1*0.65),
+ (T2(175.6), 19.12, 50.81, S2*0.30), (T2(184.6), 19.12, 50.81, S2*0.26), (T2(186.4), 15.0, 48.0, S1*0.70), (T2(TAG2_LEN), 15.0, 48.0, S1*0.67),
+ # ---- Tag 5
+ (T3(-0.4), 17.9, 53.55, S2*0.40), (T3(10.6), 18.1, 53.5, S2*0.34), (T3(14.4), 18.0, 53.12, S2*0.22), (T3(18.6), 18.0, 53.12, S2*0.19),
+ (T3(20.0), 20.0, 51.7, S2*0.50), (T3(24.8), 20.1, 51.75, S2*0.46), (T3(26.4), 4.0, 50.5, S1*0.72), (T3(35.0), 4.5, 50.5, S1*0.68),
+ # ---- Tag 6
+ (T3(35.9), 19.94, 50.1, S2*0.26), (T3(39.6), 19.94, 50.1, S2*0.23), (T3(40.8), 20.2, 51.7, S2*0.72), (T3(47.6), 20.2, 51.7, S2*0.68),
+ (T3(50.4), 0.5, 51.8, S1*0.11), (T3(66.6), 0.5, 51.8, S1*0.10), (T3(67.8), 22.3, 52.0, S2*0.34), (T3(73.4), 22.2, 52.0, S2*0.32),
+ (T3(74.4), 20.2, 52.05, S2*0.31), (T3(81.2), 20.3, 52.05, S2*0.29),
+ # ---- Tag 7
+ (T3(82.0), 18.665, 54.405, S2*0.10), (T3(99.6), 18.665, 54.405, S2*0.085), (T3(100.8), 6.8, 49.2, S1*0.095), (T3(112.2), 6.8, 49.2, S1*0.085),
+ (T3(113.6), 17.0, 52.3, S2*0.82), (T3(128.4), 17.3, 52.2, S2*0.78), (T3(129.6), 8.0, 50.5, S1*0.62), (T3(139.4), 8.5, 50.5, S1*0.60),
+ (T3(140.4), 20.4, 51.85, S2*0.36), (ENDZ, 20.5, 51.9, S2*0.33), (DUR+1, 20.5, 51.9, S2*0.33),
 ]
 for a_, b_ in zip(KEYS, KEYS[1:]): assert b_[0] > a_[0], (a_, b_)
 # ---- Übergang Karte -> Globus (Titel) -> Karte: eine stetige Kamera über D (Globusabstand)
 def D_of(skm): return 1 + 1.25*skm/S1
 def skm_of(D): return S1*(D-1)/1.25
 def vcam(t):
+    if t > ENDZ: return vcam_end(t)
     la, pa, ka = KEYS[[k[0] for k in KEYS].index(P0)][1:]
     lb, pb, kb = KEYS[[k[0] for k in KEYS].index(TAG1_0)][1:]
     Da, Db, D1, D2 = D_of(ka), D_of(kb), 6.0, 6.4
@@ -180,7 +192,20 @@ def vcam(t):
     if t < P0 + SEG1 + SEG2:
         u = (t-P0-SEG1)/SEG2; return dict(lon0=4+4*u, lat0=44+1*u, D=D1+(D2-D1)*u)
     u = ease((t-P0-SEG1-SEG2)/SEG3); return dict(lon0=8+(lb-8)*u, lat0=45+(pb-45)*u, D=lg(D2, Db, u))
-def in_trans(t): return P0 < t < TAG1_0
+_endc = {}
+def vcam_end(t):
+    """Schluss: Karte -> Globus (D 6) -> Globus schrumpft schnell"""
+    if 'a' not in _endc:
+        lon, lat, skm = cam_at(ENDZ); _endc['a'] = (lon, lat, D_of(skm))
+    la, pa, Da = _endc['a']
+    def lg(a, b, u): return 1 + math.exp(math.log(a-1) + (math.log(b-1)-math.log(a-1))*u)
+    if t < ENDG:
+        u = ease((t-ENDZ)/(ENDG-ENDZ)); return dict(lon0=la+(15-la)*u, lat0=pa+(49-pa)*u, D=lg(Da, 6.0, u))
+    lon = 15 - 1.2*(t-ENDG)
+    if t < ENDS: return dict(lon0=lon, lat0=49.0, D=6.0+0.3*(t-ENDG)/(ENDS-ENDG))
+    u = min(1.0, (t-ENDS)/(ENDTV-ENDS))
+    return dict(lon0=lon, lat0=49.0, D=6.3*(70/6.3)**(u**1.7))
+def in_trans(t): return P0 < t < TAG1_0 or t > ENDZ
 def cam_at(t):
     if in_trans(t):
         c = vcam(t); return (c['lon0'], c['lat0'], skm_of(c['D']))
@@ -302,7 +327,9 @@ CITY = {'MOSKAU': (37.62, 55.75), 'BERLIN': (13.40, 52.52), 'WARSCHAU': (21.01, 
         'WESTERPLATTE': (18.665, 54.405), 'KATTOWITZ': (19.02, 50.26),
         'POLNISCHE POST': (18.657, 54.355), 'MOKRA': (18.95, 50.87), 'MLAWA': (20.38, 53.11), 'KROJANTY': (17.63, 53.72),
         'TUCHEL': (17.86, 53.59), 'STUTTHOF': (19.15, 54.33), 'BROMBERG': (18.00, 53.12), 'TSCHENSTOCHAU': (19.12, 50.81),
-        'ATHENIA': (-14.1, 56.7), 'WILHELMSHAVEN': (8.13, 53.52), 'BRUNSBÜTTEL': (9.14, 53.90)}
+        'ATHENIA': (-14.1, 56.7), 'WILHELMSHAVEN': (8.13, 53.52), 'BRUNSBÜTTEL': (9.14, 53.90),
+        'PIOTRKÓW': (19.70, 51.41), 'BREST': (23.66, 52.10), 'SAARBRÜCKEN': (7.00, 49.23), 'CANEWDON': (0.74, 51.62),
+        'NORTH WEALD': (0.15, 51.72), 'HORNCHURCH': (0.21, 51.54), 'IPSWICH': (1.15, 52.06)}
 CAPS = {'MOSKAU', 'BERLIN', 'WARSCHAU', 'LONDON', 'PARIS', 'ROM'}
 def city_sprite(name, cap):
     k = 2; sz = 22 if cap else 19
@@ -328,7 +355,7 @@ def city_sprite(name, cap):
     return base, glow, k
 CSPR = {n: city_sprite(n, n in CAPS) for n in CITY}
 # Labelvarianten links vom Punkt
-CLEFT = {'DANZIG', 'GLEIWITZ', 'WIELUŃ', 'LONDON', 'DIRSCHAU'}
+CLEFT = {'DANZIG', 'GLEIWITZ', 'WIELUŃ', 'LONDON', 'DIRSCHAU', 'NORTH WEALD', 'HORNCHURCH'}
 def city_sprite_left(name, cap):
     b, g, k = CSPR[name]
     return b[:, ::-1].copy(), g[:, ::-1].copy(), k
@@ -372,6 +399,12 @@ for k_, ws_ in {'TUCHEL': [(T2(4.6), T2(6.0))], 'WESTERPLATTE': [(T2(11.8), T2(1
                 'BROMBERG': [(T2(96.4), T2(99.5))], 'TSCHENSTOCHAU': [(T2(124.6), T2(126.0)), (T2(177.2), T2(179.4))], 'ATHENIA': [(T2(137.8), T2(141.0))],
                 'WILHELMSHAVEN': [(T2(162.0), T2(163.0))], 'BRUNSBÜTTEL': [(T2(163.0), T2(164.0))]}.items():
     GLOW.setdefault(k_, []).extend(ws_)
+for k_, ws_ in {'TUCHEL': [(T3(0.0), T3(2.0))], 'BROMBERG': [(T3(14.3), T3(18.6))], 'PIOTRKÓW': [(T3(19.2), T3(23.2))], 'WARSCHAU': [(T3(23.3), T3(24.8)), (T3(67.2), T3(70.0)), (T3(74.0), T3(78.8)), (T3(143.2), END0)],
+                'KRAKAU': [(T3(36.0), T3(39.5))], 'CANEWDON': [(T3(50.5), T3(54.0))], 'NORTH WEALD': [(T3(54.4), T3(55.6))], 'HORNCHURCH': [(T3(55.6), T3(56.8))],
+                'BREST': [(T3(70.6), T3(72.6))], 'WESTERPLATTE': [(T3(81.9), T3(99.6))], 'SAARBRÜCKEN': [(T3(100.4), T3(102.6))], 'BERLIN': [(T3(114.9), T3(118.4))],
+                'PL': [(T3(40.2), T3(45.6)), (T3(124.1), T3(128.2)), (T3(136.1), T3(139.3))], 'DE': [(T3(32.6), T3(33.6)), (T3(8.4), T3(10.8))],
+                'GB': [(T3(34.0), T3(34.9)), (T3(133.6), T3(135.4))], 'FR': [(T3(35.0), T3(35.6)), (T3(100.0), T3(102.6)), (T3(134.4), T3(135.4))]}.items():
+    GLOW.setdefault(k_, []).extend(ws_)
 def glow_at(name, t):
     g = 0
     for a, b in GLOW.get(name, []):
@@ -385,7 +418,9 @@ FOCUS = [(T(6.0), T(9.6), ['DE', 'SU'], 0.45), (T(12.9), T(14.7), ['PL', 'FI', '
          (T1(12.8), T1(19.5), ['PL'], 0.35), (T1(19.7), T1(22.3), ['SK'], 0.4), (T1(57.2), T1(66.4), ['DE'], 0.25),
          (T1(114.0), T1(120.0), ['GB', 'FR'], 0.45), (T1(125.4), T1(129.8), ['IT'], 0.45),
          (T2(6.6), T2(9.4), ['PL'], 0.3), (T2(29.6), T2(33.3), ['GB'], 0.45), (T2(37.4), T2(40.0), ['IT'], 0.45), (T2(52.4), T2(57.6), ['GB', 'DE'], 0.35),
-         (T2(79.6), T2(82.3), ['GB'], 0.45), (T2(82.7), T2(85.3), ['FR'], 0.45), (T2(85.4), T2(91.6), ['GB', 'FR'], 0.35), (T2(155.0), T2(158.0), ['GB'], 0.35)]
+         (T2(79.6), T2(82.3), ['GB'], 0.45), (T2(82.7), T2(85.3), ['FR'], 0.45), (T2(85.4), T2(91.6), ['GB', 'FR'], 0.35), (T2(155.0), T2(158.0), ['GB'], 0.35),
+         (T3(8.4), T3(10.8), ['DE'], 0.3), (T3(32.6), T3(35.4), ['DE', 'GB', 'FR'], 0.4), (T3(40.2), T3(47.2), ['PL'], 0.35),
+         (T3(124.1), T3(128.2), ['PL'], 0.4), (T3(133.6), T3(135.6), ['GB', 'FR'], 0.4), (T3(136.1), T3(139.3), ['PL'], 0.4)]
 def focus_at(t):
     fw = {}; dim = 0
     for a, b, cs, d in FOCUS:
@@ -419,6 +454,13 @@ for k_, ws_ in {'TUCHEL': [(T2(3.8), T2(9.6))], 'DANZIG': [(T2(9.6), T2(29.6)), 
                 'TSCHENSTOCHAU': [(T2(123.8), T2(128.9)), (T2(175.0), T2(184.8))], 'ATHENIA': [(T2(129.4), T2(149.8))],
                 'WILHELMSHAVEN': [(T2(158.6), T2(174.6))], 'BRUNSBÜTTEL': [(T2(158.6), T2(174.6))]}.items():
     CVIS.setdefault(k_, []).extend(ws_)
+for k_, ws_ in {'TUCHEL': [(T3(-0.6), T3(13.6))], 'BROMBERG': [(T3(-0.6), T3(19.2))], 'DANZIG': [(T3(-0.6), T3(13.6))],
+                'PIOTRKÓW': [(T3(19.0), T3(25.4))], 'WARSCHAU': [(T3(19.0), T3(25.4)), (T3(40.4), T3(48.0)), (T3(67.0), T3(81.6)), (T3(113.4), T3(128.9)), (T3(140.0), ENDZ+0.6)],
+                'KRAKAU': [(T3(35.6), T3(40.2)), (T3(40.4), T3(48.0))], 'LONDON': [(T3(49.8), T3(67.0)), (T3(129.4), T3(139.6))], 'PARIS': [(T3(129.4), T3(139.6))],
+                'CANEWDON': [(T3(50.2), T3(67.0))], 'NORTH WEALD': [(T3(54.2), T3(67.0))], 'IPSWICH': [(T3(56.4), T3(67.0))],
+                'BREST': [(T3(67.0), T3(81.6))], 'WESTERPLATTE': [(T3(81.6), T3(100.0))], 'SAARBRÜCKEN': [(T3(100.2), T3(112.6))],
+                'BERLIN': [(T3(113.4), T3(128.9)), (T3(129.4), T3(139.6))]}.items():
+    CVIS.setdefault(k_, []).extend(ws_)
 def cvis(n, t):
     return max([float(ss(t, a, a+0.5)*(1-ss(t, b-0.4, b))) for a, b in CVIS.get(n, [])] + [0])
 # Explosionen (Zeit, lon, lat, Stärke)
@@ -432,7 +474,7 @@ BURST = [(T(44.4), 18.76, 49.53, 0.8), (T(45.6), 18.77, 49.525, 0.5), (T(77.2), 
          (T2(99.1), 18.0, 53.12, 0.35), (T2(131.3), -14.1, 56.7, 0.9), (T2(165.0), 8.13, 53.52, 0.5), (T2(170.6), 8.15, 53.53, 0.8)]
 # Pfeile: (Punkte, Breite, an, voll, Rückzug an, Rückzug fertig, Stil)
 PLAN = [
- [(15.7, 53.9), (17.0, 53.55), (18.1, 53.25)], [(20.8, 53.85), (20.75, 53.3), (20.6, 52.8)],
+ [(15.7, 53.9), (17.0, 53.55), (18.1, 53.25)], [(20.0, 53.85), (19.95, 53.3), (19.85, 52.8)],
  [(16.9, 51.3), (17.9, 51.38), (19.1, 51.55)], [(18.6, 50.25), (19.3, 50.25), (19.9, 50.35)], [(20.0, 49.25), (20.7, 49.6), (21.3, 50.05)],
  [(19.6, 54.05), (19.15, 53.85), (18.75, 53.55)],
 ]
@@ -447,8 +489,8 @@ for i, a0 in [(0, 4.1), (2, 5.0), (3, 5.2), (1, 6.0), (5, 6.2), (4, 7.6)]:
 ARROWS.append(([(21.2, 49.15), (21.35, 49.4), (21.45, 49.62)], 13, T1(20.0), T1(21.2), T1(113.6), T1(114.8), 'real'))
 # Tag 2-4 ('plan' = hohl: Weg/Rückzug/Botschaft)
 ARROWS += [
- ([(16.7, 53.55), (17.4, 53.6), (18.0, 53.55), (18.6, 53.42)], 20, T2(2.1), T2(4.6), T2(29.0), T2(29.8), 'real'),      # Guderian
- ([(19.4, 53.95), (19.0, 53.75), (18.75, 53.55)], 16, T2(7.4), T2(8.6), T2(29.0), T2(29.8), 'real'),                   # Zange von Ostpreußen
+ ([(17.05, 53.42), (17.5, 53.38), (18.05, 53.35), (18.6, 53.33)], 20, T2(2.1), T2(4.6), T2(29.0), T2(29.8), 'real'),      # Guderian
+ ([(19.5, 53.95), (19.2, 53.72), (19.0, 53.5)], 16, T2(7.4), T2(8.6), T2(29.0), T2(29.8), 'real'),                   # Zange von Ostpreußen
  ([(18.66, 54.35), (18.9, 54.36), (19.12, 54.33)], 10, T2(19.0), T2(20.4), T2(28.8), T2(29.6), 'plan'),                # Danzig -> Stutthof
  ([(-0.13, 51.51), (6.5, 52.8), (13.2, 52.5)], 14, T2(53.0), T2(55.0), T2(57.4), T2(58.4), 'plan'),                     # Ultimatum
  ([(18.4, 50.55), (18.75, 50.7), (19.05, 50.8)], 14, T2(124.0), T2(125.2), T2(128.6), T2(129.4), 'real'),              # Tschenstochau
@@ -457,6 +499,28 @@ ARROWS += [
  ([(1.2, 52.7), (4.5, 53.6), (8.0, 53.6)], 16, T2(159.0), T2(161.0), T2(174.2), T2(175.0), 'real'),                    # RAF
  ([(1.0, 53.2), (5.0, 54.2), (9.0, 53.95)], 16, T2(159.4), T2(161.4), T2(174.2), T2(175.0), 'real'),
 ]
+# Tag 5-7
+ARROWS += [
+ ([(17.2, 53.45), (18.0, 53.42), (18.9, 53.42)], 16, T3(6.9), T3(8.2), T3(13.4), T3(14.2), 'real'),                    # Korridor durchschnitten
+ ([(18.8, 51.0), (19.3, 51.22), (19.62, 51.37)], 14, T3(19.5), T3(20.8), T3(24.6), T3(25.4), 'real'),                  # Panzer bei Piotrków
+ ([(19.85, 51.52), (20.35, 51.86), (20.8, 52.1)], 12, T3(23.4), T3(24.6), T3(24.9), T3(25.6), 'plan'),                 # Weg nach Warschau
+ ([(19.1, 50.12), (19.5, 50.09), (19.85, 50.07)], 12, T3(36.1), T3(37.2), T3(39.4), T3(40.2), 'real'),                 # Krakau
+ ([(17.6, 52.7), (18.8, 52.6), (19.9, 52.5)], 12, T3(44.0), T3(45.2), T3(47.0), T3(47.8), 'plan'),                     # Rückzug hinter Weichsel/San
+ ([(18.4, 51.35), (19.6, 51.45), (20.8, 51.55)], 12, T3(44.2), T3(45.4), T3(47.0), T3(47.8), 'plan'),
+ ([(19.6, 50.25), (20.8, 50.4), (21.9, 50.45)], 12, T3(44.4), T3(45.6), T3(47.0), T3(47.8), 'plan'),
+ ([(0.17, 51.75), (0.6, 51.92), (1.02, 52.02)], 9, T3(54.4), T3(55.4), T3(60.4), T3(61.2), 'real'),                    # Hurricanes (North Weald)
+ ([(0.23, 51.56), (0.75, 51.8), (1.05, 51.98)], 9, T3(55.7), T3(56.6), T3(60.4), T3(61.2), 'real'),                    # Spitfires (Hornchurch)
+ ([(21.02, 52.08), (21.9, 51.92), (23.5, 52.0)], 14, T3(68.0), T3(70.6), T3(79.0), T3(79.8), 'plan'),                    # Rydz-Śmigły nach Brest
+ ([(21.02, 52.08), (21.9, 51.7), (22.8, 51.4)], 12, T3(71.6), T3(73.2), T3(79.0), T3(79.8), 'plan'),                 # Regierung nach Osten
+ ([(21.03, 52.31), (21.45, 52.58), (21.85, 52.78)], 8, T3(79.6), T3(80.6), T3(81.2), T3(81.8), 'plan'),                   # Flüchtlinge
+ ([(21.04, 52.1), (21.4, 51.8), (21.8, 51.6)], 8, T3(79.9), T3(80.9), T3(81.2), T3(81.8), 'plan'),
+ ([(21.1, 52.16), (21.7, 52.08), (22.3, 52.02)], 8, T3(80.2), T3(81.1), T3(81.2), T3(81.8), 'plan'),
+ ([(6.68, 49.09), (6.75, 49.17), (6.80, 49.24)], 14, T3(103.4), T3(105.4), T3(111.6), T3(112.4), 'real'),              # Saar: Warndt
+ ([(19.75, 51.45), (20.3, 51.85), (20.85, 52.15)], 16, T3(141.1), T3(143.2), ENDZ, ENDZ+0.8, 'real'),                  # 4. Panzerdivision
+]
+# Radar: Bögen von der Station nach Osten (an, aus, lon, lat)
+RADAR = [(T3(50.5), T3(54.6), 0.74, 51.62)]
+BURST += [(T3(56.7), 1.04, 52.0, 0.45), (T3(57.2), 1.0, 51.98, 0.35), (T3(63.0), 1.08, 52.04, 0.25)]
 # Polnische Kräfte (Mobilmachung): Positionen
 PLPINS = [(17.6, 52.95), (17.1, 52.2), (19.6, 52.85), (18.2, 51.7), (19.0, 50.75), (20.7, 49.9), (21.0, 52.0), (22.4, 52.9), (21.6, 51.0),
           (18.6, 53.4), (20.4, 53.1), (17.4, 51.2)]
@@ -464,6 +528,7 @@ PLPINS = [(17.6, 52.95), (17.1, 52.2), (19.6, 52.85), (18.2, 51.7), (19.0, 50.75
 FLP = {k: Image.open(f'{WK}/flagpng/{v}.png').convert('RGB') for k, v in
        {'DE': 'Flag_of_Germany_(1935–1945)', 'PL': 'Flag_of_Poland', 'GB': 'Flag_of_the_United_Kingdom', 'IT': 'Flag_of_Italy_(1861–1946)',
         'SU': 'Flag_of_the_Soviet_Union_(1936–1955)', 'FR': 'Flag_of_France', 'SK': 'Flag_of_Slovakia_(1939–1945)'}.items()}
+FLP['WF'] = Image.new('RGB', (300, 186), (236, 236, 232))       # weiße Fahne (Westerplatte)
 def pin_sprite(k, w=34):
     w *= 2; h = int(w*0.62)
     fl = FLP[k].resize((w, h), Image.LANCZOS).convert('RGBA')
@@ -483,7 +548,10 @@ FLAGS = [('SU', 37.62, 57.0, T(6.9), T(9.8)), ('DE', 13.4, 53.6, T(5.8), T(9.8))
          ('IT', 12.8, 43.3, T1(125.5), T1(129.8)),                                                     # Italien nicht kriegführend
          ('GB', -1.5, 53.3, T2(29.9), T2(33.2)), ('IT', 12.8, 43.3, T2(37.5), T2(40.0)),
          ('GB', -1.5, 53.3, T2(79.7), T2(82.4)), ('FR', 2.4, 47.6, T2(82.8), T2(85.4)),                 # Kriegserklärungen
-         ('GB', -1.5, 53.3, T2(155.1), T2(158.2))]
+         ('GB', -1.5, 53.3, T2(155.1), T2(158.2)),
+         ('DE', 13.4, 53.6, T3(32.6), T3(35.4)), ('GB', -1.5, 53.3, T3(34.0), T3(35.4)), ('FR', 2.4, 47.6, T3(35.0), T3(35.6)),   # Embargo
+         ('PL', 21.0, 52.6, T3(40.2), T3(45.8)), ('WF', 18.665, 54.405, T3(89.5), T3(99.7)), ('FR', 6.35, 49.0, T3(100.2), T3(111.8)),
+         ('GB', -1.5, 53.3, T3(133.6), T3(136.0)), ('FR', 2.4, 47.6, T3(134.4), T3(136.0)), ('PL', 21.0, 53.25, T3(136.1), T3(139.4))]
 PINS_BIG = {k: pin_sprite(k, 54) for k in FLP}
 # ---------------------------------------------------------------- Karten/Infotafeln
 def card(lines, width=560, pad=26, accent=(168, 58, 70)):
@@ -565,8 +633,37 @@ CARDS = [
  (T2(167.5), T2(169.2), 450, 880, card([('7 BOMBER', 30, WHITE), ('KEHREN NICHT ZURÜCK', 21, GREY)], 400, accent=(62, 88, 128))),
  (T2(169.4), T2(174.4), 450, 880, card([('KREUZER EMDEN', 28, WHITE), ('EINE BLENHEIM STÜRZT AUF DAS SCHIFF', 20, GREY)], 520)),
  (T2(175.0), T2(184.6), 450, 880, card([('TSCHENSTOCHAU, 4. SEPTEMBER', 26, WHITE), ('MASSAKER AN POLNISCHEN ZIVILISTEN', 21, GREY)], 540)),
- (T2(185.2), DUR-1.0, 450, 850, card([('SÜDAFRIKA', 30, WHITE), ('HERZOG WILL NEUTRAL BLEIBEN', 21, GREY), ('NIEDERLAGE IM PARLAMENT', 21, GREY),
+ (T2(185.2), T2(TAG2_LEN)+0.3, 450, 850, card([('SÜDAFRIKA', 30, WHITE), ('HERZOG WILL NEUTRAL BLEIBEN', 21, GREY), ('NIEDERLAGE IM PARLAMENT', 21, GREY),
                                     ('NACHFOLGER: JAN SMUTS', 21, GREY)], 480, accent=(62, 88, 128))),
+ # ---- Tag 5
+ (T3(0.5), T3(2.8), 450, 880, card([('TUCHELER HEIDE', 28, WHITE), ('DIE KÄMPFE SIND VORBEI', 21, GREY)], 440)),
+ (T3(6.8), T3(10.9), 450, 880, card([('KORRIDOR DURCHSCHNITTEN', 28, WHITE), ('OSTPREUSSEN MIT DEM REICH VERBUNDEN', 21, GREY)], 540)),
+ (T3(16.7), T3(19.0), 450, 880, card([('BROMBERG, 5. SEPTEMBER', 28, WHITE), ('ERSCHIESSUNGEN BEGINNEN', 21, GREY)], 480)),
+ (T3(21.2), T3(24.8), 1460, 880, card([('ARMEE PRUSY', 28, WHITE), ('POLNISCHE RESERVEARMEE', 21, GREY)], 420)),
+ (T3(25.4), T3(27.8), 450, 880, card([('USA NEUTRAL', 30, WHITE), ('NEUTRALITÄTSERKLÄRUNG, 5. SEPTEMBER', 21, GREY)], 540, accent=(62, 88, 128))),
+ (T3(32.5), T3(35.5), 450, 880, card([('WAFFENEMBARGO', 30, WHITE), ('FÜR ALLE KRIEGFÜHRENDEN STAATEN', 21, GREY)], 500, accent=(62, 88, 128))),
+ # ---- Tag 6
+ (T3(36.4), T3(39.6), 450, 880, card([('KRAKAU, 6. SEPTEMBER', 28, WHITE), ('KAMPFLOS BESETZT', 21, GREY)], 440)),
+ (T3(40.2), T3(45.7), 1440, 880, card([('MARSCHALL RYDZ-SMIGLY', 26, WHITE), ('RÜCKZUG HINTER WEICHSEL UND SAN', 21, GREY)], 520)),
+ (T3(46.0), T3(47.8), 1440, 880, card([('GRENZSCHLACHT VERLOREN', 28, WHITE)], 460)),
+ (T3(48.0), T3(50.3), 450, 880, card([('SÜDAFRIKA', 30, WHITE), ('KRIEGSERKLÄRUNG, 6. SEPTEMBER', 21, GREY)], 460, accent=(62, 88, 128))),
+ (T3(50.6), T3(54.3), 450, 880, card([('THEMSEMÜNDUNG, 6. SEPTEMBER', 26, WHITE), ('RADAR MELDET FEINDLICHE FLUGZEUGE', 21, GREY)], 540, accent=(62, 88, 128))),
+ (T3(55.8), T3(60.5), 450, 880, card([('FALSCHER ALARM', 28, WHITE), ('SPITFIRES SCHIESSEN 2 HURRICANES AB', 21, GREY)], 520, accent=(62, 88, 128))),
+ (T3(60.8), T3(66.9), 450, 880, card([('MONTAGUE HULTON-HARROP', 26, WHITE), ('PILOT OFFICER, 56 SQUADRON', 21, GREY), ('ERSTER GEFALLENER BRITISCHER JAGDFLIEGER', 20, GREY)], 580, accent=(62, 88, 128))),
+ (T3(67.4), T3(71.3), 450, 880, card([('NACHT ZUM 7. SEPTEMBER', 26, WHITE), ('OBERKOMMANDO VERLÄSST WARSCHAU', 21, GREY)], 500)),
+ (T3(74.0), T3(77.4), 1440, 880, card([('RADIOAPPELL', 28, WHITE), ('OBERST ROMAN UMIASTOWSKI', 21, GREY)], 440)),
+ # ---- Tag 7
+ (T3(82.4), T3(86.8), 450, 880, card([('WESTERPLATTE, 7. SEPTEMBER', 26, WHITE), ('MUNITION KNAPP', 21, GREY), ('VERWUNDETE UNVERSORGT', 21, GREY)], 480)),
+ (T3(91.0), T3(93.5), 1440, 880, card([('12 STUNDEN GEPLANT', 28, WHITE), ('7 TAGE GEHALTEN', 24, GREY)], 420)),
+ (T3(93.7), T3(96.1), 1440, 880, card([('RUND 15 GEFALLENE', 28, WHITE), ('POLNISCHE SOLDATEN', 21, GREY)], 420)),
+ (T3(96.3), T3(99.8), 1440, 880, card([('MAJOR HENRYK SUCHARSKI', 26, WHITE), ('BEHÄLT SEINEN SÄBEL', 21, GREY)], 480)),
+ (T3(104.4), T3(108.6), 450, 880, card([('SAAR-OFFENSIVE', 28, WHITE), ('VORSTOSS IN DEN WARNDT', 21, GREY)], 440, accent=(62, 88, 128))),
+ (T3(108.7), T3(112.4), 450, 880, card([('OFFENSIVE GESTOPPT', 28, WHITE), ('KEINE ENTLASTUNG FÜR POLEN', 21, GREY)], 480, accent=(62, 88, 128))),
+ (T3(114.9), T3(118.8), 450, 880, card([('REINHARD HEYDRICH', 28, WHITE), ('CHEF DER SICHERHEITSPOLIZEI', 21, GREY)], 480, accent=(92, 104, 116))),
+ (T3(119.0), T3(123.8), 450, 860, card([('„FÜHRENDE SCHICHT', 26, WHITE), ('UNSCHÄDLICH MACHEN“', 26, WHITE), ('BERLIN, 7. SEPTEMBER 1939', 20, GREY)], 480, accent=(92, 104, 116))),
+ (T3(124.1), T3(128.4), 450, 860, card([('BIS ENDE 1939', 28, WHITE), ('ZEHNTAUSENDE ERMORDET', 22, GREY), ('LEHRER, PRIESTER, ÄRZTE, BEAMTE', 20, GREY)], 500)),
+ (T3(136.1), T3(139.4), 450, 880, card([('KEINE HILFE FÜR POLEN', 28, WHITE)], 440)),
+ (T3(141.4), END0+0.2, 450, 880, card([('8. SEPTEMBER', 28, WHITE), ('4. PANZERDIVISION VOR WARSCHAU', 21, GREY)], 500)),
 ]
 # ---------------------------------------------------------------- Archivbilder und -filme (groß, kurze Bildunterschrift)
 def load_clip(name):
@@ -608,8 +705,8 @@ MEDIA = [
  (T1(121.3), T1(125.3), 'clip', 'evac', 'EVAKUIERUNG DER KINDER', (-0.13, 51.51), 0.50, MH, None),
  (T1(125.6), T1(129.9), 'clip', 'muss', 'BENITO MUSSOLINI', (12.5, 41.9), 0.50, MH, None),
  # ---- Tag 2
- (T2(1.4), T2(5.9), 'clip', 'pz', 'DEUTSCHE PANZER', (17.9, 53.55), 0.50, MH, None),
- (T2(6.6), T2(9.4), 'clip', 'art', 'DEUTSCHE ARTILLERIE', (18.3, 53.5), 0.50, MH, None),
+ (T2(1.4), T2(5.9), 'clip', 'pz', 'DEUTSCHE PANZER', (17.9, 53.55, 'L'), 0.50, MH, None),
+ (T2(6.6), T2(9.4), 'clip', 'art', 'DEUTSCHE ARTILLERIE', (18.3, 53.5, 'L'), 0.50, MH, None),
  (T2(9.8), T2(13.0), 'clip', 'bomb', 'LUFTWAFFE', G_WP, 0.50, MH, None),
  (T2(29.8), T2(33.3), 'clip', 'bigben', 'LONDON', (-0.13, 51.51), 0.50, MH, None),
  (T2(33.4), T2(37.3), 'clip', 'cham1', 'NEVILLE CHAMBERLAIN', (-0.13, 51.51), 0.50, MH, None),
@@ -621,12 +718,24 @@ MEDIA = [
  (T2(124.8), T2(128.8), 'clip', 'tschen', 'TSCHENSTOCHAU', (19.12, 50.81), 0.50, MH, None),
  (T2(131.1), T2(135.2), 'clip', 'uboot', 'DEUTSCHES U-BOOT', (-14.1, 56.7), 0.50, MH, None),
  (T2(136.4), T2(139.0), 'clip', 'athenia', 'SS ATHENIA', (-14.1, 56.7), 0.50, MH, None),
+ # ---- Tag 5-7
+ (T3(2.8), T3(6.6), 'clip', 'pow', 'POLNISCHE KRIEGSGEFANGENE', (18.0, 53.4), 0.50, MH, None),
+ (T3(11.2), T3(14.2), 'clip', 'hitler', 'HITLER AN DER FRONT', (18.0, 53.3), 0.50, MH, None),
+ (T3(19.3), T3(23.2), 'clip', 'pz5', 'DEUTSCHE PANZER', (19.7, 51.41, 'L'), 0.50, MH, None),
+ (T3(27.9), T3(32.4), 'clip', 'roos', 'FRANKLIN D. ROOSEVELT', (-1.0, 50.5), 0.50, MH, None),
+ (T3(40.4), T3(44.0), 'clip', 'brk', 'GESPRENGTE BRÜCKE', (20.4, 51.9, 'L'), 0.50, MH, None),
+ (T3(74.0), T3(77.4), 'clip', 'wars', 'WARSCHAU', (21.01, 52.23, 'L'), 0.50, MH, None),
+ (T3(77.5), T3(81.5), 'clip', 'ref', 'FLÜCHTLINGE', (21.01, 52.23, 'L'), 0.50, MH, None),
+ (T3(87.0), T3(91.0), 'photo', 'wp_kap.jpg', 'KAPITULATION DER WESTERPLATTE', (18.665, 54.405), 0.50, MH+20, None),
+ (T3(100.0), T3(104.2), 'clip', 'frs', 'FRANZÖSISCHE TRUPPEN', (7.0, 49.25), 0.50, MH, None),
+ (T3(129.2), T3(133.4), 'clip', 'pz8', 'DEUTSCHE PANZER', (19.5, 51.5), 0.50, MH, None),
 ]
 CLIPS = {m[3]: load_clip(m[3]) for m in MEDIA if m[2] == 'clip'}
 _side = {}
 def media_x(i, a0, a1, g):
     """Bildposition (fx, fy): Ort, aktive Pfeile, Tafeln und Datum bleiben frei"""
     if i in _side: return _side[i]
+    if len(g) == 3: _side[i] = ({'L': 0.265, 'R': 0.735}[g[2]], 0.50); return _side[i]
     def sxy(t, lo, la):
         lon, lat, skm = cam_at(t); k = 111.32/skm
         return W/2 + (lo-lon)*math.cos(math.radians(lat))*k, H/2 - (la-lat)*k
@@ -856,6 +965,21 @@ def burst(img, t, scr, zk):
         add = (core[..., None]*np.array([1.0, 0.93, 0.84]) + ring[..., None]*np.array([0.9, 0.93, 1.0]))
         img[y0:y1, x0:x1] = img[y0:y1, x0:x1] + add*(1-img[y0:y1, x0:x1]*0.5)
     return img
+def radar(img, t, scr, zk):
+    """Radarbögen, die von der Station nach Osten laufen"""
+    for a0, a1, lon, lat in RADAR:
+        v = win(t, a0, a1, 0.4, 0.6)
+        if v <= 0: continue
+        x, y = scr(lon, lat)
+        ov = np.zeros((H, W), np.float32)
+        for k in range(3):
+            ph = ((t-a0)/1.5 + k/3) % 1.0
+            R = int(30 + ph*420*max(0.7, min(zk, 1.4)))
+            cv2.ellipse(ov, (int(x*4), int(y*4)), (R*4, R*4), 0, -70, 70, float((1-ph)**1.3), 3*4, cv2.LINE_AA, 2)
+        ov = cv2.GaussianBlur(ov, (0, 0), 1.2)*v
+        g = cv2.GaussianBlur(ov, (0, 0), 7)*0.8
+        img = img + (ov*0.75 + g)[..., None]*np.array([0.78, 0.88, 1.0], np.float32)
+    return img
 # ---------------------------------------------------------------- Datum
 DATE_PEAKS = [d[0] + PEAK for d in DATES]
 def date_layer(img, t):
@@ -863,7 +987,10 @@ def date_layer(img, t):
     if t < DATES[0][0]: return img
     dv = float(1 - ss(t, P0+0.6, P0+1.6)*(1-ss(t, TAG1_0-1.6, TAG1_0-0.6)))   # während des Titels ausgeblendet
     if dv <= 0.003: return img
-    img = img*(1-0.55*DSH*ss(t, DATES[0][0], DATES[0][0]+0.8)*dv)
+    mv = float(ss(t, END0, END0+1.3))                      # Schluss: Datum wandert zur Mitte
+    dv *= 1 - float(ss(t, ENDZ+1.0, ENDZ+2.0))
+    if dv <= 0.003: return img
+    img = img*(1-0.55*DSH*ss(t, DATES[0][0], DATES[0][0]+0.8)*dv*(1-mv))
     idx = max(i for i, d in enumerate(DATES) if d[0] <= t)
     t0, day, mon, wd = DATES[idx]
     prev = DATES[idx-1] if idx > 0 else None
@@ -875,6 +1002,7 @@ def date_layer(img, t):
     else:
         pul = 0.0; roll = 1.0; fade = 1.0
     pul = max(pul, math.exp(-((t - (TAG1_0-0.6))/0.5)**2))   # Wiederkehr zu Tag 1
+    pul = max(pul, 0.7*math.exp(-((t - (END0+1.3))/0.45)**2))
     fade *= dv
     small = 58
     sz = small
@@ -926,6 +1054,13 @@ def date_layer(img, t):
     fx_ = xr - (20*k + dw + restw_eff)/2; x0 = int(math.floor(fx_)); y0 = int(yc - hh/2)
     if fx_ - x0 > 0.02:     # subpixel, damit das Gleiten nicht stuft
         arr = cv2.warpAffine(arr, np.float32([[1, 0, fx_ - x0], [0, 1, 0]]), (ww, hh), flags=cv2.INTER_LINEAR); al = arr[..., 3].copy()
+    if mv > 0:
+        sc_ = 1 + 0.9*mv; e_ = ease(mv)
+        cx_, cy_ = x0 + ww/2, y0 + hh/2
+        arr = cv2.resize(arr, None, fx=sc_, fy=sc_, interpolation=cv2.INTER_LINEAR); al = arr[..., 3].copy()
+        hh, ww = arr.shape[:2]
+        cx_ = cx_*(1-e_) + W/2*e_; cy_ = cy_*(1-e_) + (H/2-10)*e_
+        x0, y0 = int(cx_ - ww/2), int(cy_ - hh/2)
     def comp(a_rgb, a_a, ox, oy, add=False):
         xa, ya = max(0, ox), max(0, oy); xb, yb = min(W, ox+ww), min(H, oy+hh)
         if xb <= xa or yb <= ya: return
@@ -941,6 +1076,7 @@ def date_layer(img, t):
     if prev is not None and roll < 1 and prev[3] != wd:
         wds = [(prev[3], fade*(1-ss(roll, 0.3, 0.55))), (wd, fade*ss(roll, 0.45, 0.7))]
     for wd, wdal in wds:
+      wdal *= 1 - float(ss(mv, 0.0, 0.4))
       if wdal > 0.01:
         f2 = font(26*2)
         cv_ = Image.new('RGBA', (int(f2.getlength(wd)+20), 80), (0, 0, 0, 0)); ImageDraw.Draw(cv_).text((10, 40), wd, font=f2, fill=(200, 206, 212, 255), anchor='lm')
@@ -1046,8 +1182,22 @@ def finish(img, fi):
     g = cv2.resize(GRAIN[fi % 8], (W, H), interpolation=cv2.INTER_LINEAR)
     fl = 1 + 0.012*math.sin(fi*1.7) + 0.008*math.sin(fi*0.61)
     img = img*VIG*fl + g[..., None]*0.016
-    img = img*(1-ss(fi/FPS, DUR-1.8, DUR-0.1))
-    return np.clip(img, 0, 1)
+    img = np.clip(img, 0, 1)
+    t = fi/FPS
+    if t > ENDTV: img = tv_off(img, t - ENDTV)
+    return img
+def tv_off(img, p):
+    """Bildröhre aus: senkrecht zur hellen Linie, dann zum Punkt, dann schwarz"""
+    sy = 1 - 0.996*ease(p/0.24); sx = 1 - 0.997*ease((p-0.2)/0.22)
+    wv = float(ss(p, 0.02, 0.22))
+    h_, w_ = max(2, int(H*sy)), max(2, int(W*sx))
+    sm = cv2.resize(img, (w_, h_), interpolation=cv2.INTER_AREA)
+    sm = sm*(1-wv*0.85) + np.array([0.92, 0.95, 1.0], np.float32)*wv*0.85
+    out = np.zeros_like(img); y0, x0 = (H-h_)//2, (W-w_)//2
+    out[y0:y0+h_, x0:x0+w_] = sm
+    gl = cv2.GaussianBlur(out, (0, 0), 9)*1.4*wv
+    out = np.clip(out + gl, 0, 1)
+    return out*(1-float(ss(p, 0.42, 0.95)))
 # ---------------------------------------------------------------- Bild t
 def ref_scale(skm): return (S2/skm)**0.5
 def render(fi):
@@ -1188,6 +1338,7 @@ def render(fi):
     # Pfeile, Paktlinie
     img = draw_vec(img, t, scr, zk)
     img = burst(img, t, scr, zk)
+    img = radar(img, t, scr, zk)
     # Karten
     for a0, a1, cx, cy, c in CARDS:
         v = win(t, a0, a1, 0.4, 0.45)
@@ -1202,7 +1353,7 @@ def render(fi):
 if __name__ == '__main__':
     if os.environ.get('CAMS'):     # Globus-Kameras des Übergangs für globe_v2.py
         out = {}
-        for fi in range(int(P0*FPS), int(TAG1_0*FPS)+2):
+        for fi in list(range(int(P0*FPS), int(TAG1_0*FPS)+2)) + list(range(int(ENDZ*FPS)+1, int(DUR*FPS)+2)):
             c = vcam(fi/FPS)
             if c['D'] > 1.9: out[fi] = c
         json.dump(out, open(os.environ['CAMS'], 'w')); print(len(out), 'cams'); sys.exit()

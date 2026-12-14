@@ -66,8 +66,8 @@ DAYCARDS += [(T2(TAG2_LEN) + 0.4, 5, 'DIENSTAG'), (DAY5_0 + SPL3, 6, 'MITTWOCH')
 VE3 = T3(TAG5_LEN)
 # ---- Schluss: Datum zur Mitte, Karte fährt zum Globus zurück, Globus schrumpft, Bildröhre aus
 END0 = VE3 + 0.4                 # Datum wandert zur Mitte (1.2 s)
-ENDZ = END0 + 1.8                # Karte zoomt heraus
-ENDG = ENDZ + 3.0                # Globus ganz im Bild (D = 6)
+ENDZ = END0 + 0.8                # Karte zoomt heraus (während das Datum wandert)
+ENDG = ENDZ + 3.2                # Globus ganz im Bild (D = 6)
 ENDS = ENDG + 0.5                # Globus schrumpft schnell
 ENDTV = ENDS + 1.1               # Bildröhre aus
 DUR = ENDTV + 1.4
