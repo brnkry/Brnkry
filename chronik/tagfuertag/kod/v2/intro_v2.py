@@ -4,15 +4,13 @@
 import sys, os, json, math, numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from tl import T, N, OFF, VOICE_END
+from tl import T, N, OFF, VOICE_END, QUOTE, quote_times, P0, SEG1, SEG2, SEG3, TITLE0, TITLE1, TAG1_0, DUR, T1
 WK, CV, ARCH, MED, OUT = sys.argv[1:6]
 PART, NP = int(sys.argv[6]), int(sys.argv[7])
 ONLY = [float(x) for x in sys.argv[8:]]
 W, H, FPS = 1920, 1080, 25
 FONT = f'{WK}/fonts/Quarterback.otf'
 WHITE = (240, 238, 232)
-OUTRO0 = VOICE_END + 0.2        # Ende "begonnen"
-DUR = OUTRO0 + 10.5
 NF = int(DUR*FPS)
 def ss(x, a, b):
     t = np.clip((x-a)/(b-a), 0, 1) if b != a else float(x >= a); return t*t*(3-2*t)
@@ -102,16 +100,12 @@ def view_map(lon, lat, skm):
     return img, ids, sph, scr
 # ---------------------------------------------------------------- Globus (vorgerendert, mit Archiv-Mosaik dahinter)
 GLOBE_T0, GLOBE_T1, XF = 9.0, 22.0, 2.0           # Intro-Globus; Überblendung zur Karte XF s vor GLOBE_T1
-OG0, OG1 = OUTRO0 + 2.0, DUR                      # Outro-Globus
 FOVF = (1080/2)/math.tan(math.radians(14))
 def kmpx_of_D(D): return (D-1)*6371/FOVF
 def globe_cam(t):
     u1 = ease((t-GLOBE_T0)/(GLOBE_T1-XF-0.4-GLOBE_T0)); u2 = 1-(1-u1)**2.2
     uD = ease((t-GLOBE_T0)/(GLOBE_T1-GLOBE_T0))
     return dict(lon0=-38 + (17+38)*u2, lat0=22 + (51-22)*ease(u1*1.1), D=7.5*(2.25/7.5)**uD)
-def outro_cam(t):
-    u = ease((t-OG0)/7.0)
-    return dict(lon0=17 - 26*u**1.3, lat0=51 - 16*u, D=2.25*(6.8/2.25)**u)
 def globe_frame(fi, sub='globe'):
     p = f'{OUT}/{sub}/{fi:05d}.jpg'
     return cv2.cvtColor(cv2.imread(p), cv2.COLOR_BGR2RGB).astype(np.float32)/255
@@ -134,10 +128,33 @@ KEYS = [
  (T(86.4), 18.75, 51.5, S2*0.45), (T(87.6), 18.75, 53.6, S2*0.30), (T(90.6), 18.78, 54.1, S2*0.15), (T(92.3), 18.6, 52.6, S2*0.50),
  (T(94.9), 18.6, 52.6, S2*0.50),
  (T(95.6), 18.70, 54.35, S2*0.16), (T(97.6), 18.72, 54.33, S2*0.10), (T(100.6), 18.70, 54.35, S2*0.085), (T(104.9), 18.72, 54.33, S2*0.09),
- (T(105.9), 19.3, 52.4, S2*0.98), (OUTRO0-0.2, 19.0, 52.2, S2*1.10), (OG0, 17.0, 51.0, S1),
+ (T(105.9), 19.3, 52.4, S2*0.98), (P0, 19.2, 52.3, S2*1.02),
+ # ---- Tag 1
+ (TAG1_0, 19.4, 52.0, S2*1.02), (T1(8.6), 19.3, 51.95, S2*0.99), (T1(19.6), 19.4, 51.6, S2*0.95), (T1(21.4), 19.9, 49.5, S2*0.45),
+ (T1(22.4), 19.9, 49.5, S2*0.44), (T1(24.2), 18.656, 54.352, S2*0.10), (T1(36.5), 18.656, 54.352, S2*0.085), (T1(50.8), 18.66, 54.34, S2*0.09),
+ (T1(52.6), 18.72, 54.25, S2*0.28), (T1(56.4), 18.72, 54.25, S2*0.27), (T1(58.4), 16.3, 52.6, S2*0.78), (T1(72.0), 16.4, 52.5, S2*0.74),
+ (T1(73.8), 19.0, 50.85, S2*0.30), (T1(79.2), 18.98, 50.86, S2*0.28), (T1(81.0), 20.3, 53.15, S2*0.34), (T1(86.9), 20.3, 53.15, S2*0.32),
+ (T1(88.8), 17.25, 53.7, S2*0.24), (T1(113.4), 17.22, 53.7, S2*0.21), (T1(115.6), 8.0, 50.0, S1*0.62), (T1(124.9), 8.2, 50.0, S1*0.60),
+ (T1(126.7), 12.0, 46.0, S1*0.56), (DUR, 12.0, 46.2, S1*0.54),
 ]
 for a_, b_ in zip(KEYS, KEYS[1:]): assert b_[0] > a_[0], (a_, b_)
+# ---- Übergang Karte -> Globus (Titel) -> Karte: eine stetige Kamera über D (Globusabstand)
+def D_of(skm): return 1 + 1.25*skm/S1
+def skm_of(D): return S1*(D-1)/1.25
+def vcam(t):
+    la, pa, ka = KEYS[[k[0] for k in KEYS].index(P0)][1:]
+    lb, pb, kb = KEYS[[k[0] for k in KEYS].index(TAG1_0)][1:]
+    Da, Db, D1, D2 = D_of(ka), D_of(kb), 6.0, 6.4
+    def lg(a, b, u): return 1 + math.exp(math.log(a-1) + (math.log(b-1)-math.log(a-1))*u)
+    if t < P0 + SEG1:
+        u = ease((t-P0)/SEG1); return dict(lon0=la+(4-la)*u, lat0=pa+(44-pa)*u, D=lg(Da, D1, u))
+    if t < P0 + SEG1 + SEG2:
+        u = (t-P0-SEG1)/SEG2; return dict(lon0=4+4*u, lat0=44+1*u, D=D1+(D2-D1)*u)
+    u = ease((t-P0-SEG1-SEG2)/SEG3); return dict(lon0=8+(lb-8)*u, lat0=45+(pb-45)*u, D=lg(D2, Db, u))
+def in_trans(t): return P0 < t < TAG1_0
 def cam_at(t):
+    if in_trans(t):
+        c = vcam(t); return (c['lon0'], c['lat0'], skm_of(c['D']))
     if t <= KEYS[0][0]: return KEYS[0][1:]
     for a, b in zip(KEYS, KEYS[1:]):
         if a[0] <= t <= b[0]:
@@ -188,6 +205,7 @@ def text_sprite(text, size, track=0.3, bend=0.0, color=WHITE, shadow=True, glowc
     glow[..., 3] = glow_a*0.9
     return base, glow, size*k
 _pyr = {}
+LVK = 1.0
 def _pyramid(spr, cache):
     k = id(spr)
     if cache and k in _pyr and _pyr[k][0] is spr: return _pyr[k][1]
@@ -196,26 +214,28 @@ def _pyramid(spr, cache):
     if cache: _pyr[k] = (spr, L)
     return L
 def blit(dst, spr, cx, cy, scale=1.0, angle=0.0, alpha=1.0, add=False, cache=True):
-    """Subpixelgenau: Mip-Pyramide (zwei Stufen gemischt) + Warp mit Bruchteil-Verschiebung -> kein Zittern beim Zoomen"""
+    """Subpixelgenau: Mip-Pyramide (zwei Stufen gemischt), alle Stufen exakt auf denselben Mittelpunkt
+    und dasselbe Zielfenster registriert -> kein Zittern beim Zoomen"""
     if alpha <= 0.003 or scale <= 0: return
     P = _pyramid(spr, cache)
-    lf = min(len(P)-1.0, max(0.0, math.log2(0.75/scale)))
+    Q = 2                                             # 2x überabgetastet zeichnen, dann Box-Filter -> kein Aliasing-Wackeln
+    lf = min(len(P)-1.0, max(0.0, math.log2(LVK/(scale*Q))))
     l0 = int(math.floor(lf)); fr = lf - l0; l1 = min(len(P)-1, l0+1)
-    def one(src, sc):
-        h, w = src.shape[:2]
-        M = cv2.getRotationMatrix2D((w/2, h/2), angle, sc)
-        cs, sn = abs(M[0, 0]), abs(M[0, 1])
-        bw, bh = int(h*sn + w*cs) + 4, int(h*cs + w*sn) + 4
-        x0, y0 = int(math.floor(cx - bw/2)), int(math.floor(cy - bh/2))
-        # Bildmitte exakt auf (cx, cy) im Ausschnitt-Koordinatensystem
-        M[0, 2] += (cx - x0) - w/2; M[1, 2] += (cy - y0) - h/2
-        return cv2.warpAffine(src, M, (bw, bh), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=0), x0, y0, bw, bh
-    o, x0, y0, bw, bh = one(P[l0], scale*2**l0)
-    if fr > 0.01 and l1 != l0:
-        o1 = one(P[l1], scale*2**l1)[0]
-        hh, ww = min(o.shape[0], o1.shape[0]), min(o.shape[1], o1.shape[1])
-        o = o[:hh, :ww]*(1-fr) + o1[:hh, :ww]*fr; bw, bh = ww, hh
+    h0, w0 = spr.shape[:2]
+    c0x, c0y = (w0-1)/2, (h0-1)/2                     # Mittelpunkt in Stufe-0-Pixeln (Pixelmitten-Konvention)
+    ca, sa = abs(math.cos(math.radians(angle))), abs(math.sin(math.radians(angle)))
+    bw = int(scale*(h0*sa + w0*ca)) + 6; bh = int(scale*(h0*ca + w0*sa)) + 6
+    x0, y0 = int(math.floor(cx - bw/2)), int(math.floor(cy - bh/2))
     if x0 > W or y0 > H or x0+bw < 0 or y0+bh < 0: return
+    def one(l):
+        src = P[l]; k = 2**l
+        M = cv2.getRotationMatrix2D((c0x/k, c0y/k), angle, scale*Q*k)
+        # Zielpixel (Pixelmitten) im Q-fachen Raster: Q*(p+0.5)-0.5
+        M[0, 2] += Q*(cx - x0 + 0.5) - 0.5 - c0x/k; M[1, 2] += Q*(cy - y0 + 0.5) - 0.5 - c0y/k
+        return cv2.warpAffine(src, M, (bw*Q, bh*Q), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=0)
+    o = one(l0)
+    if fr > 0.01 and l1 != l0: o = o*(1-fr) + one(l1)*fr
+    o = cv2.resize(o, (bw, bh), interpolation=cv2.INTER_AREA)
     xa, ya, xb, yb = max(0, x0), max(0, y0), min(W, x0+bw), min(H, y0+bh)
     o = o[ya-y0:yb-y0, xa-x0:xb-x0]*alpha
     d = dst[ya:yb, xa:xb]
@@ -250,7 +270,8 @@ for txt, lon, lat, sz, tr, bend, rot, al in REG:
 CITY = {'MOSKAU': (37.62, 55.75), 'BERLIN': (13.40, 52.52), 'WARSCHAU': (21.01, 52.23), 'LONDON': (-0.13, 51.51), 'PARIS': (2.35, 48.86),
         'ROM': (12.50, 41.90), 'DANZIG': (18.65, 54.35), 'KRAKAU': (19.94, 50.06), 'KÖNIGSBERG': (20.51, 54.71), 'BRESLAU': (17.03, 51.11),
         'POSEN': (16.93, 52.41), 'GLEIWITZ': (18.67, 50.30), 'DIRSCHAU': (18.78, 54.09), 'WIELUŃ': (18.57, 51.22), 'MOSTY': (18.76, 49.53),
-        'WESTERPLATTE': (18.665, 54.405), 'KATTOWITZ': (19.02, 50.26)}
+        'WESTERPLATTE': (18.665, 54.405), 'KATTOWITZ': (19.02, 50.26),
+        'POLNISCHE POST': (18.657, 54.355), 'MOKRA': (18.95, 50.87), 'MLAWA': (20.38, 53.11), 'KROJANTY': (17.63, 53.72)}
 CAPS = {'MOSKAU', 'BERLIN', 'WARSCHAU', 'LONDON', 'PARIS', 'ROM'}
 def city_sprite(name, cap):
     k = 2; sz = 22 if cap else 19
@@ -308,6 +329,11 @@ GLOW = {
  'WESTERPLATTE': [(T(99.9), T(105.8))], 'DANZIG': [(T(95.6), T(97.5))], 'BERLIN': [(T(64.0), T(68.3))],
  'FI': [(T(12.9), T(14.8))], 'EE': [(T(12.9), T(14.8))], 'LV': [(T(12.9), T(14.8))], 'LT': [(T(12.9), T(14.8))],
 }
+for k_, ws_ in {'PL': [(T1(12.8), T1(16.2))], 'SK': [(T1(19.8), T1(22.2))], 'DZ': [(T1(51.2), T1(56.4))], 'POLNISCHE POST': [(T1(22.9), T1(26.2))],
+                'BERLIN': [(T1(57.2), T1(66.4))], 'MOKRA': [(T1(72.6), T1(79.2))], 'MLAWA': [(T1(79.6), T1(86.6))], 'KROJANTY': [(T1(88.0), T1(103.8))],
+                'LONDON': [(T1(114.0), T1(119.6))], 'PARIS': [(T1(114.6), T1(119.6))], 'GB': [(T1(114.0), T1(119.6))], 'FR': [(T1(114.6), T1(119.6))],
+                'IT': [(T1(125.4), T1(129.5))], 'ROM': [(T1(125.4), T1(129.5))]}.items():
+    GLOW.setdefault(k_, []).extend(ws_)
 def glow_at(name, t):
     g = 0
     for a, b in GLOW.get(name, []):
@@ -317,7 +343,9 @@ def glow_at(name, t):
 FOCUS = [(T(6.0), T(9.6), ['DE', 'SU'], 0.45), (T(12.9), T(14.7), ['PL', 'FI', 'EE', 'LV', 'LT', 'DE', 'SU'], 0.35),
          (T(15.0), T(24.2), ['PL'], 0.40),
          (T(26.5), T(29.4), ['GB', 'PL'], 0.5), (T(29.6), T(34.2), ['IT'], 0.5), (T(49.6), T(63.0), ['PL'], 0.40),
-         (T(73.1), T(85.9), ['DE'], 0.2), (T(105.0), T(108.6), ['PL'], 0.3)]
+         (T(73.1), T(85.9), ['DE'], 0.2), (T(105.0), T(108.6), ['PL'], 0.3),
+         (T1(12.8), T1(19.5), ['PL'], 0.35), (T1(19.7), T1(22.3), ['SK'], 0.4), (T1(57.2), T1(66.4), ['DE'], 0.25),
+         (T1(114.0), T1(120.0), ['GB', 'FR'], 0.45), (T1(125.4), T1(129.8), ['IT'], 0.45)]
 def focus_at(t):
     fw = {}; dim = 0
     for a, b, cs, d in FOCUS:
@@ -328,22 +356,31 @@ def focus_at(t):
     return fw, dim
 # Städte sichtbar (Name -> (an, aus))
 CVIS = {
- 'MOSKAU': [(T(3.9), T(15.0))], 'BERLIN': [(T(5.6), T(10.0)), (T(63.6), T(69.0)), (T(105.2), 999)],
- 'WARSCHAU': [(T(14.8), T(41.0)), (T(49.4), T(73.0)), (T(105.2), 999)],
+ 'MOSKAU': [(T(3.9), T(15.0))], 'BERLIN': [(T(5.6), T(10.0)), (T(63.6), T(69.0)), (T(105.2), P0+0.8)],
+ 'WARSCHAU': [(T(14.8), T(41.0)), (T(49.4), T(73.0)), (T(105.2), P0+0.8)],
  'LONDON': [(T(25.5), T(30.2)), (T(52.6), T(55.6))], 'PARIS': [(T(52.9), T(55.6))], 'ROM': [(T(29.6), T(34.8))],
- 'DANZIG': [(T(14.8), T(41.0)), (T(49.4), T(73.0)), (T(86.5), T(100.3)), (T(105.2), 999)],
- 'KRAKAU': [(T(14.8), T(39.5)), (T(55.4), T(72.0)), (T(105.2), 999)], 'KÖNIGSBERG': [(T(14.8), T(41.0)), (T(55.4), T(72.0)), (T(105.2), 999)],
- 'BRESLAU': [(T(14.8), T(39.5)), (T(55.4), T(72.0)), (T(105.2), 999)], 'POSEN': [(T(55.4), T(72.0))],
+ 'DANZIG': [(T(14.8), T(41.0)), (T(49.4), T(73.0)), (T(86.5), T(100.3)), (T(105.2), P0+0.8)],
+ 'KRAKAU': [(T(14.8), T(39.5)), (T(55.4), T(72.0)), (T(105.2), P0+0.8)], 'KÖNIGSBERG': [(T(14.8), T(41.0)), (T(55.4), T(72.0)), (T(105.2), P0+0.8)],
+ 'BRESLAU': [(T(14.8), T(39.5)), (T(55.4), T(72.0)), (T(105.2), P0+0.8)], 'POSEN': [(T(55.4), T(72.0))],
  'MOSTY': [(T(41.0), T(49.2))], 'GLEIWITZ': [(T(72.6), T(86.0))], 'KATTOWITZ': [(T(73.2), T(85.6))],
- 'DIRSCHAU': [(T(87.4), T(92.4))], 'WIELUŃ': [(T(92.4), T(95.4)), (T(105.2), 999)], 'WESTERPLATTE': [(T(95.8), T(105.8))],
+ 'DIRSCHAU': [(T(87.4), T(92.4))], 'WIELUŃ': [(T(92.4), T(95.4)), (T(105.2), P0+0.8)], 'WESTERPLATTE': [(T(95.8), T(105.8))],
 }
+for k_, ws_ in {'WARSCHAU': [(TAG1_0-0.4, T1(22.6)), (T1(56.8), T1(113.8))], 'BERLIN': [(T1(56.8), T1(72.4))],
+                'KRAKAU': [(TAG1_0-0.4, T1(22.6)), (T1(72.0), T1(80.0))], 'BRESLAU': [(TAG1_0-0.4, T1(22.6)), (T1(56.8), T1(80.0))],
+                'KÖNIGSBERG': [(TAG1_0-0.4, T1(22.6)), (T1(56.8), T1(72.4)), (T1(79.6), T1(87.6))],
+                'DANZIG': [(TAG1_0-0.4, T1(22.9)), (T1(50.8), T1(57.0)), (T1(87.6), T1(113.8))], 'POLNISCHE POST': [(T1(22.9), T1(50.8))],
+                'MOKRA': [(T1(72.4), T1(80.0))], 'MLAWA': [(T1(79.4), T1(87.6))], 'KROJANTY': [(T1(87.6), T1(113.8))],
+                'LONDON': [(T1(113.6), T1(125.2))], 'PARIS': [(T1(113.6), T1(125.2))], 'ROM': [(T1(124.8), DUR)]}.items():
+    CVIS.setdefault(k_, []).extend(ws_)
 def cvis(n, t):
     return max([float(ss(t, a, a+0.5)*(1-ss(t, b-0.4, b))) for a, b in CVIS.get(n, [])] + [0])
 # Explosionen (Zeit, lon, lat, Stärke)
 BURST = [(T(44.4), 18.76, 49.53, 0.8), (T(45.6), 18.77, 49.525, 0.5), (T(77.2), 18.67, 50.30, 0.7),
          (T(90.0), 18.78, 54.09, 1.0), (T(90.6), 18.80, 54.10, 0.7), (T(92.9), 18.57, 51.22, 1.0), (T(93.4), 18.58, 51.21, 0.8),
          (T(93.9), 18.56, 51.23, 0.6), (T(99.3), 18.665, 54.405, 1.0), (T(99.9), 18.668, 54.403, 0.8), (T(100.6), 18.662, 54.407, 0.8),
-         (T(101.8), 18.666, 54.404, 0.6), (T(103.4), 18.664, 54.406, 0.7)]
+         (T(101.8), 18.666, 54.404, 0.6), (T(103.4), 18.664, 54.406, 0.7),
+         (T1(27.0), 18.657, 54.355, 0.45), (T1(28.6), 18.658, 54.354, 0.35), (T1(33.9), 18.657, 54.355, 0.7),
+         (T1(73.6), 18.95, 50.87, 0.4), (T1(74.6), 18.96, 50.86, 0.3), (T1(98.3), 17.63, 53.72, 0.55)]
 # Pfeile: (Punkte, Breite, an, voll, Rückzug an, Rückzug fertig, Stil)
 PLAN = [
  [(15.7, 53.9), (17.0, 53.55), (18.1, 53.25)], [(20.8, 53.85), (20.75, 53.3), (20.6, 52.8)],
@@ -354,7 +391,11 @@ ARROWS = []
 for i, p in enumerate(PLAN):
     ARROWS.append((p, 22 if i < 3 else 17, T(19.8)+i*0.25, T(19.8)+i*0.25+1.4, T(35.2)+i*0.15, T(36.7)+i*0.15, 'plan'))
 for i, p in enumerate(PLAN):
-    ARROWS.append((p, 22 if i < 3 else 17, T(105.4)+i*0.3, T(105.4)+i*0.3+2.0, 999, 999, 'real'))
+    ARROWS.append((p, 22 if i < 3 else 17, T(105.4)+i*0.3, T(105.4)+i*0.3+2.0, P0-0.2+i*0.06, P0+0.7+i*0.06, 'real'))
+# Tag 1: Pommern 4.1, Schlesien 5.0, Ostpreußen 6.0, Slowakei 7.6 ; slowakische Truppen 20.0
+for i, a0 in [(0, 4.1), (2, 5.0), (3, 5.2), (1, 6.0), (5, 6.2), (4, 7.6)]:
+    ARROWS.append((PLAN[i], 22 if i < 3 else 17, T1(a0), T1(a0)+1.6, T1(113.6)+i*0.05, T1(114.8)+i*0.05, 'real'))
+ARROWS.append(([(21.2, 49.15), (21.35, 49.4), (21.45, 49.62)], 13, T1(20.0), T1(21.2), T1(113.6), T1(114.8), 'real'))
 # Polnische Kräfte (Mobilmachung): Positionen
 PLPINS = [(17.6, 52.95), (17.1, 52.2), (19.6, 52.85), (18.2, 51.7), (19.0, 50.75), (20.7, 49.9), (21.0, 52.0), (22.4, 52.9), (21.6, 51.0),
           (18.6, 53.4), (20.4, 53.1), (17.4, 51.2)]
@@ -416,12 +457,17 @@ CARDS = [
  (T(66.6), T(68.8)+1.2, 380, 330, card([('WEISUNG NR. 1', 32, WHITE), ('ANGRIFF 1.9.1939, 4.45 UHR', 22, GREY)], 470, accent=(92, 104, 116))),
  (T(76.6), T(78.4), 1560, 300, card([('SENDER GLEIWITZ', 28, WHITE)], 400, accent=(92, 104, 116))),
  (T(80.6), T(85.8), 1560, 300, card([('FRANCISZEK HONIOK', 28, WHITE)], 420)),
+ # ---- Tag 1 (nur wo es kein Bild gibt)
+ (T1(41.5), T1(46.4), 400, 900, card([('FRANZ KRAUSE', 30, WHITE), ('ONKEL VON GÜNTER GRASS', 21, GREY)], 440)),
+ (T1(46.5), T1(50.9), 400, 900, card([('1998', 32, WHITE), ('URTEILE AUFGEHOBEN', 22, GREY)], 400)),
+ (T1(63.2), T1(71.9), 430, 820, card([('„SEIT 5.45 UHR WIRD', 26, WHITE), ('ZURÜCKGESCHOSSEN“', 26, WHITE)], 500, accent=(92, 104, 116))),
+ (T1(67.0), T1(71.9), 430, 965, card([('ERSTE SCHÜSSE: 4.45 UHR', 26, WHITE), ('VON DEUTSCHER SEITE', 21, GREY)], 500)),
+ (T1(104.4), T1(113.2), 440, 880, card([('LEGENDE', 30, WHITE), ('„LANZEN GEGEN PANZER“', 22, GREY), ('DIESEN ANGRIFF GAB ES NICHT', 21, GREY)], 520)),
 ]
 # ---------------------------------------------------------------- Archivbilder und -filme (groß, kurze Bildunterschrift)
 def load_clip(name):
-    a = np.fromfile(f'{ARCH}/{name}.raw', np.uint8)
+    a = np.memmap(f'{ARCH}/{name}.raw', np.uint8, mode='r')     # memmap: Prozesse teilen sich den Seitencache
     return a.reshape(-1, 540, 720)
-CLIPS = {n: load_clip(n) for n in ('bridge', 'planes', 'ship')}
 def load_photo(fn, crop=None):
     im = cv2.cvtColor(cv2.imread(f'{MED}/{fn}'), cv2.COLOR_BGR2RGB).astype(np.float32)/255
     if crop:
@@ -431,16 +477,42 @@ def load_photo(fn, crop=None):
     g = np.clip((g-lo)/(hi-lo+1e-6), 0, 1)
     return np.stack([g*0.985+0.01, g*0.975+0.012, g*0.95+0.02], -1).astype(np.float32)
 # (an, aus, Art, Quelle, Bildunterschrift, x, y, Höhe des Bildes, Zuschnitt)
+# x als (lon, lat): Bild automatisch auf die Seite, die dem Ort gegenüberliegt (der Ort bleibt sichtbar)
+G_DIRSCHAU, G_WIELUN, G_WP = (18.78, 54.09), (18.57, 51.22), (18.665, 54.405)
+G_POST, G_KRO, G_MOK = (18.657, 54.355), (17.63, 53.72), (18.95, 50.87)
+MH = 470
 MEDIA = [
  (T(4.26)-0.1, T(9.6)+0.9, 'photo', 'mrs.jpg', 'MOSKAU, 23. AUGUST 1939', 0.27, 0.50, 640, None),
  (T(10.54)-0.15, T(15.3)-0.1, 'photo', 'pact.jpg', 'STALIN UND RIBBENTROP', 0.25, 0.50, 640, None),
  (T(30.1)-0.1, T(34.2)+0.9, 'photo', 'mussolini.jpg', 'BENITO MUSSOLINI', 0.76, 0.50, 640, (0, 0, 1, 0.92)),
- (N(72.6), N(75.85), 'clip', 'planes', 'STURZKAMPFFLUGZEUGE', 0.62, 0.50, 560, None),
- (N(75.85), N(77.27)+2.85, 'clip', 'bridge', 'WEICHSELBRÜCKE DIRSCHAU', 0.62, 0.50, 560, None),
- (N(77.42), N(79.57)+2.45, 'photo', 'wielun2.jpg', 'WIELUŃ', 0.62, 0.50, 600, None),
- (N(79.9), N(82.95), 'clip', 'ship', 'LINIENSCHIFF SCHLESWIG-HOLSTEIN', 0.62, 0.50, 560, None),
- (N(82.95), N(84.59)+1.6, 'photo', 'shipfire2.jpg', 'VOR DER WESTERPLATTE', 0.62, 0.50, 600, None),
+ (N(72.6), N(75.85), 'clip', 'planes', 'STURZKAMPFFLUGZEUGE', G_DIRSCHAU, 0.50, MH, None),
+ (N(75.85), N(77.27)+1.1, 'clip', 'bridge', 'WEICHSELBRÜCKE DIRSCHAU', G_DIRSCHAU, 0.50, MH, None),
+ (N(77.42), N(79.57)+1.0, 'photo', 'wielun2.jpg', 'WIELUŃ', G_WIELUN, 0.50, MH+20, None),
+ (N(79.9), N(82.95), 'clip', 'ship', 'LINIENSCHIFF SCHLESWIG-HOLSTEIN', G_WP, 0.50, MH, None),
+ (N(82.95), N(84.59)+1.0, 'photo', 'shipfire2.jpg', 'VOR DER WESTERPLATTE', G_WP, 0.50, MH+20, None),
+ # ---- Tag 1
+ (T1(8.9), T1(12.7), 'clip', 'border', 'AN DER GRENZE', (19.4, 52.0), 0.50, MH, None),
+ (T1(26.4), T1(31.0), 'clip', 'post1', 'POLNISCHE POST, DANZIG', G_POST, 0.50, MH, None),
+ (T1(31.0), T1(36.6), 'clip', 'post2', 'POLNISCHE POST, DANZIG', G_POST, 0.50, MH, None),
+ (T1(51.3), T1(55.0), 'clip', 'procl', 'PROKLAMATION IN DANZIG', (18.66, 54.35), 0.50, MH, None),
+ (T1(57.4), T1(62.8), 'clip', 'reich', 'REICHSTAG, BERLIN', (13.4, 52.52), 0.50, MH, None),
+ (T1(75.2), T1(79.3), 'clip', 'tanks', 'DEUTSCHE PANZER', G_MOK, 0.50, MH, None),
+ (T1(89.8), T1(94.9), 'clip', 'cav', 'POLNISCHE KAVALLERIE', G_KRO, 0.50, MH, None),
+ (T1(95.4), T1(100.2), 'clip', 'aw', 'PANZERSPÄHWAGEN', G_KRO, 0.50, MH, None),
+ (T1(114.0), T1(117.6), 'clip', 'london', 'LONDON', (-0.13, 51.51), 0.50, MH, None),
+ (T1(117.8), T1(121.1), 'clip', 'paris', 'PARIS', (2.35, 48.86), 0.50, MH, None),
+ (T1(121.3), T1(125.3), 'clip', 'evac', 'EVAKUIERUNG DER KINDER', (-0.13, 51.51), 0.50, MH, None),
+ (T1(125.6), T1(129.9), 'clip', 'muss', 'BENITO MUSSOLINI', (12.5, 41.9), 0.50, MH, None),
 ]
+CLIPS = {m[3]: load_clip(m[3]) for m in MEDIA if m[2] == 'clip'}
+_side = {}
+def media_x(i, a0, a1, g):
+    """Seite gegenüber dem Ort (Kameramitte im Fenster)"""
+    if i in _side: return _side[i]
+    lon, lat, skm = cam_at((a0+a1)/2)
+    dx = (g[0]-lon)*math.cos(math.radians(lat))*111.32/skm
+    _side[i] = 0.265 if dx >= -40 else 0.735
+    return _side[i]
 PHOTOS = {}
 for m in MEDIA:
     if m[2] == 'photo': PHOTOS[m[3]] = load_photo(m[3], m[8])
@@ -468,11 +540,13 @@ def media_frame(key, cw, ch, cap):
     _mfr[key] = (a, sh+p, sh+p)
     return _mfr[key]
 def media_layer(img, t):
-    for a0, a1, kind, src, cap, fx, fy, hh, crop in MEDIA:
+    for mi, (a0, a1, kind, src, cap, fx, fy, hh, crop) in enumerate(MEDIA):
         v = win(t, a0, a1, 0.45, 0.45)
         if v <= 0: continue
+        if isinstance(fx, tuple): fx = media_x(mi, a0, a1, fx)
         if kind == 'clip':
-            clip = CLIPS[src]; i = min(int((t-a0)*FPS), len(clip)-1)
+            clip = CLIPS[src]; rate = min(1.0, max(0.7, len(clip)/((a1-a0)*FPS)))
+            i = min(int((t-a0)*FPS*rate), len(clip)-1)
             fr = clip[i].astype(np.float32)/255
             fr = np.clip((fr-0.5)*1.12+0.5 + 0.02*math.sin(t*37), 0, 1)
             content = np.stack([fr*0.98+0.01, fr*0.97+0.012, fr*0.94+0.02], -1)
@@ -616,9 +690,11 @@ TRD = 2.4  # Dauer Übergang
 PEAK = 1.15  # Puls-Höhepunkt nach Übergangsbeginn (Geigen-Riser endet hier)
 DATE_PEAKS = [d[0] + PEAK for d in DATES]
 def date_layer(img, t):
-    """Datum bleibt oben rechts; beim Wechsel leuchtet es auf, wächst leicht, Ziffern rollen, dann zurück"""
+    """Datum bleibt oben rechts, feste Größe; beim Wechsel rollen die Ziffern und es leuchtet kurz auf"""
     if t < DATES[0][0]: return img
-    img = img*(1-0.55*DSH*ss(t, DATES[0][0], DATES[0][0]+0.8))
+    dv = float(1 - ss(t, P0+0.6, P0+1.6)*(1-ss(t, TAG1_0-1.6, TAG1_0-0.6)))   # während des Titels ausgeblendet
+    if dv <= 0.003: return img
+    img = img*(1-0.55*DSH*ss(t, DATES[0][0], DATES[0][0]+0.8)*dv)
     idx = max(i for i, d in enumerate(DATES) if d[0] <= t)
     t0, day, mon, wd = DATES[idx]
     prev = DATES[idx-1] if idx > 0 else None
@@ -629,8 +705,10 @@ def date_layer(img, t):
         fade = ss(u, 0.0, 0.25) if prev is None else 1.0
     else:
         pul = 0.0; roll = 1.0; fade = 1.0
+    pul = max(pul, math.exp(-((t - (TAG1_0-0.6))/0.5)**2))   # Wiederkehr zu Tag 1
+    fade *= dv
     small = 58
-    sz = small*(1 + 0.22*pul)
+    sz = small
     if prev is not None and roll < 1:
         d0, m0 = prev[1], prev[2]
         seq = [d0]; x = d0
@@ -673,7 +751,7 @@ def date_layer(img, t):
     al = arr[..., 3].copy()
     arr[..., :3] *= arr[..., 3:4]
     hh, ww = arr.shape[:2]
-    xr, yc = W-56, 44 + small*0.8 + 6*pul
+    xr, yc = W-56, 44 + small*0.8
     x0 = int(xr - ww + 20); y0 = int(yc - hh/2)
     def comp(a_rgb, a_a, ox, oy, add=False):
         xa, ya = max(0, ox), max(0, oy); xb, yb = min(W, ox+ww), min(H, oy+hh)
@@ -686,7 +764,7 @@ def date_layer(img, t):
         gl = np.clip(cv2.GaussianBlur(al, (0, 0), 9)*1.3 + cv2.GaussianBlur(al, (0, 0), 3)*0.5, 0, 1)*pul*0.75*fade
         comp(gl[..., None]*np.array([0.78, 0.86, 1.0], np.float32), gl, x0, y0, add=True)
     comp(arr[..., :3]*fade, al*fade, x0, y0)
-    wdal = fade*(1-0.6*pul)
+    wdal = fade
     if wdal > 0.01:
         f2 = font(26*2)
         cv_ = Image.new('RGBA', (int(f2.getlength(wd)+20), 80), (0, 0, 0, 0)); ImageDraw.Draw(cv_).text((10, 40), wd, font=f2, fill=(200, 206, 212, 255), anchor='lm')
@@ -695,8 +773,7 @@ def date_layer(img, t):
         img[oy:oy+h2, ox:ox+w2] = img[oy:oy+h2, ox:ox+w2]*(1-a[..., 3:4]*wdal) + a[..., :3]*wdal
     return img
 # ---------------------------------------------------------------- Zitat (Kaltstart)
-QUOTE = ['„ICH WERDE PROPAGANDISTISCHEN ANLASS', 'ZUR AUSLÖSUNG DES KRIEGES GEBEN,', 'GLEICHGÜLTIG, OB GLAUBHAFT.',
-         'DER SIEGER WIRD SPÄTER NICHT DANACH GEFRAGT,', 'OB ER DIE WAHRHEIT GESAGT HAT ODER NICHT.“']
+QTIMES = quote_times()
 QATTR = ['ADOLF HITLER VOR DEN OBERBEFEHLSHABERN DER WEHRMACHT', 'OBERSALZBERG, 22. AUGUST 1939']
 _qbg = None
 _fog = None
@@ -732,8 +809,7 @@ def quote_frame(t):
         fog += n[y0:y0+H, x0:x0+W]*(0.55 if i == 0 else 0.45)
     fog = np.clip((fog-0.25)*1.4, 0, 1)
     img = img*(1-0.55*fog[..., None]) + fog[..., None]*np.array([0.17, 0.18, 0.2], np.float32)*0.75
-    nchar = sum(len(l) for l in QUOTE)
-    shown = int(ss(t, 0.5, 5.6)*nchar) if t < 5.6 else nchar
+    shown = sum(1 for _, _, tc in QTIMES if tc <= t)
     k = 2
     im = Image.new('RGBA', (W*k, H*k), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
     f = font(46*k); y = 300*k; cnt = 0
@@ -746,33 +822,37 @@ def quote_frame(t):
             if n < len(l) and int(t*8) % 2 == 0:
                 cx = x + f.getlength(l[:n]) + 6*k; d.rectangle([cx, y-40*k, cx+4*k, y+4*k], fill=WHITE+(230,))
         y += 74*k
-    al = int(255*ss(t, 6.0, 6.8))
+    al = int(255*ss(t, 7.15, 7.8))
     f2 = font(24*k); y += 40*k
     for l in QATTR:
         d.text((W*k/2, y), l, font=f2, fill=(186, 192, 200, al), anchor='ms'); y += 38*k
     a = np.array(im.resize((W, H), Image.LANCZOS)).astype(np.float32)/255
     img = img*(1-a[..., 3:4]) + a[..., :3]*a[..., 3:4]
-    img *= (1-ss(t, 8.5, 9.25))*ss(t, 0, 0.6)
     return img
 # ---------------------------------------------------------------- Endtitel
-def end_title(img, t):
-    t0 = OG0 + 1.4
-    if t < t0: return img
-    a = ss(t, t0, t0+1.4)
-    img = img*(1-0.30*a)
+def _title_img(lines):
     k = 2
     im = Image.new('RGBA', (W*k, H*k), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
-    d.text((W*k/2, H*k/2-10*k), 'DER ZWEITE WELTKRIEG', font=font(92*k), fill=WHITE+(255,), anchor='ms')
-    d.text((W*k/2, H*k/2+72*k), 'TAG FÜR TAG', font=font(44*k), fill=(196, 204, 214, 255), anchor='ms')
+    for txt, sz, col, dy in lines: d.text((W*k/2, H*k/2+dy*k), txt, font=font(sz*k), fill=col+(255,), anchor='ms')
     ar = np.array(im.resize((W, H), Image.LANCZOS)).astype(np.float32)/255
     ar[..., :3] *= ar[..., 3:4]
     sh = np.clip(cv2.GaussianBlur(ar[..., 3], (0, 0), 14)*1.2 + cv2.GaussianBlur(ar[..., 3], (0, 0), 4)*0.6, 0, 1)*0.75
-    sp = 1.04 - 0.04*ease((t-t0)/3.0)   # leichtes Heranrücken
-    M = cv2.getRotationMatrix2D((W/2, H/2), 0, sp)
-    ar = cv2.warpAffine(ar, M, (W, H)); sh = cv2.warpAffine(sh, M, (W, H))
-    img = img*(1-sh[..., None]*a)
-    img = img*(1-ar[..., 3:4]*a) + ar[..., :3]*a
-    return img*(1-ss(t, DUR-2.0, DUR-0.1))
+    return ar, sh
+_TT = {}
+def title_layer(img, t):
+    for key, a0, a1, lines in (('main', TITLE0, TITLE1, [('DER ZWEITE WELTKRIEG', 92, WHITE, -10), ('TAG FÜR TAG', 44, (196, 204, 214), 72)]),
+                               ('tag1', TITLE1 + 0.2, TAG1_0 + 0.9, [('TAG 1', 96, WHITE, 0), ('FREITAG, 1. SEPTEMBER 1939', 34, (196, 204, 214), 64)])):
+        a = float(ss(t, a0, a0+0.7)*(1-ss(t, a1-0.7, a1)))
+        if a <= 0: continue
+        if key not in _TT: _TT[key] = _title_img(lines)
+        ar, sh = _TT[key]
+        sp = 1.04 - 0.04*ease((t-a0)/(a1-a0))
+        M = cv2.getRotationMatrix2D((W/2, H/2), 0, sp)
+        ar = cv2.warpAffine(ar, M, (W, H)); sh = cv2.warpAffine(sh, M, (W, H))
+        img = img*(1-0.25*a)
+        img = img*(1-sh[..., None]*a)
+        img = img*(1-ar[..., 3:4]*a) + ar[..., :3]*a
+    return img
 # ---------------------------------------------------------------- Finish
 rng = np.random.default_rng(3)
 GRAIN = [rng.normal(0, 1, (H//2, W//2)).astype(np.float32) for _ in range(8)]
@@ -783,29 +863,32 @@ def finish(img, fi):
     g = cv2.resize(GRAIN[fi % 8], (W, H), interpolation=cv2.INTER_LINEAR)
     fl = 1 + 0.012*math.sin(fi*1.7) + 0.008*math.sin(fi*0.61)
     img = img*VIG*fl + g[..., None]*0.016
+    img = img*(1-ss(fi/FPS, DUR-1.8, DUR-0.1))
     return np.clip(img, 0, 1)
 # ---------------------------------------------------------------- Bild t
 def ref_scale(skm): return (S2/skm)**0.5
 def render(fi):
     t = fi/FPS
-    if t < 9.0:
-        return finish(quote_frame(t), fi)
-    gmix = 0.0; omix = 0.0; gimg = None
+    if t < 9.2:
+        q = quote_frame(t)
+        if t > 8.4:          # weich in den Globus, ohne Schwarz
+            k_ = float(ss(t, 8.4, 9.2)); q = q*(1-k_) + globe_frame(fi)*k_
+        return finish(q, fi)
+    gmix = 0.0; gimg = None; gcam = None; TR = in_trans(t)
     if t < GLOBE_T1:
         gimg = globe_frame(fi); gcam = globe_cam(t)
         gmix = 1 - ss(t, GLOBE_T1-XF, GLOBE_T1)
-    elif t >= OG0:
-        gimg = globe_frame(fi, 'outro'); gcam = outro_cam(t)
-        omix = float(ss(t, OG0, OG0+1.8))
-    if omix >= 1:
-        img = gimg
-        img = media_layer(img, t)
+    elif TR:
+        gcam = vcam(t)
+        gmix = float(ss(gcam['D'], 1.95, 2.3))
+        if gmix > 0: gimg = globe_frame(fi, 'trans')
+    if TR and gmix >= 1:
+        img = title_layer(gimg, t)
         img = date_layer(img, t)
-        img = end_title(img, t)
         return finish(img, fi)
     if gmix < 1:
         lon, lat, skm = cam_at(t)
-        if gimg is not None:   # Kamera folgt exakt dem Globus (gleiche Projektion wie C1)
+        if gcam is not None:   # Kamera folgt exakt dem Globus (gleiche Projektion wie C1)
             lon, lat = gcam['lon0'], gcam['lat0']; skm = S1*kmpx_of_D(gcam['D'])/kmpx_of_D(2.25)
         mimg, ids, sph, scr = view_map(lon, lat, skm)
     else:
@@ -863,8 +946,10 @@ def render(fi):
         if key in ('DZ', 'DANZIGER BUCHT'): mx = 60
         vis = float(ss(px, 9, 13)*(1-ss(px, mx-14, mx)))
         if key in ('DZ',): vis *= float(ss(px, 9, 13))
-        if gmix > 0.5 and key not in ('DE', 'SU'): vis *= 0
-        if gmix > 0: vis *= (1-gmix) + gmix*float(ss(t, T(5.8), T(6.6)))
+        if TR: vis *= 1-gmix
+        else:
+            if gmix > 0.5 and key not in ('DE', 'SU'): vis *= 0
+            if gmix > 0: vis *= (1-gmix) + gmix*float(ss(t, T(5.8), T(6.6)))
         if vis <= 0 or not visible(lon, lat): continue
         x, y = scr(lon, lat)
         if not (-400 < x < W+400 and -300 < y < H+300): continue
@@ -908,12 +993,15 @@ def render(fi):
         a0 = T(50.6) + i*0.35 + (2.2 if i % 4 == 3 else 0)
         v = float(ss(t, a0, a0+0.3)*(1-ss(t, T(63.0), T(63.6))))
         if i % 4 == 3: v *= 0.55 + 0.45*ss(t, T(58.6), T(61.0))
+        a1 = T1(12.9) + i*0.25          # Tag 1: Mobilmachung erst seit gestern, viele noch unterwegs
+        v += float(ss(t, a1, a1+0.3)*(1-ss(t, T1(19.4), T1(20.0))))*(0.5 if i % 3 == 2 else 1.0)
         if v > 0:
             x, y = scr(lon, lat); blit(img, PINS['PL'], x, y, 0.5*min(1.3, max(0.8, zk**0.4)), 0, v)
     for i, (lon, lat) in enumerate([(15.3, 53.6), (15.6, 53.1), (20.0, 53.75), (21.9, 53.75), (16.4, 51.0), (17.6, 50.5), (18.2, 49.85), (19.6, 49.1)]):
         a0 = T(19.4) + i*0.15
         v = float(ss(t, a0, a0+0.3)*(1-ss(t, T(36.4), T(37.0)))) + float(ss(t, T(66.5)+i*0.12, T(66.9)+i*0.12)*(1-ss(t, T(72.3), T(72.9))))
-        v += float(ss(t, T(105.2)+i*0.1, T(105.6)+i*0.1))
+        v += float(ss(t, T(105.2)+i*0.1, T(105.6)+i*0.1)*(1-ss(t, P0-0.3+i*0.05, P0+0.5+i*0.05)))
+        v += float(ss(t, T1(0.2)+i*0.1, T1(0.6)+i*0.1)*(1-ss(t, T1(113.4), T1(114.2))))
         if v > 0:
             x, y = scr(lon, lat); blit(img, PINS['DE'], x, y, 0.5*min(1.3, max(0.8, zk**0.4)), 0, min(1, v))
     # Pfeile, Paktlinie
@@ -925,13 +1013,18 @@ def render(fi):
         if v <= 0: continue
         dx = (1-ease(min(1, (t-a0)/0.5)))*-30
         blit(img, c, cx+dx, cy, 1.0, 0, v)
-    if omix > 0: img = img*(1-omix) + gimg*omix
     img = media_layer(img, t)
+    if TR: img = title_layer(img, t)
     img = date_layer(img, t)
-    img = end_title(img, t)
     return finish(img, fi)
 # ---------------------------------------------------------------- Ausgabe
 if __name__ == '__main__':
+    if os.environ.get('CAMS'):     # Globus-Kameras des Übergangs für globe_v2.py
+        out = {}
+        for fi in range(int(P0*FPS), int(TAG1_0*FPS)+2):
+            c = vcam(fi/FPS)
+            if c['D'] > 1.9: out[fi] = c
+        json.dump(out, open(os.environ['CAMS'], 'w')); print(len(out), 'cams'); sys.exit()
     if ONLY:
         for tt in ONLY:
             fi = int(tt*FPS)
