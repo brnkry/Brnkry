@@ -106,7 +106,7 @@ class Globe:
         out = np.clip(out, 0, 1)
         img = cv2.resize(out, (self.W, self.H), interpolation=cv2.INTER_AREA)
         return img
-    def project(self, lon, lat, lon0, lat0, D, fov=28):
+    def project(self, lon, lat, lon0, lat0, D, fov=28, force=False):
         """Weltpunkt -> Bildpunkt (Ausgabeauflösung); None wenn verdeckt"""
         f = (self.H/2)/math.tan(math.radians(fov/2))
         L, P = math.radians(lon0), math.radians(lat0)
@@ -114,6 +114,6 @@ class Globe:
         N = np.cross(F, E)
         w = np.array([math.cos(math.radians(lat))*math.cos(math.radians(lon)), math.cos(math.radians(lat))*math.sin(math.radians(lon)), math.sin(math.radians(lat))])
         x, y, z = w@E, w@N, w@F
-        if z < 1/D: return None
+        if z < 1/D and not force: return None
         dz = D - z
         return (self.W/2 + x/dz*f, self.H/2 - y/dz*f)
