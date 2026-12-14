@@ -72,17 +72,32 @@ def ctext(can, xy, s, font, top, bot, anchor='ls', track=0):
 
 FD = '/home/user/Brnkry/chronik/fonts/'
 TITLE_FONTS = {}   # Titel in Quarterback (wie die Serienkennung)
-WOCHE = ['ERSTE', 'ZWEITE', 'DRITTE', 'VIERTE', 'FÜNFTE', 'SECHSTE', 'SIEBTE', 'ACHTE', 'NEUNTE', 'ZEHNTE']
+# Sprachen: Titel links (weiß), rechts (rot, zwei Wörter), Serienkennung (erste Zeile kursiv, wechselt pro Woche)
+ORD = {'de': ['ERSTE', 'ZWEITE', 'DRITTE', 'VIERTE', 'FÜNFTE', 'SECHSTE', 'SIEBTE', 'ACHTE', 'NEUNTE', 'ZEHNTE'],
+       'en': ['FIRST', 'SECOND', 'THIRD', 'FOURTH', 'FIFTH', 'SIXTH', 'SEVENTH', 'EIGHTH', 'NINTH', 'TENTH'],
+       'es': ['PRIMERA', 'SEGUNDA', 'TERCERA', 'CUARTA', 'QUINTA', 'SEXTA', 'SÉPTIMA', 'OCTAVA', 'NOVENA', 'DÉCIMA'],
+       'pt': ['PRIMEIRA', 'SEGUNDA', 'TERCEIRA', 'QUARTA', 'QUINTA', 'SEXTA', 'SÉTIMA', 'OITAVA', 'NONA', 'DÉCIMA']}
+def tag_lines(lang, n):
+    o = ORD[lang][n - 1]
+    return {'de': ['DIE ' + o + ' WOCHE', 'DES ZWEITEN', 'WELTKRIEGS'],
+            'en': ['THE ' + o + ' WEEK', 'OF WORLD', 'WAR II'],
+            'es': ['LA ' + o + ' SEMANA', 'DE LA SEGUNDA', 'GUERRA MUNDIAL'],
+            'pt': ['A ' + o + ' SEMANA', 'DA SEGUNDA', 'GUERRA MUNDIAL']}[lang]
+TITLES = {'de': ('ANGRIFF', 'AUF', 'POLEN'), 'en': ('ATTACK', 'ON', 'POLAND'),
+          'es': ('ATAQUE', 'A', 'POLONIA'), 'pt': ('ATAQUE', 'À', 'POLÔNIA')}
 
-def series_tag(can, n):
-    """Serienkennung oben rechts (Quarterback), in jeder Folge gleich; nur die Wochenzeile ist kursiv und wechselt"""
+def series_tag(can, lines, x, anchor='rm', y0=95, step=92, maxw=690):
+    """Serienkennung (Quarterback), in jeder Folge gleich; nur die erste Zeile ist kursiv und wechselt"""
+    n = 82
+    while max(qb(n).getlength(t) for t in lines) > maxw: n -= 2
+    f = qb(n); step = step * n / 82
     L = Image.new('RGBA', can.size, (0, 0, 0, 0))
-    text(L, (W - 60, 95), 'DIE ' + WOCHE[n - 1] + ' WOCHE', qb(82), PW, anchor='rm')
-    k = 0.2; y0 = 95   # Schrägstellung um die Zeilenmitte
+    text(L, (x, y0), lines[0], f, PW, anchor=anchor)
+    k = 0.2   # Schrägstellung um die Zeilenmitte
     L = L.transform(L.size, Image.AFFINE, (1, k, -k * y0, 0, 1, 0), Image.BICUBIC)
     can.alpha_composite(L)
-    for i, t in enumerate(['DES ZWEITEN', 'WELTKRIEGS']):
-        text(can, (W - 60, 187 + i * 92), t, qb(82), PW, anchor='rm')
+    for i, t in enumerate(lines[1:]):
+        text(can, (x, y0 + (i + 1) * step), t, f, PW, anchor=anchor)
 
 def backdrop(can, box, a=225, blur=42):
     """weiche Abdunklung hinter einem Schriftzug"""
@@ -100,7 +115,8 @@ def fit(path, words, maxw, cap, tr=6):
     return ImageFont.truetype(path, n)
 
 SX = 850
-def b2(name, tf='saira', week=1, tr=-3):
+def b2(name, tf='quarterback', week=1, tr=2, lang='de'):
+    t1, t2, t3 = TITLES[lang]
     can = Image.new('RGBA', (W, H), BG + (255,))
     T = tank(TW); th = T.height
     g = np.zeros((th, TW), np.float32); ys = np.arange(th)[:, None]
@@ -120,17 +136,66 @@ def b2(name, tf='saira', week=1, tr=-3):
     D.putalpha(Image.fromarray((np.clip((yy2 - 780) / 300, 0, 1) * 140).astype(np.uint8))); can.alpha_composite(D)
     cine_stripes(can, SX, 220)
     IV1, IV2 = (246, 240, 226), (196, 186, 166); R1, R2 = (214, 34, 48), (150, 12, 26)
-    series_tag(can, week)
+    series_tag(can, tag_lines(lang, week), W - 60)
     fp = SRC + 'quarterback.otf' if tf == 'quarterback' else FD + TITLE_FONTS[tf]
-    fa = fit(fp, ['ANGRIFF', 'AUF POLEN'], [760, 860], 260, tr)
-    wa = ImageDraw.Draw(can).textlength('ANGRIFF', font=fa) + 6 * tr
-    bb = ImageDraw.Draw(can).textbbox((0, 1000), 'ANGRIFF', font=fa, anchor='ls')
+    fa = fit(fp, [t1, t2 + ' ' + t3], [760, 860], 260, tr)
+    wa = ImageDraw.Draw(can).textlength(t1, font=fa) + (len(t1) - 1) * tr
+    bb = ImageDraw.Draw(can).textbbox((0, 1000), t1, font=fa, anchor='ls')
     backdrop(can, (SX - 100 - wa, bb[1] - 40, SX - 20, bb[3] + 30))
-    ctext(can, (SX - 60, 1000), 'ANGRIFF', fa, IV1, IV2, anchor='rs', track=tr)
+    ctext(can, (SX - 60, 1000), t1, fa, IV1, IV2, anchor='rs', track=tr)
     xa = SX + 165
-    ctext(can, (xa, 1000), 'AUF', fa, R1, R2, anchor='ls', track=tr)
-    xp = xa + ImageDraw.Draw(can).textlength('AUF', font=fa) + 2 * tr + 40
-    ctext(can, (xp, 1000), 'POLEN', fa, R1, R2, anchor='ls', track=tr)
+    ctext(can, (xa, 1000), t2, fa, R1, R2, anchor='ls', track=tr)
+    xp = xa + ImageDraw.Draw(can).textlength(t2, font=fa) + (len(t2) - 1) * tr + 40
+    ctext(can, (xp, 1000), t3, fa, R1, R2, anchor='ls', track=tr)
     save(grain(can), name)
 
-b2('Woche1_Angriff_auf_Polen', 'quarterback', week=1, tr=2)
+def v916(name, lang='de', week=1, tr=2):
+    """Hochformat 1080x1920: oben Hitler, gerissener Streifen quer, unten Panzer"""
+    global W, H
+    W0, H0 = W, H
+    t1, t2, t3 = TITLES[lang]
+    # Streifen auf Querformat zeichnen und drehen
+    S = Image.new('RGBA', (W0, H0), (0, 0, 0, 0)); cine_stripes(S, 860, 220)
+    S = S.rotate(90, expand=True).crop((0, 0, 1080, 1920))   # 1080x1920, Band quer bei y ~ 750..1060
+    sa = np.array(S.getchannel('A')); top = np.array([np.argmax(sa[:, x] > 200) for x in range(1080)])
+    dy = 200; S2 = Image.new('RGBA', (1080, 1920), (0, 0, 0, 0)); S2.alpha_composite(S, (0, dy)); top = top + dy
+    W, H = 1080, 1920
+    can = Image.new('RGBA', (W, H), BG + (255,))
+    T = tank(1560).convert('RGBA'); ty = 1000
+    th = T.height; ys = np.arange(th)[:, None]
+    a = np.clip(ys / 120, 0, 1) * np.ones((1, T.width))
+    T.putalpha(Image.fromarray((a * 255).astype(np.uint8))); can.alpha_composite(T, (-330, ty))
+    D = Image.new('RGBA', (W, H), BG + (0,)); yy = np.arange(H)[:, None] * np.ones((1, W))
+    D.putalpha(Image.fromarray((np.clip((yy - 1560) / 360, 0, 1) * 200).astype(np.uint8))); can.alpha_composite(D)
+    s = 1020 / P.height; HP = P.resize((int(P.width * s), 1020), Image.LANCZOS).convert('RGBA')
+    hy = 280; M = Image.new('RGBA', (W, H), BG + (255,)); M.alpha_composite(HP, (-70, hy))
+    fa_top = (np.clip((np.arange(H) - hy) / 280, 0, 1) ** 1.3)[:, None] * np.ones((1, W))   # oben weich aus dem Dunkel
+    m = (np.arange(H)[:, None] < (top[None, :] + 6)).astype(np.float32)
+    g2 = np.ones((H, W), np.float32); g2[:hy] = 0
+    M.putalpha(Image.fromarray((np.maximum(m * fa_top, 0) * 255).astype(np.uint8)))
+    base = Image.new('RGBA', (W, H), BG + (255,)); base.alpha_composite(can)
+    can = Image.new('RGBA', (W, H), BG + (255,)); can.alpha_composite(base)
+    # Hitler nur oberhalb des Streifens
+    Hm = Image.new('RGBA', (W, H), BG + (0,)); Hm.alpha_composite(M)
+    can.alpha_composite(Hm)
+    D2 = Image.new('RGBA', (W, H), BG + (0,))
+    D2.putalpha(Image.fromarray((np.clip((yy - 700) / 300, 0, 1) * m * 150).astype(np.uint8))); can.alpha_composite(D2)
+    can.alpha_composite(S2)
+    series_tag(can, tag_lines(lang, week), W // 2, anchor='mm', y0=90, step=86, maxw=960)
+    IV1, IV2 = (246, 240, 226), (196, 186, 166); R1, R2 = (214, 34, 48), (150, 12, 26)
+    fp = SRC + 'quarterback.otf'
+    fa = fit(fp, [t1, t2 + ' ' + t3], [960, 980], 230, tr)
+    yb1 = int(top[540]) - 40
+    bb = ImageDraw.Draw(can).textbbox((W // 2, yb1), t1, font=fa, anchor='ms')
+    backdrop(can, (bb[0] - 50, bb[1] - 40, bb[2] + 50, bb[3] + 30))
+    ctext(can, (W // 2, yb1), t1, fa, IV1, IV2, anchor='ms', track=tr)
+    ctext(can, (W // 2, 1820), t2 + ' ' + t3, fa, R1, R2, anchor='ms', track=tr)
+    n = Image.effect_noise((W, H), 30).convert('RGB'); out = Image.blend(can.convert('RGB'), n, 0.05)
+    out.save(OUT + name + '.jpg', quality=92); print(name)
+    W, H = W0, H0
+
+b2('Woche1_Angriff_auf_Polen', week=1, lang='de')
+b2('Woche1_EN_Attack_on_Poland', week=1, lang='en')
+b2('Woche1_ES_Ataque_a_Polonia', week=1, lang='es')
+b2('Woche1_PT_Ataque_a_Polonia', week=1, lang='pt')
+v916('Woche1_Angriff_auf_Polen_9x16', 'de')

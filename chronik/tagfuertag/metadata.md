@@ -2,7 +2,7 @@
 
 Video: `tag1_7.mp4` (16:9, 1920x1080, 10:23). Intro (23. bis 31. August 1939) + Tag 1 bis Tag 7 (1. bis 7. September 1939), Karte mit Grenzen von 1939, Archivfilme, Sprecher (KI-Stimme), Musik.
 Untertitel: `untertitel/TagFuerTag_Woche1.de_DE.srt`, `.en_US.srt`, `.es_LA.srt`, `.pt_BR.srt` (synchron zu den Wortzeiten der Stimme; EN/ES/PT übersetzen auch das Hitler-Zitat am Anfang, das nur auf Deutsch im Bild steht).
-Thumbnail: `thumbnails/make_thumbs4.py` → `Woche1_Angriff_auf_Polen` (1920x1080 + 1280x720). Links Hitler als Redner (LOC cph.3a49682, Armbinde unscharf), rechts unscharf Panzer beim Übergang über die Zora, Polen 1939 (LOC cph.3b45301), dazwischen ein gerissener Streifen in Polens Farben (keine Flagge). Titel "ANGRIFF" / "AUF POLEN" und Serienkennung oben rechts in Quarterback; nur die kursive Zeile "DIE ERSTE WOCHE" wechselt pro Folge (`b2(name, 'quarterback', week=N)`).
+Thumbnails: `thumbnails/make_thumbs4.py` → DE `Woche1_Angriff_auf_Polen`, EN `Woche1_EN_Attack_on_Poland`, ES `Woche1_ES_Ataque_a_Polonia`, PT `Woche1_PT_Ataque_a_Polonia` (1920x1080 + 1280x720; bei "Übersetzung hinzufügen" pro Sprache hochladen), Hochformat 9:16 DE `Woche1_Angriff_auf_Polen_9x16` (1080x1920, für Shorts, Story, Reels). Links Hitler als Redner (LOC cph.3a49682, Armbinde unscharf), rechts unscharf Panzer beim Übergang über die Zora, Polen 1939 (LOC cph.3b45301), dazwischen ein gerissener Streifen in Polens Farben (keine Flagge). Alles in Quarterback; nur die kursive erste Zeile der Serienkennung wechselt pro Woche (`b2(name, week=N, lang=...)`, `v916(name, lang, week)`).
 
 ## Recherche (YouTube, Dezember 2026, Suche hl=de gl=DE)
 Die meistgeklickten Videos zum Thema auf Deutsch:
