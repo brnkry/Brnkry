@@ -856,14 +856,17 @@ if __name__ == '__main__':
         sys.exit()
     import subprocess, time
     n0, n1 = NF*PART//NP, NF*(PART+1)//NP
+    TAG = str(PART)
+    if os.environ.get('FR'):
+        n0, n1 = map(int, os.environ['FR'].split(':')); TAG = f'x{n0}'
     p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
-                          '-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-pix_fmt', 'yuv420p', f'{OUT}/part{PART}.mp4'], stdin=subprocess.PIPE)
+                          '-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-pix_fmt', 'yuv420p', f'{OUT}/part{TAG}.mp4'], stdin=subprocess.PIPE)
     t0 = time.time()
     for fi in range(n0, n1):
         im = render(fi)
         p.stdin.write((im*255+0.5).astype(np.uint8).tobytes())
         if (fi-n0) % 25 == 0:
             el = time.time()-t0; done = fi-n0+1
-            open(f'{OUT}/prog{PART}.txt', 'w').write(f'{done}/{n1-n0} {el:.0f}s eta {el/done*(n1-n0-done):.0f}s\n')
+            open(f'{OUT}/prog{TAG}.txt', 'w').write(f'{done}/{n1-n0} {el:.0f}s eta {el/done*(n1-n0-done):.0f}s\n')
     p.stdin.close(); p.wait()
-    open(f'{OUT}/prog{PART}.txt', 'w').write('done\n')
+    open(f'{OUT}/prog{TAG}.txt', 'w').write('done\n')
