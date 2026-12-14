@@ -1,0 +1,59 @@
+# DEVİR: "Der Zweite Weltkrieg, Tag für Tag" (CDM, Almanca)
+
+Yeni oturumda önce bu dosyayı oku. Kullanıcı Boran, sohbet Türkçe, içerik Almanca. Uzun tire yok.
+
+## Fikir
+Haftalık seri. Bölüm 1 = 1 - 7 Eylül 1939. Gerçek bir harita üzerinde gün gün anlatım. Objektif, kesin doğru bilgi.
+Bir ülke anlatılırken o ülke öne çıkar, diğerleri soluklaşır. Yanda bilgi kartı, oklar, cephe hareketi.
+
+## Boran'ın kuralları (v1 stil karesine tepkisi, aynen uygulanacak)
+- Font: Boran'ın verdiği **Quarterback** (zip: `Quarterback Personal Use.otf` + `Quarterback - Stamp Personal Use.otf`). Umlautlar çalışıyor; ß büyük harfte B gibi görünüyor, SS yaz. Lisans "Personal Use" (ticari kullanım için lisans gerekebilir, Boran'a bir kez söylendi mi kontrol et).
+- Yazılarda/arayüzde **SARI ve TURUNCU KESİNLİKLE YOK**. Bayrakta varsa bayrakta kalır.
+- v1 (koyu harita + sarı çerçeveli kart) "çok Claude gibi" bulundu. Farklı renk tonları, daha gerçekçi, "Claude editi" gibi durmayan animasyonlar. İnternetten ilgi çekici animasyon tarzlarına bakılabilir.
+- Haritada her ülkenin **bayrağı ülkenin şeklini alarak bütün bölgeyi kaplasın**.
+- Almanya için şimdilik **gamalı bayrak** kullanılacak (tarih anlatımı).
+- **Giriş sahnesi** (seslendirmesiz): uzaydan dönen Dünya, yavaşça yaklaşır, savaşın başlangıç tarihi yazılır, yaklaştıkça Polonya'ya iner. Harita **küre şeklinde** kalır (düz harita değil).
+- Bilgiler kesin ve doğru olacak.
+- Onay ala ala ilerle.
+- Boran yeni oturumda bilgisayarını bağlayıp **örnek bir video gösterecek, "onun gibi" isteyecek**. Önce o videoyu incele, stili ona göre kur.
+
+## Yapılanlar (kod: `chronik/tagfuertag/kod/`)
+- `frame.py`: v1 stil karesi (reddedildi, sadece sınır mantığı için referans).
+- `borders1939.py`: 1 Eylül 1939 sınırları. CShapes 2.0 (ETH, CC BY-NC-SA: ticari değil, dikkat) + Natural Earth.
+  Düzeltmeler: Avusturya + Bohemya-Moravya + Memel -> Almanya; Slovakya ayrı; Karpat-Ukrayna -> Macaristan; Danzig Serbest Şehri ayrı (yaklaşık poligon).
+- `prep.py`: NASA Blue Marble dokusunu renklendirir (okyanus koyulaştırma), Avrupa için bayrak katmanı (bayrak ülke şekline maskeli, kapsama kutusu "cover"), ülke ID haritası, sınır çizgisi haritası üretir.
+- `globe.py`: numpy/cv2 küre render motoru. Gerçek perspektif kamera (D = kamera uzaklığı, Dünya yarıçapı birimi), güneş ışığı ve gece tarafı, atmosfer halkası, yıldızlar, mip seviyeleri, bayrak + rölyef karışımı, odak/soluklaştırma (`focus`, `dim`), `project()` ile yazı konumu.
+- `intro.py`: 17 sn giriş. Kamera -95° boylamdan Polonya'ya (19.6E 51.6N) döner ve iner, bayraklar 6.8 ile 10.2 sn arasında belirir, 11 sn'den sonra Polonya dışı soluklaşır. Yazı: "1. SEPTEMBER 1939" + "EUROPA AM MORGEN DES KRIEGES", sonra Polonya üstünde "POLEN". Renkler: kırık beyaz ve soğuk gri-mavi.
+  **Henüz hiç kare görülmedi.** İlk test (5 kare, 4 çekirdek) 8 dakikada bitmedi ve durduruldu. Muhtemel neden: her worker büyük dokuları ve 4 seviye pyrDown'u yeniden kuruyor, render 1.5x süper örneklemede (2880x1620) tam ekran trigonometri yapıyor. Hızlandır: mip'leri önceden diske yaz, ss=1.0 ile test et, gerekirse sadece küre bölgesini hesapla.
+- `flags2png.js`: SVG -> PNG (Chromium, img etiketiyle, 2400 px genişlik).
+- `drawflags.py`: indirilemeyen bayrakları çizer (Macaristan sade üç renk, Yugoslavya, İspanya 1939 armasız, SSCB 1936 basit çizim, İngiltere). İngiltere için gerçek SVG sonradan indi (`assets/flags_drawn/Flag_of_the_United_Kingdom.png`).
+- `assets/flags_svg/`: Wikimedia'dan inen 1939 bayrak SVG'leri (Almanya 1935-45, Danzig, Slovakya 1939-45, İtalya 1861-1946, Arnavutluk 1939-43, Litvanya 1918-40 ve modern olanlar).
+
+## Veri indirme (yeni makinede)
+```
+# Sınırlar ve kıyılar
+curl -sSL -o cshapes.geojson https://icr.ethz.ch/data/cshapes/CShapes-2.0.geojson
+for f in ne_50m_admin_0_countries ne_10m_land; do curl -sSL -o $f.geojson https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/$f.geojson; done
+# NASA Blue Marble karoları (GIBS, kamu malı). Seviye 4: 20x10 karo dünya; seviye 6: Avrupa satır 4-12, sütun 36-49
+B=https://gibs.earthdata.nasa.gov/wmts/epsg4326/best/BlueMarble_ShadedRelief_Bathymetry/default/2004-08-01/500m
+# $B/{seviye}/{satır}/{sütun}.jpeg -> earth_l4.jpg (10240x5120) ve eu_l6.jpg (7168x4608, lon -18..45, lat 72..31.5) olarak birleştir
+```
+Wikimedia büyük dosyalarda 429 veriyor. SVG'ler `upload.wikimedia.org/wikipedia/commons/{md5[0]}/{md5[:2]}/{ad}` ile, aralarında 7 sn+ bekleyerek iniyor.
+
+## 1. hafta: doğrulanmış bilgiler (web araştırması)
+- **31 Ağustos akşamı, Gleiwitz:** SS'in sahnelediği sahte saldırı (Naujocks, Heydrich'in emri), radyo istasyonu. Franciszek Honiok öldürülüp "kanıt" yapıldı. Ayrıntılar tartışmalı, genel ifade kullan.
+- **1 Eylül:** Schleswig-Holstein Westerplatte'ye yaklaşık 04:45'te ateş açtı (seyir defteri 04:48; "kurz vor 5 Uhr / gegen 4.45 Uhr" de). Westerplatte'de 182 asker + 27 sivil, yani **rund 200**. Wieluń bombalaması (Polonya kaynakları 04:40, kesin değil; ölü sayısı 127 doğrulanmış ile 1.200 arası; "Hunderte Zivilisten" de). Hitler Reichstag'da "Seit 5.45 Uhr wird jetzt zurückgeschossen" dedi; saat de iddia da yanlış.
+  Krojanty: 1 Eylül akşamı 18. Pomeranya Ulanları piyadeye hücum etti, sonra Alman zırhlı araçlarının ateşine girdi. Tanklara mızrakla saldırı **efsanedir**; Alman propagandası kullandı (İtalyan gazeteci Montanelli kökeni tek kaynak, kullanma).
+- **3 Eylül:** İngiliz ültimatomu 11:00'de doldu, Chamberlain 11:15'te radyoda. Fransa 17:00. Avustralya ve Yeni Zelanda aynı gün. Akşam U-30 (Lemp) Athenia'yı batırdı (yaklaşık 19:40); ölü sayısı kaynaklara göre 112 ile 117 arası ("mehr als 110 Menschen"). Dönitz U-30'un seyir defterini değiştirtti.
+- **4 Eylül:** RAF'ın Wilhelmshaven'daki filoya ilk saldırısı. Blenheim'lardan 5'i düştü, toplam kayıp yaklaşık 7 uçak, ciddi isabet yok. Patlamayan bomba bilgisi **doğrulanmadı**, kullanma.
+- **5 Eylül:** Roosevelt tarafsızlık bildirisi (Proclamation 2348).
+- **6 Eylül:** Güney Afrika savaş ilan etti (Kanada 10 Eylül). Krakau'ya Alman 14. Ordusu girdi (yaygın tarih 6 Eylül, ikinci kaynakla teyit et). Barking Creek: radar hatası, RAF kendi Hurricane'lerini düşürdü, Pilot Officer Montague Hulton-Harrop öldü (savaşta ölen ilk İngiliz savaş pilotu).
+- **Polonya hükümeti:** 4 Eylül'den itibaren Varşova'dan tahliye, birkaç günlük süreç. Kesin gece verme.
+- **7 Eylül:** Westerplatte teslim oldu (cephane ve erzak bitti). Polonya kaybı 15-20 ölü ("mindestens 15"). Fransız Saar taarruzu 7 Eylül'de başladı, sınırlı ve kararsız.
+- Polonya nüfusu 1939: rund 35 Millionen.
+- Bromberg (3 Eylül) konusu Boran'a soruldu, cevap gelmedi.
+
+## Yarım kalan başka iş: Stuka paketi (chronik/stuka/metadata.md)
+- Askerlerin Stuka'ya baktığı yeni kapak (Stuka silüeti: rare.mp4 9.40 sn).
+- Facebook ve Instagram metinleri İngilizce, İspanyolca, Portekizce.
+- Ayrı `**Facebook-Tags** (ohne #, Feld "Tags")` bloğu.
