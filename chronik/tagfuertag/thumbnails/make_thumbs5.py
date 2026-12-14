@@ -1,12 +1,13 @@
-# Thumbnail v5, Folge 1: gleiches Bild wie v4, Titel als Frage statt "Angriff auf Polen".
+# Thumbnail v5, Folge 1: gleiches Bild wie v4, Titel als Frage "WAS GESCHAH AM ERSTEN TAG?".
+# Größere Schrift, engere Laufweite, Text näher am Streifen.
 # python3 make_thumbs5.py SRC_DIR OUT_DIR
 import sys
 src = open(__file__.replace('make_thumbs5', 'make_thumbs4')).read().split("\nb2('Woche1_Angriff_auf_Polen'")[0]
+for a, b in [("(SX - 60, 1000)", "(SX - GL, 1000)"), ("xa = SX + 165", "xa = SX + GR"),
+             ("[760, 860], 260, tr)", "MAXW, 320, tr)"), ("+ (len(t2) - 1) * tr + 40", "+ (len(t2) - 1) * tr + WG")]:
+    assert a in src, a; src = src.replace(a, b)
 __file__ = __file__.replace('make_thumbs5', 'make_thumbs4')  # v4 liest v3 relativ dazu
 exec(src)
-VAR = {'Woche1_Frage_A_Was_geschah': ('WAS GESCHAH', 'AM ERSTEN', 'TAG?'),
-       'Woche1_Frage_B_So_begann': ('SO BEGANN', 'DER', 'KRIEG'),
-       'Woche1_Frage_C_Erster_Tag': ('DER ERSTE', 'TAG DES', 'KRIEGES')}
-for name, t in VAR.items():
-    TITLES['de'] = t
-    b2(name, week=1, lang='de')
+GL, GR, MAXW, WG = 22, 112, [810, 960], 30
+TITLES['de'] = ('WAS GESCHAH', 'AM ERSTEN', 'TAG?')
+b2('Woche1_Was_geschah_am_ersten_Tag', week=1, lang='de', tr=-3)
