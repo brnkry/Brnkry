@@ -49,8 +49,8 @@ def cine_stripes(can, x0, tilt, ww=42, wr=42, gap=10, seed=7):
     out = np.dstack([np.clip(rgb / np.maximum(a, 1e-3)[..., None], 0, 255), a * 255]).astype(np.uint8)
     can.alpha_composite(Image.fromarray(out, 'RGBA'))
 
-CZ = '/home/user/Brnkry/chronik/fonts/Cinzel-Black.ttf'; CZB = '/home/user/Brnkry/chronik/fonts/Cinzel-Bold.ttf'
-def cz(n, bold=False): return ImageFont.truetype(CZB if bold else CZ, n)
+BEBAS = '/home/user/Brnkry/chronik/fonts/BebasNeue.ttf'
+def bebas(n): return ImageFont.truetype(BEBAS, n)
 def ctext(can, xy, s, font, top, bot, anchor='ls', track=0):
     """Filmtitel: Verlauf von oben nach unten, weicher Schatten, leichtes Glühen"""
     L = Image.new('L', can.size, 0); d = ImageDraw.Draw(L)
@@ -92,13 +92,13 @@ def b2(name):
     cine_stripes(can, SX, 220)
     IV1, IV2 = (246, 240, 226), (196, 186, 166); R1, R2 = (214, 34, 48), (150, 12, 26)
     for i, t in enumerate(['DIE ERSTE WOCHE', 'DES ZWEITEN', 'WELTKRIEGS']):
-        ctext(can, (W - 60, 120 + i * 84), t, cz(64, True), IV1, IV2, anchor='rs', track=4)
-    fa = cz(132)
-    ctext(can, (SX - 60, 1000), 'ANGRIFF', fa, IV1, IV2, anchor='rs', track=2)
+        text(can, (W - 60, 95 + i * 92), t, qb(82), PW, anchor='rm')
+    fa = bebas(230)
+    ctext(can, (SX - 60, 1000), 'ANGRIFF', fa, IV1, IV2, anchor='rs', track=6)
     xa = SX + 150
-    ctext(can, (xa, 1000), 'AUF', fa, IV1, IV2, anchor='ls', track=2)
-    xp = xa + ImageDraw.Draw(can).textlength('AUF', font=fa) + 4 + 44
-    ctext(can, (xp, 1000), 'POLEN', fa, R1, R2, anchor='ls', track=2)
+    ctext(can, (xa, 1000), 'AUF', fa, IV1, IV2, anchor='ls', track=6)
+    xp = xa + ImageDraw.Draw(can).textlength('AUF', font=fa) + 12 + 40
+    ctext(can, (xp, 1000), 'POLEN', fa, R1, R2, anchor='ls', track=6)
     save(grain(can), name)
 
 b2('Woche1_B_Angriff_auf_Polen')

@@ -2,7 +2,7 @@
 
 Video: `tag1_7.mp4` (16:9, 1920x1080, 10:23). Intro (23. bis 31. August 1939) + Tag 1 bis Tag 7 (1. bis 7. September 1939), Karte mit Grenzen von 1939, Archivfilme, Sprecher (KI-Stimme), Musik.
 Untertitel: `untertitel/TagFuerTag_Woche1.de_DE.srt`, `.en_US.srt`, `.es_LA.srt`, `.pt_BR.srt` (synchron zu den Wortzeiten der Stimme; EN/ES/PT übersetzen auch das Hitler-Zitat am Anfang, das nur auf Deutsch im Bild steht).
-Thumbnails: `thumbnails/make_thumbs4.py` → `Woche1_B_Angriff_auf_Polen` ★ (Schrift Cinzel, links Hitler, rechts unscharf Panzer beim Übergang über die Zora, Polen 1939, LOC cph.3b45301; oben rechts "Die erste Woche des Zweiten Weltkriegs", kein Datum). Alternativen aus `make_thumbs3.py`: `Woche1_A_Welt_am_Abgrund`, `Woche1_C_Polen_1939` (1920x1080 + 1280x720). Hitler als Redner (SW-Archivfoto, Library of Congress), Polens Farben Weiß und Rot als Trennstreifen (keine Flagge), drei bis vier große Wörter. Armbinde unscharf.
+Thumbnails: `thumbnails/make_thumbs4.py` → `Woche1_B_Angriff_auf_Polen` ★ (Schrift Bebas Neue + Quarterback, links Hitler, rechts unscharf Panzer beim Übergang über die Zora, Polen 1939, LOC cph.3b45301; oben rechts "Die erste Woche des Zweiten Weltkriegs", kein Datum). Alternativen aus `make_thumbs3.py`: `Woche1_A_Welt_am_Abgrund`, `Woche1_C_Polen_1939` (1920x1080 + 1280x720). Hitler als Redner (SW-Archivfoto, Library of Congress), Polens Farben Weiß und Rot als Trennstreifen (keine Flagge), drei bis vier große Wörter. Armbinde unscharf.
 
 ## Recherche (YouTube, Dezember 2026, Suche hl=de gl=DE)
 Die meistgeklickten Videos zum Thema auf Deutsch:
