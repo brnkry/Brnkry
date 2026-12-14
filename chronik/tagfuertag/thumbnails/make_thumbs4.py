@@ -122,12 +122,12 @@ def b2(name, tf='saira', week=1, tr=-3):
     IV1, IV2 = (246, 240, 226), (196, 186, 166); R1, R2 = (214, 34, 48), (150, 12, 26)
     series_tag(can, week)
     fp = SRC + 'quarterback.otf' if tf == 'quarterback' else FD + TITLE_FONTS[tf]
-    fa = fit(fp, ['ANGRIFF', 'AUF POLEN'], [740, 780], 250, tr)
+    fa = fit(fp, ['ANGRIFF', 'AUF POLEN'], [760, 860], 260, tr)
     wa = ImageDraw.Draw(can).textlength('ANGRIFF', font=fa) + 6 * tr
     bb = ImageDraw.Draw(can).textbbox((0, 1000), 'ANGRIFF', font=fa, anchor='ls')
     backdrop(can, (SX - 100 - wa, bb[1] - 40, SX - 20, bb[3] + 30))
     ctext(can, (SX - 60, 1000), 'ANGRIFF', fa, IV1, IV2, anchor='rs', track=tr)
-    xa = SX + 180
+    xa = SX + 165
     ctext(can, (xa, 1000), 'AUF', fa, R1, R2, anchor='ls', track=tr)
     xp = xa + ImageDraw.Draw(can).textlength('AUF', font=fa) + 2 * tr + 40
     ctext(can, (xp, 1000), 'POLEN', fa, R1, R2, anchor='ls', track=tr)
