@@ -40,7 +40,7 @@ def frame(cx, cy, zoom, colmix, label, sub=None, big=False, rev=None):
         dl.text((x, y), label, font=f, fill=IVORY + (255,))
         if sub:
             f2 = font(40); dl.text(((W - dl.textlength(sub, f2)) / 2, y + s + 18), sub, font=f2, fill=(205, 200, 190, 255), stroke_width=3, stroke_fill=(0, 0, 0, 160))
-    if rev is not None:  # Farbanteil-Leiste
+    if False and rev is not None:  # Farbanteil-Leiste (entfällt, Borans Wunsch)
         dl.rectangle((150, 1790, 930, 1794), fill=(80, 80, 80, 255)); dl.rectangle((150, 1790, 150 + 780 * rev, 1794), fill=IVORY + (255,))
     im.paste(lay, (0, 0), lay)
     return im

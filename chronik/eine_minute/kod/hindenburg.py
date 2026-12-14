@@ -206,12 +206,40 @@ def render_chunk(args):
     return p
 
 # ---------- Ton ----------
+def breath_gate(v, below=24.0, hold=0.08, pre=0.03, minlen=0.06, ramp=0.025):
+    """Atemgeräusche entfernen: 10-ms-Pegel; alles, was mehr als `below` dB unter dem typischen
+    Wortpegel liegt und länger als `minlen` dauert, wird stumm, mit weichen Cosinus-Rampen."""
+    hop = int(0.01 * SR); n = len(v) // hop
+    db = 20 * np.log10(np.sqrt((v[:n * hop].reshape(n, hop) ** 2).mean(1)) + 1e-9)
+    med = np.median([db[int(w['start'] * 100):max(int(w['start'] * 100) + 1, int(w['end'] * 100))].max() for w in WS])
+    sp = db > med - below
+    m = sp.copy(); H, P = int(hold * 100), int(pre * 100)
+    for i in np.flatnonzero(sp):
+        m[max(0, i - P):i + H + 1] = True
+    # kurze Lücken nicht schließen (keine Löcher in Wörtern)
+    i = 0
+    while i < n:
+        if not m[i]:
+            j = i
+            while j < n and not m[j]: j += 1
+            if (j - i) < minlen * 100: m[i:j] = True
+            i = j
+        else: i += 1
+    g = np.repeat(m.astype(np.float32), hop)
+    g = np.concatenate([g, np.full(len(v) - len(g), g[-1] if len(g) else 1, np.float32)])
+    r = int(ramp * SR) // 2   # zweimal gleitender Mittelwert = weiche Dreiecksrampe
+    for _ in range(2):
+        c = np.cumsum(np.concatenate([np.zeros(r // 2 + 1), g, np.full(r, g[-1])]).astype(np.float64))
+        g = ((c[r:r + len(g)] - c[:len(g)]) / r).astype(np.float32)
+    return v * g
+
 def audio():
     N = int(DUR * SR)
     def put(dst, src, t, g=1.0):
         i = int(round(t * SR)); j = min(len(dst), i + len(src))
         if j > i: dst[i:j] += src[:j - i] * g
     v = _vo / np.abs(_vo).max() * 0.89; f = int(0.012 * SR)
+    v = breath_gate(v)
     # Abschnitte zwischen den Schnitten; vor dem ersten und nach dem letzten Wort still (keine Atemreste)
     WD = [(w['start'], w['end']) for w in WS]
     voice = np.zeros(N, np.float32); prev = 0.0
