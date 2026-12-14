@@ -2,7 +2,7 @@
 
 Video: `tag1_7.mp4` (16:9, 1920x1080, 10:23). Intro (23. bis 31. August 1939) + Tag 1 bis Tag 7 (1. bis 7. September 1939), Karte mit Grenzen von 1939, Archivfilme, Sprecher (KI-Stimme), Musik.
 Untertitel: `untertitel/TagFuerTag_Woche1.de_DE.srt`, `.en_US.srt`, `.es_LA.srt`, `.pt_BR.srt` (synchron zu den Wortzeiten der Stimme; EN/ES/PT übersetzen auch das Hitler-Zitat am Anfang, das nur auf Deutsch im Bild steht).
-Thumbnails: `thumbnails/make_thumbs2.py` → `Woche1_A_Hitler_Polen` ★, `Woche1_B_Hitler_Chamberlain`, `Woche1_C_Karte_Hitler` (1920x1080 + 1280x720). Serienvorlage nach dem Muster von "World War Two" (Week by Week): eine Person groß, eine Flagge, Datumsband, wenige Wörter.
+Thumbnails: `thumbnails/make_thumbs3.py` → `Woche1_A_Welt_am_Abgrund` ★, `Woche1_B_Angriff_auf_Polen`, `Woche1_C_Polen_1939` (1920x1080 + 1280x720). Hitler als Redner (SW-Archivfoto, Library of Congress), Polens Farben Weiß und Rot als Trennstreifen (keine Flagge), drei bis vier große Wörter. Armbinde unscharf.
 
 ## Recherche (YouTube, Dezember 2026, Suche hl=de gl=DE)
 Die meistgeklickten Videos zum Thema auf Deutsch:
@@ -24,14 +24,16 @@ Muster: (1) Karte + "jeden Tag / Tag für Tag" ist der stärkste Klickbringer im
 
 ## YouTube
 **Titel**
-- A: Hitler greift Polen an: Die erste Woche des Zweiten Weltkriegs (62 Zeichen) ★ (Thumbnail A)
-- B: 1. September 1939: Die erste Woche des Zweiten Weltkriegs, Tag für Tag (71 Zeichen) (Thumbnail C)
-- C: Hitler, Polen und die Kriegserklärung: Die erste Kriegswoche 1939 (65 Zeichen) (Thumbnail B)
+- A: Die Welt am Abgrund: Hitlers Angriff auf Polen im September 1939 (64 Zeichen) ★ (Thumbnail A)
+- B: Angriff auf Polen: Die erste Woche des Zweiten Weltkriegs, Tag für Tag (70 Zeichen) (Thumbnail B)
+- C: Polen 1939: Wie der Zweite Weltkrieg begann, Tag für Tag (56 Zeichen) (Thumbnail C)
 
 Test & Compare: alle drei Thumbnails mit Titel A hochladen (YouTube "Testen und vergleichen"), nach 2 Wochen den Gewinner behalten.
 
 **Beschreibung**
 ```
+Als Deutschland am 1. September 1939 Polen überfällt, steht die Welt bereits am Abgrund eines neuen Weltkriegs. Was in den sieben Tagen danach geschah, zeigen wir Tag für Tag.
+
 Der Zweite Weltkrieg, Tag für Tag. Folge 1: vom Hitler-Stalin-Pakt am 23. August bis zum 7. September 1939.
 
 Auf einer Karte Europas mit den Grenzen von 1939 verfolgen wir jeden Tag der ersten Kriegswoche: den inszenierten Überfall auf den Sender Gleiwitz, die ersten Schüsse auf die Westerplatte, den Angriff auf Polen aus Norden, Westen und Süden, die Kriegserklärungen Großbritanniens und Frankreichs, die Versenkung der Athenia, den ersten Bombenangriff der Royal Air Force, die Neutralität der USA und die Kapitulation der Westerplatte nach sieben statt zwölf Stunden. Wir zeigen auch, was hinter der Front geschah: die Erschießungen in Bromberg und Tschenstochau und die ersten Häftlinge in Stutthof.
@@ -85,9 +87,9 @@ Der Zweite Weltkrieg, Woche für Woche und Tag für Tag erzählt, vom 1. Septemb
 Einstellungen: öffentlich, Sortierung manuell (Folge 1 oben), "Neue Videos oben hinzufügen" aus.
 
 ## YouTube Community-Beitrag
-Bild: Thumbnail A
+Bild: Thumbnail A (Die Welt am Abgrund)
 ```
-23. August 1939: Ein Pakt in Moskau. 1. September: die ersten Schüsse. 7. September: Die Westerplatte gibt auf, nach sieben Tagen statt zwölf Stunden. Die erste Woche des Zweiten Weltkriegs, Tag für Tag auf der Karte, jetzt als neue Folge. 👇
+Als Deutschland am 1. September 1939 Polen überfällt, steht die Welt am Abgrund. 23. August 1939: Ein Pakt in Moskau. 1. September: die ersten Schüsse. 7. September: Die Westerplatte gibt auf, nach sieben Tagen statt zwölf Stunden. Die erste Woche des Zweiten Weltkriegs, Tag für Tag auf der Karte, jetzt als neue Folge. 👇
 ```
 Umfrage: "Was wusstet ihr vorher nicht?"
 - Gleiwitz war inszeniert
@@ -97,7 +99,7 @@ Umfrage: "Was wusstet ihr vorher nicht?"
 
 ## Facebook (Video)
 ```
-23. August 1939: Ein Pakt in Moskau teilt Osteuropa auf. Neun Tage später fallen die ersten Schüsse.
+Die Welt am Abgrund. 23. August 1939: Ein Pakt in Moskau teilt Osteuropa auf. Neun Tage später überfällt Deutschland Polen.
 
 In dieser Folge verfolgen wir die erste Woche des Zweiten Weltkriegs Tag für Tag auf der Karte: den inszenierten Überfall auf den Sender Gleiwitz, den Angriff auf Polen aus drei Richtungen, die Kriegserklärungen aus London und Paris, die versenkte Athenia und die Westerplatte, die zwölf Stunden halten sollte und sieben Tage hielt. Und am Ende die bittere Bilanz: Großbritannien und Frankreich sind im Krieg, aber kein einziger ihrer Soldaten kämpft in Polen.
 
@@ -129,8 +131,10 @@ Welcher Tag hat euch überrascht? 👇
 Kapitelzeiten und Hinweise wie im Original, Kapitelnamen übersetzt.
 
 ### Englisch
-**Titel:** 1 September 1939: The First Week of World War II, Day by Day
+**Titel:** The World on the Brink: Hitler Invades Poland, September 1939
 ```
+When Germany invades Poland on 1 September 1939, the world is already on the brink of a new world war. We follow what happened in the seven days after, day by day.
+
 World War II, day by day. Episode 1: from the Hitler-Stalin Pact on 23 August to 7 September 1939.
 
 On a map of Europe with the borders of 1939, we follow every day of the first week of the war: the staged attack on the Gleiwitz radio station, the first shots at the Westerplatte, the invasion of Poland from the north, west and south, the declarations of war by Britain and France, the sinking of the Athenia, the first bombing raid of the Royal Air Force, American neutrality and the surrender of the Westerplatte after seven days instead of twelve hours. We also show what happened behind the front: the shootings in Bromberg and Częstochowa and the first prisoners at Stutthof.
@@ -157,8 +161,10 @@ Told factually and checked against sources. The legends are covered too: Polish 
 ```
 
 ### Spanisch
-**Titel:** 1 de septiembre de 1939: la primera semana de la Segunda Guerra Mundial, día a día
+**Titel:** El mundo al borde del abismo: Hitler invade Polonia, septiembre de 1939
 ```
+Cuando Alemania invade Polonia el 1 de septiembre de 1939, el mundo ya está al borde de una nueva guerra mundial. Seguimos día a día lo que ocurrió en los siete días siguientes.
+
 La Segunda Guerra Mundial, día a día. Episodio 1: del pacto Hitler-Stalin del 23 de agosto al 7 de septiembre de 1939.
 
 En un mapa de Europa con las fronteras de 1939 seguimos cada día de la primera semana de la guerra: el falso ataque a la emisora de Gleiwitz, los primeros disparos contra la Westerplatte, la invasión de Polonia desde el norte, el oeste y el sur, las declaraciones de guerra de Gran Bretaña y Francia, el hundimiento del Athenia, el primer bombardeo de la Royal Air Force, la neutralidad de Estados Unidos y la rendición de la Westerplatte tras siete días en lugar de doce horas. También mostramos lo que ocurrió tras el frente: los fusilamientos en Bromberg y Częstochowa y los primeros prisioneros de Stutthof.
@@ -185,8 +191,10 @@ Contado con rigor y contrastado con las fuentes. También aparecen las leyendas:
 ```
 
 ### Portugiesisch (Brasilien)
-**Titel:** 1º de setembro de 1939: a primeira semana da Segunda Guerra Mundial, dia a dia
+**Titel:** O mundo à beira do abismo: Hitler invade a Polônia, setembro de 1939
 ```
+Quando a Alemanha invade a Polônia em 1º de setembro de 1939, o mundo já está à beira de uma nova guerra mundial. Acompanhamos dia a dia o que aconteceu nos sete dias seguintes.
+
 A Segunda Guerra Mundial, dia a dia. Episódio 1: do pacto Hitler-Stalin, em 23 de agosto, a 7 de setembro de 1939.
 
 Em um mapa da Europa com as fronteiras de 1939, acompanhamos cada dia da primeira semana da guerra: o falso ataque à emissora de Gleiwitz, os primeiros tiros contra a Westerplatte, a invasão da Polônia pelo norte, oeste e sul, as declarações de guerra da Grã-Bretanha e da França, o naufrágio do Athenia, o primeiro bombardeio da Royal Air Force, a neutralidade dos Estados Unidos e a rendição da Westerplatte depois de sete dias, e não doze horas. Também mostramos o que aconteceu atrás da frente: os fuzilamentos em Bromberg e Częstochowa e os primeiros prisioneiros de Stutthof.
