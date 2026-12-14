@@ -8,27 +8,33 @@ W, H, FPS, SR = 1080, 1920, 30, 48000
 IV, RED, GR = (236, 232, 222), (178, 22, 34), (150, 148, 142)
 os.makedirs(WORK, exist_ok=True)
 
-# ---------- Zeitachse ----------
-# Stimme v2 = Original, aber „Noch eine Minute“ und „Oh, the humanity“ aus einer zweiten, ernsteren Aufnahme (fix.raw)
-# v2 = A(0..5.54) + 0.12 s + N(fix 0.18..1.55) + B(7.04..65.6) + 0.35 s + O(fix 2.42..5.70) + 0.45 s + C(67.9..)
-PIECES = [('v', 0.0, 5.54), ('s', 0.12), ('f', 0.18, 1.55), ('v', 7.04, 65.6), ('s', 0.35), ('f', 2.42, 5.70),
-          ('s', 0.45), ('v', 67.9, 71.52)]
-def O2(r):                       # Originalzeit -> v2-Zeit
-    if r < 5.54: return r
-    if r < 65.6: return r - 0.01
-    return r + 1.37
-OH_V2 = 65.59 + 0.35             # Beginn der neuen „Oh, the humanity“
-VOICE_LEN = O2(71.52)
-G = 1.491
-CUTS = [(7.03, G), (15.298, G), (20.213, G), (25.859, G), (29.98, G), (35.961, G), (39.962, G), (44.30, G),
-        (45.881, 2.4), (49.271, 4.02), (51.173, 0.15)]
-def V(t2):                       # v2-Zeit -> Videozeit
-    return t2 + sum(g for c, g in CUTS if c <= t2)
-TS = 6.36                        # Zähler startet bei „Minute“ (neue Aufnahme)
-T0 = TS + 60                     # Zähler 0 = Knall; die Stimme folgt 1.3 s danach
-DUR = V(VOICE_LEN) + 1.4
+# ---------- Zeitachse aus den Wortzeiten (words.json der Aufnahme) ----------
+WS = [w for w in json.load(open(f'{AUD}/words.json'))['words'] if w['type'] == 'word' and not w['text'].startswith('[')]
+def widx(txt, n=0):
+    k = [i for i, w in enumerate(WS) if w['text'] == txt]; return k[n]
+def WT(txt, n=0): return WS[widx(txt, n)]['start']
+def WTE(txt, n=0): return WS[widx(txt, n)]['end']
+_vo = np.fromfile(f'{AUD}/voice.raw', np.float32)
+_en = np.sqrt(np.convolve(_vo ** 2, np.ones(480) / 480, 'same'))
+def quiet(t0, t1):                # leisester Punkt zwischen zwei Wörtern
+    a, b = int(t0 * SR), max(int(t0 * SR) + 1, int(t1 * SR)); return (a + int(np.argmin(_en[a:b]))) / SR
+def is_end(w): return w['text'].endswith(('.', '?', ':')) and not w['text'][:-1].replace(':', '').isdigit()
+i_min, i_zehn, i_sek, i_licht, i_dann = widx('Minute.'), widx('zehn') - 1, widx('Sekunden.'), widx('Licht.'), widx('Dann')
+TS = WS[i_min]['start']
+T0 = TS + 60
+pre = [i for i in range(i_min, i_zehn) if is_end(WS[i])]
+G = (T0 - 10 - WS[i_zehn]['start']) / len(pre)
+CUTS = [(quiet(WS[i]['end'], WS[i + 1]['start']), G) for i in pre]
+E9 = 2.4
+E10 = (T0 + 1.3) - (WS[i_dann]['start'] + G * len(pre) + E9)
+if E10 < 0.6: E9 += E10 - 0.6; E10 = 0.6
+CUTS += [(quiet(WS[i_sek]['end'], WS[i_sek + 1]['start']), E9), (quiet(WS[i_licht]['end'], WS[i_licht + 1]['start']), E10)]
+VOICE_LEN = len(_vo) / SR
+def V(t): return t + sum(g for c, g in CUTS if c <= t)
+DUR = V(WS[-1]['end']) + 1.4
 NF = int(DUR * FPS)
-print('Noch zehn ->', round(V(O2(44.44)), 2), '(soll', T0 - 10, ')  Dann ->', round(V(O2(49.32)), 2), '(soll', T0 + 1.3, ')  Dauer', round(DUR, 2))
+print('G', round(G, 3), 'E9', round(E9, 2), 'E10', round(E10, 2), 'Noch zehn ->', round(V(WS[i_zehn]['start']), 2), '(soll', T0 - 10, ')  Dann ->', round(V(WT('Dann')), 2), '(soll', T0 + 1.3, ')  Dauer', round(DUR, 2))
+assert G > 0.3, 'Sprecher zu langsam für 50 s'
 
 # ---------- Einstellungen (Video-Start, Video-Ende, Quelle-Start, Zoom0, Zoom1, cx, cy) ----------
 SH = [(0.0, 7.7, 197.7, 1.00, 1.10, .55, .45),
@@ -47,9 +53,9 @@ SH = [(0.0, 7.7, 197.7, 1.00, 1.10, .55, .45),
       (52.4, 56.3, 77.85, 1.00, 1.05, .5, .5),
       (56.3, 59.9, 124.1, 1.00, 1.07, .5, .55),
       (59.9, T0, 199.6, 1.10, 1.45, .60, .92),
-      (T0, 83.4, 209.4, 1.00, 1.08, .5, .45),
-      (83.4, 88.2, 246.55, 1.00, 1.06, .5, .5),
-      (88.2, DUR + 0.1, 259.75, 1.00, 1.06, .5, .5)]
+      (T0, T0 + 17.0, 209.4, 1.00, 1.08, .5, .45),
+      (T0 + 17.0, T0 + 21.8, 246.55, 1.00, 1.06, .5, .5),
+      (T0 + 21.8, DUR + 0.1, 259.75, 1.00, 1.06, .5, .5)]
 SRC_END = {197.7: 202.45, 53.55: 56.2, 195.75: 197.6, 85.25: 90.3, 202.55: 205.45, 56.3: 58.8, 114.75: 117.05,
            144.9: 147.25, 107.42: 109.2, 154.25: 156.25, 63.66: 71.4, 111.9: 114.7, 90.4: 93.2, 77.85: 85.15,
            124.1: 126.85, 199.6: 202.45, 209.4: 240.0, 246.55: 253.6, 259.75: 266.5}
@@ -65,25 +71,25 @@ def extract(k):
     return p
 
 # ---------- Texte ----------
-def at(r): return V(O2(r))
+def at(t): return V(t)
 LY = 1150                        # Textmitte: über der Beschreibung, links der Shorts-Knöpfe
 LAB = [  # (start, ende, [(text, größe, farbe)], y)
-    (at(11.28), at(15.28) + 0.8, [('245 METER', 150, IV), ('FAST SO LANG WIE DIE TITANIC', 46, GR)], LY),
-    (at(16.16), at(20.20) + 0.6, [('12 STUNDEN', 130, IV), ('VERSPÄTET', 52, GR)], LY),
-    (at(20.96), at(25.86) + 0.6, [('97 MENSCHEN', 130, IV), ('AN BORD', 52, GR)], LY),
-    (at(32.64), at(35.95) + 0.6, [('WASSERSTOFF', 130, IV), ('STATT HELIUM', 52, GR)], LY),
-    (at(41.28), at(44.30) + 0.5, [('HERBERT MORRISON', 96, IV), ('RADIOREPORTER, WLS CHICAGO', 44, GR)], LY),
-    (at(55.40), at(59.20) + 0.4, [('36 TOTE', 150, IV), ('35 AN BORD, 1 AM BODEN', 46, GR)], LY),
-    (at(59.28), at(62.80) + 0.5, [('62 ÜBERLEBENDE', 120, IV)], LY),
-    (V(OH_V2), V(OH_V2 + 3.28) + 0.4, [('„OH, THE HUMANITY.“', 92, IV), ('HERBERT MORRISON', 44, GR)], LY),
-    (at(68.56), DUR + 1, [('DAS ENDE DER', 70, GR), ('PASSAGIERLUFTSCHIFFE', 92, IV)], LY),
+    (at(WT('245')), at(WTE('Titanic.')) + 0.8, [('245 METER', 150, IV), ('FAST SO LANG WIE DIE TITANIC', 46, GR)], LY),
+    (at(WT('zwölf')), at(WTE('aufgehalten.')) + 0.3, [('12 STUNDEN', 130, IV), ('VERSPÄTET', 52, GR)], LY),
+    (at(WT('97')), at(WTE('Besatzung.')) + 0.6, [('97 MENSCHEN', 130, IV), ('AN BORD', 52, GR)], LY),
+    (at(WT('Wasserstoff,')), at(WTE('ab.')) + 0.6, [('WASSERSTOFF', 130, IV), ('STATT HELIUM', 52, GR)], LY),
+    (at(WT('Herbert')), at(WTE('auf.')) + 0.3, [('HERBERT MORRISON', 96, IV), ('RADIOREPORTER, WLS CHICAGO', 44, GR)], LY),
+    (at(WT('35')), at(WTE('Bodenmannschaft.')) + 0.4, [('36 TOTE', 150, IV), ('35 AN BORD, 1 AM BODEN', 46, GR)], LY),
+    (at(WT('62')), at(WTE('Fenstern.')) + 0.5, [('62 ÜBERLEBENDE', 120, IV)], LY),
+    (at(WT('Oh,')), at(WTE('humanity.')) + 0.4, [('„OH, THE HUMANITY.“', 92, IV), ('HERBERT MORRISON', 44, GR)], LY),
+    (at(WT('Abend') - 0.4), DUR + 1, [('DAS ENDE DER', 70, GR), ('PASSAGIERLUFTSCHIFFE', 92, IV)], LY),
 ]
 # keine Überlappung: jede Tafel ist weg, bevor die nächste kommt
 LAB = [(a, min(b, LAB[i + 1][0] - 0.12) if i + 1 < len(LAB) else b, it, y) for i, (a, b, it, y) in enumerate(LAB)]
 MAXW = 760                       # rechts frei für Like/Kommentar-Knöpfe
-CARD = [('LAKEHURST, NEW JERSEY', 62, IV, 0.08, 1.36), ('6. MAI 1937', 110, IV, 1.44, 3.60),
-        ('19:24 UHR', 62, GR, 3.72, 4.95)]
-CARD_END = at(7.04) + 0.5
+CARD = [('LAKEHURST, NEW JERSEY', 62, IV, WT('Lakehurst,'), WTE('Jersey,')), ('6. MAI 1937', 110, IV, WT('6.'), WTE('1937,')),
+        ('19:24 UHR', 62, GR, WT('19:24'), WTE('Uhr.') - 0.3)]
+CARD_END = at(WTE('Minute.')) + 0.5
 
 _f = {}
 def F(s):
@@ -205,20 +211,9 @@ def audio():
     def put(dst, src, t, g=1.0):
         i = int(round(t * SR)); j = min(len(dst), i + len(src))
         if j > i: dst[i:j] += src[:j - i] * g
-    vo = np.fromfile(f'{AUD}/voice.raw', np.float32); fx_ = np.fromfile(f'{AUD}/fix.raw', np.float32)
-    fx_ = fx_ * (np.abs(vo).max() / np.abs(fx_).max()) * 0.95
-    a_, b_ = int(2.76 * SR), int(3.02 * SR); fx_[a_:b_] *= 0.2          # Atem vor „the“ leiser
-    f = int(0.012 * SR); parts = []
-    for p_ in PIECES:
-        if p_[0] == 's': parts.append(np.zeros(int(p_[1] * SR), np.float32)); continue
-        src = vo if p_[0] == 'v' else fx_
-        seg = src[int(p_[1] * SR):int(p_[2] * SR)].copy(); seg[:f] *= np.linspace(0, 1, f); seg[-f:] *= np.linspace(1, 0, f)
-        parts.append(seg)
-    v = np.concatenate(parts); v = v / np.abs(v).max() * 0.89
-    # Atemgeräusche an den Schnitten: vor dem ersten und nach dem letzten Wort eines Abschnitts wirklich still
-    ws = [w for w in json.load(open(f'{AUD}/words.json'))['words'] if w['type'] == 'word' and not w['text'].startswith('[')]
-    WD = [(O2(w['start']), O2(w['end'])) for w in ws if not (5.54 <= w['start'] < 7.04 or 65.6 <= w['start'] < 67.9)]
-    WD += [(5.72, 6.97), (OH_V2 + 0.06, OH_V2 + 3.20)]; WD.sort()
+    v = _vo / np.abs(_vo).max() * 0.89; f = int(0.012 * SR)
+    # Abschnitte zwischen den Schnitten; vor dem ersten und nach dem letzten Wort still (keine Atemreste)
+    WD = [(w['start'], w['end']) for w in WS]
     voice = np.zeros(N, np.float32); prev = 0.0
     for c, gap in CUTS + [(len(v) / SR, 0)]:
         seg = v[int(prev * SR):int(c * SR)].copy()
