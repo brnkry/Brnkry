@@ -18,13 +18,13 @@ mos = cv2.cvtColor(cv2.imread(MOS), cv2.COLOR_BGR2RGB).astype(np.float32)/255
 def mosaic_bg(t, k):
     hm, wm = mos.shape[:2]
     s = 0.80 + 0.03*math.sin(t*0.05)
-    cx = wm/2 + 140*math.sin(t*0.031) + 6*(t % 120); cy = hm/2 + 60*math.cos(t*0.027)
+    cx = wm/2 + 140*math.sin(t*0.031) + 6*(t if t < 60 else t - 100); cy = hm/2 + 60*math.cos(t*0.027)   # stetig (früher t % 120: Sprung bei 2:00)
     M = np.float32([[1/s, 0, W/2 - cx/s], [0, 1/s, H/2 - cy/s]])
     return cv2.warpAffine(mos, M, (W, H), borderMode=cv2.BORDER_REFLECT)*0.42*k
 g = Globe(WK, ss=1.0)
 CAM = {int(k): v for k, v in json.load(open(CAMS)).items()}
 os.makedirs(f'{OUT}/globe', exist_ok=True); os.makedirs(f'{OUT}/trans', exist_ok=True)
-jobs = [('globe', fi) for fi in range(int(8.4*FPS), int(GLOBE_T1*FPS)+1)] + [('trans', fi) for fi in sorted(CAM)]
+jobs = ([] if os.environ.get('ONLYTRANS') else [('globe', fi) for fi in range(int(8.4*FPS), int(GLOBE_T1*FPS)+1)]) + [('trans', fi) for fi in sorted(CAM)]
 for sub, fi in jobs[PART::NP]:
     t = fi/FPS
     if sub == 'globe':
