@@ -70,8 +70,38 @@ def ctext(can, xy, s, font, top, bot, anchor='ls', track=0):
     can.alpha_composite(gl.filter(ImageFilter.GaussianBlur(22)))
     can.alpha_composite(Image.fromarray(np.dstack([rgb, m * 255]).astype(np.uint8), 'RGBA'))
 
+FD = '/home/user/Brnkry/chronik/fonts/'
+TITLE_FONTS = {'oswald': 'Oswald700.ttf', 'bigshoulders': 'BigSh800.ttf', 'saira': 'SairaXC800.ttf', 'bebas': 'BebasNeue.ttf'}
+WOCHE = ['ERSTE', 'ZWEITE', 'DRITTE', 'VIERTE', 'FÜNFTE', 'SECHSTE', 'SIEBTE', 'ACHTE', 'NEUNTE', 'ZEHNTE']
+
+def series_tag(can, n):
+    """Serienkennung oben rechts, in jeder Folge gleich, nur die Wochenzahl wechselt"""
+    f1 = ImageFont.truetype(FD + 'BarlowC800i.ttf', 108); f2 = ImageFont.truetype(FD + 'BarlowC600i.ttf', 50)
+    l1 = 'DIE ' + WOCHE[n - 1] + ' WOCHE'; l2 = 'DES ZWEITEN WELTKRIEGS'
+    xr = W - 60
+    ctext(can, (xr, 140), l1, f1, (246, 240, 226), (214, 206, 188), anchor='rs', track=2)
+    w1 = ImageDraw.Draw(can).textlength(l1, font=f1) + 2 * (len(l1) - 1)
+    d = ImageDraw.Draw(can); y = 168
+    d.polygon([(xr - w1 + 14, y), (xr, y), (xr - 4, y + 7), (xr - w1 + 10, y + 7)], fill=(206, 22, 45, 255))
+    ctext(can, (xr, 236), l2, f2, (226, 220, 206), (190, 182, 164), anchor='rs', track=7)
+
+def backdrop(can, box, a=225, blur=42):
+    """weiche Abdunklung hinter einem Schriftzug"""
+    L = Image.new('L', can.size, 0); x0, y0, x1, y1 = box
+    ImageDraw.Draw(L).rounded_rectangle(box, radius=60, fill=a)
+    sh = Image.new('RGBA', can.size, (5, 5, 7, 0)); sh.putalpha(L.filter(ImageFilter.GaussianBlur(blur)))
+    can.alpha_composite(sh)
+
+def fit(path, words, maxw, cap):
+    n = cap
+    while n > 60:
+        f = ImageFont.truetype(path, n)
+        if all(f.getlength(w) + 6 * (len(w) - 1) <= mw for w, mw in zip(words, maxw)): return f
+        n -= 4
+    return ImageFont.truetype(path, n)
+
 SX = 850
-def b2(name):
+def b2(name, tf='bebas', week=1):
     can = Image.new('RGBA', (W, H), BG + (255,))
     T = tank(TW); th = T.height
     g = np.zeros((th, TW), np.float32); ys = np.arange(th)[:, None]
@@ -91,14 +121,19 @@ def b2(name):
     D.putalpha(Image.fromarray((np.clip((yy2 - 780) / 300, 0, 1) * 140).astype(np.uint8))); can.alpha_composite(D)
     cine_stripes(can, SX, 220)
     IV1, IV2 = (246, 240, 226), (196, 186, 166); R1, R2 = (214, 34, 48), (150, 12, 26)
-    for i, t in enumerate(['DIE ERSTE WOCHE', 'DES ZWEITEN', 'WELTKRIEGS']):
-        text(can, (W - 60, 95 + i * 92), t, qb(82), PW, anchor='rm')
-    fa = bebas(230)
+    series_tag(can, week)
+    fa = fit(FD + TITLE_FONTS[tf], ['ANGRIFF', 'AUF POLEN'], [740, 780], 250)
+    wa = ImageDraw.Draw(can).textlength('ANGRIFF', font=fa) + 36
+    bb = ImageDraw.Draw(can).textbbox((0, 1000), 'ANGRIFF', font=fa, anchor='ls')
+    backdrop(can, (SX - 100 - wa, bb[1] - 40, SX - 20, bb[3] + 30))
     ctext(can, (SX - 60, 1000), 'ANGRIFF', fa, IV1, IV2, anchor='rs', track=6)
-    xa = SX + 150
-    ctext(can, (xa, 1000), 'AUF', fa, IV1, IV2, anchor='ls', track=6)
+    xa = SX + 180
+    ctext(can, (xa, 1000), 'AUF', fa, R1, R2, anchor='ls', track=6)
     xp = xa + ImageDraw.Draw(can).textlength('AUF', font=fa) + 12 + 40
     ctext(can, (xp, 1000), 'POLEN', fa, R1, R2, anchor='ls', track=6)
     save(grain(can), name)
 
-b2('Woche1_B_Angriff_auf_Polen')
+if len(sys.argv) > 3:   # Schriftvarianten zum Vergleich
+    for k in TITLE_FONTS: b2('var_' + k, k)
+else:
+    b2('Woche1_B_Angriff_auf_Polen', 'oswald')
