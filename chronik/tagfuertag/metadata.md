@@ -2,7 +2,7 @@
 
 Video: `tag1_7.mp4` (16:9, 1920x1080, 10:23). Intro (23. bis 31. August 1939) + Tag 1 bis Tag 7 (1. bis 7. September 1939), Karte mit Grenzen von 1939, Archivfilme, Sprecher (KI-Stimme), Musik.
 Untertitel: `untertitel/TagFuerTag_Woche1.de_DE.srt`, `.en_US.srt`, `.es_LA.srt`, `.pt_BR.srt` (synchron zu den Wortzeiten der Stimme; EN/ES/PT übersetzen auch das Hitler-Zitat am Anfang, das nur auf Deutsch im Bild steht).
-Thumbnails: `thumbnails/make_thumbs.py` → `Woche1_A_Karte`, `Woche1_B_Archiv`, `Woche1_C_Westerplatte` (1920x1080 + 1280x720).
+Thumbnails: `thumbnails/make_thumbs2.py` → `Woche1_A_Hitler_Polen` ★, `Woche1_B_Hitler_Chamberlain`, `Woche1_C_Karte_Hitler` (1920x1080 + 1280x720). Serienvorlage nach dem Muster von "World War Two" (Week by Week): eine Person groß, eine Flagge, Datumsband, wenige Wörter.
 
 ## Recherche (YouTube, Dezember 2026, Suche hl=de gl=DE)
 Die meistgeklickten Videos zum Thema auf Deutsch:
@@ -24,9 +24,9 @@ Muster: (1) Karte + "jeden Tag / Tag für Tag" ist der stärkste Klickbringer im
 
 ## YouTube
 **Titel**
-- A: 1. September 1939: Die erste Woche des Zweiten Weltkriegs, Tag für Tag (71 Zeichen) ★ (Thumbnail A oder B)
-- B: Überfall auf Polen 1939: Die ersten 7 Tage des Krieges auf der Karte (66 Zeichen) (Thumbnail A)
-- C: Die Westerplatte sollte 12 Stunden halten: Die erste Kriegswoche 1939 (68 Zeichen) (Thumbnail C)
+- A: Hitler greift Polen an: Die erste Woche des Zweiten Weltkriegs (62 Zeichen) ★ (Thumbnail A)
+- B: 1. September 1939: Die erste Woche des Zweiten Weltkriegs, Tag für Tag (71 Zeichen) (Thumbnail C)
+- C: Hitler, Polen und die Kriegserklärung: Die erste Kriegswoche 1939 (65 Zeichen) (Thumbnail B)
 
 Test & Compare: alle drei Thumbnails mit Titel A hochladen (YouTube "Testen und vergleichen"), nach 2 Wochen den Gewinner behalten.
 
@@ -85,7 +85,7 @@ Der Zweite Weltkrieg, Woche für Woche und Tag für Tag erzählt, vom 1. Septemb
 Einstellungen: öffentlich, Sortierung manuell (Folge 1 oben), "Neue Videos oben hinzufügen" aus.
 
 ## YouTube Community-Beitrag
-Bild: Thumbnail C (oder A)
+Bild: Thumbnail A
 ```
 23. August 1939: Ein Pakt in Moskau. 1. September: die ersten Schüsse. 7. September: Die Westerplatte gibt auf, nach sieben Tagen statt zwölf Stunden. Die erste Woche des Zweiten Weltkriegs, Tag für Tag auf der Karte, jetzt als neue Folge. 👇
 ```
