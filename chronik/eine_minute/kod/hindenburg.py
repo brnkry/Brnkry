@@ -37,7 +37,7 @@ SH = [(0.0, 7.7, 197.7, 1.00, 1.10, .55, .45),
       (49.4, 52.4, 90.4, 1.00, 1.06, .5, .6),
       (52.4, 56.3, 77.85, 1.00, 1.05, .5, .5),
       (56.3, 59.9, 124.1, 1.00, 1.07, .5, .55),
-      (59.9, T0, 199.6, 1.10, 1.45, .22, .70),
+      (59.9, T0, 199.6, 1.10, 1.45, .60, .92),
       (T0, 82.0, 209.4, 1.00, 1.08, .5, .45),
       (82.0, 86.9, 246.55, 1.00, 1.06, .5, .5),
       (86.9, DUR + 0.1, 259.75, 1.00, 1.06, .5, .5)]
@@ -250,7 +250,7 @@ if __name__ == '__main__':
     with Pool(nc) as p:
         parts = p.map(render_chunk, [(c, c * per, min(NF, (c + 1) * per)) for c in range(nc)])
     with open(f'{WORK}/list.txt', 'w') as fl:
-        for q in parts: fl.write(f"file '{q}'\n")
+        for q in parts: fl.write(f"file '{os.path.abspath(q)}'\n")
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', f'{WORK}/list.txt',
                     '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', f'{WORK}/mix.raw',
                     '-c:v', 'libx264', '-preset', 'medium', '-b:v', '9M', '-maxrate', '12M', '-bufsize', '18M',
