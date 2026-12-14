@@ -71,19 +71,18 @@ def ctext(can, xy, s, font, top, bot, anchor='ls', track=0):
     can.alpha_composite(Image.fromarray(np.dstack([rgb, m * 255]).astype(np.uint8), 'RGBA'))
 
 FD = '/home/user/Brnkry/chronik/fonts/'
-TITLE_FONTS = {'oswald': 'Oswald700.ttf', 'bigshoulders': 'BigSh800.ttf', 'saira': 'SairaXC800.ttf', 'bebas': 'BebasNeue.ttf'}
+TITLE_FONTS = {'saira': 'SairaXC800.ttf', 'bebas': 'BebasNeue.ttf'}
 WOCHE = ['ERSTE', 'ZWEITE', 'DRITTE', 'VIERTE', 'FÜNFTE', 'SECHSTE', 'SIEBTE', 'ACHTE', 'NEUNTE', 'ZEHNTE']
 
 def series_tag(can, n):
-    """Serienkennung oben rechts, in jeder Folge gleich, nur die Wochenzahl wechselt"""
-    f1 = ImageFont.truetype(FD + 'BarlowC800i.ttf', 108); f2 = ImageFont.truetype(FD + 'BarlowC600i.ttf', 50)
-    l1 = 'DIE ' + WOCHE[n - 1] + ' WOCHE'; l2 = 'DES ZWEITEN WELTKRIEGS'
-    xr = W - 60
-    ctext(can, (xr, 140), l1, f1, (246, 240, 226), (214, 206, 188), anchor='rs', track=2)
-    w1 = ImageDraw.Draw(can).textlength(l1, font=f1) + 2 * (len(l1) - 1)
-    d = ImageDraw.Draw(can); y = 168
-    d.polygon([(xr - w1 + 14, y), (xr, y), (xr - 4, y + 7), (xr - w1 + 10, y + 7)], fill=(206, 22, 45, 255))
-    ctext(can, (xr, 236), l2, f2, (226, 220, 206), (190, 182, 164), anchor='rs', track=7)
+    """Serienkennung oben rechts (Quarterback), in jeder Folge gleich; nur die Wochenzeile ist kursiv und wechselt"""
+    L = Image.new('RGBA', can.size, (0, 0, 0, 0))
+    text(L, (W - 60, 95), 'DIE ' + WOCHE[n - 1] + ' WOCHE', qb(82), PW, anchor='rm')
+    k = 0.2; y0 = 95   # Schrägstellung um die Zeilenmitte
+    L = L.transform(L.size, Image.AFFINE, (1, k, -k * y0, 0, 1, 0), Image.BICUBIC)
+    can.alpha_composite(L)
+    for i, t in enumerate(['DES ZWEITEN', 'WELTKRIEGS']):
+        text(can, (W - 60, 187 + i * 92), t, qb(82), PW, anchor='rm')
 
 def backdrop(can, box, a=225, blur=42):
     """weiche Abdunklung hinter einem Schriftzug"""
@@ -92,16 +91,16 @@ def backdrop(can, box, a=225, blur=42):
     sh = Image.new('RGBA', can.size, (5, 5, 7, 0)); sh.putalpha(L.filter(ImageFilter.GaussianBlur(blur)))
     can.alpha_composite(sh)
 
-def fit(path, words, maxw, cap):
+def fit(path, words, maxw, cap, tr=6):
     n = cap
     while n > 60:
         f = ImageFont.truetype(path, n)
-        if all(f.getlength(w) + 6 * (len(w) - 1) <= mw for w, mw in zip(words, maxw)): return f
+        if all(f.getlength(w) + tr * (len(w) - 1) <= mw for w, mw in zip(words, maxw)): return f
         n -= 4
     return ImageFont.truetype(path, n)
 
 SX = 850
-def b2(name, tf='bebas', week=1):
+def b2(name, tf='saira', week=1, tr=-3):
     can = Image.new('RGBA', (W, H), BG + (255,))
     T = tank(TW); th = T.height
     g = np.zeros((th, TW), np.float32); ys = np.arange(th)[:, None]
@@ -122,18 +121,19 @@ def b2(name, tf='bebas', week=1):
     cine_stripes(can, SX, 220)
     IV1, IV2 = (246, 240, 226), (196, 186, 166); R1, R2 = (214, 34, 48), (150, 12, 26)
     series_tag(can, week)
-    fa = fit(FD + TITLE_FONTS[tf], ['ANGRIFF', 'AUF POLEN'], [740, 780], 250)
-    wa = ImageDraw.Draw(can).textlength('ANGRIFF', font=fa) + 36
+    fp = SRC + 'quarterback.otf' if tf == 'quarterback' else FD + TITLE_FONTS[tf]
+    fa = fit(fp, ['ANGRIFF', 'AUF POLEN'], [740, 780], 250, tr)
+    wa = ImageDraw.Draw(can).textlength('ANGRIFF', font=fa) + 6 * tr
     bb = ImageDraw.Draw(can).textbbox((0, 1000), 'ANGRIFF', font=fa, anchor='ls')
     backdrop(can, (SX - 100 - wa, bb[1] - 40, SX - 20, bb[3] + 30))
-    ctext(can, (SX - 60, 1000), 'ANGRIFF', fa, IV1, IV2, anchor='rs', track=6)
+    ctext(can, (SX - 60, 1000), 'ANGRIFF', fa, IV1, IV2, anchor='rs', track=tr)
     xa = SX + 180
-    ctext(can, (xa, 1000), 'AUF', fa, R1, R2, anchor='ls', track=6)
-    xp = xa + ImageDraw.Draw(can).textlength('AUF', font=fa) + 12 + 40
-    ctext(can, (xp, 1000), 'POLEN', fa, R1, R2, anchor='ls', track=6)
+    ctext(can, (xa, 1000), 'AUF', fa, R1, R2, anchor='ls', track=tr)
+    xp = xa + ImageDraw.Draw(can).textlength('AUF', font=fa) + 2 * tr + 40
+    ctext(can, (xp, 1000), 'POLEN', fa, R1, R2, anchor='ls', track=tr)
     save(grain(can), name)
 
-if len(sys.argv) > 3:   # Schriftvarianten zum Vergleich
-    for k in TITLE_FONTS: b2('var_' + k, k)
+if len(sys.argv) > 3:   # Vergleich: Saira enger / Quarterback
+    b2('var_saira', 'saira'); b2('var_quarterback', 'quarterback', tr=2)
 else:
-    b2('Woche1_B_Angriff_auf_Polen', 'oswald')
+    b2('Woche1_B_Angriff_auf_Polen', 'saira')
