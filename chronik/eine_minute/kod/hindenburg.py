@@ -8,18 +8,27 @@ W, H, FPS, SR = 1080, 1920, 30, 48000
 IV, RED, GR = (236, 232, 222), (178, 22, 34), (150, 148, 142)
 os.makedirs(WORK, exist_ok=True)
 
-# ---------- Zeitachse: Stimme mit Pausen nur in Stille ----------
-CUTS = [(7.04, 1.475), (15.308, 1.475), (20.223, 1.475), (25.869, 1.475), (29.99, 1.475),
-        (35.971, 1.475), (39.972, 1.475), (44.31, 1.475), (45.891, 2.0), (49.281, 3.12),
-        (51.183, 1.2), (67.952, 0.8)]
-def V(raw):
-    return raw + sum(g for c, g in CUTS if c <= raw)
-TS = 6.24                 # Zähler startet bei „Minute“
-T0 = TS + 60              # Zähler 0 = „Dann steht das Heck in Flammen“
-VOICE_LEN = 71.52
-DUR = V(VOICE_LEN) + 1.6
+# ---------- Zeitachse ----------
+# Stimme v2 = Original, aber „Noch eine Minute“ und „Oh, the humanity“ aus einer zweiten, ernsteren Aufnahme (fix.raw)
+# v2 = A(0..5.54) + 0.12 s + N(fix 0.18..1.55) + B(7.04..65.6) + 0.35 s + O(fix 2.42..5.70) + 0.45 s + C(67.9..)
+PIECES = [('v', 0.0, 5.54), ('s', 0.12), ('f', 0.18, 1.55), ('v', 7.04, 65.6), ('s', 0.35), ('f', 2.42, 5.70),
+          ('s', 0.45), ('v', 67.9, 71.52)]
+def O2(r):                       # Originalzeit -> v2-Zeit
+    if r < 5.54: return r
+    if r < 65.6: return r - 0.01
+    return r + 1.37
+OH_V2 = 65.59 + 0.35             # Beginn der neuen „Oh, the humanity“
+VOICE_LEN = O2(71.52)
+G = 1.491
+CUTS = [(7.03, G), (15.298, G), (20.213, G), (25.859, G), (29.98, G), (35.961, G), (39.962, G), (44.30, G),
+        (45.881, 2.4), (49.271, 4.02), (51.173, 0.15)]
+def V(t2):                       # v2-Zeit -> Videozeit
+    return t2 + sum(g for c, g in CUTS if c <= t2)
+TS = 6.36                        # Zähler startet bei „Minute“ (neue Aufnahme)
+T0 = TS + 60                     # Zähler 0 = Knall; die Stimme folgt 1.3 s danach
+DUR = V(VOICE_LEN) + 1.4
 NF = int(DUR * FPS)
-print('Noch zehn ->', round(V(44.44), 2), '(soll', T0 - 10, ')  Dann ->', round(V(49.32), 2), '(soll', T0, ')  Dauer', round(DUR, 2))
+print('Noch zehn ->', round(V(O2(44.44)), 2), '(soll', T0 - 10, ')  Dann ->', round(V(O2(49.32)), 2), '(soll', T0 + 1.3, ')  Dauer', round(DUR, 2))
 
 # ---------- Einstellungen (Video-Start, Video-Ende, Quelle-Start, Zoom0, Zoom1, cx, cy) ----------
 SH = [(0.0, 7.7, 197.7, 1.00, 1.10, .55, .45),
@@ -38,9 +47,9 @@ SH = [(0.0, 7.7, 197.7, 1.00, 1.10, .55, .45),
       (52.4, 56.3, 77.85, 1.00, 1.05, .5, .5),
       (56.3, 59.9, 124.1, 1.00, 1.07, .5, .55),
       (59.9, T0, 199.6, 1.10, 1.45, .60, .92),
-      (T0, 82.0, 209.4, 1.00, 1.08, .5, .45),
-      (82.0, 86.9, 246.55, 1.00, 1.06, .5, .5),
-      (86.9, DUR + 0.1, 259.75, 1.00, 1.06, .5, .5)]
+      (T0, 83.4, 209.4, 1.00, 1.08, .5, .45),
+      (83.4, 88.2, 246.55, 1.00, 1.06, .5, .5),
+      (88.2, DUR + 0.1, 259.75, 1.00, 1.06, .5, .5)]
 SRC_END = {197.7: 202.45, 53.55: 56.2, 195.75: 197.6, 85.25: 90.3, 202.55: 205.45, 56.3: 58.8, 114.75: 117.05,
            144.9: 147.25, 107.42: 109.2, 154.25: 156.25, 63.66: 71.4, 111.9: 114.7, 90.4: 93.2, 77.85: 85.15,
            124.1: 126.85, 199.6: 202.45, 209.4: 240.0, 246.55: 253.6, 259.75: 266.5}
@@ -56,18 +65,22 @@ def extract(k):
     return p
 
 # ---------- Texte ----------
-def at(r): return V(r)
+def at(r): return V(O2(r))
+LY = 1150                        # Textmitte: über der Beschreibung, links der Shorts-Knöpfe
 LAB = [  # (start, ende, [(text, größe, farbe)], y)
-    (at(11.28), at(15.28) + 0.8, [('245 METER', 150, IV), ('FAST SO LANG WIE DIE TITANIC', 46, GR)], 1360),
-    (at(16.16), at(20.20) + 0.6, [('12 STUNDEN', 130, IV), ('VERSPÄTET', 52, GR)], 1360),
-    (at(20.96), at(25.86) + 0.6, [('97 MENSCHEN', 130, IV), ('AN BORD', 52, GR)], 1360),
-    (at(32.64), at(35.95) + 0.6, [('WASSERSTOFF', 130, IV), ('STATT HELIUM', 52, GR)], 1360),
-    (at(41.28), at(44.30) + 0.5, [('HERBERT MORRISON', 96, IV), ('RADIOREPORTER, WLS CHICAGO', 44, GR)], 1360),
-    (at(55.40), at(59.20) + 0.4, [('36 TOTE', 150, IV), ('35 AN BORD, 1 AM BODEN', 46, GR)], 1340),
-    (at(59.28), at(62.80) + 0.5, [('62 ÜBERLEBENDE', 120, IV)], 1340),
-    (at(65.84), at(67.64) + 0.8, [('„OH, THE HUMANITY.“', 92, IV), ('HERBERT MORRISON', 44, GR)], 1340),
-    (at(68.56), DUR + 1, [('DAS ENDE DER', 70, GR), ('PASSAGIERLUFTSCHIFFE', 92, IV)], 1340),
+    (at(11.28), at(15.28) + 0.8, [('245 METER', 150, IV), ('FAST SO LANG WIE DIE TITANIC', 46, GR)], LY),
+    (at(16.16), at(20.20) + 0.6, [('12 STUNDEN', 130, IV), ('VERSPÄTET', 52, GR)], LY),
+    (at(20.96), at(25.86) + 0.6, [('97 MENSCHEN', 130, IV), ('AN BORD', 52, GR)], LY),
+    (at(32.64), at(35.95) + 0.6, [('WASSERSTOFF', 130, IV), ('STATT HELIUM', 52, GR)], LY),
+    (at(41.28), at(44.30) + 0.5, [('HERBERT MORRISON', 96, IV), ('RADIOREPORTER, WLS CHICAGO', 44, GR)], LY),
+    (at(55.40), at(59.20) + 0.4, [('36 TOTE', 150, IV), ('35 AN BORD, 1 AM BODEN', 46, GR)], LY),
+    (at(59.28), at(62.80) + 0.5, [('62 ÜBERLEBENDE', 120, IV)], LY),
+    (V(OH_V2), V(OH_V2 + 3.28) + 0.4, [('„OH, THE HUMANITY.“', 92, IV), ('HERBERT MORRISON', 44, GR)], LY),
+    (at(68.56), DUR + 1, [('DAS ENDE DER', 70, GR), ('PASSAGIERLUFTSCHIFFE', 92, IV)], LY),
 ]
+# keine Überlappung: jede Tafel ist weg, bevor die nächste kommt
+LAB = [(a, min(b, LAB[i + 1][0] - 0.12) if i + 1 < len(LAB) else b, it, y) for i, (a, b, it, y) in enumerate(LAB)]
+MAXW = 760                       # rechts frei für Like/Kommentar-Knöpfe
 CARD = [('LAKEHURST, NEW JERSEY', 62, IV, 0.08, 1.36), ('6. MAI 1937', 110, IV, 1.44, 3.60),
         ('19:24 UHR', 62, GR, 3.72, 4.95)]
 CARD_END = at(7.04) + 0.5
@@ -81,10 +94,11 @@ def ease(x): x = min(max(x, 0), 1); return x * x * (3 - 2 * x)
 def lines(d, items, y, a, rise=0):
     prev = None
     for txt, s, c in items:
+        while s > 30 and d.textlength(txt, font=F(s)) > MAXW: s -= 4
         if prev: y += prev * 0.62 + s * 0.62
-        col = tuple(int(v * a) for v in c)
-        d.text((W / 2 + 3, y + 4 + rise), txt, font=F(s), fill=(0, 0, 0), anchor='mm')
-        d.text((W / 2, y + rise), txt, font=F(s), fill=col, anchor='mm')
+        al = int(255 * a)
+        d.text((W / 2 + 3, y + 4 + rise), txt, font=F(s), fill=(0, 0, 0, int(al * 0.8)), anchor='mm')
+        d.text((W / 2, y + rise), txt, font=F(s), fill=c + (al,), anchor='mm')
         prev = s
 
 _cache = {}
@@ -123,7 +137,7 @@ def frame(fi):
     # Abdunkelung hinter Text
     act = [l for l in LAB if l[0] - 0.05 <= t <= l[1]]
     if (t < CARD_END) or act:
-        yc = 1300 if t < CARD_END else act[0][3] + 40
+        yc = LY if t < CARD_END else act[0][3] + 40
         m = np.clip(1 - np.abs(YY - yc) / 330, 0, 1) ** 1.5 * 0.65
         can *= (1 - m)
     # Weißblitz bei 0
@@ -152,7 +166,7 @@ def frame(fi):
     # Schreibmaschinen-Tafel
     if t < CARD_END:
         a_ = 1 - ease((t - (CARD_END - 0.5)) / 0.5)
-        y = 1230; prev = None; cur = None
+        y = LY - 70; prev = None; cur = None
         for txt, sz, c, ta, tb in CARD:
             if prev: y += prev * 0.62 + sz * 0.62
             n = int(len(txt) * min(max((t - ta) / (tb - ta), 0), 1))
@@ -166,9 +180,12 @@ def frame(fi):
         if cur and int(t * 2.2) % 2 == 0 and a_ > 0.5:
             d.rectangle([cur[0], cur[1] - cur[2] * 0.35, cur[0] + 10, cur[1] + cur[2] * 0.35], fill=IV)
     # Faktentexte
-    for t1, t2, items, y in act:
-        a_ = ease((t - t1) / 0.22) * (1 - ease((t - (t2 - 0.3)) / 0.3))
-        lines(d, items, y, a_, rise=int(14 * (1 - ease((t - t1) / 0.3))))
+    if act:
+        lay = Image.new('RGBA', (W, H), (0, 0, 0, 0)); dl = ImageDraw.Draw(lay)
+        for t1, t2, items, y in act:
+            a_ = ease((t - t1) / 0.22) * (1 - ease((t - (t2 - 0.3)) / 0.3))
+            lines(dl, items, y, a_, rise=int(14 * (1 - ease((t - t1) / 0.3))))
+        img = Image.alpha_composite(img.convert('RGBA'), lay).convert('RGB')
     return np.asarray(img)
 
 def render_chunk(args):
@@ -188,12 +205,29 @@ def audio():
     def put(dst, src, t, g=1.0):
         i = int(round(t * SR)); j = min(len(dst), i + len(src))
         if j > i: dst[i:j] += src[:j - i] * g
-    v = np.fromfile(f'{AUD}/voice.raw', np.float32); v = v / np.abs(v).max() * 0.89
-    voice = np.zeros(N, np.float32); prev = 0.0; f = int(0.01 * SR)
-    for c, gap in CUTS + [(VOICE_LEN, 0)]:
+    vo = np.fromfile(f'{AUD}/voice.raw', np.float32); fx_ = np.fromfile(f'{AUD}/fix.raw', np.float32)
+    fx_ = fx_ * (np.abs(vo).max() / np.abs(fx_).max()) * 0.95
+    a_, b_ = int(2.76 * SR), int(3.02 * SR); fx_[a_:b_] *= 0.2          # Atem vor „the“ leiser
+    f = int(0.012 * SR); parts = []
+    for p_ in PIECES:
+        if p_[0] == 's': parts.append(np.zeros(int(p_[1] * SR), np.float32)); continue
+        src = vo if p_[0] == 'v' else fx_
+        seg = src[int(p_[1] * SR):int(p_[2] * SR)].copy(); seg[:f] *= np.linspace(0, 1, f); seg[-f:] *= np.linspace(1, 0, f)
+        parts.append(seg)
+    v = np.concatenate(parts); v = v / np.abs(v).max() * 0.89
+    # Atemgeräusche an den Schnitten: vor dem ersten und nach dem letzten Wort eines Abschnitts wirklich still
+    ws = [w for w in json.load(open(f'{AUD}/words.json'))['words'] if w['type'] == 'word' and not w['text'].startswith('[')]
+    WD = [(O2(w['start']), O2(w['end'])) for w in ws if not (5.54 <= w['start'] < 7.04 or 65.6 <= w['start'] < 67.9)]
+    WD += [(5.72, 6.97), (OH_V2 + 0.06, OH_V2 + 3.20)]; WD.sort()
+    voice = np.zeros(N, np.float32); prev = 0.0
+    for c, gap in CUTS + [(len(v) / SR, 0)]:
         seg = v[int(prev * SR):int(c * SR)].copy()
-        if prev > 0: seg[:f] *= np.linspace(0, 1, f)
-        seg[-f:] *= np.linspace(1, 0, f)
+        inn = [w for w in WD if prev - 0.02 <= w[0] < c]
+        if inn and prev > 0:
+            k0 = max(0, int((inn[0][0] - prev - 0.05) * SR)); seg[:k0] = 0; seg[k0:k0 + f] *= np.linspace(0, 1, f)
+        if inn and c < len(v) / SR - 0.01:
+            k1 = min(len(seg), int((inn[-1][1] - prev + 0.07) * SR)); seg[k1:] = 0
+            seg[max(0, k1 - f):k1] *= np.linspace(1, 0, k1 - max(0, k1 - f))
         put(voice, seg, V(prev) if prev > 0 else 0.0); prev = c
     # Musik: Intro-Steigerung, endet genau bei 0 (Steigerungsende im Langvideo: 114.2)
     ma = np.fromfile(MUSA, np.float32).reshape(-1, 2); mb = np.fromfile(MUSB, np.float32).reshape(-1, 2)
@@ -227,7 +261,7 @@ def audio():
     tk = np.fromfile(f'{AUD}/tick.raw', np.float32); st = int(np.argmax(np.abs(tk) > 0.02 * np.abs(tk).max()))
     tk = tk[max(0, st - 48):]; tk /= np.abs(tk).max()
     for k_ in range(1, 60):
-        tt = TS + k_; put(fx, tk, tt - 0.002, 0.20 if 60 - k_ > 10 else 0.34)
+        tt = TS + k_; put(fx, tk, tt - 0.002, 0.12 if 60 - k_ > 10 else 0.21)
     fire = np.fromfile(f'{AUD}/fire.raw', np.float32); st = int(np.argmax(np.abs(fire) > 0.05 * np.abs(fire).max()))
     fire = fire[max(0, st - 240):]; fire /= np.abs(fire).max()
     put(fx, fire, T0 - 0.005, 0.85)
