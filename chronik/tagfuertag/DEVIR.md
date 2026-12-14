@@ -29,6 +29,14 @@ Bir ülke anlatılırken o ülke öne çıkar, diğerleri soluklaşır. Yanda bi
 - `drawflags.py`: indirilemeyen bayrakları çizer (Macaristan sade üç renk, Yugoslavya, İspanya 1939 armasız, SSCB 1936 basit çizim, İngiltere). İngiltere için gerçek SVG sonradan indi (`assets/flags_drawn/Flag_of_the_United_Kingdom.png`).
 - `assets/flags_svg/`: Wikimedia'dan inen 1939 bayrak SVG'leri (Almanya 1935-45, Danzig, Slovakya 1939-45, İtalya 1861-1946, Arnavutluk 1939-43, Litvanya 1918-40 ve modern olanlar).
 
+## Intro v2 + Tag 1 (Aralık 2026, `kod/v2/`)
+- `tl.py`: zaman çizelgesi. Duraklar sadece cümle sonlarında (CUTS), daktilo zamanlaması `quote_times()` (görüntü ve ses aynı tablo), geçiş P0..TAG1_0, `T1(v)` = Tag 1 ses zamanı.
+- `intro_v2.py`: siyah açılış yok (alıntı doğrudan küreye geçer), tarih kutusu büyümez (sadece rakam dönmesi + parlama), etiket titremesi giderildi (blit: mip seviyeleri aynı pencereye hizalı + 2x süper örnekleme), medya paneli hedefin karşı tarafına konur (x = (lon, lat)), geçişte oklar ve bayraklar çekilir, kamera dünyaya döner, "DER ZWEITE WELTKRIEG / TAG FÜR TAG", sonra "TAG 1 / FREITAG, 1. SEPTEMBER 1939", harita Tag 1'e iner.
+- `globe_v2.py`: küre kareleri (globe/ 8.4-22 sn, trans/ geçiş kameraları `CAMS=` ile dökülür).
+- `audio_t1.py`: ses katmanları (iki anlatım, intro müziği + ElevenLabs devam müziği m1 104. sn'den, daktilo, saat tiki). Miks: anlatım -16, müzik -28.5 + 2.5 kHz -3 dB, son -14 LUFS.
+- Tag 1 klipleri: UFA Tonwoche 470 ve Universal Newsreel 803 (NARA, kamu malı). Kartlar: Franz Krause/Grass, 1998 kararları, Reichstag "seit 5.45", ilk atışlar 4.45, Krojanty efsanesi.
+- Süre 4:16.7. Sonraki adım: Boran'ın kulak/göz kontrolü, sonra Tag 2.
+
 ## Veri indirme (yeni makinede)
 ```
 # Sınırlar ve kıyılar
