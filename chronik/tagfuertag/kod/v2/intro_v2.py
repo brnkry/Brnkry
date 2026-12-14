@@ -805,7 +805,7 @@ def quote_frame(t):
     img = cv2.warpAffine(_qbg, M, (W, H), borderMode=cv2.BORDER_REFLECT)
     fog = np.zeros((H, W), np.float32)
     for i, (n, sp) in enumerate(zip(_fog, (14, -22))):
-        x0 = int(200 + sp*t); y0 = int(150 + 4*t*(i+1))
+        x0 = int((200 if sp > 0 else 450) + sp*t); y0 = int(150 + 4*t*(i+1))
         fog += n[y0:y0+H, x0:x0+W]*(0.55 if i == 0 else 0.45)
     fog = np.clip((fog-0.25)*1.4, 0, 1)
     img = img*(1-0.55*fog[..., None]) + fog[..., None]*np.array([0.17, 0.18, 0.2], np.float32)*0.75
