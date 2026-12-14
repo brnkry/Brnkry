@@ -168,6 +168,11 @@ Welcher Tag hat euch überrascht? 👇
 #ZweiterWeltkrieg #WW2 #Geschichte #Polenfeldzug #Westerplatte
 ```
 
+## Instagram / Facebook Story
+- Video: `social/Woche1_Story_DE.mp4` (9:16, 18 s, Code `kod/story_w1.py`). Einstieg mit der Stimme aus dem Video: Schlagbaum, "1. September 1939, 4:45 Uhr"; Linienschiff Schleswig-Holstein, "Westerplatte"; "200 Soldaten sollen 12 Stunden durchhalten". Dann die Frage "WIE LANGE HIELTEN SIE?" (Antwort im Video: 7 Tage) und die Schlusskarte "Die erste Woche des Zweiten Weltkriegs · Jetzt auf YouTube · Hier tippen" mit Pfeil.
+- Link-Sticker (Link zum YouTube-Video, Text z. B. "Jetzt ansehen") in den gestrichelten Rahmen unten setzen (y 1400 bis 1580). Der Bereich bleibt in der ganzen Story frei.
+- Als Hintergrundmusik die Musik des Videos; keine Instagram-Musik dazulegen.
+
 ## YouTube: Übersetzungen (Titel und Beschreibung, "Sprachen" > "Übersetzung hinzufügen")
 Kapitelzeiten und Hinweise wie im Original, Kapitelnamen übersetzt.
 
