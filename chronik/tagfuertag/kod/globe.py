@@ -29,7 +29,7 @@ class Globe:
         self.stars = cv2.GaussianBlur(st, (0, 0), 0.8*ss)*2.2
         yy, xx = np.mgrid[0:self.RH, 0:self.RW].astype(np.float32)
         self.u = (xx - self.RW/2 + 0.5); self.v = (yy - self.RH/2 + 0.5)
-    def render(self, lon0, lat0, D, fov=28, sun=(-5, 8), flat=0.0, flags=0.0, focus=None, dim=0.0, lift=0.0):
+    def render(self, lon0, lat0, D, fov=28, sun=(-5, 8), flat=0.0, flags=0.0, focus=None, dim=0.0, lift=0.0, bgimg=None):
         """focus: dict code->0..1 Hervorhebung; dim: wie stark Nicht-Fokus abgedunkelt wird"""
         f = (self.RH/2)/math.tan(math.radians(fov/2))
         dx, dy, dz = self.u/f, -self.v/f, -np.ones_like(self.u)
@@ -99,7 +99,8 @@ class Globe:
         rwx = (cx*E[0]+cy*N[0]+cz*F[0])/rn; rwy = (cx*E[1]+cy*N[1]+cz*F[1])/rn; rwz = (cx*E[2]+cy*N[2]+cz*F[2])/rn
         rs = np.clip((rwx*sv[0]+rwy*sv[1]+rwz*sv[2]+0.25)/0.8, 0, 1)
         atm = (ring*rs)[..., None]*np.array([0.40, 0.62, 1.0])
-        bg = self.stars[..., None]*np.array([0.9, 0.93, 1.0]) + atm
+        if bgimg is not None: bg = bgimg + atm*0.8      # Hintergrundbild (Render-Auflösung) statt Sterne
+        else: bg = self.stars[..., None]*np.array([0.9, 0.93, 1.0]) + atm
         # weiche Kante
         edge = np.clip(np.sqrt(np.maximum(disc, 0))*f*0.6, 0, 1)[..., None]
         out = bg*(1-edge) + col*edge + atm*0.0
