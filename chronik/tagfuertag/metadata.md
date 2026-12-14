@@ -2,7 +2,7 @@
 
 Video: `tag1_7.mp4` (16:9, 1920x1080, 10:23). Intro (23. bis 31. August 1939) + Tag 1 bis Tag 7 (1. bis 7. September 1939), Karte mit Grenzen von 1939, Archivfilme, Sprecher (KI-Stimme), Musik.
 Untertitel: `untertitel/TagFuerTag_Woche1.de_DE.srt`, `.en_US.srt`, `.es_LA.srt`, `.pt_BR.srt` (synchron zu den Wortzeiten der Stimme; EN/ES/PT übersetzen auch das Hitler-Zitat am Anfang, das nur auf Deutsch im Bild steht).
-Thumbnails: `thumbnails/make_thumbs3.py` → `Woche1_A_Welt_am_Abgrund` ★, `Woche1_B_Angriff_auf_Polen`, `Woche1_C_Polen_1939` (1920x1080 + 1280x720). Hitler als Redner (SW-Archivfoto, Library of Congress), Polens Farben Weiß und Rot als Trennstreifen (keine Flagge), drei bis vier große Wörter. Armbinde unscharf.
+Thumbnails: `thumbnails/make_thumbs4.py` → `Woche1_B_Angriff_auf_Polen` ★ (links Hitler, rechts unscharf Panzer beim Übergang über die Zora, Polen 1939, LOC cph.3b45301; oben rechts "Die erste Woche des Zweiten Weltkriegs", kein Datum). Alternativen aus `make_thumbs3.py`: `Woche1_A_Welt_am_Abgrund`, `Woche1_C_Polen_1939` (1920x1080 + 1280x720). Hitler als Redner (SW-Archivfoto, Library of Congress), Polens Farben Weiß und Rot als Trennstreifen (keine Flagge), drei bis vier große Wörter. Armbinde unscharf.
 
 ## Recherche (YouTube, Dezember 2026, Suche hl=de gl=DE)
 Die meistgeklickten Videos zum Thema auf Deutsch:
@@ -24,8 +24,8 @@ Muster: (1) Karte + "jeden Tag / Tag für Tag" ist der stärkste Klickbringer im
 
 ## YouTube
 **Titel**
-- A: Die Welt am Abgrund: Hitlers Angriff auf Polen im September 1939 (64 Zeichen) ★ (Thumbnail A)
-- B: Angriff auf Polen: Die erste Woche des Zweiten Weltkriegs, Tag für Tag (70 Zeichen) (Thumbnail B)
+- B: Angriff auf Polen: Die erste Woche des Zweiten Weltkriegs, Tag für Tag (70 Zeichen) ★ (Thumbnail B)
+- A: Die Welt am Abgrund: Hitlers Angriff auf Polen im September 1939 (64 Zeichen) (Thumbnail A)
 - C: Polen 1939: Wie der Zweite Weltkrieg begann, Tag für Tag (56 Zeichen) (Thumbnail C)
 
 Test & Compare: alle drei Thumbnails mit Titel A hochladen (YouTube "Testen und vergleichen"), nach 2 Wochen den Gewinner behalten.
@@ -87,7 +87,7 @@ Der Zweite Weltkrieg, Woche für Woche und Tag für Tag erzählt, vom 1. Septemb
 Einstellungen: öffentlich, Sortierung manuell (Folge 1 oben), "Neue Videos oben hinzufügen" aus.
 
 ## YouTube Community-Beitrag
-Bild: Thumbnail A (Die Welt am Abgrund)
+Bild: Thumbnail B (Angriff auf Polen)
 ```
 Als Deutschland am 1. September 1939 Polen überfällt, steht die Welt am Abgrund. 23. August 1939: Ein Pakt in Moskau. 1. September: die ersten Schüsse. 7. September: Die Westerplatte gibt auf, nach sieben Tagen statt zwölf Stunden. Die erste Woche des Zweiten Weltkriegs, Tag für Tag auf der Karte, jetzt als neue Folge. 👇
 ```
@@ -131,7 +131,7 @@ Welcher Tag hat euch überrascht? 👇
 Kapitelzeiten und Hinweise wie im Original, Kapitelnamen übersetzt.
 
 ### Englisch
-**Titel:** The World on the Brink: Hitler Invades Poland, September 1939
+**Titel:** The Attack on Poland: The First Week of World War II, Day by Day
 ```
 When Germany invades Poland on 1 September 1939, the world is already on the brink of a new world war. We follow what happened in the seven days after, day by day.
 
@@ -161,7 +161,7 @@ Told factually and checked against sources. The legends are covered too: Polish 
 ```
 
 ### Spanisch
-**Titel:** El mundo al borde del abismo: Hitler invade Polonia, septiembre de 1939
+**Titel:** El ataque a Polonia: la primera semana de la Segunda Guerra Mundial, día a día
 ```
 Cuando Alemania invade Polonia el 1 de septiembre de 1939, el mundo ya está al borde de una nueva guerra mundial. Seguimos día a día lo que ocurrió en los siete días siguientes.
 
@@ -191,7 +191,7 @@ Contado con rigor y contrastado con las fuentes. También aparecen las leyendas:
 ```
 
 ### Portugiesisch (Brasilien)
-**Titel:** O mundo à beira do abismo: Hitler invade a Polônia, setembro de 1939
+**Titel:** O ataque à Polônia: a primeira semana da Segunda Guerra Mundial, dia a dia
 ```
 Quando a Alemanha invade a Polônia em 1º de setembro de 1939, o mundo já está à beira de uma nova guerra mundial. Acompanhamos dia a dia o que aconteceu nos sete dias seguintes.
 
