@@ -67,10 +67,10 @@ VE3 = T3(TAG5_LEN)
 # ---- Schluss: Datum zur Mitte, Karte fährt zum Globus zurück, Globus schrumpft, Bildröhre aus
 END0 = VE3 + 0.4                 # Datum wandert zur Mitte (1.2 s)
 ENDZ = END0 + 0.8                # Karte zoomt heraus (während das Datum wandert)
-ENDG = ENDZ + 3.2                # Globus ganz im Bild (D = 6)
-ENDS = ENDG + 0.5                # Globus schrumpft schnell
-ENDTV = ENDS + 1.1               # Bildröhre aus
-DUR = ENDTV + 1.4
+ENDG = ENDZ + 3.2                # Globus ganz im Bild (D = 6), dann steht er
+ENDS = ENDG + 0.6                # Globus steht, Bild wird schwarz
+DUR = ENDS + 2.4
+ENDTV = DUR                      # (Name bleibt: Ende der Abblende)
 # ---- Datumswechsel (oben rechts): Ziffern rollen, ein Uhrticken pro Tag
 DATES = [  # (Start Übergang, Tag, Monat, Wochentag) ; erster ohne Vorgänger
  (9.3, 23, 'AUGUST', 'MITTWOCH'), (N(20.25)+0.15, 25, 'AUGUST', 'FREITAG'), (N(53.40)+0.1, 31, 'AUGUST', 'DONNERSTAG'),

@@ -66,7 +66,7 @@ def view_map(lon, lat, skm):
         A, p0 = c.xf(lon, lat, skm)
         cv_ = c.cover(A, p0)
         if cv_ <= 0 and c is not C1: continue
-        a = 1.0 if c is C1 else float(ss(cv_, 0.0, 0.08))
+        a = 1.0 if c is C1 else float(ss(cv_, 0.0, 0.015))
         # sehr starke Vergrößerung einer groben Leinwand braucht feinere
         act.append((c, A, p0, a))
     # von fein (großes ppk) nach grob
@@ -167,14 +167,14 @@ KEYS = [
  (T2(175.6), 19.12, 50.81, S2*0.30), (T2(184.6), 19.12, 50.81, S2*0.26), (T2(186.4), 15.0, 48.0, S1*0.70), (T2(TAG2_LEN), 15.0, 48.0, S1*0.67),
  # ---- Tag 5
  (T3(-0.4), 17.9, 53.55, S2*0.40), (T3(10.6), 18.1, 53.5, S2*0.34), (T3(14.4), 18.0, 53.12, S2*0.22), (T3(18.6), 18.0, 53.12, S2*0.19),
- (T3(20.0), 20.0, 51.7, S2*0.50), (T3(24.8), 20.1, 51.75, S2*0.46), (T3(26.4), 4.0, 50.5, S1*0.72), (T3(35.0), 4.5, 50.5, S1*0.68),
+ (T3(20.0), 20.0, 51.7, S2*0.50), (T3(24.8), 20.1, 51.75, S2*0.46), (T3(32.9), 4.0, 50.5, S1*0.72), (T3(35.0), 4.5, 50.5, S1*0.68),
  # ---- Tag 6
  (T3(35.9), 19.94, 50.1, S2*0.26), (T3(39.6), 19.94, 50.1, S2*0.23), (T3(40.8), 20.2, 51.7, S2*0.72), (T3(47.6), 20.2, 51.7, S2*0.68),
  (T3(50.4), 0.5, 51.8, S1*0.11), (T3(66.6), 0.5, 51.8, S1*0.10), (T3(67.8), 22.3, 52.0, S2*0.34), (T3(73.4), 22.2, 52.0, S2*0.32),
  (T3(74.4), 20.2, 52.05, S2*0.31), (T3(81.2), 20.3, 52.05, S2*0.29),
  # ---- Tag 7
  (T3(82.0), 18.665, 54.405, S2*0.10), (T3(99.6), 18.665, 54.405, S2*0.085), (T3(100.8), 6.8, 49.2, S1*0.095), (T3(112.2), 6.8, 49.2, S1*0.085),
- (T3(113.6), 17.0, 52.3, S2*0.82), (T3(128.4), 17.3, 52.2, S2*0.78), (T3(129.6), 8.0, 50.5, S1*0.62), (T3(139.4), 8.5, 50.5, S1*0.60),
+ (T3(113.6), 17.0, 52.3, S2*0.66), (T3(128.4), 17.3, 52.2, S2*0.62), (T3(129.6), 8.0, 50.5, S1*0.62), (T3(139.4), 8.5, 50.5, S1*0.60),
  (T3(140.4), 20.4, 51.85, S2*0.36), (ENDZ, 20.5, 51.9, S2*0.33), (DUR+1, 20.5, 51.9, S2*0.33),
 ]
 for a_, b_ in zip(KEYS, KEYS[1:]): assert b_[0] > a_[0], (a_, b_)
@@ -201,14 +201,37 @@ def vcam_end(t):
     def lg(a, b, u): return 1 + math.exp(math.log(a-1) + (math.log(b-1)-math.log(a-1))*u)
     if t < ENDG:
         u = ease((t-ENDZ)/(ENDG-ENDZ)); return dict(lon0=la+(15-la)*u, lat0=pa+(49-pa)*u, D=lg(Da, 6.0, u))
-    lon = 15 - 1.2*(t-ENDG)
-    if t < ENDS: return dict(lon0=lon, lat0=49.0, D=6.0+0.3*(t-ENDG)/(ENDS-ENDG))
-    u = min(1.0, (t-ENDS)/(ENDTV-ENDS))
-    return dict(lon0=lon, lat0=49.0, D=6.3*(70/6.3)**(u**1.7))
+    u = (t-ENDG)/(DUR-ENDG)                 # Globus steht, dreht sich kaum, Bild wird dunkel
+    return dict(lon0=15 - 1.5*u, lat0=49.0, D=6.0 + 0.25*u)
 def in_trans(t): return P0 < t < TAG1_0 or t > ENDZ
+# USA (5. September): Karte -> Globus, Drehung nach Amerika, zurück zur Karte
+USA0, USA1, USA2, USA3, USA4, USA5 = T3(24.8), T3(25.6), T3(26.8), T3(31.0), T3(32.0), T3(32.9)
+USAC = (-70.0, 38.0, 3.4)
+def in_usa(t): return USA0 < t < USA5
+_uc = {}
+def vcam_usa(t):
+    if 'a' not in _uc:
+        lon, lat, skm = cam_at(USA0); _uc['a'] = (lon, lat, D_of(skm))
+        lon, lat, skm = cam_at(USA5); _uc['b'] = (lon, lat, D_of(skm))
+    (la, pa, Da), (lb, pb, Db) = _uc['a'], _uc['b']
+    lc, pc_ = C1.cam['lon0'], C1.cam['lat0']
+    lu, pu, Du = USAC
+    def lg(a, b, u): return 1 + math.exp(math.log(a-1) + (math.log(b-1)-math.log(a-1))*u)
+    if t < USA1:
+        u = ease((t-USA0)/(USA1-USA0)); return dict(lon0=la+(lc-la)*u, lat0=pa+(pc_-pa)*u, D=lg(Da, 3.2, u))
+    if t < USA2:
+        u = ease((t-USA1)/(USA2-USA1)); return dict(lon0=lc+(lu-lc)*u, lat0=pc_+(pu-pc_)*u, D=3.2+(Du-3.2)*u+0.6*math.sin(math.pi*u))
+    if t < USA3:
+        u = (t-USA2)/(USA3-USA2); return dict(lon0=lu-1.5*u, lat0=pu, D=Du-0.15*u)
+    if t < USA4:
+        u = ease((t-USA3)/(USA4-USA3)); l0 = lu-1.5
+        return dict(lon0=l0+(lc-l0)*u, lat0=pu+(pc_-pu)*u, D=(Du-0.15)+(3.2-Du+0.15)*u+0.6*math.sin(math.pi*u))
+    u = ease((t-USA4)/(USA5-USA4)); return dict(lon0=lc+(lb-lc)*u, lat0=pc_+(pb-pc_)*u, D=lg(3.2, Db, u))
 def cam_at(t):
     if in_trans(t):
         c = vcam(t); return (c['lon0'], c['lat0'], skm_of(c['D']))
+    if in_usa(t):
+        c = vcam_usa(t); return (c['lon0'], c['lat0'], skm_of(c['D']))
     if t <= KEYS[0][0]: return KEYS[0][1:]
     for a, b in zip(KEYS, KEYS[1:]):
         if a[0] <= t <= b[0]:
@@ -419,7 +442,7 @@ FOCUS = [(T(6.0), T(9.6), ['DE', 'SU'], 0.45), (T(12.9), T(14.7), ['PL', 'FI', '
          (T1(114.0), T1(120.0), ['GB', 'FR'], 0.45), (T1(125.4), T1(129.8), ['IT'], 0.45),
          (T2(6.6), T2(9.4), ['PL'], 0.3), (T2(29.6), T2(33.3), ['GB'], 0.45), (T2(37.4), T2(40.0), ['IT'], 0.45), (T2(52.4), T2(57.6), ['GB', 'DE'], 0.35),
          (T2(79.6), T2(82.3), ['GB'], 0.45), (T2(82.7), T2(85.3), ['FR'], 0.45), (T2(85.4), T2(91.6), ['GB', 'FR'], 0.35), (T2(155.0), T2(158.0), ['GB'], 0.35),
-         (T3(8.4), T3(10.8), ['DE'], 0.3), (T3(32.6), T3(35.4), ['DE', 'GB', 'FR'], 0.4), (T3(40.2), T3(47.2), ['PL'], 0.35),
+         (T3(8.4), T3(10.8), ['DE'], 0.3), (T3(32.8), T3(35.65)+0.6, ['DE', 'GB', 'FR'], 0.4), (T3(40.2), T3(47.2), ['PL'], 0.35),
          (T3(124.1), T3(128.2), ['PL'], 0.4), (T3(133.6), T3(135.6), ['GB', 'FR'], 0.4), (T3(136.1), T3(139.3), ['PL'], 0.4)]
 def focus_at(t):
     fw = {}; dim = 0
@@ -528,7 +551,38 @@ PLPINS = [(17.6, 52.95), (17.1, 52.2), (19.6, 52.85), (18.2, 51.7), (19.0, 50.75
 FLP = {k: Image.open(f'{WK}/flagpng/{v}.png').convert('RGB') for k, v in
        {'DE': 'Flag_of_Germany_(1935–1945)', 'PL': 'Flag_of_Poland', 'GB': 'Flag_of_the_United_Kingdom', 'IT': 'Flag_of_Italy_(1861–1946)',
         'SU': 'Flag_of_the_Soviet_Union_(1936–1955)', 'FR': 'Flag_of_France', 'SK': 'Flag_of_Slovakia_(1939–1945)'}.items()}
-FLP['WF'] = Image.new('RGB', (300, 186), (236, 236, 232))       # weiße Fahne (Westerplatte)
+def _us_flag():
+    # USA 1939: 13 Streifen, 48 Sterne (6 x 8)
+    w, h = 760, 400; im = Image.new('RGB', (w, h), (255, 255, 255)); d = ImageDraw.Draw(im)
+    for i in range(13):
+        if i % 2 == 0: d.rectangle([0, round(i*h/13), w, round((i+1)*h/13)], fill=(178, 34, 52))
+    cw, ch = int(w*0.4), round(7*h/13); d.rectangle([0, 0, cw, ch], fill=(60, 59, 110))
+    for r in range(6):
+        for c in range(8):
+            cx, cy = (c+0.5)*cw/8, (r+0.5)*ch/6; R = ch/6*0.36
+            pts = [(cx + (R if j % 2 == 0 else R*0.4)*math.sin(j*math.pi/5), cy - (R if j % 2 == 0 else R*0.4)*math.cos(j*math.pi/5)) for j in range(10)]
+            d.polygon(pts, fill=(255, 255, 255))
+    return im
+FLP['US'] = _us_flag()
+FLP['WF'] = Image.new('RGB', (300, 186), (236, 236, 232))
+def white_flag_sprite():
+    # weiße Fahne an einer Stange (Fuß der Stange = Ankerpunkt unten Mitte)
+    k = 4; Wd, Hd = 120*k, 150*k
+    im = Image.new('RGBA', (Wd, Hd), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    px = 40*k
+    top = [(px + i*k, 12*k + 5*k*math.sin(i/62*2*math.pi)) for i in range(0, 64, 2)]
+    bot = [(px + i*k, 62*k + 5*k*math.sin(i/62*2*math.pi + 0.4)) for i in range(62, -2, -2)]
+    sh = Image.new('RGBA', im.size, (0, 0, 0, 0)); ImageDraw.Draw(sh).polygon([(x+4*k, y+6*k) for x, y in top+bot], fill=(0, 0, 0, 150))
+    sh = sh.filter(ImageFilter.GaussianBlur(4*k)); im.alpha_composite(sh); d = ImageDraw.Draw(im)
+    d.polygon(top+bot, fill=(238, 238, 232, 255), outline=(40, 40, 44, 255), width=2*k)
+    for i in range(8, 60, 14):   # Faltenschatten
+        x = px + i*k; d.line([(x, 14*k + 5*k*math.sin(i/62*2*math.pi)), (x, 60*k + 5*k*math.sin(i/62*2*math.pi+0.4))], fill=(200, 200, 196, 255), width=5*k)
+    d.rectangle([px-3*k, 6*k, px+3*k, 146*k], fill=(70, 62, 54, 255), outline=(25, 22, 20, 255), width=k)
+    d.ellipse([px-5*k, 2*k, px+5*k, 12*k], fill=(90, 82, 70, 255))
+    im = im.resize((Wd//k*2, Hd//k*2), Image.LANCZOS)
+    a = np.array(im).astype(np.float32)/255; a[..., :3] *= a[..., 3:4]
+    return a
+WF_SPR = white_flag_sprite()
 def pin_sprite(k, w=34):
     w *= 2; h = int(w*0.62)
     fl = FLP[k].resize((w, h), Image.LANCZOS).convert('RGBA')
@@ -549,7 +603,8 @@ FLAGS = [('SU', 37.62, 57.0, T(6.9), T(9.8)), ('DE', 13.4, 53.6, T(5.8), T(9.8))
          ('GB', -1.5, 53.3, T2(29.9), T2(33.2)), ('IT', 12.8, 43.3, T2(37.5), T2(40.0)),
          ('GB', -1.5, 53.3, T2(79.7), T2(82.4)), ('FR', 2.4, 47.6, T2(82.8), T2(85.4)),                 # Kriegserklärungen
          ('GB', -1.5, 53.3, T2(155.1), T2(158.2)),
-         ('DE', 13.4, 53.6, T3(32.6), T3(35.4)), ('GB', -1.5, 53.3, T3(34.0), T3(35.4)), ('FR', 2.4, 47.6, T3(35.0), T3(35.6)),   # Embargo
+         ('US', -77.04, 38.9, T3(26.4), T3(30.9)), ('DE', 13.4, 53.6, T3(32.8), T3(35.65)+0.9), ('GB', -1.5, 53.3, T3(34.0), T3(35.65)+0.9),
+         ('FR', 2.4, 47.6, T3(34.9), T3(35.65)+0.9),   # Neutralität, Embargo
          ('PL', 21.0, 52.6, T3(40.2), T3(45.8)), ('WF', 18.665, 54.405, T3(89.5), T3(99.7)), ('FR', 6.35, 49.0, T3(100.2), T3(111.8)),
          ('GB', -1.5, 53.3, T3(133.6), T3(136.0)), ('FR', 2.4, 47.6, T3(134.4), T3(136.0)), ('PL', 21.0, 53.25, T3(136.1), T3(139.4))]
 PINS_BIG = {k: pin_sprite(k, 54) for k in FLP}
@@ -641,7 +696,7 @@ CARDS = [
  (T3(16.7), T3(19.0), 450, 880, card([('BROMBERG, 5. SEPTEMBER', 28, WHITE), ('ERSCHIESSUNGEN BEGINNEN', 21, GREY)], 480)),
  (T3(21.2), T3(24.8), 1460, 880, card([('ARMEE PRUSY', 28, WHITE), ('POLNISCHE RESERVEARMEE', 21, GREY)], 420)),
  (T3(25.4), T3(27.8), 450, 880, card([('USA NEUTRAL', 30, WHITE), ('NEUTRALITÄTSERKLÄRUNG, 5. SEPTEMBER', 21, GREY)], 540, accent=(62, 88, 128))),
- (T3(32.5), T3(35.5), 450, 880, card([('WAFFENEMBARGO', 30, WHITE), ('FÜR ALLE KRIEGFÜHRENDEN STAATEN', 21, GREY)], 500, accent=(62, 88, 128))),
+ (T3(32.9), T3(35.6), 450, 880, card([('WAFFENEMBARGO', 30, WHITE), ('FÜR ALLE KRIEGFÜHRENDEN STAATEN', 21, GREY)], 500, accent=(62, 88, 128))),
  # ---- Tag 6
  (T3(36.4), T3(39.6), 450, 880, card([('KRAKAU, 6. SEPTEMBER', 28, WHITE), ('KAMPFLOS BESETZT', 21, GREY)], 440)),
  (T3(40.2), T3(45.7), 1440, 880, card([('MARSCHALL RYDZ-SMIGLY', 26, WHITE), ('RÜCKZUG HINTER WEICHSEL UND SAN', 21, GREY)], 520)),
@@ -722,7 +777,7 @@ MEDIA = [
  (T3(2.8), T3(6.6), 'clip', 'pow', 'POLNISCHE KRIEGSGEFANGENE', (18.0, 53.4), 0.50, MH, None),
  (T3(11.2), T3(14.2), 'clip', 'hitler', 'HITLER AN DER FRONT', (18.0, 53.3), 0.50, MH, None),
  (T3(19.3), T3(23.2), 'clip', 'pz5', 'DEUTSCHE PANZER', (19.7, 51.41, 'L'), 0.50, MH, None),
- (T3(27.9), T3(32.4), 'clip', 'roos', 'FRANKLIN D. ROOSEVELT', (-1.0, 50.5), 0.50, MH, None),
+ (T3(27.9), T3(31.0), 'clip', 'roos', 'FRANKLIN D. ROOSEVELT', (-70.0, 38.0, 'R'), 0.50, MH, None),
  (T3(40.4), T3(44.0), 'clip', 'brk', 'GESPRENGTE BRÜCKE', (20.4, 51.9, 'L'), 0.50, MH, None),
  (T3(74.0), T3(77.4), 'clip', 'wars', 'WARSCHAU', (21.01, 52.23, 'L'), 0.50, MH, None),
  (T3(77.5), T3(81.5), 'clip', 'ref', 'FLÜCHTLINGE', (21.01, 52.23, 'L'), 0.50, MH, None),
@@ -1184,7 +1239,7 @@ def finish(img, fi):
     img = img*VIG*fl + g[..., None]*0.016
     img = np.clip(img, 0, 1)
     t = fi/FPS
-    if t > ENDTV: img = tv_off(img, t - ENDTV)
+    if t > ENDS: img = img*(1 - float(ss(t, ENDS, DUR - 0.12)))
     return img
 def tv_off(img, p):
     """Bildröhre aus: senkrecht zur hellen Linie, dann zum Punkt, dann schwarz"""
@@ -1198,6 +1253,63 @@ def tv_off(img, p):
     gl = cv2.GaussianBlur(out, (0, 0), 9)*1.4*wv
     out = np.clip(out + gl, 0, 1)
     return out*(1-float(ss(p, 0.42, 0.95)))
+# ---------------------------------------------------------------- Amerika 1939 (CShapes, Alaska aus Natural Earth)
+def _am_polys():
+    d = json.load(open(f'{WK}/dl/cshapes.geojson'))
+    out = {}
+    for f in d['features']:
+        p = f['properties']
+        if p['cntry_name'] not in ('United States of America', 'Canada', 'Mexico'): continue
+        if not (p['gwsyear'] <= 1939 < p['gweyear']): continue
+        g = f['geometry']; polys = g['coordinates'] if g['type'] == 'MultiPolygon' else [g['coordinates']]
+        out.setdefault(p['cntry_name'], []).extend(np.array(pp[0], np.float64) for pp in polys)
+    ne = json.load(open(f'{WK}/dl/ne_50m_admin_0_countries.geojson'))
+    for f in ne['features']:
+        if f['properties'].get('ADM0_A3') != 'USA': continue
+        g = f['geometry']; polys = g['coordinates'] if g['type'] == 'MultiPolygon' else [g['coordinates']]
+        for pp in polys:
+            a = np.array(pp[0], np.float64)
+            if a[:, 1].mean() > 51 and a[:, 0].mean() < -129: out['United States of America'].append(a)   # Alaska (Territorium)
+    return out
+AMP = _am_polys()
+US_LAB = text_sprite('VEREINIGTE STAATEN', 30*1.25, 0.25*0.65, 0.0)
+AM_LAB = [(text_sprite('KANADA', 26*1.25, 0.3*0.65, 0.0), -102.0, 56.5), (text_sprite('MEXIKO', 22*1.25, 0.3*0.65, 0.0), -102.5, 24.0)]
+def _proj_np(cam, lon, lat, fov=28):
+    f = (H/2)/math.tan(math.radians(fov/2)); L, P = math.radians(cam['lon0']), math.radians(cam['lat0']); D = cam['D']
+    E = np.array([-math.sin(L), math.cos(L), 0]); F = np.array([math.cos(P)*math.cos(L), math.cos(P)*math.sin(L), math.sin(P)]); N = np.cross(F, E)
+    la, lo = np.radians(lat), np.radians(lon)
+    w = np.stack([np.cos(la)*np.cos(lo), np.cos(la)*np.sin(lo), np.sin(la)], -1)
+    x, y, z = w@E, w@N, w@F; dz = D - z
+    return W/2 + x/dz*f, H/2 - y/dz*f, z > 1/D + 0.02
+def usa_layer(img, t, cam, gmix):
+    a = float(ss(t, USA1+0.2, USA2-0.2)*(1-ss(t, USA3, USA3+0.6)))*gmix
+    if a <= 0.003: return img
+    k = 2
+    fillU = np.zeros((H*k, W*k), np.uint8); fillO = np.zeros_like(fillU); edge = np.zeros_like(fillU)
+    for name, polys in AMP.items():
+        for pp in polys:
+            x, y, v = _proj_np(cam, pp[:, 0], pp[:, 1])
+            if not v.all(): continue
+            q = np.round(np.stack([x, y], -1)*k*16).astype(np.int32)
+            cv2.fillPoly(fillU if name.startswith('United') else fillO, [q], 255, cv2.LINE_AA, 4)
+            cv2.polylines(edge, [q], True, 255, 2*k, cv2.LINE_AA, 4)
+    fU = cv2.resize(fillU, (W, H), interpolation=cv2.INTER_AREA).astype(np.float32)/255
+    fO = cv2.resize(fillO, (W, H), interpolation=cv2.INTER_AREA).astype(np.float32)/255
+    ed = cv2.resize(edge, (W, H), interpolation=cv2.INTER_AREA).astype(np.float32)/255
+    # USA: Farbe wie neutrale Länder der Karte, mit Leuchtkante; Nachbarn gedämpft
+    lum = img.mean(axis=2, keepdims=True)
+    us = np.clip((img*0.35 + lum*0.65)*0.75 + np.array([0.20, 0.25, 0.16], np.float32), 0, 1)
+    ot = (img*0.4 + lum*0.6)*0.6
+    img = img*(1-fU[..., None]*0.8*a) + us*fU[..., None]*0.8*a
+    img = img*(1-fO[..., None]*0.6*a) + ot*fO[..., None]*0.6*a
+    gl = cv2.GaussianBlur(ed*fU, (0, 0), 5)*1.3 + cv2.GaussianBlur(ed*fU, (0, 0), 1.5)*0.6
+    img = img*(1-ed[..., None]*0.7*a) + np.array([0.06, 0.06, 0.07], np.float32)*ed[..., None]*0.7*a
+    img = img + np.clip(gl, 0, 1)[..., None]*np.array([0.75, 0.82, 0.95], np.float32)*0.30*a
+    pr = make_proj(cam, W, H)
+    x, y = pr(-98.0, 39.3); b, g, kk = US_LAB; blit(img, b, x, y, 0.55, 0, a)
+    for (b, g, kk), lo, la in AM_LAB:
+        x, y = pr(lo, la); blit(img, b, x, y, 0.5, 0, a*0.8)
+    return img
 # ---------------------------------------------------------------- Bild t
 def ref_scale(skm): return (S2/skm)**0.5
 def render(fi):
@@ -1211,8 +1323,8 @@ def render(fi):
     if t < GLOBE_T1:
         gimg = globe_frame(fi); gcam = globe_cam(t)
         gmix = 1 - ss(t, GLOBE_T1-XF, GLOBE_T1)
-    elif TR:
-        gcam = vcam(t)
+    elif TR or in_usa(t):
+        gcam = vcam(t) if TR else vcam_usa(t)
         gmix = float(ss(gcam['D'], 1.95, 2.3))
         if gmix > 0: gimg = globe_frame(fi, 'trans')
     if TR and gmix >= 1:
@@ -1241,6 +1353,7 @@ def render(fi):
         img = mimg if gmix <= 0 else mimg*(1-gmix) + gimg*gmix
         def visible(lo, la): return True
     zk = ref_scale(skm); zl = (S2/skm)**0.75
+    if in_usa(t) and gmix > 0: img = usa_layer(img, t, gcam, gmix)
     # ---------- Fokus/Abdunklung/Sphären (nur Karte)
     if ids is not None:
         fw, dim = focus_at(t)
@@ -1279,7 +1392,7 @@ def render(fi):
         if key in ('DZ', 'DANZIGER BUCHT'): mx = 60
         vis = float(ss(px, 9, 13)*(1-ss(px, mx-14, mx)))
         if key in ('DZ',): vis *= float(ss(px, 9, 13))
-        if TR: vis *= 1-gmix
+        if TR or in_usa(t): vis *= 1-gmix
         else:
             if gmix > 0.5 and key not in ('DE', 'SU'): vis *= 0
             if gmix > 0: vis *= (1-gmix) + gmix*float(ss(t, T(5.8), T(6.6)))
@@ -1318,6 +1431,8 @@ def render(fi):
         v = win(t, a0, a1, 0.35, 0.4)
         if v > 0 and visible(lon, lat):
             x, y = scr(lon, lat); pop = 1 + 0.25*(1-ss(t, a0, a0+0.35))
+            if k_ == 'WF':   # Fuß der Stange auf dem Ort, Fahne wächst nach oben
+                blit(img, WF_SPR, x + 20*pop, y - 71*pop, 0.5*pop, 0, v); continue
             blit(img, PINS_BIG[k_], x, y-30, 0.5*pop, 0, v)
     # Polnische Truppen (Mobilmachung)
     for i, (lon, lat) in enumerate(PLPINS):
@@ -1353,8 +1468,8 @@ def render(fi):
 if __name__ == '__main__':
     if os.environ.get('CAMS'):     # Globus-Kameras des Übergangs für globe_v2.py
         out = {}
-        for fi in list(range(int(P0*FPS), int(TAG1_0*FPS)+2)) + list(range(int(ENDZ*FPS)+1, int(DUR*FPS)+2)):
-            c = vcam(fi/FPS)
+        for fi in list(range(int(P0*FPS), int(TAG1_0*FPS)+2)) + list(range(int(USA0*FPS)+1, int(USA5*FPS)+1)) + list(range(int(ENDZ*FPS)+1, int(DUR*FPS)+2)):
+            c = vcam_usa(fi/FPS) if in_usa(fi/FPS) else vcam(fi/FPS)
             if c['D'] > 1.9: out[fi] = c
         json.dump(out, open(os.environ['CAMS'], 'w')); print(len(out), 'cams'); sys.exit()
     if ONLY:

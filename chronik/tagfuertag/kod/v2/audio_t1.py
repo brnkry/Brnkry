@@ -16,18 +16,8 @@ def words(p):
         nums = [y for y in x if not isinstance(y, str)]; out.append((float(nums[0]), float(nums[1])))
     return sorted(out)
 def debreath(v, wp):
-    ws = words(wp); g = np.ones(len(v), np.float32); f = int(0.03*sr)
-    for (a0, a1), (b0, b1) in zip(ws, ws[1:]):
-        s0, s1 = a1 + 0.07, b0 - 0.07
-        if s1 - s0 < 0.12: continue
-        i, j = int(s0*sr), int(s1*sr)
-        seg = v[i:j]
-        if not len(seg) or 20*np.log10(np.sqrt((seg**2).mean()) + 1e-9) < -58: continue
-        k = 10**(-12/20)
-        g[i:j] = np.minimum(g[i:j], k)
-        g[i:i+f] = np.minimum(g[i:i+f], np.linspace(1, k, f)); g[j-f:j] = np.minimum(g[j-f:j], np.linspace(k, 1, f))
-    return v*g
-Ns = int(DUR*sr)
+    """abgeschaltet: Pegelsenkung zwischen Wörtern klang zerhackt"""
+    return v
 def put(dst, src, t):
     i = int(round(t*sr)); j = min(len(dst), i+len(src))
     if j > i: dst[i:j] += src[:j-i]
@@ -69,8 +59,8 @@ while len(seq) < Ns - int(C0*sr):
 fi = int(1.2*sr); seq[:fi] *= np.linspace(0, 1, fi)[:, None]
 mb = np.zeros((Ns, 2), np.float32); i0 = int(C0*sr); n = min(len(seq), Ns-i0); mb[i0:i0+n] = seq[:n]
 # Schluss: unter dem Globus etwas zurück, mit der Bildröhre aus
-e0, e1, e2 = int(ENDG*sr), int(ENDTV*sr), int((ENDTV+0.35)*sr)
-mb[e0:e1] *= np.linspace(1, 0.7, e1-e0)[:, None]; mb[e1:e2] *= np.linspace(0.7, 0, e2-e1)[:, None]; mb[e2:] = 0
+e0, e1, e2 = int(ENDG*sr), int(ENDS*sr), int((DUR-0.1)*sr)
+mb[e0:e1] *= np.linspace(1, 0.8, e1-e0)[:, None]; mb[e1:e2] *= np.linspace(0.8, 0, e2-e1)[:, None]; mb[e2:] = 0
 print('intro music at', round(M0, 2), 'cont starts', round(C0, 2))
 # Schreibmaschine: einzelne Anschläge aus tw1
 tw = np.fromfile(f'{SFX}/tw1.raw', np.float32)
@@ -93,11 +83,5 @@ def one(o):
 TICK, TOCK = one(0.06), one(0.41)
 for j, (tt, kind) in enumerate(date_ticks()):
     put(fx, (TICK if j % 2 == 0 else TOCK)*(0.22 if kind == 'tick' else 0.07), tt - 0.012)
-# Bildröhre aus: kurzes, leises Absinken (Hochton + Knacken + Rauschen)
-rng2 = np.random.default_rng(5); L = int(0.5*sr); tt_ = np.arange(L)/sr
-tone = np.sin(2*np.pi*np.cumsum(np.linspace(9000, 2500, L))/sr)*np.exp(-tt_*7)*0.035
-noise = rng2.normal(0, 1, L).astype(np.float32)*np.exp(-tt_*14)*0.05
-click = np.zeros(L, np.float32); click[:int(0.004*sr)] = np.hanning(int(0.008*sr))[:int(0.004*sr)]*0.25
-put(fx, (tone + noise + click).astype(np.float32), ENDTV)
 for name, a in (('voice_a', va), ('voice_b', vb), ('voice_c', vc), ('music_a', ma), ('music_b', mb), ('fx', fx)):
     a.astype(np.float32).tofile(f'{OUT}/{name}.raw')
