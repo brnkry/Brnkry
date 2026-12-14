@@ -36,7 +36,7 @@ f1, f2 = int((VOICE_END-0.6)*sr), int((VOICE_END+1.4)*sr); ma[f1:f2] *= np.linsp
 mc = np.fromfile(MC, np.float32).reshape(-1, 2)
 L0, L1, XF = 57.7, 137.7, 1.0
 C0 = VOICE_END + 0.1
-seq = mc[int(14.0*sr):int(L1*sr)].copy()
+seq = mc[int(19.0*sr):int(L1*sr)].copy()
 x = int(XF*sr)
 while len(seq) < Ns - int(C0*sr):
     nxt = mc[int((L0-XF)*sr):int(L1*sr)].copy()

@@ -37,6 +37,12 @@ Bir ülke anlatılırken o ülke öne çıkar, diğerleri soluklaşır. Yanda bi
 - Tag 1 klipleri: UFA Tonwoche 470 ve Universal Newsreel 803 (NARA, kamu malı). Kartlar: Franz Krause/Grass, 1998 kararları, Reichstag "seit 5.45", ilk atışlar 4.45, Krojanty efsanesi.
 - Süre 4:16.7. Sonraki adım: Boran'ın kulak/göz kontrolü, sonra Tag 2.
 
+## Tag 2-4 (Aralık 2026)
+- Ses: `ww2_wbw_t2_3_4.mp3` (195.5 sn), SPL1 52.15 / SPL2 154.45'te bölünür; her gün arası DG 3.4 sn "TAG n" kartı (`tl.py`: `T2`, `DAYCARDS`). Süre 7:42.9.
+- Düzeltmeler (Boran notları): 0:42 nefes kesiği (CUTS sessizliğe), gün sayısına göre tik sesi (`date_ticks()`: 1-3 gün tek tek tik, çok gün yumuşak tarama + son tik), arka plan mozaiği 2:00 sıçraması (`t % 120` kaldırıldı), intro müziği "Der Zweite Weltkrieg"den önce biter (M0 = 7.32), devam müziği m1 19. sn'den, 80 sn döngü (57.7-137.7), müzik -30 LUFS, başlıkların arkasında koyu bant, medya paneli okları ve kartları kapatmaz (`media_x` puanlama), gün geçişinde haftanın günü de değişir.
+- Klipler: UFA Tonwoche 471 (archive.org 1939-09-14-UfA-Tonwoche-471), Castle Films "War in Europe" 1940 (archive.org 51424-war-in-europe-mos, Periscope filigranı kırpıldı 496:372:179:0), Universal 803. Stutthof, Bromberg ve Tschenstochau katliamı için görüntü yok: harita + kart.
+- Render: 12 parça `FR=a:b` + `xargs -P4`, miks `t2/mix.sh` (iki geçişli doğrusal loudnorm).
+
 ## Veri indirme (yeni makinede)
 ```
 # Sınırlar ve kıyılar
