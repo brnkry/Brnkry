@@ -108,6 +108,51 @@ Was wusstet ihr davon noch nicht? Schreibt es in die Kommentare! 👇
 #ZweiterWeltkrieg #WW2 #Geschichte #Dokumentation #Polenfeldzug #Kriegsbeginn #1939 #Westerplatte
 ```
 
+### Facebook Englisch
+```
+The world on the brink. 23 August 1939: a pact in Moscow divides Eastern Europe. Nine days later, Germany invades Poland.
+
+In this episode we follow the first week of World War II day by day on the map: the staged attack on the Gleiwitz radio station, the invasion of Poland from three directions, the declarations of war from London and Paris, the sinking of the Athenia and the Westerplatte, which was meant to hold for twelve hours and held for seven days. And at the end, the bitter balance: Britain and France are at war, but not a single one of their soldiers is fighting in Poland.
+
+What did you not know about this? Tell us in the comments! 👇
+
+📸 Note: The original historical footage has been restored and enhanced by us.
+
+⚠️ This post is intended solely for historical education and documentation. It has no ideological, political or propaganda purpose.
+
+#WorldWar2 #WW2 #WWII #History #Documentary #InvasionOfPoland #1939 #Westerplatte
+```
+
+### Facebook Spanisch
+```
+El mundo al borde del abismo. 23 de agosto de 1939: un pacto en Moscú divide Europa del Este. Nueve días después, Alemania invade Polonia.
+
+En este episodio seguimos día a día sobre el mapa la primera semana de la Segunda Guerra Mundial: el falso ataque a la emisora de Gleiwitz, la invasión de Polonia desde tres direcciones, las declaraciones de guerra de Londres y París, el hundimiento del Athenia y la Westerplatte, que debía resistir doce horas y resistió siete días. Y al final, el amargo balance: Gran Bretaña y Francia están en guerra, pero ni uno solo de sus soldados combate en Polonia.
+
+¿Qué no sabías de todo esto? ¡Cuéntanoslo en los comentarios! 👇
+
+📸 Nota: Las imágenes históricas originales han sido restauradas y mejoradas por nosotros.
+
+⚠️ Esta publicación tiene un fin exclusivamente educativo y documental sobre la historia. No persigue ningún fin ideológico, político ni propagandístico.
+
+#SegundaGuerraMundial #WW2 #IIGuerraMundial #Historia #Documental #InvasiónDePolonia #1939 #Westerplatte
+```
+
+### Facebook Portugiesisch (Brasilien)
+```
+O mundo à beira do abismo. 23 de agosto de 1939: um pacto em Moscou divide o Leste Europeu. Nove dias depois, a Alemanha invade a Polônia.
+
+Neste episódio acompanhamos dia a dia, no mapa, a primeira semana da Segunda Guerra Mundial: o falso ataque à emissora de Gleiwitz, a invasão da Polônia por três direções, as declarações de guerra de Londres e Paris, o naufrágio do Athenia e a Westerplatte, que deveria resistir doze horas e resistiu sete dias. E no fim, o balanço amargo: a Grã-Bretanha e a França estão em guerra, mas nenhum soldado delas luta na Polônia.
+
+O que você não sabia sobre isso? Conte nos comentários! 👇
+
+📸 Nota: As imagens históricas originais foram restauradas e melhoradas por nós.
+
+⚠️ Esta publicação tem fins exclusivamente educativos e de documentação histórica. Não tem nenhum propósito ideológico, político ou de propaganda.
+
+#SegundaGuerraMundial #WW2 #IIGuerraMundial #História #Documentário #InvasãoDaPolônia #1939 #Westerplatte
+```
+
 ## Instagram (Reel/Trailer oder Karussell mit Thumbnail)
 ```
 12 Stunden sollte die Westerplatte halten. Es wurden 7 Tage. 🗺️
