@@ -158,7 +158,8 @@ def v916(name, lang='de', week=1, tr=2):
     S = Image.new('RGBA', (W0, H0), (0, 0, 0, 0)); cine_stripes(S, 860, 220)
     S = S.rotate(90, expand=True).crop((0, 0, 1080, 1920))   # 1080x1920, Band quer bei y ~ 750..1060
     sa = np.array(S.getchannel('A')); top = np.array([np.argmax(sa[:, x] > 200) for x in range(1080)])
-    dy = 200; S2 = Image.new('RGBA', (1080, 1920), (0, 0, 0, 0)); S2.alpha_composite(S, (0, dy)); top = top + dy
+    bot = np.array([sa.shape[0] - 1 - np.argmax(sa[::-1, x] > 200) for x in range(1080)])
+    dy = 200; S2 = Image.new('RGBA', (1080, 1920), (0, 0, 0, 0)); S2.alpha_composite(S, (0, dy)); top = top + dy; bot = bot + dy
     W, H = 1080, 1920
     can = Image.new('RGBA', (W, H), BG + (255,))
     T = tank(1560).convert('RGBA'); ty = 1000
@@ -185,11 +186,18 @@ def v916(name, lang='de', week=1, tr=2):
     IV1, IV2 = (246, 240, 226), (196, 186, 166); R1, R2 = (214, 34, 48), (150, 12, 26)
     fp = SRC + 'quarterback.otf'
     fa = fit(fp, [t1, t2 + ' ' + t3], [960, 980], 230, tr)
-    yb1 = int(top[540]) - 40
-    bb = ImageDraw.Draw(can).textbbox((W // 2, yb1), t1, font=fa, anchor='ms')
-    backdrop(can, (bb[0] - 50, bb[1] - 40, bb[2] + 50, bb[3] + 30))
-    ctext(can, (W // 2, yb1), t1, fa, IV1, IV2, anchor='ms', track=tr)
-    ctext(can, (W // 2, 1820), t2 + ' ' + t3, fa, R1, R2, anchor='ms', track=tr)
+    # Schrift parallel zum Streifen: ANGRIFF auf der roten Kante, AUF POLEN unter der weißen Kante
+    ang = np.degrees(np.arctan2(float(top[900] - top[180]), 720.0))
+    def slanted(txt, fnt, c1, c2, y, anchor, bd=False):
+        L = Image.new('RGBA', (W, H), (0, 0, 0, 0)); cx, cy = W // 2, H // 2
+        if bd:
+            bb = ImageDraw.Draw(L).textbbox((cx, cy), txt, font=fnt, anchor=anchor)
+            backdrop(L, (bb[0] - 50, bb[1] - 40, bb[2] + 50, bb[3] + 30))
+        ctext(L, (cx, cy), txt, fnt, c1, c2, anchor=anchor, track=tr)
+        L = L.rotate(-ang, center=(cx, cy), resample=Image.BICUBIC)
+        can.alpha_composite(L, (0, int(y - cy)))
+    slanted(t1, fa, IV1, IV2, int(top[540]) - 28, 'ms', bd=True)
+    slanted(t2 + ' ' + t3, fa, R1, R2, int(bot[540]) + 34, 'mt', bd=True)
     n = Image.effect_noise((W, H), 30).convert('RGB'); out = Image.blend(can.convert('RGB'), n, 0.05)
     out.save(OUT + name + '.jpg', quality=92); print(name)
     W, H = W0, H0
