@@ -18,6 +18,38 @@ def tank(w):
     return im.convert('RGB')
 
 TC = (0, 30, 640, 440); BLUR = 1.6; TW, TY = 1180, 210
+def cine_stripes(can, x0, tilt, ww=30, wr=54, gap=10, seed=7):
+    """filmischer Trenner: gerissene Kanten, Textur, gedämpftes Elfenbein und tiefes Rot mit Glühen"""
+    rng = np.random.default_rng(seed)
+    def wob(amp, sm):
+        n = rng.standard_normal(H + 200); k = np.exp(-np.linspace(-3, 3, sm) ** 2); k /= k.sum()
+        n = np.convolve(n, k, 'same')[100:100 + H]; return n / (np.abs(n).max() + 1e-6) * amp
+    ys = np.arange(H)[:, None]; xs = np.arange(W)[None, :]
+    c = x0 + (H - ys) * tilt / H
+    def band(l, r):
+        L = c + l + (wob(5, 61) + wob(2.5, 9) + rng.uniform(-1.2, 1.2, H))[:, None]
+        R = c + r + (wob(5, 61) + wob(2.5, 9) + rng.uniform(-1.2, 1.2, H))[:, None]
+        m = np.clip(xs - L + 0.5, 0, 1) * np.clip(R - xs + 0.5, 0, 1); return m.astype(np.float32)
+    mw = band(0, ww); mr = band(ww + gap, ww + gap + wr)
+    tex = np.array(Image.effect_noise((W, H), 60).filter(ImageFilter.GaussianBlur(1.2)), np.float32) / 255
+    streak = np.array(Image.effect_noise((W // 8, H), 80).resize((W, H), Image.BILINEAR).filter(ImageFilter.GaussianBlur(2)), np.float32) / 255
+    light = (0.78 + 0.32 * np.exp(-((ys - 430) / 420) ** 2)).astype(np.float32)   # Licht in der Mitte, Enden dunkler
+    t = (0.82 + 0.22 * tex * 0.5 + 0.18 * streak)[..., None] * light[..., None]
+    col_w = np.array([226, 218, 200], np.float32); col_r = np.array([158, 14, 30], np.float32)
+    rgb = np.zeros((H, W, 3), np.float32)
+    rgb += mw[..., None] * col_w * t; rgb += mr[..., None] * col_r * t * 1.08
+    a = np.clip(mw + mr, 0, 1)
+    # rotes Glühen
+    G = Image.fromarray((mr * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(26))
+    g = np.array(G, np.float32) / 255 * 0.55
+    glow = Image.new('RGBA', (W, H), (190, 20, 35, 0)); glow.putalpha(Image.fromarray((g * 255).astype(np.uint8)))
+    sh = Image.new('RGBA', (W, H), (0, 0, 0, 0)); sh.putalpha(Image.fromarray((a * 200).astype(np.uint8)))
+    can.alpha_composite(sh.filter(ImageFilter.GaussianBlur(16)), (12, 0))
+    can.alpha_composite(glow)
+    out = np.dstack([np.clip(rgb / np.maximum(a, 1e-3)[..., None], 0, 255), a * 255]).astype(np.uint8)
+    can.alpha_composite(Image.fromarray(out, 'RGBA'))
+
+SX = 850
 def b2(name):
     can = Image.new('RGBA', (W, H), BG + (255,))
     T = tank(TW); th = T.height
@@ -31,15 +63,15 @@ def b2(name):
     # Hitler links: über dem Panzerfoto ausblenden
     M = Image.new('RGBA', (W, H), BG + (255,)); M.alpha_composite(fade_right(P, 1000, 1200), (-20, 0))
     a = np.zeros((H, W), np.uint8); xs = np.arange(W)[None, :]; yy = np.arange(H)[:, None]
-    edge = 930 + 40 + (H - yy) * 220 / H   # links vom Streifen
+    edge = SX + 40 + (H - yy) * 220 / H   # links vom Streifen
     a[(xs < edge + 2)] = 255
     M.putalpha(Image.fromarray(a)); can.alpha_composite(M)
-    stripes(can, 930, w=40, tilt=220)
+    cine_stripes(can, SX, 220)
     for i, t in enumerate(['DIE ERSTE WOCHE', 'DES ZWEITEN', 'WELTKRIEGS']):
         text(can, (W - 60, 95 + i * 92), t, qb(82), PW, anchor='rm')
-    text(can, (880, 950), 'ANGRIFF', anton(190), WHITE, anchor='rm')
-    fa = anton(190); xp = 1110 + ImageDraw.Draw(can).textlength('AUF', font=fa) + 40
-    text(can, (1110, 950), 'AUF', fa, WHITE, anchor='lm')
+    text(can, (SX - 60, 950), 'ANGRIFF', anton(190), WHITE, anchor='rm')
+    fa = anton(190); xp = SX + 165 + ImageDraw.Draw(can).textlength('AUF', font=fa) + 40
+    text(can, (SX + 165, 950), 'AUF', fa, WHITE, anchor='lm')
     text(can, (xp, 950), 'POLEN', fa, PR, anchor='lm')
     save(grain(can), name)
 
