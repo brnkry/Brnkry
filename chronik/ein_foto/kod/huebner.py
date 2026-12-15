@@ -32,14 +32,22 @@ PATH = [(0.0, .50, .76, .46), (5.4, .50, .74, .40),        # handshake, slow pus
         (13.7, .28, .30, .46), (22.0, .27, .30, .40),       # Goebbels
         (23.3, .36, .70, .36), (24.6, .63, .66, .32),       # down along his coat, across the handshake to the chest
         (31.6, .65, .645, .28),                             # Iron Cross
-        (32.9, .90, .68, .34), (34.2, .95, .26, .42),       # along the coats to the right, then up
-        (REV - 0.5, .95, .21, .38),                         # soldiers on the right
-        (REV + 1.6, .5, .5, FULL * 0.97), (DUR, .5, .5, FULL)]   # pull back: the whole photo
+        (32.9, .90, .68, .34), (34.2, .91, .26, .42),       # along the coats to the right, then up
+        (REV - 0.4, .91, .21, .38)]                         # soldiers on the right (right edge of the crop = photo edge)
+TR0, TR1 = REV - 0.4, REV + 2.6                             # reveal: one smooth pull-back to the whole photo
 _pt = np.array([p[0] for p in PATH])
 _px = PchipInterpolator(_pt, [p[1] for p in PATH]); _py = PchipInterpolator(_pt, [p[2] for p in PATH]); _pz = PchipInterpolator(_pt, np.log([p[3] for p in PATH]))
 def ease(x): x = min(max(x, 0), 1); return x * x * (3 - 2 * x)
 def shotcam(k, t):
-    t = min(max(t, 0), DUR); return float(_px(t)), float(_py(t)), float(np.exp(_pz(t)))
+    t = min(max(t, 0), DUR)
+    if t < TR0: return float(_px(t)), float(_py(t)), float(np.exp(_pz(t)))
+    if t < TR1:   # zoom about a fixed point: positions interpolated in 1/zoom, so the move has no drift or wobble
+        u = 0.5 - 0.5 * np.cos(np.pi * (t - TR0) / (TR1 - TR0))
+        z0, z1 = PATH[-1][3], FULL; z = float(np.exp(np.log(z0) + (np.log(z1) - np.log(z0)) * u))
+        w = (z - z0) / (z1 - z0)
+        return PATH[-1][1] + (.5 - PATH[-1][1]) * w, PATH[-1][2] + (.5 - PATH[-1][2]) * w, z
+    u = (t - TR1) / (DUR - TR1); u = u * u * (3 - 2 * u) * 0.6 + u * 0.4
+    return .5, .5, float(FULL * (1 - 0.035 * u))
 def shots_at(t): return [(0, 1.0)]
 def colmix(t): return ease(t / (REV + 0.7)) if t < REV + 0.7 else 1.0
 
@@ -55,11 +63,11 @@ def shadowtext(lay, xy, s, f, fill, a):
     for o in range(10, 0, -2): dl.text(xy, s, font=f, fill=(0, 0, 0, int(30 * a)), stroke_width=o)
     dl.text(xy, s, font=f, fill=fill + (int(255 * a),))
 
-def view(cx, cy, z, cm):
+def view(cx, cy, z, cm, clamp=True):
     ch = SH_ * z; cw = ch * W / VH
     x0 = cx * SW_ - cw / 2; y0 = cy * SH_ - ch / 2
-    if cw <= SW_: x0 = min(max(x0, 0), SW_ - cw)
-    if ch <= SH_: y0 = min(max(y0, 0), SH_ - ch)
+    if clamp and cw <= SW_: x0 = min(max(x0, 0), SW_ - cw)
+    if clamp and ch <= SH_: y0 = min(max(y0, 0), SH_ - ch)
     # crop with padding (the whole-photo view is wider than the viewport's photo area)
     sx = W / cw
     ox, oy = -x0 * sx, -y0 * sx                       # position of the photo's origin in the viewport
@@ -80,7 +88,7 @@ def view(cx, cy, z, cm):
 def frame(t):
     cm = colmix(t); vp = None
     for k, w in shots_at(t):
-        v = view(*shotcam(k, t), cm); vp = v * w if vp is None else vp + v * w
+        v = view(*shotcam(k, t), cm, clamp=t < TR0); vp = v * w if vp is None else vp + v * w
     im = np.full((H, W, 3), DK, np.float32); im[VY0:VY0 + VH] = vp
     yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
     vig = 1 - 0.40 * (((xx - W / 2) / (W / 2)) ** 2 + ((yy - 960) / 760.0) ** 2).clip(0, 1.6) / 1.6
