@@ -1,0 +1,162 @@
+# Ein Foto, eine Geschichte | Folge 1: Willi Hübner, Lauban 1945. 1080x1920, 30 fps.
+# One photo: a slow camera over Boran's high-res original; the black-and-white print turns steadily into his colourised version
+# over the whole video and is fully coloured (and fully visible) at the reveal. No bar.
+# python3 huebner.py SW.jpg COLOR.jpg AUDDIR(voice.raw f32 48k mono + words.json) MUSIC.mp3 FONT.otf WORK OUT.mp4 [preview t1,t2,...]
+import sys, os, json, subprocess, numpy as np
+from multiprocessing import Pool
+from PIL import Image, ImageDraw, ImageFont, ImageFilter
+SWP, COLP, AUD, MUS, FONT, WORK, OUT = sys.argv[1:8]
+W, H, FPS, SR = 1080, 1920, 30, 48000
+VY0, VH = 420, 1400                    # photo viewport
+IV, GR, DK = (236, 232, 222), (150, 148, 142), 10
+os.makedirs(WORK, exist_ok=True)
+WS = json.load(open(f'{AUD}/words.json'))['words']
+def WT(txt, n=0): return [w for w in WS if w['text'] == txt][n]['start']
+DUR = WS[-1]['end'] + 1.6
+NF = int(DUR * FPS)
+REV = WT('Sein')                          # reveal: "Sein Name ist Willi Hübner."
+
+g_sw = np.asarray(Image.open(SWP).convert('L')).astype(np.float32)
+g_co = np.asarray(Image.open(COLP).convert('RGB')).astype(np.float32)
+SH_, SW_ = g_sw.shape
+FULL = SW_ * VH / W / SH_
+SW_IM = Image.fromarray(g_sw.astype(np.uint8)); CO_IM = Image.fromarray(g_co.astype(np.uint8))                  # zoom that shows the whole width
+
+# camera keyframes (t, cx, cy, zoom = crop height / photo height); log-zoom, eased between keys
+K = [(0.0, .49, .74, .44), (6.0, .50, .74, .40),
+     (6.9, .40, .25, .55), (12.2, .50, .25, .55),
+     (13.2, .265, .30, .46), (22.6, .265, .30, .40),
+     (23.5, .65, .62, .32), (32.2, .65, .62, .29),
+     (33.1, .78, .21, .40), (REV - 0.9, .90, .21, .40),
+     (REV + 0.7, .5, .5, FULL * 1.03), (DUR, .5, .5, FULL)]
+def ease(x): x = min(max(x, 0), 1); return x * x * (3 - 2 * x)
+def cam(t):
+    for (t0, x0, y0, z0), (t1, x1, y1, z1) in zip(K, K[1:]):
+        if t <= t1:
+            u = (t - t0) / (t1 - t0)
+            hold = (x0 == x1 and y0 == y1) or (t1 - t0) > 2.5   # long segments: linear drift; short ones: eased move
+            u = u if hold else ease(u)
+            return x0 + (x1 - x0) * u, y0 + (y1 - y0) * u, float(np.exp(np.log(z0) + (np.log(z1) - np.log(z0)) * u))
+    return K[-1][1:]
+def colmix(t): return ease(t / (REV + 0.7)) if t < REV + 0.7 else 1.0
+
+def font(s): return ImageFont.truetype(FONT, s)
+LAB = [(WT('Lauban,'), WT('Im') - 0.2, 'LAUBAN, MÄRZ 1945', 'NIEDERSCHLESIEN', 1470),
+       (WT('Joseph'), WT('Er') + 1.2, 'JOSEPH GOEBBELS', 'REICHSMINISTER FÜR PROPAGANDA', 1470),
+       (WT('Eiserne'), WT('Bei') + 1.5, 'EISERNES KREUZ', '2. KLASSE', 1470),
+       (WT('Willi'), DUR + 1, 'WILLI HÜBNER', None, 1480)]
+SUB2 = [(WT('16'), '16 JAHRE ALT', 1600), (WT('starb'), 'GESTORBEN 2010', 1675)]
+
+def shadowtext(lay, xy, s, f, fill, a):
+    dl = ImageDraw.Draw(lay)
+    for o in range(10, 0, -2): dl.text(xy, s, font=f, fill=(0, 0, 0, int(30 * a)), stroke_width=o)
+    dl.text(xy, s, font=f, fill=fill + (int(255 * a),))
+
+def frame(t):
+    cx, cy, z = cam(t); cm = colmix(t)
+    ch = SH_ * z; cw = ch * W / VH
+    x0 = cx * SW_ - cw / 2; y0 = cy * SH_ - ch / 2
+    if cw <= SW_: x0 = min(max(x0, 0), SW_ - cw)
+    if ch <= SH_: y0 = min(max(y0, 0), SH_ - ch)
+    # crop with padding (the whole-photo view is wider than the viewport's photo area)
+    sx = W / cw
+    ox, oy = -x0 * sx, -y0 * sx                       # position of the photo's origin in the viewport
+    pw, ph = SW_ * sx, SH_ * sx
+    vp = np.full((VH, W, 3), DK, np.float32)
+    # region of the viewport covered by the photo
+    ax0, ay0 = max(0, int(np.floor(ox))), max(0, int(np.floor(oy))); ax1, ay1 = min(W, int(np.ceil(ox + pw))), min(VH, int(np.ceil(oy + ph)))
+    bx = (max(0, (ax0 - ox) / sx), max(0, (ay0 - oy) / sx), min(SW_, (ax1 - ox) / sx), min(SH_, (ay1 - oy) / sx))
+    a = np.asarray(SW_IM.resize((ax1 - ax0, ay1 - ay0), Image.BICUBIC, box=bx)).astype(np.float32)
+    b = np.asarray(CO_IM.resize((ax1 - ax0, ay1 - ay0), Image.BICUBIC, box=bx)).astype(np.float32)
+    mix = a[..., None] * (1 - cm) + b * cm
+    # soft edge where the photo ends inside the viewport (reveal)
+    yy, xx = np.mgrid[ay0:ay1, ax0:ax1].astype(np.float32)
+    e = np.minimum.reduce([np.clip((xx - ox) / 18, 0, 1), np.clip((ox + pw - xx) / 18, 0, 1), np.clip((yy - oy) / 18, 0, 1), np.clip((oy + ph - yy) / 18, 0, 1)])
+    vp[ay0:ay1, ax0:ax1] = mix * e[..., None] + DK * (1 - e[..., None])
+    im = np.full((H, W, 3), DK, np.float32); im[VY0:VY0 + VH] = vp
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+    vig = 1 - 0.40 * (((xx - W / 2) / (W / 2)) ** 2 + ((yy - 1120) / 760.0) ** 2).clip(0, 1.6) / 1.6
+    fade = np.clip((yy - VY0) / 160, 0, 1) * np.clip((VY0 + VH - yy) / 160, 0, 1)
+    flick = 1 + 0.012 * np.sin(t * 23.0) + 0.008 * np.sin(t * 7.3 + 1)
+    im = im * (vig * fade)[..., None] * flick + DK * (1 - fade[..., None])
+    im += np.random.default_rng(int(t * FPS)).normal(0, 5, (H, W))[..., None]
+    img = Image.fromarray(im.clip(0, 255).astype(np.uint8)).convert('RGBA')
+    d = ImageDraw.Draw(img)
+    f = font(46); s = 'EIN FOTO, EINE GESCHICHTE'; d.text(((W - d.textlength(s, f)) / 2, 150), s, font=f, fill=IV)
+    d.line((390, 230, 690, 230), fill=GR, width=2)
+    f = font(34); s = 'FOLGE 1'; d.text(((W - d.textlength(s, f)) / 2, 255), s, font=f, fill=GR)
+    lay = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+    for ta, tb, lab, sub, y in LAB:
+        if not (ta - 0.05 <= t <= tb + 0.4): continue
+        al = min(ease((t - ta + 0.05) / 0.35), 1 - ease((t - tb) / 0.4)); rise = 24 * (1 - ease((t - ta + 0.05) / 0.45))
+        big = sub is None; sz = 112 if big else 78; f = font(sz)
+        while ImageDraw.Draw(lay).textlength(lab, f) > 820: sz -= 4; f = font(sz)
+        x = (W - ImageDraw.Draw(lay).textlength(lab, f)) / 2
+        if sub:   # soft dark backing so the words read on light coats
+            bh = sz + 18 + 52; bw = max(ImageDraw.Draw(lay).textlength(lab, f), 600) + 120
+            bk = Image.new('RGBA', (W, H), (0, 0, 0, 0)); ImageDraw.Draw(bk).rounded_rectangle(((W - bw) / 2, y - 20, (W + bw) / 2, y + bh + 20), 30, fill=(4, 5, 6, int(150 * al)))
+            lay.alpha_composite(bk.filter(ImageFilter.GaussianBlur(28)))
+        shadowtext(lay, (x, y + rise), lab, f, IV, al)
+        if sub:
+            f2 = font(40); ImageDraw.Draw(lay).text(((W - ImageDraw.Draw(lay).textlength(sub, f2)) / 2, y + sz + 18 + rise), sub, font=f2, fill=(205, 200, 190, int(255 * al)), stroke_width=3, stroke_fill=(0, 0, 0, int(160 * al)))
+    for ta, s, y in SUB2:
+        if t < ta - 0.05: continue
+        al = ease((t - ta + 0.05) / 0.35); rise = 18 * (1 - ease((t - ta + 0.05) / 0.45)); f2 = font(52 if '16' in s else 40)
+        col = IV if '16' in s else (190, 186, 176)
+        x = (W - ImageDraw.Draw(lay).textlength(s, f2)) / 2; shadowtext(lay, (x, y + rise), s, f2, col, al)
+    img.alpha_composite(lay)
+    return img.convert('RGB')
+
+def render_chunk(args):
+    c, a, b = args; out = f'{WORK}/part{c:02d}.mp4'
+    p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
+                          '-c:v', 'libx264', '-preset', 'medium', '-b:v', '14M', '-maxrate', '18M', '-bufsize', '28M', '-pix_fmt', 'yuv420p', out], stdin=subprocess.PIPE)
+    for i in range(a, b): p.stdin.write(frame(i / FPS).tobytes())
+    p.stdin.close(); p.wait(); return out
+
+def breath_gate(v, below=24.0, hold=0.08, pre=0.03, minlen=0.06, ramp=0.025):
+    n = int(0.01 * SR); m = len(v) // n
+    db = 20 * np.log10(np.sqrt((v[:m * n].reshape(m, n) ** 2).mean(1)) + 1e-9)
+    ref = np.median([db[int(w['start'] * 100):int(w['end'] * 100) + 1].max() for w in WS if w['end'] > w['start'] + 0.02])
+    q = db < ref - below; keep = ~q
+    h, p_ = int(hold * 100), int(pre * 100); k2 = keep.copy()
+    for i in np.where(keep)[0]: k2[max(0, i - p_):i + h + 1] = True
+    i = 0
+    while i < m:   # only gate runs that are long enough
+        if not k2[i]:
+            j = i
+            while j < m and not k2[j]: j += 1
+            if j - i < int(minlen * 100): k2[i:j] = True
+            i = j
+        else: i += 1
+    g = np.repeat(k2.astype(np.float32), n); g = np.concatenate([g, np.ones(len(v) - len(g), np.float32)])
+    r = int(ramp * SR); c = np.cumsum(np.concatenate([np.zeros(1), g])); g2 = (c[r:] - c[:-r]) / r
+    g = np.concatenate([np.full(r // 2, g2[0]), g2, np.full(len(g) - len(g2) - r // 2, g2[-1])])[:len(v)]
+    return v * g
+
+def audio():
+    v = np.fromfile(f'{AUD}/voice.raw', np.float32); v = v / np.abs(v).max() * 0.89; v = breath_gate(v)
+    N = int(DUR * SR); voice = np.zeros(N, np.float32); voice[:min(N, len(v))] = v[:N]
+    voice.tofile(f'{WORK}/voice.raw')
+    # Documentary Show from the first second (no fade-in), 0.12 under the narration with sidechain, fades out at the end
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', f'{WORK}/voice.raw', '-i', MUS,
+                    '-filter_complex', f'[0:a]aformat=channel_layouts=stereo,asplit=2[v][sc];'
+                    f'[1:a]aresample={SR},aformat=channel_layouts=stereo,atrim=0:{DUR:.3f},volume=0.12,afade=t=out:st={DUR - 2.5:.3f}:d=2.5[m];'
+                    f'[m][sc]sidechaincompress=threshold=0.03:ratio=4:attack=20:release=350[md];'
+                    f'[v][md]amix=inputs=2:normalize=0:duration=first,loudnorm=I=-14:TP=-1.5:LRA=11[o]',
+                    '-map', '[o]', '-ar', str(SR), '-c:a', 'pcm_s16le', f'{WORK}/mix.wav'], check=True)
+
+if __name__ == '__main__':
+    if len(sys.argv) > 8:
+        ts = [float(x) for x in sys.argv[8].split(',')]
+        P = Image.new('RGB', (len(ts) * 270, 480))
+        for i, tt in enumerate(ts): P.paste(frame(tt).resize((270, 480)), (i * 270, 0))
+        P.save(f'{WORK}/preview.jpg', quality=90); print('REV', REV, 'DUR', DUR); sys.exit()
+    audio()
+    nc = os.cpu_count(); per = int(np.ceil(NF / nc))
+    with Pool(nc) as p: parts = p.map(render_chunk, [(c, c * per, min(NF, (c + 1) * per)) for c in range(nc)])
+    with open(f'{WORK}/list.txt', 'w') as fl:
+        for q in parts: fl.write(f"file '{os.path.abspath(q)}'\n")
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', f'{WORK}/list.txt', '-i', f'{WORK}/mix.wav',
+                    '-c:v', 'copy', '-c:a', 'aac', '-b:a', '256k', '-movflags', '+faststart', '-shortest', OUT], check=True)
+    print('fertig', OUT, round(DUR, 2))
