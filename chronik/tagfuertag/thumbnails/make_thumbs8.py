@@ -33,16 +33,18 @@ def v8(name, t1='WAS GESCHAH', t23=('AM ERSTEN', 'TAG?'), tr=-3, lang='de'):
     can = background()
     SX = 860
     # Rydz links, gespiegelt: Originalgesicht bei (749, 749), Mützenoberkante y 12 in 1728x2304
-    RS = 0.58; R = person('rydz_cut.png', RS); rx = 370 - int((1728 - 749) * RS); ry = 215
-    # Hitler rechts, nicht gespiegelt: Nase bei x 1198 im 2304x1728-Original, Faust links davon
-    HS = 0.60; Hh = person('hitler_cut.png', HS, mirror=False); hx = 1330 - int(1198 * HS); hy = 70
+    # gleiche Kopfgröße und Augenhöhe (gemessen): Auge-Kinn im Original Rydz 366 px, Hitler 389 px;
+    # Augenhöhe im Original Rydz y 611, Hitler y 353
+    EYE = 500
+    RS = 0.62; R = person('rydz_cut.png', RS); rx = 370 - int((1728 - 749) * RS); ry = EYE - int(611 * RS)
+    HS = RS * 366 / 389; Hh = person('hitler_cut.png', HS, mirror=False); hx = 1330 - int(1198 * HS); hy = EYE - int(353 * HS)
     shadow_under(can, R, (rx, ry)); can.alpha_composite(R, (rx, ry))
     cine_stripes(can, SX, 220)
     shadow_under(can, Hh, (hx, hy)); can.alpha_composite(Hh, (hx, hy))
     # untere Abdunklung für den Titel
     D = Image.new('RGBA', (W, H), BG + (0,)); yy = np.arange(H)[:, None] * np.ones((1, W))
     D.putalpha(Image.fromarray((np.clip((yy - 760) / 300, 0, 1) * 170).astype(np.uint8))); can.alpha_composite(D)
-    series_tag(can, tag_lines(lang, 1), 60, anchor='lm', y0=62, step=62, maxw=470)
+    series_tag(can, tag_lines(lang, 1), W - 60, anchor='rm', y0=70, step=66, maxw=560)
     IV1, IV2 = (246, 240, 226), (196, 186, 166); R1, R2 = (214, 34, 48), (150, 12, 26)
     t2, t3 = t23; fp = SRC + 'quarterback.otf'
     fa = fit(fp, [t1, t2 + ' ' + t3], [790, 880], 320, tr)
