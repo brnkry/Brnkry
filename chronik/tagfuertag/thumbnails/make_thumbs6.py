@@ -88,10 +88,19 @@ def put(L, xy, col, shadow=190, blur=12):
     sh = Image.new('RGBA', can.size, (0, 0, 0, 0)); sh.putalpha(m.filter(ImageFilter.GaussianBlur(blur)).point(lambda v: v * shadow // 255))
     can.alpha_composite(sh)
     t = Image.new('RGBA', can.size, col + (0,)); m = Image.new('L', can.size, 0); m.paste(L, (x0, y0)); t.putalpha(m); can.alpha_composite(t)
-put(tl('DER ZWEITE WELTKRIEG', qb(34), 5), (50, 46), IVORY)
-put(tl('TAG FÜR TAG', qb(104), 4), (44, 92), IVORY)
+# Titel oben über die ganze Breite, darunter TAG FÜR TAG mittig, Datum links unten
+M = 40
+sz = 200
+while True:
+    T1 = tl('DER ZWEITE WELTKRIEG', qb(sz), int(sz * 0.08))
+    if T1.width <= W - 2 * M: break
+    sz -= 2
+put(T1, ((W - T1.width) / 2, 34), IVORY)
+T2 = tl('TAG FÜR TAG', qb(int(sz * 0.62)), 6)
+put(T2, ((W - T2.width) / 2, 34 + T1.height + 26), IVORY)
 t3 = tl('1. BIS 7. SEPTEMBER 1939', qb(32), 3)
-o = Image.new('RGBA', can.size, (0, 0, 0, 0)); ImageDraw.Draw(o).rectangle((50, 214, 50 + t3.width + 30, 214 + t3.height + 24), fill=REDC + (255,))
-can.alpha_composite(o); put(t3, (65, 226), IVORY, shadow=0)
+bx0, by1 = 40, H - 40; by0 = by1 - t3.height - 24
+o = Image.new('RGBA', can.size, (0, 0, 0, 0)); ImageDraw.Draw(o).rectangle((bx0, by0, bx0 + t3.width + 30, by1), fill=REDC + (255,))
+can.alpha_composite(o); put(t3, (bx0 + 15, by0 + 12), IVORY, shadow=0)
 can.convert('RGB').save(OUT, quality=93)
 print('ok', OUT)
