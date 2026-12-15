@@ -16,8 +16,18 @@ def WT(txt, n=0): return WS[widx(txt, n)]['start']
 def WTE(txt, n=0): return WS[widx(txt, n)]['end']
 _vo = np.fromfile(f'{AUD}/voice.raw', np.float32)
 _en = np.sqrt(np.convolve(_vo ** 2, np.ones(480) / 480, 'same'))
-def quiet(t0, t1):                # leisester Punkt zwischen zwei Wörtern
-    a, b = int(t0 * SR), max(int(t0 * SR) + 1, int(t1 * SR)); return (a + int(np.argmin(_en[a:b]))) / SR
+_db = 20 * np.log10(np.sqrt((_vo[:len(_vo) // 480 * 480].reshape(-1, 480) ** 2).mean(1)) + 1e-9)   # 10-ms-Pegel
+def quiet(t0, t1):
+    """Schnittpunkt zwischen zwei Wörtern: Mitte der längsten echten Stille. Die Wortzeiten der Transkription
+    sind am Satzende oft zu spät (Ende = Beginn des nächsten Worts), daher großzügig vor t0 suchen."""
+    a, b = max(0, int((t0 - 0.8) * 100)), int((t1 + 0.02) * 100)
+    sil = _db[a:b] < _db.max() - 50
+    best, cur, bi = 0, 0, None
+    for i, q in enumerate(sil):
+        cur = cur + 1 if q else 0
+        if cur > best: best, bi = cur, i
+    if best >= 5: return (a + bi - best / 2 + 0.5) / 100
+    i0, i1 = int(t0 * SR), max(int(t0 * SR) + 1, int(t1 * SR)); return (i0 + int(np.argmin(_en[i0:i1]))) / SR
 def is_end(w): return w['text'].endswith(('.', '?', ':')) and not w['text'][:-1].replace(':', '').isdigit()
 i_min, i_zehn, i_sek, i_licht, i_dann = widx('Minute.'), widx('zehn') - 1, widx('Sekunden.'), widx('Licht.'), widx('Dann')
 TS = WS[i_min]['start']
@@ -245,12 +255,8 @@ def audio():
     voice = np.zeros(N, np.float32); prev = 0.0
     for c, gap in CUTS + [(len(v) / SR, 0)]:
         seg = v[int(prev * SR):int(c * SR)].copy()
-        inn = [w for w in WD if prev - 0.02 <= w[0] < c]
-        if inn and prev > 0:
-            k0 = max(0, int((inn[0][0] - prev - 0.05) * SR)); seg[:k0] = 0; seg[k0:k0 + f] *= np.linspace(0, 1, f)
-        if inn and c < len(v) / SR - 0.01:
-            k1 = min(len(seg), int((inn[-1][1] - prev + 0.07) * SR)); seg[k1:] = 0
-            seg[max(0, k1 - f):k1] *= np.linspace(1, 0, k1 - max(0, k1 - f))
+        e = int(0.005 * SR)   # Schnitte liegen in Stille; nur kurze Sicherheitsrampen
+        seg[:e] *= np.linspace(0, 1, e); seg[-e:] *= np.linspace(1, 0, e)
         put(voice, seg, V(prev) if prev > 0 else 0.0); prev = c
     # Musik: Intro-Steigerung, endet genau bei 0 (Steigerungsende im Langvideo: 114.2)
     ma = np.fromfile(MUSA, np.float32).reshape(-1, 2); mb = np.fromfile(MUSB, np.float32).reshape(-1, 2)
