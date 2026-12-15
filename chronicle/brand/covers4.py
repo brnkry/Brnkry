@@ -112,6 +112,7 @@ JOBS = {
  'juutilainen': ('juuc/code', 'cov', (0.56, 0.5, 1.0), ('C', 'DM'), [('ILMARI JUUTILAINEN', 120, 'w'), ('437 FEINDFLÜGE', 140, 'y')], 'KEIN JÄGER TRAF IHN JE', 84, S + 'juuc/thumbs/DE_Juutilainen.jpg'),
  'panzerfunker': ('pfunk/code', 'cov', (0.56, 0.5, 1.0), ('C', 'DM'), [('PANZERFUNKER', 150, 'w'), ('AUSBILDUNG', 150, 'y')], 'FUNKEN BEI VOLLER FAHRT', 84, S + 'pfunk/thumbs/DE_Panzerfunker.jpg'),
  'stuka': ('stukc/code', 'cov2', (0.5, 0.5, 1.0), ('C', 'DM'), [('DAS HEULEN', 150, 'w'), ('KAM ZUERST', 150, 'y')], 'DANN FIEL DIE BOMBE', 84, S + 'stukc/thumbs/DE_Stuka_Jericho.jpg'),
+ 'hindenburg': ('hind/code', 'cov', (0.38, 0.5, 1.0), ('C', 'DM'), [('EINE MINUTE VOR', 120, 'w'), ('HINDENBURG', 170, 'y')], 'LAKEHURST, 6. MAI 1937', 84, S + 'hind/thumbs/DE_Hindenburg.jpg'),
  'oppeln': ('oppc/code', 'cov', (0.5, 0.0, 1.0), ('C', 'DM'), [('SEIN WORT AN ROMMEL', 100, 'w'), ('„KATASTROPHE.“', 140, 'y')], 'HERMANN VON OPPELN-BRONIKOWSKI', 72, S + 'oppc/thumbs/DE_Oppeln_Short.jpg'),
 }
 if __name__ == '__main__':
