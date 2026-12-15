@@ -4,6 +4,7 @@
 import sys, os, json, subprocess, numpy as np
 from multiprocessing import Pool
 from PIL import Image, ImageDraw, ImageFont
+HCUT = '../tagfuertag/thumbnails/hitler_cut.png'
 ARCH, AUD, MUSA, MUSB, TW1, QB, WORK, OUT = sys.argv[1:9]
 W, H, FPS, SR = 1080, 1920, 30, 48000
 IV, RED, GR = (236, 232, 222), (178, 22, 34), (150, 148, 142)
@@ -49,7 +50,12 @@ assert G > 0.3, 'Sprecher zu langsam für 50 s'
 
 # ---------- Einstellungen (Video-Start, Video-Ende, Quelle-Start, Zoom0, Zoom1, cx, cy) ----------
 PLAN = -1.0
-SH = [(0.0, V(WT('Doch')) - 0.1, PLAN, 1, 1, .5, .5),
+HIT = -2.0
+SH = [(0.0, 4.3, 81.0, 1.00, 1.07, .5, .5),
+      (4.3, V(WT('Holzbaracke')) - 0.8, 89.9, 1.02, 1.09, .45, .5),
+      (V(WT('Holzbaracke')) - 0.8, V(WT('Adolf')) - 0.1, PLAN, 1, 1, .5, .5),
+      (V(WT('Adolf')) - 0.1, V(WT('General')) - 0.15, HIT, 1, 1, .5, .5),
+      (V(WT('General')) - 0.15, V(WT('Doch')) - 0.1, PLAN, 1, 1, .5, .5),
       (V(WT('Doch')) - 0.1, V(WT('Mussolini')) - 0.15, 56.5, 1.00, 1.06, .55, .5),
       (V(WT('Mussolini')) - 0.15, V(WT('Stauffenberg', 0)) - 0.1, 66.0, 1.04, 1.10, .5, .45),
       (V(WT('Stauffenberg', 0)) - 0.1, T0, PLAN, 1, 1, .5, .5),
@@ -58,7 +64,7 @@ SH = [(0.0, V(WT('Doch')) - 0.1, PLAN, 1, 1, .5, .5),
       (V(WT('überlebt')) - 0.1, V(WT('Vier')) - 0.1, 77.0, 1.00, 1.05, .92, .4),
       (V(WT('Vier')) - 0.1, V(WT('derselben')) - 0.4, 40.5, 1.02, 1.08, .5, .5),
       (V(WT('derselben')) - 0.4, DUR + 0.1, 48.5, 1.00, 1.06, .5, .5)]
-SRC_END = {56.5: 65.5, 66.0: 69.6, 28.2: 33.6, 34.5: 37.8, 77.0: 79.8, 40.5: 44.8, 48.5: 55.0}
+SRC_END = {81.0: 85.3, 89.9: 93.5, 56.5: 65.5, 66.0: 69.6, 28.2: 33.6, 34.5: 37.8, 77.0: 79.8, 40.5: 44.8, 48.5: 55.0}
 def extract(k):
     v0, v1, s0 = SH[k][:3]
     if s0 < 0: return None
@@ -77,7 +83,9 @@ def at(t): return V(t)
 LY = 1150                        # Textmitte über Filmbildern
 LP = 1430                        # Textmitte unter dem Lageplan
 LAB = [  # (start, ende, [(text, größe, farbe)], y)
-    (at(WT('24')), at(WTE('Hitler.')) + 0.3, [('24 MÄNNER', 150, IV)], LP),
+    (at(WT('24')), at(WT('Adolf')) - 0.15, [('24 MÄNNER', 150, IV)], LP),
+    (at(WT('Adolf')), at(WT('General')) - 0.2, [('ADOLF HITLER', 120, IV)], LP),
+    (at(WT('General')), at(WT('Unter')) - 0.15, [('LAGEVORTRAG', 52, GR), ('OSTFRONT', 130, IV)], LP),
     (at(WT('Kilogramm')) - 0.3, at(WTE('läuft.')) + 0.4, [('1 KG SPRENGSTOFF', 120, IV), ('DER ZEITZÜNDER LÄUFT', 46, GR)], LP),
     (at(WT('Oberst')), at(WTE('Telefonat.')) + 0.3, [('OBERST', 48, GR), ('CLAUS SCHENK', 100, IV), ('GRAF VON STAUFFENBERG', 74, IV)], LP),
     (at(WT('Geplant')), at(WT('Doch')) - 0.15, [('2 LADUNGEN GEPLANT', 92, IV)], LP),
@@ -117,7 +125,8 @@ _cache = {}
 def src_frame(k, i):
     p = extract(k)
     if k not in _cache:
-        _cache.clear(); _cache[k] = np.fromfile(p, np.uint8).reshape(-1, 480, 640)
+        if len(_cache) > 1: _cache.pop(min(_cache))
+        _cache[k] = np.fromfile(p, np.uint8).reshape(-1, 480, 640)
     a = _cache[k]; return a[min(i, len(a) - 1)]
 
 YY = np.arange(H)[:, None].astype(np.float32); XX = np.arange(W)[None, :].astype(np.float32)
@@ -125,25 +134,201 @@ FADE = np.clip((YY - 540) / 300, 0, 1) ** 1.4
 VIG = np.clip(1 - 0.45 * (((XX - W / 2) / (W * .75)) ** 2 + ((YY - 1150) / (H * .6)) ** 2), 0, 1)
 TEXTSHADE = None
 
-# ---------- Lageplan (gezeichnet; Weltkoordinaten in Metern) ----------
+# ---------- Lageplan (Weltkoordinaten in Metern), realistischer Look ----------
 # Lagebaracke schematisch: Raum 12,5 x 5 m, schwerer Eichentisch mit zwei Sockeln, Tür links. Hitler Mitte Längsseite,
 # rechts von ihm der Sockel, dahinter die Tasche. Keine exakte Rekonstruktion, nur Anordnung (so im Text: "Zwischen der Tasche und Hitler steht ein massiver Tischsockel").
-PW, PH, SS = 1080, 1380, 2          # Bildbereich, Supersampling
-PCY = 440                           # Bildmitte (lokal) für die Kamera
-PAPER, GRID, WALL, TAB, TABL, MAN = (22, 21, 19), (33, 32, 29), (206, 201, 190), (58, 54, 48), (150, 146, 138), (150, 148, 142)
-AMB = (226, 168, 58)
+# Texturen (Wald, Kies, Dach, Dielen, Eichentisch, Karten) werden einmal vorberechnet; Figuren von oben mit Schatten;
+# leichte Perspektive (Kamera schräg von oben) und Tiefenunschärfe oben. Nur Grautöne, Akzente rot und weiß.
+from PIL import ImageFilter
+PW, PH = 1080, 1380                  # Bildbereich
+IW, IH = 1400, 1560                  # Leinwand vor der Perspektive
+RD = (196, 34, 40); WH = (236, 232, 222)
 ROOM = (0.0, 0.0, 12.5, 5.0); TABLE = (3.4, 1.85, 9.1, 3.15); PLINTHS = [(4.2, 1.95, 4.6, 3.05), (8.0, 1.95, 8.4, 3.05)]
 HITLER, GENERAL, CASE = (5.9, 3.6), (5.15, 3.6), (8.75, 2.85)
 DOOR, STAUF0 = (0.0, 4.2), (8.9, 3.65)
 _men = [HITLER, GENERAL] + [(x, 3.6) for x in (4.4, 6.65, 7.4, 8.15)] + [(x, 1.4) for x in (3.8, 4.55, 5.3, 6.05, 6.8, 7.55, 8.3, 9.05)] \
        + [(2.85, 2.2), (2.85, 2.9), (9.65, 2.15), (9.65, 2.85)] + [(x, 4.35) for x in (4.9, 5.75, 6.95, 7.8, 9.4, 10.6)]
 MEN = _men[:24]
+ANG = np.radians(134); RDIR = (np.cos(ANG), np.sin(ANG))
 _rng = np.random.default_rng(20)
-TREES = []
-while len(TREES) < 420:
-    x, y = _rng.uniform(-260, 220), _rng.uniform(-200, 240)
-    if -14 < x < 27 and -10 < y < 15: continue
-    TREES.append((x, y, _rng.uniform(3.5, 7.5)))
+
+def vnoise(h, w, sy, sx, rng):
+    a = rng.normal(0, 1, (h // sy + 3, w // sx + 3)).astype(np.float32)
+    return np.asarray(Image.fromarray(a, 'F').resize((w // sx * sx + 3 * sx, h // sy * sy + 3 * sy), Image.BICUBIC))[:h, :w]
+
+# --- Außen: 8 px/m ---
+EX0, EY0, EPX = -300.0, -220.0, 8
+EW, EH = 540 * EPX, 540 * EPX
+def _road_d(x, y):   # Abstand zur Straße (von der Tür nach links unten)
+    px, py = x - DOOR[0], y - DOOR[1]; u = px * RDIR[0] + py * RDIR[1]
+    if u < 0: return np.hypot(px, py)
+    return abs(px * RDIR[1] - py * RDIR[0])
+BUNKERS = [(38, -42, 22, 13), (-62, -48, 16, 24), (58, 52, 15, 9), (-150, -20, 24, 14), (110, -120, 18, 18), (-40, 150, 20, 12), (150, 90, 14, 22)]
+def _ext():
+    g = 36 + 8 * vnoise(EH, EW, 48, 48, _rng) + 5 * vnoise(EH, EW, 6, 6, _rng)
+    yy, xx = np.mgrid[0:EH, 0:EW].astype(np.float32); wx = xx / EPX + EX0; wy = yy / EPX + EY0
+    # Lichtung und Straße (Kies)
+    cl = np.clip(np.minimum.reduce([wx + 14, 27 - wx, wy + 10, 15 - wy]) / 4, 0, 1)
+    px, py = wx - DOOR[0], wy - DOOR[1]; u = px * RDIR[0] + py * RDIR[1]
+    rd = np.where(u < 0, np.hypot(px, py), np.abs(px * RDIR[1] - py * RDIR[0]))
+    road = np.clip((2.6 - rd) / 1.2, 0, 1)
+    grav = 92 + 7 * vnoise(EH, EW, 4, 4, _rng)
+    g = g * (1 - np.maximum(cl, road)) + grav * np.maximum(cl, road)
+    del yy, xx, wx, wy, px, py, u, rd
+    img = Image.fromarray(g.clip(0, 255).astype(np.uint8), 'L')
+    def E(x, y): return ((x - EX0) * EPX, (y - EY0) * EPX)
+    # Schatten: Bäume, Bunker, Baracke
+    sh = Image.new('L', (EW, EH), 0); ds = ImageDraw.Draw(sh)
+    trees = []
+    while len(trees) < 4100:
+        x, y = _rng.uniform(-305, 245), _rng.uniform(-225, 325)
+        if -16 < x < 29 and -12 < y < 17: continue
+        if _road_d(x, y) < 6: continue
+        if any(bx - 3 < x < bx + bw + 3 and by - 3 < y < by + bh + 3 for bx, by, bw, bh in BUNKERS): continue
+        trees.append((x, y, _rng.uniform(3.0, 6.5)))
+    trees.sort(key=lambda q: q[1])
+    for x, y, r in trees:
+        a, b = E(x + 0.45 * r - r, y + 0.6 * r - r); c, e = E(x + 0.45 * r + r, y + 0.6 * r + r); ds.ellipse([a, b, c, e], fill=255)
+    for bx, by, bw, bh in BUNKERS + [(0, 0, 12.5, 5.0)]:
+        ds.rectangle([E(bx + 0.9, by + 1.2), E(bx + bw + 0.9, by + bh + 1.2)], fill=255)
+    sh = np.asarray(sh.filter(ImageFilter.GaussianBlur(7))).astype(np.float32) / 255
+    g = np.asarray(img).astype(np.float32) * (1 - 0.55 * sh)
+    img = Image.fromarray(g.clip(0, 255).astype(np.uint8), 'L'); d = ImageDraw.Draw(img)
+    # Bunker: Betondach
+    for bx, by, bw, bh in BUNKERS:
+        d.rectangle([E(bx, by), E(bx + bw, by + bh)], fill=118)
+        d.rectangle([E(bx + 0.6, by + 0.6), E(bx + bw - 0.6, by + bh - 0.6)], fill=128)
+    # Baracke: Dachpappe in Bahnen, First in der Mitte
+    d.rectangle([E(-0.3, -0.3), E(12.8, 5.3)], fill=104)
+    for yb in np.arange(-0.3, 5.3, 0.9): d.line([E(-0.3, yb), E(12.8, yb)], fill=92, width=1)
+    d.rectangle([E(-0.3, -0.3), E(12.8, 2.5)], fill=None)
+    # Baumkronen: mehrere Klumpen, Licht von links oben
+    for x, y, r in trees:
+        base = _rng.uniform(62, 88)
+        for _ in range(6):
+            ox, oy = _rng.uniform(-0.45, 0.45) * r, _rng.uniform(-0.45, 0.45) * r; rr = r * _rng.uniform(0.42, 0.62)
+            d.ellipse([E(x + ox - rr, y + oy - rr), E(x + ox + rr, y + oy + rr)], fill=int(base - 14))
+            rh = rr * 0.62
+            d.ellipse([E(x + ox - rr * 0.3 - rh, y + oy - rr * 0.3 - rh), E(x + ox - rr * 0.3 + rh, y + oy - rr * 0.3 + rh)], fill=int(base + 8))
+    a = np.asarray(img.filter(ImageFilter.GaussianBlur(0.8))).astype(np.float32)
+    a += 9 * vnoise(EH, EW, 2, 2, _rng) + 5 * _rng.normal(0, 1, a.shape)
+    return Image.fromarray(a.clip(0, 255).astype(np.uint8), 'L')
+EXT = _ext()
+
+# --- Nah: 40 px/m (Kies, Dach scharf) ---
+MX0, MY0, MPX = -30.0, -25.0, 40
+MW, MH = 75 * MPX, 60 * MPX
+def _mid():
+    a = np.asarray(EXT.resize((MW, MH), Image.BICUBIC, box=((MX0 - EX0) * EPX, (MY0 - EY0) * EPX, (MX0 + 75 - EX0) * EPX, (MY0 + 60 - EY0) * EPX))).astype(np.float32)
+    a += 7 * vnoise(MH, MW, 2, 2, _rng) + 4 * vnoise(MH, MW, 10, 10, _rng)
+    img = Image.fromarray(a.clip(0, 255).astype(np.uint8), 'L'); d = ImageDraw.Draw(img)
+    def M(x, y): return ((x - MX0) * MPX, (y - MY0) * MPX)
+    d.rectangle([M(-0.3, -0.3), M(12.8, 5.3)], fill=106)
+    for yb in np.arange(-0.3, 5.3, 0.9):
+        d.rectangle([M(-0.3, yb), M(12.8, yb + 0.06)], fill=86)
+    d.rectangle([M(-0.3, 2.42), M(12.8, 2.58)], fill=126)
+    d.rectangle([M(-0.3, -0.3), M(12.8, 2.42)], outline=None)
+    a = np.asarray(img).astype(np.float32)
+    rr = (slice(int((-0.3 - MY0) * MPX), int((5.3 - MY0) * MPX)), slice(int((-0.3 - MX0) * MPX), int((12.8 - MX0) * MPX)))
+    a[rr] += 6 * vnoise(a[rr].shape[0], a[rr].shape[1], 3, 30, _rng)
+    yy = np.arange(MH)[:, None] / MPX + MY0; xx = np.arange(MW)[None, :] / MPX + MX0
+    al = np.clip(np.minimum.reduce([np.broadcast_to(xx - MX0, (MH, MW)), np.broadcast_to(MX0 + 75 - xx, (MH, MW)),
+                                    np.broadcast_to(yy - MY0, (MH, MW)), np.broadcast_to(MY0 + 60 - yy, (MH, MW))]) / 5, 0, 1)
+    return Image.fromarray(a.clip(0, 255).astype(np.uint8), 'L'), Image.fromarray((al * 255).astype(np.uint8), 'L')
+MID, MIDA = _mid()
+
+# --- Innen: 160 px/m ---
+IX0, IY0, IPX = -0.15, -0.15, 160
+IWt, IHt = int(12.8 * IPX), int(5.3 * IPX)
+def _int():
+    def I(x, y): return ((x - IX0) * IPX, (y - IY0) * IPX)
+    h, w = IHt, IWt
+    # Dielen längs
+    a = np.zeros((h, w), np.float32); pw_ = int(0.19 * IPX)
+    grain = 5 * vnoise(h, w, 2, 90, _rng) + 3 * vnoise(h, w, 1, 25, _rng)
+    for r0 in range(0, h, pw_):
+        a[r0:r0 + pw_] = _rng.uniform(78, 96)
+        a[r0:r0 + 2] -= 22
+        x = -_rng.uniform(0, 3) * IPX
+        while x < w:
+            x += _rng.uniform(2.2, 4.2) * IPX
+            if 0 < x < w: a[r0:r0 + pw_, int(x):int(x) + 2] -= 18
+    a += grain
+    # Licht durch die Fenster (Nordwand)
+    L = Image.new('L', (w, h), 0); dl = ImageDraw.Draw(L)
+    for wx in (1.5, 3.5, 5.5, 7.5, 9.5, 11.5):
+        dl.polygon([I(wx - 0.55, 0), I(wx + 0.55, 0), I(wx + 1.0, 2.3), I(wx - 0.1, 2.3)], fill=255)
+    a += 30 * np.asarray(L.filter(ImageFilter.GaussianBlur(28))).astype(np.float32) / 255
+    img = Image.fromarray(a.clip(0, 255).astype(np.uint8), 'L')
+    # Schatten des Tisches
+    S_ = Image.new('L', (w, h), 0); ImageDraw.Draw(S_).rectangle([I(TABLE[0] + 0.1, TABLE[1] + 0.14), I(TABLE[2] + 0.16, TABLE[3] + 0.22)], fill=255)
+    sa = np.asarray(S_.filter(ImageFilter.GaussianBlur(14))).astype(np.float32) / 255
+    a = np.asarray(img).astype(np.float32) * (1 - 0.6 * sa)
+    # Tischplatte Eiche
+    x0, y0 = map(int, I(TABLE[0], TABLE[1])); x1, y1 = map(int, I(TABLE[2], TABLE[3]))
+    tw, th = x1 - x0, y1 - y0
+    top = 104 + 9 * vnoise(th, tw, 2, 70, _rng) + 4 * vnoise(th, tw, 1, 12, _rng)
+    for yb in range(0, th, int(0.33 * IPX)): top[yb:yb + 2] -= 20
+    top[:3] += 30; top[:, :3] += 22; top[-4:] -= 30; top[:, -4:] -= 26
+    a[y0:y1, x0:x1] = top
+    img = Image.fromarray(a.clip(0, 255).astype(np.uint8), 'L'); d = ImageDraw.Draw(img)
+    # Karten auf dem Tisch
+    for mx, my, mw, mh, rot in [(4.3, 2.05, 1.25, 0.85, -3), (5.75, 2.0, 1.5, 0.95, 2), (7.4, 2.1, 1.1, 0.8, -6), (6.4, 2.55, 0.9, 0.55, 8)]:
+        m = Image.new('L', (int(mw * IPX), int(mh * IPX)), 200); dm = ImageDraw.Draw(m)
+        for k in range(1, 6): dm.line([(k * m.width / 6, 0), (k * m.width / 6, m.height)], fill=176, width=1)
+        for k in range(1, 4): dm.line([(0, k * m.height / 4), (m.width, k * m.height / 4)], fill=176, width=1)
+        for _ in range(2):
+            pts = [(_rng.uniform(0, m.width), _rng.uniform(0, m.height))]
+            for _ in range(8): pts.append((pts[-1][0] + _rng.uniform(10, 30), pts[-1][1] + _rng.normal(0, 6)))
+            dm.line(pts, fill=150, width=2)
+        dm.rectangle([0, 0, m.width - 1, m.height - 1], outline=150, width=2)
+        mk = Image.new('L', m.size, 255)
+        m = m.rotate(rot, Image.BICUBIC, expand=True); mk = mk.rotate(rot, Image.BICUBIC, expand=True)
+        px_, py_ = I(mx, my); img.paste(70, (int(px_ + 10), int(py_ + 12)), mk.filter(ImageFilter.GaussianBlur(6)).point(lambda v: v * 0.35))
+        img.paste(m, (int(px_), int(py_)), mk)
+    # Wände mit Fenstern und Tür
+    t_ = int(0.15 * IPX)
+    al = Image.new('L', (w, h), 255)
+    d.rectangle([0, 0, w, t_], fill=150); d.rectangle([0, h - t_, w, h], fill=150); d.rectangle([0, 0, t_, h], fill=150); d.rectangle([w - t_, 0, w, h], fill=150)
+    for wx in (1.5, 3.5, 5.5, 7.5, 9.5, 11.5):
+        d.rectangle([I(wx - 0.55, -0.12), I(wx + 0.55, 0.0)], fill=205); d.line([I(wx, -0.12), I(wx, 0.0)], fill=120, width=3)
+    d.rectangle([I(-0.15, DOOR[1] - 0.45), I(0.0, DOOR[1] + 0.45)], fill=88)
+    d.line([I(0.0, DOOR[1] - 0.45), I(0.85, DOOR[1] - 0.15)], fill=60, width=6)
+    a = np.asarray(img).astype(np.float32)
+    # Innenschatten an den Wänden
+    yy = np.arange(h)[:, None]; xx = np.arange(w)[None, :]
+    dist = np.minimum(np.minimum(yy - t_, h - t_ - yy), np.minimum(xx - t_, w - t_ - xx)).astype(np.float32)
+    a *= np.where(dist > 0, 1 - 0.35 * np.exp(-dist / 25), 1)
+    return Image.merge('LA', (Image.fromarray(a.clip(0, 255).astype(np.uint8), 'L'), al))
+INT = _int()
+
+# --- Figuren von oben (Blick nach oben = Norden), 160 px/m ---
+def _man(kind):
+    S2 = 2; n = int(0.95 * IPX) * S2; c = n / 2; k = IPX * S2
+    im = Image.new('LA', (n, n), (0, 0)); d = ImageDraw.Draw(im)
+    def e(cx, cy, rx, ry, f): d.ellipse([c + cx * k - rx * k, c + cy * k - ry * k, c + cx * k + rx * k, c + cy * k + ry * k], fill=f)
+    e(0.06, 0.08, 0.27, 0.15, (0, 70))                           # Schatten (weich)
+    e(-0.21, -0.05, 0.065, 0.13, (78, 255)); e(0.21, -0.05, 0.065, 0.13, (78, 255))   # Arme nach vorn
+    d.rounded_rectangle([c - 0.25 * k, c - 0.1 * k, c + 0.25 * k, c + 0.1 * k], radius=0.1 * k, fill=(98, 255))   # Schultern
+    d.rounded_rectangle([c - 0.21 * k, c - 0.09 * k, c + 0.12 * k, c - 0.01 * k], radius=0.04 * k, fill=(116, 255))
+    if kind == 'hitler':
+        e(0, -0.02, 0.095, 0.105, (40, 255)); e(-0.025, -0.05, 0.045, 0.04, (62, 255))
+    else:
+        e(0, -0.115, 0.075, 0.035, (30, 255))                      # Mützenschirm
+        e(0, -0.02, 0.115, 0.115, (150, 255)); e(0, -0.02, 0.085, 0.085, (132, 255)); e(-0.025, -0.045, 0.04, 0.035, (165, 255))
+    im = im.resize((n // S2, n // S2), Image.LANCZOS)
+    a = np.asarray(im).astype(np.float32); a[..., 1] = np.asarray(im.split()[1].filter(ImageFilter.GaussianBlur(0.6)))
+    return Image.fromarray(a.astype(np.uint8), 'LA')
+SPR = {k: _man(k) for k in ('man', 'hitler')}
+def _face(mx, my):
+    tx = min(max(mx, TABLE[0] + 0.3), TABLE[2] - 0.3); ty = 2.5
+    return np.degrees(np.arctan2(ty - my, tx - mx))
+MSPR = []
+for i, (mx, my) in enumerate(MEN):
+    ang = _face(mx, my)       # Sprite schaut nach -y (Norden = -90°); Drehung gegen den Uhrzeigersinn in PIL
+    MSPR.append(SPR['hitler' if i == 0 else 'man'].rotate(-(ang + 90), Image.BICUBIC))
+STSPR = SPR['man']
+
 i_er = widx('Er'); T_ER = V(WS[i_er]['start'])
 T_DOOR = T_ER + 3.0; T_200 = V(WT('200'))
 def stauf_pos(t):
@@ -152,131 +337,213 @@ def stauf_pos(t):
     if t < T_DOOR:
         u = ease((t - T_ER) / (T_DOOR - T_ER)); return (STAUF0[0] + (DOOR[0] + 0.4 - STAUF0[0]) * u, STAUF0[1] + (DOOR[1] - STAUF0[1]) * u)
     u = min(1.0, (t - T_DOOR) / (T_200 - T_DOOR)); u = 1 - (1 - u) ** 1.3
-    d = 200 * u; ang = np.radians(134)   # nach links unten
-    return (DOOR[0] + d * np.cos(ang), DOOR[1] + d * np.sin(ang))
+    d = 200 * u
+    return (DOOR[0] + d * RDIR[0], DOOR[1] + d * RDIR[1])
 i_noch = [i for i, w in enumerate(WS) if w['text'] == 'Noch'][1]
 T_NZ = V(WS[i_noch]['start'])
-CAM = [(0.0, 6.25, 2.5, 3.0), (V(WT('Holzbaracke')) - 0.9, 6.25, 2.5, 8.0), (V(WT('Holzbaracke')) + 0.5, 6.25, 2.5, 72),
-       (V(WT('Unter')) - 0.2, 6.25, 2.5, 72), (V(WT('Unter')) + 0.9, 7.8, 3.0, 150), (V(WT('Oberst')) - 0.4, 7.8, 3.0, 150),
-       (V(WT('Oberst')) + 0.5, 6.25, 2.5, 72), (V(WT('Zwischen')) - 0.3, 6.25, 2.5, 72), (V(WT('Zwischen')) + 0.8, 7.3, 3.0, 140),
-       (T_NZ - 0.2, 7.3, 3.0, 140), (T_NZ + 2.4, -68, 64, 3.6), (T0 + 1, -70, 66, 3.75)]
+T_HB = V(WT('Holzbaracke'))
+CAM = [(T_HB - 0.8, 6.25, 2.5, 7.0), (T_HB + 0.9, 6.25, 2.5, 70), (V(WT('24')) + 0.4, 6.25, 2.5, 82),
+       (V(WT('Unter')) - 0.2, 6.25, 2.5, 82), (V(WT('Unter')) + 0.9, 7.9, 2.8, 165), (V(WT('Oberst')) - 0.4, 7.9, 2.8, 175),
+       (V(WT('Oberst')) + 0.5, 5.6, 2.7, 80), (V(WT('Doch')), 6.25, 2.7, 86),
+       (V(WT('Stauffenberg', 0)) - 0.1, 6.6, 2.7, 96), (V(WT('Zwischen')) - 0.3, 6.9, 2.8, 104), (V(WT('Zwischen')) + 0.8, 7.2, 3.0, 150),
+       (T_NZ - 0.2, 7.2, 3.0, 158), (T_NZ + 1.7, -68, 70, 3.6), (T0 + 1, -70, 66, 3.75)]
 def cam(t):
+    if t <= CAM[0][0]: return CAM[0][1:]
     for (t0, x0, y0, s0), (t1, x1, y1, s1) in zip(CAM, CAM[1:]):
         if t <= t1:
             u = ease((t - t0) / (t1 - t0)) if t1 - t0 < 4 else (t - t0) / (t1 - t0)
             ls = np.log(s0) + (np.log(s1) - np.log(s0)) * u
-            # Position so, dass der Zoom ruhig wirkt: in Bildschirmeinheiten interpolieren
             w = (1 / np.exp(ls) - 1 / s0) / (1 / s1 - 1 / s0) if abs(s1 - s0) > 1e-6 else u
             return x0 + (x1 - x0) * w, y0 + (y1 - y0) * w, float(np.exp(ls))
     return CAM[-1][1:]
+
+# --- Perspektive: Ausgabe -> Leinwand ---
+def _coeffs(src, dst):
+    A = []; B = []
+    for (x, y), (u, v) in zip(src, dst):
+        A += [[x, y, 1, 0, 0, 0, -u * x, -u * y], [0, 0, 0, x, y, 1, -v * x, -v * y]]; B += [u, v]
+    return np.linalg.solve(np.array(A, float), np.array(B, float))
+_OUT = [(0, 0), (PW, 0), (0, PH), (PW, PH)]
+_IN = [(0, 0), (IW, 0), ((IW - PW) / 2, IH), ((IW + PW) / 2, IH)]
+CO = _coeffs(_OUT, _IN)              # out -> in (für PIL)
+CI = _coeffs(_IN, _OUT)              # in -> out
+def _ap(c, x, y):
+    w = c[6] * x + c[7] * y + 1; return ((c[0] * x + c[1] * y + c[2]) / w, (c[3] * x + c[4] * y + c[5]) / w)
+ICY = _ap(CO, PW / 2, 540)[1]        # Leinwandzeile, die im Bild bei y=470 landet
+DOFM = (np.clip((420 - np.arange(PH)) / 420, 0, 1) ** 1.6)[:, None, None].astype(np.float32)
+
+def _sample(tex, X0, Y0, px, cx, cy, s, can, alpha=1.0, amask=None):
+    wx0, wy0 = cx - IW / 2 / s, cy - ICY / s; wx1, wy1 = cx + IW / 2 / s, cy + (IH - ICY) / s
+    tw, th = tex.size; tx0, ty0, tx1, ty1 = X0, Y0, X0 + tw / px, Y0 + th / px
+    ax0, ay0, ax1, ay1 = max(wx0, tx0), max(wy0, ty0), min(wx1, tx1), min(wy1, ty1)
+    if ax1 <= ax0 or ay1 <= ay0 or alpha <= 0: return
+    cx0, cy0 = int(np.floor((ax0 - wx0) * s)), int(np.floor((ay0 - wy0) * s)); cx1, cy1 = int(np.ceil((ax1 - wx0) * s)), int(np.ceil((ay1 - wy0) * s))
+    cx1, cy1 = min(cx1, IW), min(cy1, IH)
+    if cx1 - cx0 < 1 or cy1 - cy0 < 1: return
+    box = ((cx0 / s + wx0 - X0) * px, (cy0 / s + wy0 - Y0) * px, (cx1 / s + wx0 - X0) * px, (cy1 / s + wy0 - Y0) * px)
+    box = (max(0, box[0]), max(0, box[1]), min(tw, box[2]), min(th, box[3]))
+    part = tex.resize((cx1 - cx0, cy1 - cy0), Image.BILINEAR, box=box)
+    if part.mode == 'LA': m = part.split()[1]; part = part.split()[0]
+    elif amask is not None: m = amask.resize((cx1 - cx0, cy1 - cy0), Image.BILINEAR, box=box)
+    else: m = Image.new('L', part.size, 255)
+    if alpha < 1: m = m.point(lambda v: int(v * alpha))
+    can.paste(part, (cx0, cy0), m)
+
 _pf = {}
 def PF(s):
     if s not in _pf: _pf[s] = ImageFont.truetype(QB, s)
     return _pf[s]
+def _tag(d, x, y, txt, sz, a, col=WH, bar=None):
+    f = PF(sz); L = d.textlength(txt, font=f); pad = sz * 0.45
+    x = min(max(x, L / 2 + pad + 20), PW - 170 - L / 2 - pad)
+    d.rounded_rectangle([x - L / 2 - pad, y - sz * 0.62, x + L / 2 + pad, y + sz * 0.62], radius=sz * 0.3, fill=(10, 10, 10, int(190 * a)))
+    if bar: d.rectangle([x - L / 2 - pad, y + sz * 0.62 - 5, x + L / 2 + pad, y + sz * 0.62], fill=bar + (int(255 * a),))
+    d.text((x, y), txt, font=f, fill=col + (int(255 * a),), anchor='mm')
+
 def plan_rgb(t):
-    cx, cy, s = cam(t); S2 = SS
-    im = Image.new('RGB', (PW * S2, PH * S2), PAPER); d = ImageDraw.Draw(im)
-    def P(x, y): return ((x - cx) * s + PW / 2) * S2, ((y - cy) * s + PCY) * S2
-    # Raster: 1 m innen, 10 m außen
-    step = 1.0 if s > 30 else 10.0
-    if s * step > 18:
-        x0w = cx - PW / 2 / s; x1w = cx + PW / 2 / s; y0w = cy - PCY / s; y1w = cy + (PH - PCY) / s
-        for gx in np.arange(np.floor(x0w / step) * step, x1w + step, step): d.line([P(gx, y0w), P(gx, y1w)], fill=GRID, width=S2)
-        for gy in np.arange(np.floor(y0w / step) * step, y1w + step, step): d.line([P(x0w, gy), P(x1w, gy)], fill=GRID, width=S2)
-    # Bäume (außen)
-    ta = np.clip((np.log(40) - np.log(s)) / (np.log(40) - np.log(14)), 0, 1)
-    if ta > 0:
-        for x, y, r in TREES:
-            a_, b_ = P(x - r, y - r); c_, e_ = P(x + r, y + r)
-            if c_ < 0 or a_ > PW * S2 or e_ < 0 or b_ > PH * S2: continue
-            col = tuple(int(PAPER[k] + (c - PAPER[k]) * ta) for k, c in enumerate((44, 49, 40)))
-            d.ellipse([a_, b_, c_, e_], fill=col)
-    # Weg Stauffenbergs (gestrichelt)
-    sp = stauf_pos(t)
-    if t > T_DOOR:
-        n = 60; pts = [stauf_pos(T_DOOR + (t - T_DOOR) * i / n) for i in range(n + 1)]
-        for i in range(0, n, 2): d.line([P(*pts[i]), P(*pts[i + 1])], fill=AMB, width=int(3 * S2))
-    # Raum
-    x0, y0, x1, y1 = ROOM
-    d.rectangle([P(x0, y0), P(x1, y1)], fill=(30, 29, 26), outline=WALL, width=max(2, int(0.14 * s * S2)))
-    if s > 20:
-        for wx in (1.5, 3.5, 5.5, 7.5, 9.5, 11.5):   # Fenster an der Nordwand
-            d.line([P(wx - 0.55, 0), P(wx + 0.55, 0)], fill=(120, 140, 150), width=max(2, int(0.14 * s * S2)))
-        d.line([P(0, DOOR[1] - 0.45), P(0, DOOR[1] + 0.45)], fill=(30, 29, 26), width=max(3, int(0.2 * s * S2)))
-        d.rectangle([P(*TABLE[:2]), P(*TABLE[2:])], fill=TAB, outline=TABL, width=int(2 * S2))
-        hl = 0.0
-        tz = V(WT('massiver')) - 0.2
-        if t >= tz: hl = min(1, (t - tz) / 0.4) * (0.75 + 0.25 * np.sin((t - tz) * 6))
-        for k, (a, b, c, e) in enumerate(PLINTHS):
-            col = TABL if k == 0 else tuple(int(TABL[j] + (AMB[j] - TABL[j]) * hl) for j in range(3))
-            if k == 1 and hl > 0: d.rectangle([P(a, b), P(c, e)], fill=tuple(int(TAB[j] + (AMB[j] - TAB[j]) * hl * 0.45) for j in range(3)))
-            for yy in np.arange(b, e, 0.16): d.line([P(a, yy), P(a, min(e, yy + 0.08))], fill=col, width=int(2 * S2)); d.line([P(c, yy), P(c, min(e, yy + 0.08))], fill=col, width=int(2 * S2))
-            d.line([P(a, b), P(c, b)], fill=col, width=int(2 * S2)); d.line([P(a, e), P(c, e)], fill=col, width=int(2 * S2))
-        # Männer
+    cx, cy, s = cam(t)
+    def P(x, y): return ((x - cx) * s + IW / 2, (y - cy) * s + ICY)
+    def O(x, y): return _ap(CI, *P(x, y))
+    can = Image.new('L', (IW, IH), 40)
+    _sample(EXT, EX0, EY0, EPX, cx, cy, s, can)
+    if s > 9: _sample(MID, MX0, MY0, MPX, cx, cy, s, can, alpha=min(1, (s - 9) / 6), amask=MIDA)
+    ra = float(np.clip((np.log(34) - np.log(s)) / (np.log(34) - np.log(14)), 0, 1))
+    ia = 1 - ra
+    if ia > 0:
+        _sample(INT, IX0, IY0, IPX, cx, cy, s, can, alpha=ia)
+        # Figuren
         t24 = V(WT('24')) - 0.4
-        r = 0.27
         for i, (mx, my) in enumerate(MEN):
-            ta_ = t24 + i * 0.06
+            ta_ = t24 + i * 0.05
             if t < ta_: continue
-            al = min(1, (t - ta_) / 0.25); col = MAN
-            if i == 0 and t >= V(WT('Adolf')) - 0.1: col = WALL
-            if i == 1 and V(WT('General')) - 0.1 <= t < V(WT('Unter')): col = tuple(int(MAN[j] + (WALL[j] - MAN[j]) * (0.5 + 0.5 * np.sin(t * 7))) for j in range(3))
-            col = tuple(int(PAPER[j] + (col[j] - PAPER[j]) * al) for j in range(3))
-            d.ellipse([P(mx - r, my - r), P(mx + r, my + r)], fill=col)
-            if i == 0 and t >= V(WT('Adolf')) - 0.1:
-                q = min(1, (t - V(WT('Adolf')) + 0.1) / 0.3)
-                d.ellipse([P(mx - r - 0.14, my - r - 0.14), P(mx + r + 0.14, my + r + 0.14)], outline=WALL, width=int(2 * S2))
-                fx, fy = P(mx, my + 0.75)
-                d.text((fx, fy), 'HITLER', font=PF(26 * S2), fill=tuple(int(PAPER[j] + (WALL[j] - PAPER[j]) * q) for j in range(3)), anchor='mm')
+            al = min(1, (t - ta_) / 0.25) * ia
+            sp_ = MSPR[i]; n = max(4, int(sp_.width * s / IPX))
+            sp2 = sp_.resize((n, n), Image.BILINEAR); a_ = sp2.split()[1]
+            if al < 1: a_ = a_.point(lambda v: int(v * al))
+            x, y = P(mx, my); can.paste(sp2.split()[0], (int(x - n / 2), int(y - n / 2)), a_)
+        if t < T_DOOR + 0.6:
+            sp = stauf_pos(t); mv = t >= T_ER
+            ang = np.degrees(np.arctan2(DOOR[1] - STAUF0[1], DOOR[0] + 0.4 - STAUF0[0])) if mv else _face(*STAUF0)
+            sp_ = STSPR.rotate(-(ang + 90), Image.BICUBIC); n = max(4, int(sp_.width * s / IPX))
+            sp2 = sp_.resize((n, n), Image.BILINEAR); x, y = P(*sp)
+            fa = ia * (1 - np.clip((t - T_DOOR) / 0.5, 0, 1))
+            can.paste(sp2.split()[0], (int(x - n / 2), int(y - n / 2)), sp2.split()[1].point(lambda v: int(v * fa)))
+    out = can.convert('RGB').transform((PW, PH), Image.PERSPECTIVE, tuple(CO), Image.BICUBIC)
+    a = np.asarray(out).astype(np.float32)
+    bl = np.asarray(out.resize((PW // 6, PH // 6), Image.BILINEAR).resize((PW, PH), Image.BILINEAR)).astype(np.float32)
+    a = a * (1 - DOFM) + bl * DOFM
+    a = a * np.array([1.0, 0.99, 0.965], np.float32)
+    out = Image.fromarray(a.clip(0, 255).astype(np.uint8)).convert('RGBA')
+    L = Image.new('RGBA', (PW, PH), (0, 0, 0, 0)); d = ImageDraw.Draw(L)
+    def rad(x, y, r): p = O(x, y); q = O(x + r, y); return p, abs(q[0] - p[0])
+    if ia > 0.05:
+        # Sockel (Röntgenblick) ab "Zwischen"
+        tz = V(WT('Zwischen')) - 0.3
+        if t >= tz:
+            q = min(1, (t - tz) / 0.4); pul = 0.75 + 0.25 * np.sin((t - tz) * 6)
+            for k, (a_, b_, c_, e_) in enumerate(PLINTHS):
+                if k == 0: continue
+                poly = [O(a_, b_), O(c_, b_), O(c_, e_), O(a_, e_)]
+                d.polygon(poly, fill=WH + (int(70 * q * pul * ia),), outline=WH + (int(255 * q * ia),))
+            p = O(8.2, 3.05); _tag(d, p[0], p[1] + 46, 'SOCKEL', 30, q * ia)
         # Tasche
         tc = V(WT('Aktentasche.')) - 0.1
         if t >= tc:
-            q = min(1, (t - tc) / 0.3); pul = 0.8 + 0.2 * np.sin(t * 8)
-            col = tuple(int(PAPER[j] + (AMB[j] * pul - PAPER[j]) * q) for j in range(3))
-            d.rectangle([P(CASE[0] - 0.24, CASE[1] - 0.11), P(CASE[0] + 0.24, CASE[1] + 0.11)], fill=col)
-            d.line([P(CASE[0] - 0.09, CASE[1] - 0.11), P(CASE[0] - 0.09, CASE[1] - 0.19), P(CASE[0] + 0.09, CASE[1] - 0.19), P(CASE[0] + 0.09, CASE[1] - 0.11)], fill=col, width=int(2 * S2))
-    # Stauffenberg
-    if t < T0:
-        r = 0.27 if s > 20 else 2.2 / s * 3.0
-        a1, b1 = P(sp[0] - r, sp[1] - r); a2, b2 = P(sp[0] + r, sp[1] + r)
-        if a2 - a1 < 14 * S2:
-            m_ = (a1 + a2) / 2, (b1 + b2) / 2; a1, b1, a2, b2 = m_[0] - 7 * S2, m_[1] - 7 * S2, m_[0] + 7 * S2, m_[1] + 7 * S2
-        d.ellipse([a1, b1, a2, b2], fill=AMB)
-        if V(WT('Oberst')) <= t < T_DOOR + 0.5 or t >= T_NZ:
-            fx, fy = (a1 + a2) / 2, b2 + 26 * S2
-            d.text((fx, fy), 'STAUFFENBERG', font=PF(26 * S2), fill=AMB, anchor='mm')
-    # Dach (außen) über dem Raum
-    ra = np.clip((np.log(30) - np.log(s)) / (np.log(30) - np.log(12)), 0, 1)
-    out = im.resize((PW, PH), Image.BILINEAR)
-    if ra > 0:
-        L = Image.new('RGBA', (PW, PH), (0, 0, 0, 0)); dl = ImageDraw.Draw(L)
-        a, b = ((x0 - cx) * s + PW / 2, (y0 - cy) * s + PCY); c, e = ((x1 - cx) * s + PW / 2, (y1 - cy) * s + PCY)
-        dl.rectangle([a - 2, b - 2, c + 2, e + 2], fill=(150, 144, 132, int(255 * ra)))
-        out = Image.alpha_composite(out.convert('RGBA'), L).convert('RGB')
-    if t >= T_200 - 0.1 and t < T0:   # Maßlinie Baracke -> Stauffenberg
-        q = min(1, (t - T_200 + 0.1) / 0.6)
-        L = Image.new('RGBA', (PW, PH), (0, 0, 0, 0)); dl = ImageDraw.Draw(L)
-        a = ((DOOR[0] - cx) * s + PW / 2, (DOOR[1] - cy) * s + PCY); b = ((sp[0] - cx) * s + PW / 2, (sp[1] - cy) * s + PCY)
-        e_ = (a[0] + (b[0] - a[0]) * q, a[1] + (b[1] - a[1]) * q)
-        dl.line([a, e_], fill=WALL + (230,), width=3)
-        out = Image.alpha_composite(out.convert('RGBA'), L).convert('RGB')
+            q = min(1, (t - tc) / 0.3) * ia; pul = 0.6 + 0.4 * np.sin(t * 8)
+            poly = [O(CASE[0] - 0.24, CASE[1] - 0.11), O(CASE[0] + 0.24, CASE[1] - 0.11), O(CASE[0] + 0.24, CASE[1] + 0.11), O(CASE[0] - 0.24, CASE[1] + 0.11)]
+            d.polygon(poly, fill=(38, 30, 26, int(255 * q)), outline=RD + (int(255 * q),))
+            d.line([O(CASE[0] - 0.08, CASE[1] - 0.11), O(CASE[0] - 0.08, CASE[1] - 0.18), O(CASE[0] + 0.08, CASE[1] - 0.18), O(CASE[0] + 0.08, CASE[1] - 0.11)], fill=(38, 30, 26, int(255 * q)), width=4)
+            p, r = rad(CASE[0], CASE[1], 0.42); r = r * (1 + 0.15 * pul)
+            d.ellipse([p[0] - r, p[1] - r, p[0] + r, p[1] + r], outline=RD + (int(200 * q),), width=4)
+            if t < V(WT('Zwischen')) - 0.3: _tag(d, p[0], p[1] - r - 34, 'AKTENTASCHE', 30, q, bar=RD)
+        # General
+        tg0, tg1 = V(WT('General')) - 0.1, V(WT('Unter')) - 0.1
+        if tg0 <= t < tg1 + 0.3:
+            q = min(1, (t - tg0) / 0.3) * (1 - np.clip((t - tg1) / 0.3, 0, 1)) * ia
+            p, r = rad(*GENERAL, 0.36)
+            d.ellipse([p[0] - r, p[1] - r, p[0] + r, p[1] + r], outline=WH + (int(220 * q),), width=4)
+            _tag(d, p[0] - 30, p[1] - r - 30, 'GENERAL', 30, q)
+        # Hitler: weißer Ring und gut lesbarer Name
+        th_ = V(WT('Adolf')) - 0.1
+        if t >= th_:
+            q = min(1, (t - th_) / 0.3) * ia
+            p, r = rad(*HITLER, 0.38)
+            d.ellipse([p[0] - r, p[1] - r, p[0] + r, p[1] + r], outline=WH + (int(255 * q),), width=5)
+            _tag(d, p[0] + 30, p[1] + r + 40, 'HITLER', 40, q)
+        # Stauffenberg drinnen
+        if V(WT('Oberst')) - 0.1 <= t < T_DOOR + 0.6:
+            q = min(1, (t - V(WT('Oberst')) + 0.1) / 0.3) * ia * (1 - np.clip((t - T_DOOR) / 0.5, 0, 1))
+            p, r = rad(*stauf_pos(t), 0.38)
+            d.ellipse([p[0] - r, p[1] - r, p[0] + r, p[1] + r], outline=RD + (int(255 * q),), width=5)
+            _tag(d, p[0], p[1] - r - 36, 'STAUFFENBERG', 34, q, bar=RD)
+    # Weg draußen, Marker, Maßlinie
+    if t > T_DOOR:
+        n = 80; pts = [O(*stauf_pos(T_DOOR + (t - T_DOOR) * i / n)) for i in range(n + 1)]
+        for i in range(0, n, 2): d.line([pts[i], pts[i + 1]], fill=RD + (230,), width=5)
+        if t >= T_DOOR + 0.3 and t < T0:
+            p = pts[-1]; q = min(1, (t - T_DOOR - 0.3) / 0.4)
+            d.ellipse([p[0] - 15, p[1] - 15, p[0] + 15, p[1] + 15], outline=RD + (int(255 * q),), width=5)
+            d.ellipse([p[0] - 6, p[1] - 6, p[0] + 6, p[1] + 6], fill=WH + (int(255 * q),))
+            if t >= T_NZ: _tag(d, p[0], p[1] + 52, 'STAUFFENBERG', 34, q, bar=RD)
+    if T_200 - 0.1 <= t < T0:
+        q = min(1, (t - T_200 + 0.1) / 0.6); a_ = O(*DOOR); b_ = O(*stauf_pos(t))
+        d.line([a_, (a_[0] + (b_[0] - a_[0]) * q, a_[1] + (b_[1] - a_[1]) * q)], fill=WH + (235,), width=4)
+    if ra > 0.3 and t >= T_NZ - 0.2 and t < T0:
+        p = O(6.25, 2.5); q = min(1, (t - T_NZ) / 0.5)
+        _tag(d, p[0], p[1] - 44, 'LAGEBARACKE', 30, q)
     # Ladungen (Bildschirm): 2 geplant, 1 scharf
     tg = V(WT('Geplant')); tn = V(WT('nur'))
     show = (tg - 0.1 <= t < V(WT('Doch')) - 0.1) or (V(WT('Stauffenberg', 0)) - 0.1 <= t < V(WT('Zwischen')) - 0.2)
     if show:
-        L = Image.new('RGBA', (PW, PH), (0, 0, 0, 0)); dl = ImageDraw.Draw(L)
         q = min(1, (t - tg + 0.1) / 0.3) if t < V(WT('Doch')) else 1.0
-        for k, x in enumerate((440, 640)):
-            y = 760; dead = k == 1 and t >= tn
-            col = (110, 106, 100) if dead else AMB
-            dl.rectangle([x - 70, y - 42, x + 70, y + 42], fill=(30, 29, 26, int(255 * q)), outline=col + (int(255 * q),), width=5)
-            dl.line([x - 70, y, x + 70, y], fill=col + (int(200 * q),), width=3)
+        d.rectangle([0, 0, PW, PH], fill=(0, 0, 0, int(110 * q)))
+        for k, x in enumerate((420, 660)):
+            y = 700; dead = k == 1 and t >= tn
+            col = (110, 106, 100) if dead else WH
+            d.rounded_rectangle([x - 90, y - 52, x + 90, y + 52], radius=10, fill=(26, 25, 23, int(255 * q)), outline=col + (int(255 * q),), width=5)
+            for j in range(3): d.rounded_rectangle([x - 70 + j * 48, y - 34, x - 34 + j * 48, y + 34], radius=6, fill=col + (int(140 * q),))
+            d.line([x + 60, y - 52, x + 76, y - 78], fill=col + (int(255 * q),), width=4)
             if dead:
                 u = min(1, (t - tn) / 0.3)
-                dl.line([x - 80, y - 52, x - 80 + 160 * u, y - 52 + 104 * u], fill=(190, 40, 40, 255), width=9)
-                if u >= 1: dl.line([x + 80, y - 52, x - 80, y + 52], fill=(190, 40, 40, 255), width=9)
-        out = Image.alpha_composite(out.convert('RGBA'), L).convert('RGB')
-    return np.asarray(out).astype(np.float32)
+                d.line([x - 100, y - 62, x - 100 + 200 * u, y - 62 + 124 * u], fill=RD + (255,), width=10)
+                if u >= 1: d.line([x + 100, y - 62, x - 100, y + 62], fill=RD + (255,), width=10)
+    out.alpha_composite(L)
+    return np.asarray(out.convert('RGB')).astype(np.float32)
+
+# --- Hitler-Bild (freigestellt, schwarzweiß) über abgedunkeltem Lageplan ---
+_HC = Image.open(HCUT).convert('RGBA')
+_hl = Image.merge('RGBA', (*[_HC.convert('L').point(lambda v: int(min(255, max(0, (v - 128) * 1.15 + 124))))] * 3, _HC.split()[3]))
+HC_H = 1240; HCI = _hl.resize((int(_hl.width * HC_H / _hl.height), HC_H), Image.LANCZOS)
+_HB = {}
+def hitler_rgb(t, t0, t1):
+    u = (t - t0) / (t1 - t0)
+    if t0 not in _HB:
+        base = Image.fromarray(plan_rgb(t0).astype(np.uint8)).filter(ImageFilter.GaussianBlur(10))
+        _HB[t0] = np.asarray(base).astype(np.float32) * 0.32
+    b = _HB[t0]
+    sc = 1.0 + 0.06 * u; im = HCI.resize((int(HCI.width * sc), int(HCI.height * sc)), Image.BILINEAR)
+    x = int(PW + 60 - im.width + 40 * (1 - u)); y = PH - im.height + 40
+    can = Image.fromarray(b.clip(0, 255).astype(np.uint8)).convert('RGBA')
+    sh = Image.new('RGBA', can.size, (0, 0, 0, 0)); sh.paste((0, 0, 0, 160), (x - 18, y + 10), im.split()[3])
+    can.alpha_composite(sh.filter(ImageFilter.GaussianBlur(18))); can.alpha_composite(im, (x, y))
+    a = np.asarray(can.convert('RGB')).astype(np.float32) * np.array([1.0, 0.99, 0.965], np.float32)
+    return a
+
+XF = 0.45                        # Überblendung zwischen Einstellungen (nicht bei 0)
+def shot_a(k, t, fi, sx, sy, rng, fl):
+    v0, v1, s0, z0, z1, cx, cy = SH[k]
+    u = (t - v0) / (v1 - v0)
+    if s0 == PLAN: return plan_rgb(t) * (1 + rng.normal(0, 0.008)) + rng.normal(0, 4, (1380, W))[..., None]
+    if s0 == HIT: return hitler_rgb(t, v0, v1) + rng.normal(0, 5, (1380, W))[..., None]
+    g = src_frame(k, int((t - v0) * FPS)).astype(np.float32)
+    z = z0 + (z1 - z0) * ease(u * 0.9 + 0.05)
+    hh = int(1380 * z); ww = int(640 * hh / 480)
+    im = Image.fromarray(g.astype(np.uint8)).resize((ww, hh), Image.BILINEAR)
+    x = int((ww - W) * cx) + sx; y = int((hh - 1380) * cy) + sy
+    x = min(max(x, 0), ww - W); y = min(max(y, 0), hh - 1380)
+    a = np.asarray(im.crop((x, y, x + W, y + 1380))).astype(np.float32)
+    a = ((a - 118) * 1.12 + 112) * fl + rng.normal(0, 7, a.shape)
+    return np.stack([a, a * 0.985, a * 0.95], -1)
 
 def frame(fi):
     t = fi / FPS
@@ -284,7 +551,6 @@ def frame(fi):
     v0, v1, s0, z0, z1, cx, cy = SH[k]
     u = (t - v0) / (v1 - v0)
     plan = s0 < 0
-    if not plan: g = src_frame(k, int((t - v0) * FPS)).astype(np.float32)
     z = z0 + (z1 - z0) * ease(u * 0.9 + 0.05)
     # Erschütterung beim Feuer
     sx = sy = 0
@@ -292,16 +558,9 @@ def frame(fi):
         amp = 18 * (1 - (t - T0) / 0.7); rng = np.random.default_rng(fi); sx, sy = rng.integers(-amp, amp + 1, 2)
     rng = np.random.default_rng(fi + 7)
     fl = 1 + rng.normal(0, 0.018)
-    if plan:
-        a = plan_rgb(t) * (1 + rng.normal(0, 0.008)) + rng.normal(0, 4, (1380, W))[..., None]
-    else:
-        hh = int(1380 * z); ww = int(640 * hh / 480)
-        im = Image.fromarray(g.astype(np.uint8)).resize((ww, hh), Image.BILINEAR)
-        x = int((ww - W) * cx) + sx; y = int((hh - 1380) * cy) + sy
-        x = min(max(x, 0), ww - W); y = min(max(y, 0), hh - 1380)
-        a = np.asarray(im.crop((x, y, x + W, y + 1380))).astype(np.float32)
-        a = ((a - 118) * 1.12 + 112) * fl + rng.normal(0, 7, a.shape)
-        a = np.stack([a, a * 0.985, a * 0.95], -1)
+    a = shot_a(k, t, fi, sx, sy, rng, fl)
+    if k > 0 and t - v0 < XF and abs(v0 - T0) > 0.01:
+        w_ = ease((t - v0) / XF); a = a * w_ + shot_a(k - 1, t, fi, sx, sy, rng, fl) * (1 - w_)
     can = np.zeros((H, W, 3), np.float32); can[540:] = a
     can *= (FADE * VIG)[..., None]
     # Abdunkelung hinter Text
