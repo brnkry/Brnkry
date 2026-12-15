@@ -23,25 +23,24 @@ SH_, SW_ = g_sw.shape
 FULL = SW_ * VH / W / SH_
 SW_IM = Image.fromarray(g_sw.astype(np.uint8)); CO_IM = Image.fromarray(g_co.astype(np.uint8))                  # zoom that shows the whole width
 
-# shots: (start boundary, (cx, cy, zoom) at start, (cx, cy, zoom) at end); zoom = crop height / photo height
-DIS = 1.3                                  # dissolve length
-SHOTS = [(0.0,  (.49, .74, .47), (.50, .73, .40)),     # handshake
-         (6.6,  (.40, .25, .57), (.46, .25, .52)),     # the row of soldiers
-         (12.9, (.265, .30, .48), (.265, .29, .40)),   # Goebbels
-         (23.1, (.65, .64, .33), (.65, .63, .28)),     # Iron Cross on the chest
-         (32.6, (.97, .22, .43), (.97, .21, .39)),     # soldiers on the right
-         (REV - 0.4, (.5, .5, FULL * 0.90), (.5, .5, FULL))]   # reveal: the whole photo
+# one continuous camera over the single photo: a smooth path (monotone cubic, no stops, no overshoot) through
+# the details the narration names. The path goes around the boy's face (it never enters the face area before the reveal).
+from scipy.interpolate import PchipInterpolator
+PATH = [(0.0, .50, .76, .46), (5.4, .50, .74, .40),        # handshake, slow push-in
+        (7.2, .44, .45, .48), (8.4, .42, .27, .54),          # up the line of soldiers
+        (12.0, .47, .25, .51),
+        (13.7, .28, .30, .46), (22.0, .27, .30, .40),       # Goebbels
+        (23.3, .36, .70, .36), (24.6, .63, .66, .32),       # down along his coat, across the handshake to the chest
+        (31.6, .65, .645, .28),                             # Iron Cross
+        (32.9, .90, .68, .34), (34.2, .95, .26, .42),       # along the coats to the right, then up
+        (REV - 0.5, .95, .21, .38),                         # soldiers on the right
+        (REV + 1.6, .5, .5, FULL * 0.97), (DUR, .5, .5, FULL)]   # pull back: the whole photo
+_pt = np.array([p[0] for p in PATH])
+_px = PchipInterpolator(_pt, [p[1] for p in PATH]); _py = PchipInterpolator(_pt, [p[2] for p in PATH]); _pz = PchipInterpolator(_pt, np.log([p[3] for p in PATH]))
 def ease(x): x = min(max(x, 0), 1); return x * x * (3 - 2 * x)
 def shotcam(k, t):
-    s0 = SHOTS[k][0] - (DIS / 2 if k else 0); s1 = (SHOTS[k + 1][0] + DIS / 2) if k + 1 < len(SHOTS) else DUR
-    u = min(max((t - s0) / (s1 - s0), 0), 1); u = 0.5 - 0.5 * np.cos(np.pi * u) if k == len(SHOTS) - 1 else u * 0.85 + ease(u) * 0.15
-    (x0, y0, z0), (x1, y1, z1) = SHOTS[k][1], SHOTS[k][2]
-    return x0 + (x1 - x0) * u, y0 + (y1 - y0) * u, float(np.exp(np.log(z0) + (np.log(z1) - np.log(z0)) * u))
-def shots_at(t):   # [(shot index, weight)]
-    k = max(i for i, sh in enumerate(SHOTS) if sh[0] - DIS / 2 <= t or i == 0)
-    if k > 0 and t < SHOTS[k][0] + DIS / 2:
-        w = ease((t - (SHOTS[k][0] - DIS / 2)) / DIS); return [(k - 1, 1 - w), (k, w)]
-    return [(k, 1.0)]
+    t = min(max(t, 0), DUR); return float(_px(t)), float(_py(t)), float(np.exp(_pz(t)))
+def shots_at(t): return [(0, 1.0)]
 def colmix(t): return ease(t / (REV + 0.7)) if t < REV + 0.7 else 1.0
 
 def font(s): return ImageFont.truetype(FONT, s)

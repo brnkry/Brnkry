@@ -51,20 +51,20 @@ assert G > 0.3, 'Sprecher zu langsam für 50 s'
 # ---------- Einstellungen (Video-Start, Video-Ende, Quelle-Start, Zoom0, Zoom1, cx, cy) ----------
 PLAN = -1.0
 HIT = -2.0
-SH = [(0.0, 4.3, 81.0, 1.00, 1.07, .5, .5),
-      (4.3, V(WT('Holzbaracke')) - 0.8, 89.9, 1.02, 1.09, .45, .5),
+SH = [(0.0, 4.3, 95.6, 1.00, 1.07, .5, .5),
+      (4.3, V(WT('Holzbaracke')) - 0.8, 104.7, 1.02, 1.09, .45, .5),
       (V(WT('Holzbaracke')) - 0.8, V(WT('Adolf')) - 0.1, PLAN, 1, 1, .5, .5),
       (V(WT('Adolf')) - 0.1, V(WT('General')) - 0.15, HIT, 1, 1, .5, .5),
       (V(WT('General')) - 0.15, V(WT('Doch')) - 0.1, PLAN, 1, 1, .5, .5),
-      (V(WT('Doch')) - 0.1, V(WT('Mussolini')) - 0.15, 56.5, 1.00, 1.06, .55, .5),
-      (V(WT('Mussolini')) - 0.15, V(WT('Stauffenberg', 0)) - 0.1, 66.0, 1.04, 1.10, .5, .45),
+      (V(WT('Doch')) - 0.1, V(WT('Mussolini')) - 0.15, 69.0, 1.00, 1.06, .55, .5),
+      (V(WT('Mussolini')) - 0.15, V(WT('Stauffenberg', 0)) - 0.1, 79.3, 1.04, 1.10, .5, .45),
       (V(WT('Stauffenberg', 0)) - 0.1, T0, PLAN, 1, 1, .5, .5),
-      (T0, T0 + 4.4, 28.2, 1.00, 1.08, .5, .5),
-      (T0 + 4.4, V(WT('überlebt')) - 0.1, 34.5, 1.04, 1.10, .5, .5),
-      (V(WT('überlebt')) - 0.1, V(WT('Vier')) - 0.1, 77.0, 1.00, 1.05, .92, .4),
-      (V(WT('Vier')) - 0.1, V(WT('derselben')) - 0.4, 40.5, 1.02, 1.08, .5, .5),
-      (V(WT('derselben')) - 0.4, DUR + 0.1, 48.5, 1.00, 1.06, .5, .5)]
-SRC_END = {81.0: 85.3, 89.9: 93.5, 56.5: 65.5, 66.0: 69.6, 28.2: 33.6, 34.5: 37.8, 77.0: 79.8, 40.5: 44.8, 48.5: 55.0}
+      (T0, T0 + 4.4, 40.3, 1.00, 1.08, .5, .5),
+      (T0 + 4.4, V(WT('überlebt')) - 0.1, 45.45, 1.04, 1.10, .5, .5),
+      (V(WT('überlebt')) - 0.1, V(WT('Vier')) - 0.1, 91.25, 1.00, 1.05, .92, .4),
+      (V(WT('Vier')) - 0.1, V(WT('derselben')) - 0.4, 52.6, 1.02, 1.08, .5, .5),
+      (V(WT('derselben')) - 0.4, DUR + 0.1, 60.5, 1.00, 1.06, .5, .5)]
+SRC_END = {95.6: 99.9, 104.7: 108.2, 69.0: 78.9, 79.3: 83.5, 40.3: 45.3, 45.45: 47.85, 91.25: 93.7, 52.6: 56.9, 60.5: 67.5}
 def extract(k):
     v0, v1, s0 = SH[k][:3]
     if s0 < 0: return None
@@ -74,7 +74,7 @@ def extract(k):
     p = f'{WORK}/sh{k:02d}.raw'
     if not os.path.exists(p):
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', str(s0), '-t', str(s1 - s0), '-i', ARCH,
-                        '-vf', f'scale=640:480,setpts=PTS/{sp:.4f},fps={FPS},format=gray', '-frames:v', str(n),
+                        '-vf', f'crop=1440:1080:240:0,scale=1200:900,setpts=PTS/{sp:.4f},fps={FPS},format=gray', '-frames:v', str(n),
                         '-f', 'rawvideo', p], check=True)
     return p
 
@@ -126,7 +126,7 @@ def src_frame(k, i):
     p = extract(k)
     if k not in _cache:
         if len(_cache) > 1: _cache.pop(min(_cache))
-        _cache[k] = np.fromfile(p, np.uint8).reshape(-1, 480, 640)
+        _cache[k] = np.fromfile(p, np.uint8).reshape(-1, 900, 1200)
     a = _cache[k]; return a[min(i, len(a) - 1)]
 
 YY = np.arange(H)[:, None].astype(np.float32); XX = np.arange(W)[None, :].astype(np.float32)
@@ -538,7 +538,7 @@ def shot_a(k, t, fi, sx, sy, rng, fl):
     g = src_frame(k, int((t - v0) * FPS)).astype(np.float32)
     z = z0 + (z1 - z0) * ease(u * 0.9 + 0.05)
     hh = int(1380 * z); ww = int(640 * hh / 480)
-    im = Image.fromarray(g.astype(np.uint8)).resize((ww, hh), Image.BILINEAR)
+    im = Image.fromarray(g.astype(np.uint8)).resize((ww, hh), Image.BICUBIC)
     x = int((ww - W) * cx) + sx; y = int((hh - 1380) * cy) + sy
     x = min(max(x, 0), ww - W); y = min(max(y, 0), hh - 1380)
     a = np.asarray(im.crop((x, y, x + W, y + 1380))).astype(np.float32)
