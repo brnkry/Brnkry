@@ -96,9 +96,9 @@ while True:
     if T1.width <= W - 2 * M: break
     sz -= 2
 put(T1, ((W - T1.width) / 2, 34), IVORY)
-T2 = tl('TAG FÜR TAG', qb(int(sz * 0.62)), 6)
+T2 = tl('TAG FÜR TAG', qb(int(sz * 0.74)), 7)
 put(T2, ((W - T2.width) / 2, 34 + T1.height + 26), IVORY)
-t3 = tl('1. BIS 7. SEPTEMBER 1939', qb(32), 3)
+t3 = tl('1. BIS 7. SEPTEMBER 1939', qb(40), 3)
 bx0, by1 = 40, H - 40; by0 = by1 - t3.height - 24
 o = Image.new('RGBA', can.size, (0, 0, 0, 0)); ImageDraw.Draw(o).rectangle((bx0, by0, bx0 + t3.width + 30, by1), fill=REDC + (255,))
 can.alpha_composite(o); put(t3, (bx0 + 15, by0 + 12), IVORY, shadow=0)
