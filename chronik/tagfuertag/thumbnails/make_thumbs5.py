@@ -1,13 +1,14 @@
 # Thumbnail v5, Folge 1 (ohne Hitler), drei Varianten für YouTube "Testen und vergleichen".
 # A: UFA-Tonwoche 470 (7.9.1939), deutscher Soldat reißt das polnische Hoheitszeichen vom Schlagbaum, Schild rot.
 # B: Linienschiff Schleswig-Holstein vor der Westerplatte, "4:45 UHR" schlägt aus der Mündung.
-# C: Kalenderblatt September 1939, Tage 1 bis 7 durchgestrichen, dahinter Brand aus der UFA-Tonwoche 470.
-# python3 make_thumbs5.py SRC_DIR OUT_DIR   (SRC_DIR: a.jpg, b0.jpg, c_bg.jpg, quarterback.otf)
+# C: Karte 1.9.1939 (Grenzen aus ../kod/borders1939.py), Polen rot, Angriffspfeile aus Pommern, Ostpreußen, Schlesien, Slowakei.
+# python3 make_thumbs5.py SRC_DIR OUT_DIR GEO_DIR   (SRC_DIR: a.jpg, b0.jpg, quarterback.otf; GEO_DIR: cshapes, ne_50m_admin_0_countries, ne_10m_land)
 import sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageEnhance, ImageFont
 
 SRC, OUT = sys.argv[1].rstrip('/') + '/', sys.argv[2].rstrip('/') + '/'
+GEO = sys.argv[3].rstrip('/') if len(sys.argv) > 3 else ''
 W, H = 1280, 720
 IVORY = (238, 231, 214); RED = (176, 18, 32)
 QB = SRC + 'quarterback.otf'
@@ -120,56 +121,91 @@ def make_b():
     put(can, t2, (52, 644 - t2.height / 2), IVORY, shadow=0)
     return can.convert('RGB')
 
-# ---------------- C: Kalenderblatt ----------------
+# ---------------- C: Karte, Angriff von drei Seiten ----------------
 def make_c():
-    bg = Image.open(SRC + 'c_bg.jpg').convert('RGB').crop((0, 30, 720, 435)).resize((W, H), Image.LANCZOS)
-    bg = grade_bw(bg.filter(ImageFilter.GaussianBlur(5)), 1.2, 0.55, (1.0, 0.93, 0.88))
-    can = film(bg, 8, 0.8).convert('RGBA')
-    PW, PH = 560, 600
-    page = Image.new('RGBA', (PW, PH), (0, 0, 0, 0)); d = ImageDraw.Draw(page)
-    paper = np.array([232, 222, 198], np.float32) + RNG.normal(0, 5, (PH, PW, 1))
-    yy, xx = np.mgrid[0:PH, 0:PW]
-    paper *= (1 - 0.18 * (((xx - PW / 2) / PW) ** 2 + ((yy - PH / 2) / PH) ** 2) * 2)[..., None]
-    page = Image.fromarray(np.clip(np.dstack([paper, np.full((PH, PW), 255)]), 0, 255).astype(np.uint8), 'RGBA')
-    d = ImageDraw.Draw(page)
-    d.rectangle((0, 0, PW, 110), fill=(150, 18, 28, 255))
-    hd = text_layer('SEPTEMBER 1939', qb(52), 3)
-    page.paste((240, 232, 214), (int((PW - hd.width) / 2), int(55 - hd.height / 2)), hd)
-    days = ['MO', 'DI', 'MI', 'DO', 'FR', 'SA', 'SO']
-    cw, x0, y0, rh = 74, 21, 140, 74
-    f1, f2 = qb(30), qb(44)
-    for i, n in enumerate(days):
-        T = text_layer(n, f1); page.paste((70, 60, 50), (int(x0 + i * cw + cw / 2 - T.width / 2), int(y0 - T.height / 2)), T)
-    # 1.9.1939 = Freitag
-    pos = {}
-    for day in range(1, 31):
-        k = day + 3; r, c = k // 7, k % 7
-        x, y = x0 + c * cw + cw / 2, y0 + 62 + r * rh
-        pos[day] = (x, y)
-        col = (150, 18, 28) if c == 6 else (40, 34, 30)
-        T = text_layer(str(day), f2); page.paste(col, (int(x - T.width / 2), int(y - T.height / 2)), T)
-    # Tage 1 bis 7 rot durchgestrichen (Kreuz wie mit Stift)
-    st = Image.new('RGBA', (PW, PH), (0, 0, 0, 0)); sd = ImageDraw.Draw(st)
-    for day in range(2, 8):
-        x, y = pos[day]; j = RNG.uniform(-3, 3, 4)
-        sd.line([(x - 24 + j[0], y - 22), (x + 24, y + 22 + j[1])], fill=(176, 14, 30, 225), width=6)
-        sd.line([(x + 24 + j[2], y - 22), (x - 24, y + 22 + j[3])], fill=(176, 14, 30, 225), width=6)
-    page.alpha_composite(st)
-    # Ring um die 1
-    x, y = pos[1]; d.ellipse((x - 40, y - 38, x + 40, y + 38), outline=(176, 14, 30, 255), width=5)
-    pg = page.rotate(-5, resample=Image.BICUBIC, expand=True)
-    px, py = 700, 40
-    sh = Image.new('RGBA', can.size, (0, 0, 0, 0)); m = Image.new('L', can.size, 0)
-    m.paste(pg.getchannel('A'), (px + 18, py + 22)); sh.putalpha(m.filter(ImageFilter.GaussianBlur(20)).point(lambda v: v * 200 // 255))
-    can.alpha_composite(sh); can.alpha_composite(pg, (px, py))
+    sys.path.insert(0, __file__.rsplit('/', 2)[0] + '/kod')
+    from borders1939 import borders, load
+    from shapely.geometry import shape, box
+    from shapely.ops import unary_union
+    R = borders(GEO)
+    S2 = 2; WW, HH = W * S2, H * S2
+    K = 82 * S2; CL = np.cos(np.radians(52)); LON0, X0, LAT0 = 20.6, 905 * S2, 56.2
+    def P(lon, lat): return ((lon - LON0) * CL * K + X0, (LAT0 - lat) * K)
+    view = box(-2, 45, 34, 58)
+    def polys(g):
+        g = g.intersection(view)
+        for q in getattr(g, 'geoms', [g]):
+            if q.geom_type == 'Polygon' and not q.is_empty: yield q
+    def fill(dr, g, col, outline=None, w=0, hole=(14, 20, 30)):
+        for q in polys(g):
+            dr.polygon([P(*c) for c in q.exterior.coords], fill=col)
+            for h in q.interiors: dr.polygon([P(*c) for c in h.coords], fill=hole)
+            if outline: dr.line([P(*c) for c in q.exterior.coords], fill=outline, width=w)
+    land = unary_union([shape(f['geometry']).buffer(0) for f in load(GEO, 'ne_10m_land') if shape(f['geometry']).intersects(view)])
+    im = Image.new('RGB', (WW, HH), (14, 20, 30)); dr = ImageDraw.Draw(im)
+    fill(dr, land, (40, 40, 42))
+    for k, g in R.items():
+        if k not in ('DE', 'PL', 'DZ', 'SK'): fill(dr, g, (40, 40, 42), (62, 62, 64), 2 * S2)
+    fill(dr, R['DE'], (78, 80, 86), (110, 112, 118), 2 * S2)
+    fill(dr, R['DZ'], (78, 80, 86), (110, 112, 118), 2 * S2)
+    fill(dr, R['SK'], (66, 68, 74), (110, 112, 118), 2 * S2)
+    # Polen mit weichem Leuchten
+    pm = Image.new('L', (WW, HH), 0); fill(ImageDraw.Draw(pm), R['PL'], 255, hole=0)
+    glow = pm.filter(ImageFilter.GaussianBlur(28 * S2))
+    a = np.array(im, np.float32); g = np.array(glow, np.float32)[..., None] / 255; m = np.array(pm, np.float32)[..., None] / 255
+    a = a + (1 - m) * g * np.array([120, 10, 18], np.float32) * 0.8
+    tex = np.array(Image.effect_noise((WW // 4, HH // 4), 40).resize((WW, HH), Image.BICUBIC), np.float32)[..., None] / 255
+    pol = np.array([150, 18, 30], np.float32) * (0.82 + 0.3 * tex)
+    a = a * (1 - m) + pol * m
+    # Landtextur überall leicht
+    a *= (0.92 + 0.12 * tex)
+    im = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)); dr = ImageDraw.Draw(im)
+    for q in polys(R['PL']): dr.line([P(*c) for c in q.exterior.coords], fill=(226, 200, 190), width=3 * S2)
+    # Pfeile (Bogen, verjüngt), Angriffsrichtungen 1.9.1939
+    def arrow(pts, w0=26, w1=44):
+        (x0, y0), (x1, y1), (x2, y2) = [P(*q) for q in pts]
+        t = np.linspace(0, 1, 60)
+        bx = (1 - t) ** 2 * x0 + 2 * (1 - t) * t * x1 + t ** 2 * x2
+        by = (1 - t) ** 2 * y0 + 2 * (1 - t) * t * y1 + t ** 2 * y2
+        dx, dy = np.gradient(bx), np.gradient(by); n = np.hypot(dx, dy); nx, ny = -dy / n, dx / n
+        hl = 0.30; body = t <= 1 - hl
+        wv = (w0 * 0.35 + (w0 - w0 * 0.35) * (t / (1 - hl))) * S2 / 2
+        L = [(bx[i] + nx[i] * wv[i], by[i] + ny[i] * wv[i]) for i in range(60) if body[i]]
+        Rr = [(bx[i] - nx[i] * wv[i], by[i] - ny[i] * wv[i]) for i in range(60) if body[i]]
+        ib = np.where(body)[0][-1]; hw = w1 * S2
+        head = [(bx[ib] + nx[ib] * hw, by[ib] + ny[ib] * hw), (bx[-1], by[-1]), (bx[ib] - nx[ib] * hw, by[ib] - ny[ib] * hw)]
+        return L + head + Rr[::-1]
+    arrows = [[(15.4, 53.9), (17.2, 53.9), (18.6, 53.45)],      # Pommern über den Korridor
+              [(20.6, 54.0), (20.8, 53.4), (20.9, 52.75)],      # Ostpreußen nach Süden
+              [(16.6, 51.0), (17.9, 51.5), (19.0, 51.35)],      # Schlesien nach Osten
+              [(20.3, 49.05), (20.2, 49.6), (20.25, 50.15)]]    # Slowakei nach Norden
+    sh = Image.new('L', (WW, HH), 0); ar = Image.new('L', (WW, HH), 0)
+    for q in arrows:
+        poly = arrow(q); ImageDraw.Draw(ar).polygon(poly, fill=255)
+        ImageDraw.Draw(sh).polygon([(x + 8 * S2, y + 10 * S2) for x, y in poly], fill=255)
+    base = im.convert('RGBA')
+    o = Image.new('RGBA', (WW, HH), (0, 0, 0, 0)); o.putalpha(sh.filter(ImageFilter.GaussianBlur(10 * S2)).point(lambda v: v * 190 // 255)); base.alpha_composite(o)
+    o = Image.new('RGBA', (WW, HH), IVORY + (0,)); o.putalpha(ar); base.alpha_composite(o)
+    can = film(base.convert('RGB').resize((W, H), Image.LANCZOS), 7, 0.75).convert('RGBA')
+    def lab(s, lon, lat, size, col, track=4, a=255):
+        L = text_layer(s, qb(size), track); x, y = P(lon, lat)
+        put(can, L, (x / S2 - L.width / 2, y / S2 - L.height / 2), col, shadow=150, sblur=6)
+    lab('POLEN', 23.2, 51.0, 58, IVORY, 10)
+    lab('WARSCHAU', 21.01, 52.5, 20, IVORY, 2)
+    x, y = P(21.01, 52.23); ImageDraw.Draw(can).rectangle((x / S2 - 5, y / S2 - 5, x / S2 + 5, y / S2 + 5), fill=IVORY)
+    lab('DEUTSCHES REICH', 15.0, 49.75, 22, (170, 172, 178), 6)
+    lab('OSTPREUSSEN', 21.3, 54.55, 18, (170, 172, 178), 3)
+    lab('SLOWAKEI', 19.1, 48.62, 20, (170, 172, 178), 4)
     # Text links
-    put(can, text_layer('DIE ERSTE', qb(112), 4), (56, 150), IVORY)
-    put(can, text_layer('WOCHE', qb(184), 6), (52, 290), IVORY)
-    t3 = text_layer('TAG FÜR TAG', qb(56), 4)
-    bar(can, (56, 540, 56 + t3.width + 36, 540 + t3.height + 30), RED)
-    put(can, t3, (74, 555), IVORY, shadow=0)
+    grad = np.clip(1 - np.arange(W) / 560, 0, 1) ** 1.4 * 190
+    o = Image.new('RGBA', (W, H), (0, 0, 0, 0)); o.putalpha(Image.fromarray(np.tile(grad, (H, 1)).astype(np.uint8))); can.alpha_composite(o)
+    put(can, text_layer('VON DREI', qb(104), 4), (52, 168), IVORY)
+    put(can, text_layer('SEITEN', qb(150), 5), (48, 290), IVORY)
+    t3 = text_layer('1. SEPTEMBER 1939', qb(40), 3)
+    bar(can, (52, 470, 52 + t3.width + 32, 470 + t3.height + 28), RED)
+    put(can, t3, (68, 484), IVORY, shadow=0)
     return can.convert('RGB')
 
-for name, fn in (('A_Schlagbaum', make_a), ('B_445_Uhr', make_b), ('C_Erste_Woche', make_c)):
+for name, fn in (('A_Schlagbaum', make_a), ('B_445_Uhr', make_b), ('C_Drei_Seiten', make_c)):
     fn().save(OUT + f'Woche1_v5_{name}_1280.jpg', quality=93)
     print(name)
