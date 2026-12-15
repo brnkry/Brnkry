@@ -1,13 +1,14 @@
 # Ein Foto, eine Geschichte | Folge 1: Willi Hübner, Lauban 1945. 1080x1920, 30 fps.
 # One photo: a slow camera over Boran's high-res original; the black-and-white print turns steadily into his colourised version
 # over the whole video and is fully coloured (and fully visible) at the reveal. No bar.
-# python3 huebner.py SW.jpg COLOR.jpg AUDDIR(voice.raw f32 48k mono + words.json) MUSIC.mp3 FONT.otf WORK OUT.mp4 [preview t1,t2,...]
+# python3 huebner.py SW.jpg COLOR.jpg AUDDIR(voice.raw f32 48k mono + words.json) MUSIC_A.raw MUSIC_B.raw FONT.otf WORK OUT.mp4 [preview t1,t2,...]
+# Shots: separate slow push-ins joined by soft dissolves (no sweeps across the photo, so the boy stays hidden until the reveal).
 import sys, os, json, subprocess, numpy as np
 from multiprocessing import Pool
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
-SWP, COLP, AUD, MUS, FONT, WORK, OUT = sys.argv[1:8]
+SWP, COLP, AUD, MUSA, MUSB, FONT, WORK, OUT = sys.argv[1:9]
 W, H, FPS, SR = 1080, 1920, 30, 48000
-VY0, VH = 420, 1400                    # photo viewport
+VY0, VH = 300, 1320                    # photo viewport (centred: 960)
 IV, GR, DK = (236, 232, 222), (150, 148, 142), 10
 os.makedirs(WORK, exist_ok=True)
 WS = json.load(open(f'{AUD}/words.json'))['words']
@@ -22,38 +23,40 @@ SH_, SW_ = g_sw.shape
 FULL = SW_ * VH / W / SH_
 SW_IM = Image.fromarray(g_sw.astype(np.uint8)); CO_IM = Image.fromarray(g_co.astype(np.uint8))                  # zoom that shows the whole width
 
-# camera keyframes (t, cx, cy, zoom = crop height / photo height); log-zoom, eased between keys
-K = [(0.0, .49, .74, .44), (6.0, .50, .74, .40),
-     (6.9, .40, .25, .55), (12.2, .50, .25, .55),
-     (13.2, .265, .30, .46), (22.6, .265, .30, .40),
-     (23.5, .65, .62, .32), (32.2, .65, .62, .29),
-     (33.1, .78, .21, .40), (REV - 0.9, .90, .21, .40),
-     (REV + 0.7, .5, .5, FULL * 1.03), (DUR, .5, .5, FULL)]
+# shots: (start boundary, (cx, cy, zoom) at start, (cx, cy, zoom) at end); zoom = crop height / photo height
+DIS = 1.3                                  # dissolve length
+SHOTS = [(0.0,  (.49, .74, .47), (.50, .73, .40)),     # handshake
+         (6.6,  (.40, .25, .57), (.46, .25, .52)),     # the row of soldiers
+         (12.9, (.265, .30, .48), (.265, .29, .40)),   # Goebbels
+         (23.1, (.65, .64, .33), (.65, .63, .28)),     # Iron Cross on the chest
+         (32.6, (.97, .22, .43), (.97, .21, .39)),     # soldiers on the right
+         (REV - 0.4, (.5, .5, FULL * 0.90), (.5, .5, FULL))]   # reveal: the whole photo
 def ease(x): x = min(max(x, 0), 1); return x * x * (3 - 2 * x)
-def cam(t):
-    for (t0, x0, y0, z0), (t1, x1, y1, z1) in zip(K, K[1:]):
-        if t <= t1:
-            u = (t - t0) / (t1 - t0)
-            hold = (x0 == x1 and y0 == y1) or (t1 - t0) > 2.5   # long segments: linear drift; short ones: eased move
-            u = u if hold else ease(u)
-            return x0 + (x1 - x0) * u, y0 + (y1 - y0) * u, float(np.exp(np.log(z0) + (np.log(z1) - np.log(z0)) * u))
-    return K[-1][1:]
+def shotcam(k, t):
+    s0 = SHOTS[k][0] - (DIS / 2 if k else 0); s1 = (SHOTS[k + 1][0] + DIS / 2) if k + 1 < len(SHOTS) else DUR
+    u = min(max((t - s0) / (s1 - s0), 0), 1); u = 0.5 - 0.5 * np.cos(np.pi * u) if k == len(SHOTS) - 1 else u * 0.85 + ease(u) * 0.15
+    (x0, y0, z0), (x1, y1, z1) = SHOTS[k][1], SHOTS[k][2]
+    return x0 + (x1 - x0) * u, y0 + (y1 - y0) * u, float(np.exp(np.log(z0) + (np.log(z1) - np.log(z0)) * u))
+def shots_at(t):   # [(shot index, weight)]
+    k = max(i for i, sh in enumerate(SHOTS) if sh[0] - DIS / 2 <= t or i == 0)
+    if k > 0 and t < SHOTS[k][0] + DIS / 2:
+        w = ease((t - (SHOTS[k][0] - DIS / 2)) / DIS); return [(k - 1, 1 - w), (k, w)]
+    return [(k, 1.0)]
 def colmix(t): return ease(t / (REV + 0.7)) if t < REV + 0.7 else 1.0
 
 def font(s): return ImageFont.truetype(FONT, s)
-LAB = [(WT('Lauban,'), WT('Im') - 0.2, 'LAUBAN, MÄRZ 1945', 'NIEDERSCHLESIEN', 1470),
-       (WT('Joseph'), WT('Er') + 1.2, 'JOSEPH GOEBBELS', 'REICHSMINISTER FÜR PROPAGANDA', 1470),
-       (WT('Eiserne'), WT('Bei') + 1.5, 'EISERNES KREUZ', '2. KLASSE', 1470),
-       (WT('Willi'), DUR + 1, 'WILLI HÜBNER', None, 1480)]
-SUB2 = [(WT('16'), '16 JAHRE ALT', 1600), (WT('starb'), 'GESTORBEN 2010', 1675)]
+LAB = [(WT('Lauban,'), WT('Im') - 0.2, 'LAUBAN, MÄRZ 1945', 'NIEDERSCHLESIEN', 1400),
+       (WT('Joseph'), WT('Er') + 1.2, 'JOSEPH GOEBBELS', 'REICHSMINISTER FÜR PROPAGANDA', 1400),
+       (WT('Eiserne'), WT('Bei') + 1.5, 'EISERNES KREUZ', '2. KLASSE', 1400),
+       (WT('Willi'), DUR + 1, 'WILLI HÜBNER', None, 1310)]
+SUB2 = [(WT('16'), '16 JAHRE ALT', 1440), (WT('starb'), 'GESTORBEN 2010', 1515)]
 
 def shadowtext(lay, xy, s, f, fill, a):
     dl = ImageDraw.Draw(lay)
     for o in range(10, 0, -2): dl.text(xy, s, font=f, fill=(0, 0, 0, int(30 * a)), stroke_width=o)
     dl.text(xy, s, font=f, fill=fill + (int(255 * a),))
 
-def frame(t):
-    cx, cy, z = cam(t); cm = colmix(t)
+def view(cx, cy, z, cm):
     ch = SH_ * z; cw = ch * W / VH
     x0 = cx * SW_ - cw / 2; y0 = cy * SH_ - ch / 2
     if cw <= SW_: x0 = min(max(x0, 0), SW_ - cw)
@@ -73,9 +76,15 @@ def frame(t):
     yy, xx = np.mgrid[ay0:ay1, ax0:ax1].astype(np.float32)
     e = np.minimum.reduce([np.clip((xx - ox) / 18, 0, 1), np.clip((ox + pw - xx) / 18, 0, 1), np.clip((yy - oy) / 18, 0, 1), np.clip((oy + ph - yy) / 18, 0, 1)])
     vp[ay0:ay1, ax0:ax1] = mix * e[..., None] + DK * (1 - e[..., None])
+    return vp
+
+def frame(t):
+    cm = colmix(t); vp = None
+    for k, w in shots_at(t):
+        v = view(*shotcam(k, t), cm); vp = v * w if vp is None else vp + v * w
     im = np.full((H, W, 3), DK, np.float32); im[VY0:VY0 + VH] = vp
     yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
-    vig = 1 - 0.40 * (((xx - W / 2) / (W / 2)) ** 2 + ((yy - 1120) / 760.0) ** 2).clip(0, 1.6) / 1.6
+    vig = 1 - 0.40 * (((xx - W / 2) / (W / 2)) ** 2 + ((yy - 960) / 760.0) ** 2).clip(0, 1.6) / 1.6
     fade = np.clip((yy - VY0) / 160, 0, 1) * np.clip((VY0 + VH - yy) / 160, 0, 1)
     flick = 1 + 0.012 * np.sin(t * 23.0) + 0.008 * np.sin(t * 7.3 + 1)
     im = im * (vig * fade)[..., None] * flick + DK * (1 - fade[..., None])
@@ -137,18 +146,31 @@ def breath_gate(v, below=24.0, hold=0.08, pre=0.03, minlen=0.06, ramp=0.025):
 def audio():
     v = np.fromfile(f'{AUD}/voice.raw', np.float32); v = v / np.abs(v).max() * 0.89; v = breath_gate(v)
     N = int(DUR * SR); voice = np.zeros(N, np.float32); voice[:min(N, len(v))] = v[:N]
-    voice.tofile(f'{WORK}/voice.raw')
-    # Documentary Show from the first second (no fade-in), 0.12 under the narration with sidechain, fades out at the end
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', f'{WORK}/voice.raw', '-i', MUS,
-                    '-filter_complex', f'[0:a]aformat=channel_layouts=stereo,asplit=2[v][sc];'
-                    f'[1:a]aresample={SR},aformat=channel_layouts=stereo,atrim=0:{DUR:.3f},volume=0.12,afade=t=out:st={DUR - 2.5:.3f}:d=2.5[m];'
-                    f'[m][sc]sidechaincompress=threshold=0.03:ratio=4:attack=20:release=350[md];'
-                    f'[v][md]amix=inputs=2:normalize=0:duration=first,loudnorm=I=-14:TP=-1.5:LRA=11[o]',
-                    '-map', '[o]', '-ar', str(SR), '-c:a', 'pcm_s16le', f'{WORK}/mix.wav'], check=True)
+    # music as in "Eine Minute vor": the build-up of the long video (ends at 114.2) runs from the first second and peaks at the name,
+    # then the quiet continuation carries the reveal
+    ma = np.fromfile(MUSA, np.float32).reshape(-1, 2); mb = np.fromfile(MUSB, np.float32).reshape(-1, 2)
+    nR = int(REV * SR); i0 = int((114.2 - REV) * SR)
+    mus = np.zeros((N, 2), np.float32); mus[:nR] = ma[i0:i0 + nR] + mb[i0:i0 + nR]
+    fc = int(0.35 * SR); mus[nR - fc:nR] *= np.linspace(1, 0, fc)[:, None] ** 2
+    n1 = N - nR + int(0.3 * SR); j0 = nR - int(0.3 * SR); src0 = int(120.0 * SR)
+    tail = mb[src0:src0 + n1].copy(); fi_ = int(1.2 * SR); tail[:fi_] *= np.linspace(0, 1, fi_)[:, None]
+    fo = int(2.5 * SR); tail[-fo:] *= np.linspace(1, 0, fo)[:, None]
+    mus[j0:j0 + len(tail)] += tail * 0.7
+    def mavg(x, n):
+        c = np.cumsum(np.concatenate([np.zeros(n // 2), x, np.zeros(n - n // 2)]).astype(np.float64)); c = np.concatenate([[0], c])
+        return ((c[n:n + len(x)] - c[:len(x)]) / n).astype(np.float32)
+    env = mavg(np.sqrt(mavg(voice ** 2, int(0.05 * SR))), int(0.25 * SR))
+    duck = 1 - 0.55 * np.clip(env / 0.08, 0, 1)
+    vr = np.sqrt((voice[voice != 0] ** 2).mean()); mr = np.sqrt((mus[:nR] ** 2).mean())
+    mus *= (vr / mr) * 10 ** (-9 / 20); mus *= duck[:, None]
+    mix = voice[:, None] + mus
+    mix.astype(np.float32).tofile(f'{WORK}/mix.raw')
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', f'{WORK}/mix.raw',
+                    '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11', '-ar', str(SR), '-c:a', 'pcm_s16le', f'{WORK}/mix.wav'], check=True)
 
 if __name__ == '__main__':
-    if len(sys.argv) > 8:
-        ts = [float(x) for x in sys.argv[8].split(',')]
+    if len(sys.argv) > 9:
+        ts = [float(x) for x in sys.argv[9].split(',')]
         P = Image.new('RGB', (len(ts) * 270, 480))
         for i, tt in enumerate(ts): P.paste(frame(tt).resize((270, 480)), (i * 270, 0))
         P.save(f'{WORK}/preview.jpg', quality=90); print('REV', REV, 'DUR', DUR); sys.exit()
