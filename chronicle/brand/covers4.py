@@ -113,6 +113,8 @@ JOBS = {
  'panzerfunker': ('pfunk/code', 'cov', (0.56, 0.5, 1.0), ('C', 'DM'), [('PANZERFUNKER', 150, 'w'), ('AUSBILDUNG', 150, 'y')], 'FUNKEN BEI VOLLER FAHRT', 84, S + 'pfunk/thumbs/DE_Panzerfunker.jpg'),
  'stuka': ('stukc/code', 'cov2', (0.5, 0.5, 1.0), ('C', 'DM'), [('DAS HEULEN', 150, 'w'), ('KAM ZUERST', 150, 'y')], 'DANN FIEL DIE BOMBE', 84, S + 'stukc/thumbs/DE_Stuka_Jericho.jpg'),
  'hindenburg': ('hind/code', 'cov', (0.38, 0.5, 1.0), ('C', 'DM'), [('EINE MINUTE VOR', 120, 'w'), ('HINDENBURG', 170, 'y')], 'LAKEHURST, 6. MAI 1937', 84, S + 'hind/thumbs/DE_Hindenburg.jpg'),
+ 'juli20': ('j20/code', 'cov', (0.42, 0.5, 1.0), ('C', 'DM'), [('EINE MINUTE VOR', 120, 'w'), ('20. JULI 1944', 150, 'y')], 'WOLFSSCHANZE, 12:41', 84, S + 'j20/thumbs/DE_20Juli.jpg'),
+ 'huebner': ('efoto/code', 'cov', (0.70, 0.5, 1.0), ('C', 'DM'), [('EIN FOTO', 120, 'w'), ('16 JAHRE ALT', 150, 'y')], 'LAUBAN, MÄRZ 1945', 84, S + 'efoto/thumbs/DE_EinFoto_Huebner.jpg'),
  'oppeln': ('oppc/code', 'cov', (0.5, 0.0, 1.0), ('C', 'DM'), [('SEIN WORT AN ROMMEL', 100, 'w'), ('„KATASTROPHE.“', 140, 'y')], 'HERMANN VON OPPELN-BRONIKOWSKI', 72, S + 'oppc/thumbs/DE_Oppeln_Short.jpg'),
 }
 if __name__ == '__main__':
