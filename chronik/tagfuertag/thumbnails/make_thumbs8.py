@@ -36,8 +36,8 @@ def v8(name, t1='WAS GESCHAH', t23=('AM ERSTEN', 'TAG?'), tr=-3, lang='de'):
     # gleiche Kopfgröße und Augenhöhe (gemessen): Auge-Kinn im Original Rydz 366 px, Hitler 389 px;
     # Augenhöhe im Original Rydz y 611, Hitler y 353
     EYE = 500
-    RS = 0.62; R = person('rydz_cut.png', RS); rx = 370 - int((1728 - 749) * RS); ry = EYE - int(611 * RS)
-    HS = RS * 366 / 389; Hh = person('hitler_cut.png', HS, mirror=False); hx = 1330 - int(1198 * HS); hy = EYE - int(353 * HS)
+    RS = 0.57; R = person('rydz_cut.png', RS); rx = 370 - int((1728 - 749) * RS); ry = EYE - int(611 * RS)
+    HS = RS * 366 / 389 * 1.18; Hh = person('hitler_cut.png', HS, mirror=False); hx = 1330 - int(1198 * HS); hy = EYE - int(353 * HS)
     shadow_under(can, R, (rx, ry)); can.alpha_composite(R, (rx, ry))
     cine_stripes(can, SX, 220)
     shadow_under(can, Hh, (hx, hy)); can.alpha_composite(Hh, (hx, hy))
