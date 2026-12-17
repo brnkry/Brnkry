@@ -1,76 +1,52 @@
-# Thumbnail v8, Folge 1: Rydz-Śmigły links (gespiegelt), Hitler rechts (blickt im Original nach links), sie sehen sich an;
-# Borans kolorierte Freisteller (PNG mit Alpha), Hintergrund: Panzer beim Übergang über die Zora 1939 (LOC), unscharf.
-# python3 make_thumbs8.py SRC_DIR OUT_DIR   (SRC_DIR: hitler_cut.png, rydz_cut.png, panzer_zora.jpg, hitler_rede.jpg, quarterback.otf)
-import sys
-src = open(__file__.replace('make_thumbs8', 'make_thumbs4')).read().split("\nb2('Woche1_Angriff_auf_Polen'")[0]
-__file__ = __file__.replace('make_thumbs8', 'make_thumbs4')
-exec(src)
-from PIL import ImageOps
-
-def person(path, s, mirror=True):
-    im = Image.open(SRC + path).convert('RGBA')
-    if mirror: im = ImageOps.mirror(im)
-    im = im.resize((int(im.width * s), int(im.height * s)), Image.LANCZOS)
-    rgb = ImageEnhance.Contrast(im.convert('RGB')).enhance(1.05); rgb.putalpha(im.getchannel('A')); return rgb
-
-def background():
-    im = Image.open(SRC + 'panzer_zora.jpg').convert('L')
-    s = max(W / im.width, H / im.height); im = im.resize((int(im.width * s) + 1, int(im.height * s) + 1), Image.LANCZOS)
-    x0 = (im.width - W) // 2; y0 = (im.height - H) // 2; im = im.crop((x0, y0, x0 + W, y0 + H))
-    im = im.filter(ImageFilter.GaussianBlur(4)); a = np.asarray(im).astype(np.float32) / 255
-    ys = np.arange(H)[:, None] / H; xs = np.arange(W)[None, :] / W
-    vig = 1 - 0.75 * (((xs - 0.5) / 0.6) ** 2 + ((ys - 0.45) / 0.7) ** 2).clip(0, 1)
-    a = a * 0.42 * vig
-    tint = np.array([1.0, 0.96, 0.9], np.float32)   # leicht warmes Archivgrau
-    rgb = (a[..., None] * 255 * tint + np.array(BG, np.float32) * (1 - a[..., None])).clip(0, 255)
-    return Image.fromarray(rgb.astype(np.uint8)).convert('RGBA')
-
-def shadow_under(can, im, at, blur=24, a=200):
-    sh = Image.new('RGBA', can.size, (0, 0, 0, 0)); m = Image.new('L', can.size, 0); m.paste(im.getchannel('A'), at)
-    sh.putalpha(m.point(lambda v: v * a // 255)); can.alpha_composite(sh.filter(ImageFilter.GaussianBlur(blur)), (14, 6))
-
-def v8(name, t1='WAS GESCHAH', t23=('AM ERSTEN', 'TAG?'), tr=-3, lang='de', joined=False, white=False):
-    can = background()
-    SX = 860
-    # Rydz links, gespiegelt: Originalgesicht bei (749, 749), Mützenoberkante y 12 in 1728x2304
-    # Hitler etwas größer als Rydz; Oberkante Haar (Hitler, Original y ~80, gemessen) = Oberkante Mütze (Rydz, Original y 6)
-    TOP, K, HDOWN = 255, 0.85, 15   # beide gemeinsam verkleinert (K), Hitler minimal tiefer (HDOWN), Platz für die Serienkennung oben rechts
-    RS = 0.52 * K; R = person('rydz_cut.png', RS); rx = 360 - int((1728 - 749) * RS); ry = TOP - int(6 * RS)
-    HS = 0.66 * K; Hh = person('hitler_cut.png', HS, mirror=False); hx = 1320 - int(1198 * HS); hy = TOP + HDOWN - int(80 * HS)
-    shadow_under(can, R, (rx, ry)); can.alpha_composite(R, (rx, ry))
-    cine_stripes(can, SX, 220)
-    shadow_under(can, Hh, (hx, hy)); can.alpha_composite(Hh, (hx, hy))
-    # untere Abdunklung für den Titel
-    D = Image.new('RGBA', (W, H), BG + (0,)); yy = np.arange(H)[:, None] * np.ones((1, W))
-    D.putalpha(Image.fromarray((np.clip((yy - 760) / 300, 0, 1) * 170).astype(np.uint8))); can.alpha_composite(D)
-    series_tag(can, tag_lines(lang, 1), W - 60, anchor='rm', y0=70, step=66, maxw=560)
-    IV1, IV2 = (246, 240, 226), (196, 186, 166); R1, R2 = (214, 34, 48), (150, 12, 26)
-    t2, t3 = t23; fp = SRC + 'quarterback.otf'
-    if not joined:
-        fa = fit(fp, [t1, t2 + ' ' + t3], [790, 880], 320, tr)
-        wa = ImageDraw.Draw(can).textlength(t1, font=fa) + (len(t1) - 1) * tr
-        bb = ImageDraw.Draw(can).textbbox((0, 1000), t1, font=fa, anchor='ls')
-        backdrop(can, (SX - 100 - wa, bb[1] - 40, SX - 20, bb[3] + 30))
-        ctext(can, (SX - 46, 1000), t1, fa, IV1, IV2, anchor='rs', track=tr)
-        xa = SX + 150
-        ctext(can, (xa, 1000), t2, fa, R1, R2, anchor='ls', track=tr)
-        xp = xa + ImageDraw.Draw(can).textlength(t2, font=fa) + (len(t2) - 1) * tr + 30
-        ctext(can, (xp, 1000), t3, fa, R1, R2, anchor='ls', track=tr)
-    else:
-        # ein durchgehender Satz, mittig unten; white=True: alles weiß, sonst Frageteil rot
-        first, second = t1 + ' ', t2 + ' ' + t3
-        def wid(t, f): return ImageDraw.Draw(can).textlength(t, font=f) + (len(t) - 1) * tr
-        n = 260
-        while wid(first + second, ImageFont.truetype(fp, n)) > W - 140: n -= 4
-        fa = ImageFont.truetype(fp, n); w1 = wid(first, fa); wt = wid(first + second, fa)
-        x0 = (W - wt) / 2; base = 1010
-        bb = ImageDraw.Draw(can).textbbox((x0, base), first + second, font=fa, anchor='ls')
-        backdrop(can, (x0 - 60, bb[1] - 40, x0 + wt + 60, bb[3] + 30))
-        ctext(can, (x0, base), first.strip(), fa, IV1, IV2, anchor='ls', track=tr)
-        c1, c2 = (IV1, IV2) if white else (R1, R2)
-        ctext(can, (x0 + w1 + tr, base), second, fa, c1, c2, anchor='ls', track=tr)
-    save(grain(can, 0.04), name)
-
-v8('Woche1_Rydz_Hitler_Was_geschah')
-v8('Woche1_Rydz_Hitler_Satz_weiss', joined=True, white=True)
-v8('Woche1_Rydz_Hitler_Satz_weiss_rot', joined=True, white=False)
+# Thumbnail v8, Folge 1: wie v7 (Julien Bryan, Warschau, September 1939; Boran's Fassung, nur das Kind farbig),
+# näher am Kind, filmischer Look, Titel zentriert in lesbarer Farbe.
+# python3 make_thumbs8.py FOTO.jpg KINDMASKE.png QB.otf OUT_DIR
+# KINDMASKE: Sättigung von Borans Fassung (nur das Kind ist farbig) innerhalb der erweiterten GrabCut-Maske
+import sys, numpy as np, cv2
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
+SRC, MASK, QB, OUT = sys.argv[1:5]
+W, H = 1280, 720
+im = cv2.cvtColor(cv2.imread(SRC), cv2.COLOR_BGR2RGB).astype(np.float32) / 255
+kid = cv2.GaussianBlur(cv2.imread(MASK, 0).astype(np.float32) / 255, (0, 0), 1.6)
+X0, Y0, CH = 364, 300, 1149                                   # Ausschnitt um das Kind
+CW = CH * 16 // 9
+im = im[Y0:Y0 + CH, X0:X0 + CW]; kid = kid[Y0:Y0 + CH, X0:X0 + CW]
+im = cv2.resize(im, (W, H), interpolation=cv2.INTER_AREA); kid = cv2.resize(kid, (W, H))[..., None]
+y, x = np.mgrid[0:H, 0:W].astype(np.float32)
+lum = (im * np.array([0.30, 0.59, 0.11])).sum(axis=2, keepdims=True)
+# Umgebung: schwarzweiß, flacher, dunkler, kühle Schatten; Unschärfe wächst mit dem Abstand zum Kind (Tiefenschärfe)
+bg = np.clip((lum - 0.5) * 0.95 + 0.40, 0, 1)
+near = cv2.dilate((kid > 0.3).astype(np.uint8), np.ones((9, 9), np.uint8))
+dist = cv2.distanceTransform(1 - near, cv2.DIST_L2, 5)
+wb = np.clip((dist - 10) / 90, 0, 1)[..., None]
+bg = bg * (1 - wb) + cv2.GaussianBlur(bg, (0, 0), 2.6)[..., None] * wb
+bg = bg * (np.array([0.93, 0.98, 1.05]) * (1 - bg) + np.array([1.02, 1.0, 0.97]) * bg)
+# Kind: Farbe nur dort, wo das Bild farbig ist (Sättigung), leicht wärmer
+k = np.clip(im * np.array([1.04, 1.0, 0.95]) * 1.03, 0, 1)
+out = bg * (1 - kid) + k * kid
+vig = 1 - 0.85 * np.clip(np.sqrt(((x - W * 0.5) / W) ** 2 * 1.1 + ((y - H * 0.55) / H) ** 2 * 1.5) - 0.18, 0, 1) ** 1.2
+top = 1 - 0.55 * np.clip(1 - y / 200, 0, 1) ** 1.6
+bot = 1 - 0.30 * np.clip((y - (H - 90)) / 90, 0, 1) ** 1.6
+out = out * (vig * top * bot)[..., None]
+bl = cv2.GaussianBlur(np.clip(out - 0.55, 0, 1), (0, 0), 16)
+out = out + bl * 0.3
+out = out + np.random.default_rng(3).normal(0, 0.018, (H, W))[..., None]
+can = Image.fromarray((np.clip(out, 0, 1) * 255).astype(np.uint8)).convert('RGBA')
+def qb(n): return ImageFont.truetype(QB, n)
+def tl(s, font, track=0):
+    d = ImageDraw.Draw(Image.new('L', (1, 1)))
+    wid = int(sum(d.textlength(c, font=font) for c in s) + track * (len(s) - 1))
+    a, de = font.getmetrics(); T = Image.new('L', (wid + 40, a + de + 40), 0); dd = ImageDraw.Draw(T); xx = 20
+    for c in s: dd.text((xx, 20), c, font=font, fill=255); xx += dd.textlength(c, font=font) + track
+    return T.crop(T.getbbox())
+def put(c, T, xy, col, shadow=220, blur=10):
+    x0, y0 = int(xy[0]), int(xy[1])
+    mm = Image.new('L', c.size, 0); mm.paste(T, (x0 + 3, y0 + 5))
+    sh = Image.new('RGBA', c.size, (0, 0, 0, 0)); sh.putalpha(mm.filter(ImageFilter.GaussianBlur(blur)).point(lambda v: v * shadow // 255)); c.alpha_composite(sh)
+    t = Image.new('RGBA', c.size, col + (0,)); mm = Image.new('L', c.size, 0); mm.paste(T, (x0, y0)); t.putalpha(mm); c.alpha_composite(t)
+VAR = {'A_Rot': (214, 32, 40), 'B_Weiss': (246, 244, 238), 'C_Bernstein': (232, 196, 120)}
+for name, col in VAR.items():
+    c = can.copy()
+    T = tl('ES BEGANN IN POLEN', qb(96), 5); put(c, T, ((W - T.width) / 2, 26), col)
+    S = tl('WARSCHAU, SEPTEMBER 1939', qb(30), 4); put(c, S, (40, H - 34 - S.height), (236, 232, 222), shadow=240)
+    c.convert('RGB').save(f'{OUT}/Woche1_v8_{name}_1280.jpg', quality=93); print(name)
