@@ -1,13 +1,13 @@
 # Thumbnail v7, Folge 1: Julien Bryan, Warschau (Praga), September 1939, der neunjährige Ryszard Pajewski in den Trümmern.
 # Nur das Kind farbig, der Rest schwarzweiß. Maske: GrabCut + größte Zusammenhangskomponente (mask1.png).
-# python3 make_thumbs7.py FOTO.jpg MASKE.png QB.otf OUT_DIR
+# python3 make_thumbs7.py FOTO.jpg MASKE.png QB.otf OUT_DIR   (MASKE '-' = Foto ist schon nur beim Kind farbig)
 import sys, numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 SRC, MASK, QB, OUT = sys.argv[1:5]
 W, H = 1280, 720
 IVORY = (238, 231, 214); RED = (176, 18, 32)
 im = cv2.cvtColor(cv2.imread(SRC), cv2.COLOR_BGR2RGB).astype(np.float32) / 255
-m = cv2.imread(MASK, 0).astype(np.float32) / 255
+m = (cv2.imread(MASK, 0).astype(np.float32) / 255) if MASK != '-' else np.zeros(im.shape[:2], np.float32)
 m = cv2.GaussianBlur(m, (0, 0), 2.2)[..., None]
 lum = (im * np.array([0.30, 0.59, 0.11])).sum(axis=2, keepdims=True)
 bw = np.clip((lum - 0.5) * 1.18 + 0.47, 0, 1) * np.array([1.0, 0.985, 0.95])
@@ -19,6 +19,8 @@ bw = bw * (dark * vig)[..., None]
 kid = np.clip(im * 1.06, 0, 1)
 out = bw * (1 - m) + kid * m
 out = out + np.random.default_rng(2).normal(0, 0.016, (h, w))[..., None] * (1 - m)
+if MASK == '-':   # Bild ist schon fertig (Kind farbig, Rest SW): nur links abdunkeln
+    out = im * (dark ** 0.8)[..., None]
 base = Image.fromarray((np.clip(out, 0, 1) * 255).astype(np.uint8)).resize((W, H), Image.LANCZOS)
 def qb(n): return ImageFont.truetype(QB, n)
 def tl(s, font, track=0):
