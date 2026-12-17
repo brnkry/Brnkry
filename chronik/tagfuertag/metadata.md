@@ -2,7 +2,8 @@
 
 Video: `tag1_7.mp4` (16:9, 1920x1080, 10:23). Intro (23. bis 31. August 1939) + Tag 1 bis Tag 7 (1. bis 7. September 1939), Karte mit Grenzen von 1939, Archivfilme, Sprecher (KI-Stimme), Musik.
 Untertitel: `untertitel/TagFuerTag_Woche1.de_DE.srt`, `.en_US.srt`, `.es_LA.srt`, `.pt_BR.srt` (synchron zu den Wortzeiten der Stimme; EN/ES/PT übersetzen auch das Hitler-Zitat am Anfang, das nur auf Deutsch im Bild steht).
-Thumbnails: `thumbnails/make_thumbs4.py` → DE `Woche1_Angriff_auf_Polen`, EN `Woche1_EN_Attack_on_Poland`, ES `Woche1_ES_Ataque_a_Polonia`, PT `Woche1_PT_Ataque_a_Polonia` (1920x1080 + 1280x720; bei "Übersetzung hinzufügen" pro Sprache hochladen), Hochformat 9:16 DE `Woche1_Angriff_auf_Polen_9x16` (1080x1920, für Shorts, Story, Reels). Links Hitler als Redner (LOC cph.3a49682, Armbinde unscharf), rechts unscharf Panzer beim Übergang über die Zora, Polen 1939 (LOC cph.3b45301), dazwischen ein gerissener Streifen in Polens Farben (keine Flagge). Alles in Quarterback; nur die kursive erste Zeile der Serienkennung wechselt pro Woche (`b2(name, week=N, lang=...)`, `v916(name, lang, week)`).
+Thumbnail (Dezember 2026, ersetzt das Hitler-Cover): `thumbnails/Woche1_v7_A_Es_begann_in_Polen_1280.jpg` (`make_thumbs7.py`; Foto Julien Bryan, Warschau, September 1939, nur das Kind farbig, Text ES BEGANN IN POLEN / WARSCHAU, SEPTEMBER 1939). Alternativen: `Woche1_v7_B_September_1939`, `Woche1_v6_Erde` (make_thumbs6.py), `Woche1_v5_B_445_Uhr`, `Woche1_v5_C_Drei_Seiten` (make_thumbs5.py).
+Frühere Thumbnails: `thumbnails/make_thumbs4.py` → DE `Woche1_Angriff_auf_Polen`, EN `Woche1_EN_Attack_on_Poland`, ES `Woche1_ES_Ataque_a_Polonia`, PT `Woche1_PT_Ataque_a_Polonia` (1920x1080 + 1280x720; bei "Übersetzung hinzufügen" pro Sprache hochladen), Hochformat 9:16 DE `Woche1_Angriff_auf_Polen_9x16` (1080x1920, für Shorts, Story, Reels). Links Hitler als Redner (LOC cph.3a49682, Armbinde unscharf), rechts unscharf Panzer beim Übergang über die Zora, Polen 1939 (LOC cph.3b45301), dazwischen ein gerissener Streifen in Polens Farben (keine Flagge). Alles in Quarterback; nur die kursive erste Zeile der Serienkennung wechselt pro Woche (`b2(name, week=N, lang=...)`, `v916(name, lang, week)`).
 
 ## Recherche (YouTube, Dezember 2026, Suche hl=de gl=DE)
 Die meistgeklickten Videos zum Thema auf Deutsch:
@@ -23,8 +24,8 @@ Die meistgeklickten Videos zum Thema auf Deutsch:
 Muster: (1) Karte + "jeden Tag / Tag für Tag" ist der stärkste Klickbringer im Thema; (2) Datum "1. September 1939" vorne im Titel und groß im Bild; (3) wenige, große Wörter, SW-Archiv; (4) Neugier durch Kontrast (Mythos/Wahrheit). Daraus die drei Varianten A (Karte), B (Archiv + Datum + kleine Karte), C (Kontrast 12 Stunden / 7 Tage).
 
 ## YouTube
-**Titel** (Serienschema: Thema | Woche N (Startdatum))
-So begann der Zweite Weltkrieg | Woche 1 (1. September 1939)
+**Titel** (Dezember 2026 geändert, alter Titel: So begann der Zweite Weltkrieg | Woche 1 (1. September 1939))
+Mit einer Lüge fing alles an: Die erste Woche des Zweiten Weltkriegs
 
 **Beschreibung**
 ```
@@ -177,7 +178,7 @@ Welcher Tag hat euch überrascht? 👇
 Kapitelzeiten und Hinweise wie im Original, Kapitelnamen übersetzt.
 
 ### Englisch
-**Titel:** How World War II Began | Week 1 (1 September 1939)
+**Titel:** It All Started With a Lie: The First Week of World War II
 ```
 When Germany invades Poland on 1 September 1939, the world is already on the brink of a new world war. We follow what happened in the seven days after, day by day.
 
@@ -207,7 +208,7 @@ Told factually and checked against sources. The legends are covered too: Polish 
 ```
 
 ### Spanisch
-**Titel:** Así empezó la Segunda Guerra Mundial | Semana 1 (1 de septiembre de 1939)
+**Titel:** Todo empezó con una mentira: la primera semana de la Segunda Guerra Mundial
 ```
 Cuando Alemania invade Polonia el 1 de septiembre de 1939, el mundo ya está al borde de una nueva guerra mundial. Seguimos día a día lo que ocurrió en los siete días siguientes.
 
@@ -237,7 +238,7 @@ Contado con rigor y contrastado con las fuentes. También aparecen las leyendas:
 ```
 
 ### Portugiesisch (Brasilien)
-**Titel:** Assim começou a Segunda Guerra Mundial | Semana 1 (1º de setembro de 1939)
+**Titel:** Tudo começou com uma mentira: a primeira semana da Segunda Guerra Mundial
 ```
 Quando a Alemanha invade a Polônia em 1º de setembro de 1939, o mundo já está à beira de uma nova guerra mundial. Acompanhamos dia a dia o que aconteceu nos sete dias seguintes.
 
