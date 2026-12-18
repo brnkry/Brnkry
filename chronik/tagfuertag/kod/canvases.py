@@ -15,6 +15,11 @@ CANV = {
  'C4': dict(cam=dict(lon0=18.7, lat0=49.95, D=1.10), W=3840, H=2160, lw=3.0),
  'C5': dict(cam=dict(lon0=18.72, lat0=54.33, D=1.03), W=3840, H=2160, lw=3.4),
  'C6': dict(cam=dict(lon0=18.72, lat0=49.9, D=1.04), W=3840, H=2160, lw=3.4),
+ # Woche 2
+ 'C7': dict(cam=dict(lon0=20.98, lat0=52.23, D=1.025), W=3840, H=2160, lw=3.4),   # Warschau
+ 'C8': dict(cam=dict(lon0=20.3, lat0=52.0, D=1.10), W=3840, H=2160, lw=3.0),     # Mittelpolen: Bzura, Warschau, Radom
+ 'C9': dict(cam=dict(lon0=23.0, lat0=50.8, D=1.12), W=3840, H=2160, lw=3.0),     # Osten: Brest, Lemberg, Przemysl, Frampol
+ 'C10': dict(cam=dict(lon0=22.3, lat0=53.2, D=1.04), W=3840, H=2160, lw=3.4),    # Wizna am Narew
 }
 only = sys.argv[4:] or list(CANV)
 R = borders(DL)
