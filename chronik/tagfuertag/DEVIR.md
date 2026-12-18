@@ -80,3 +80,15 @@ Wikimedia büyük dosyalarda 429 veriyor. SVG'ler `upload.wikimedia.org/wikipedi
 - Askerlerin Stuka'ya baktığı yeni kapak (Stuka silüeti: rare.mp4 9.40 sn).
 - Facebook ve Instagram metinleri İngilizce, İspanyolca, Portekizce.
 - Ayrı `**Facebook-Tags** (ohne #, Feld "Tags")` bloğu.
+
+## Woche 2 (8. bis 14. September 1939), Aralık 2026
+- Senaryo: `script_woche2.md`. Kapak seçenekleri A-J: `thumbnails/Woche2_*_1280.jpg` (seçim Boran'da).
+- Seslendirme TAMAM: `assets/audio_w2/` (Jon - Catalyst `dSByRdUbTGloB7TFA1qD`, eleven_v4, etiket "[National Geographic documentary narration, deep, serious and steady, calm measured pace]", her parça tek deneme).
+  Dosyalar: `w2_intro_tag08.mp3` (intro 0 ile 29.75 sn, sonra Tag 8), `w2_tag09.mp3` ... `w2_tag14.mp3`, dinleme için `w2_anlatim_komplett.mp3`.
+  Senaryodan sapmalar (güvenli seçenekler): "viele Gefangene" (Tausende değil), Raginis "Nach ihren Berichten nimmt er sich ... das Leben", Tag 14 "Gdingen" (1. haftadaki Almanca adlarla tutarlı), Rosch ha-Schana cümlesi kaldı (Yom Kippur 23.9.1939 → 1 Tischri 14.9, akşamı 13.9, doğru).
+- Kelime zamanları: `kod/w2/*.words.json` (faster-whisper small, yerel; Whisper yazımı isimleri yanlış yazar, zamanlar doğru).
+- Zaman çizelgesi: `kod/w2/tl_w2.py` (soğuk açılış 7 sn, intro OFF 9.5, başlık 41.0, Tag 8 47.9, gün kartları DG 3.4, toplam 8:03.5).
+- Render ortamı (scratchpad, kalıcı değil): `wk/` dokular var, `cv/` C1-C6 tuvalleri yeniden üretildi (`canvases.py WK GEO CV Cn`, 15 GB RAM: en fazla 2-3 paralel).
+  EKSİK (1. haftadan, repoda yok): intro müziği + devam müziği, daktilo ve saat tiki SFX, `wk/flagpng/`, `wk/fonts/Quarterback.otf` (scratchpad `src/quarterback.otf` var), mozaik, küre kareleri (globe_v2.py ile yeniden), arşiv klipleri `.raw` (UFA 472/473, Bryan Siege var: `dl/siege/siege.mov`).
+- Yeni gereken tuvaller: Varşova şehir yakın planı (Ochota, Wola), Bzura bölgesi (Kutno, Łęczyca, Sochaczew), Wizna/Narew; yan sapmalar: Moskova, Abbeville + Saar, İskoçya kıyısı (U 39), Kanada (USA sapması gibi küre dönüşü).
+- Renderer: `kod/v2/intro_v2.py` kopyalanıp `kod/w2/render_w2.py` yapılacak; veri tabloları (KEYS, FOCUS, ARROWS, CARDS, MEDIA, FLAGS, DATES) Woche 2 için yeniden yazılır.
