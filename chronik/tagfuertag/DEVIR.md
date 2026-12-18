@@ -41,7 +41,7 @@ Bir ülke anlatılırken o ülke öne çıkar, diğerleri soluklaşır. Yanda bi
 - Ses: `ww2_wbw_t2_3_4.mp3` (195.5 sn), SPL1 52.15 / SPL2 154.45'te bölünür; her gün arası DG 3.4 sn "TAG n" kartı (`tl.py`: `T2`, `DAYCARDS`). Süre 7:42.9.
 - Düzeltmeler (Boran notları): 0:42 nefes kesiği (CUTS sessizliğe), gün sayısına göre tik sesi (`date_ticks()`: 1-3 gün tek tek tik, çok gün yumuşak tarama + son tik), arka plan mozaiği 2:00 sıçraması (`t % 120` kaldırıldı), intro müziği "Der Zweite Weltkrieg"den önce biter (M0 = 7.32), devam müziği m1 19. sn'den, 80 sn döngü (57.7-137.7), müzik -30 LUFS, başlıkların arkasında koyu bant, medya paneli okları ve kartları kapatmaz (`media_x` puanlama), gün geçişinde haftanın günü de değişir.
 - Klipler: UFA Tonwoche 471 (archive.org 1939-09-14-UfA-Tonwoche-471), Castle Films "War in Europe" 1940 (archive.org 51424-war-in-europe-mos, Periscope filigranı kırpıldı 496:372:179:0), Universal 803. Stutthof, Bromberg ve Tschenstochau katliamı için görüntü yok: harita + kart.
-- Render: 12 parça `FR=a:b` + `xargs -P4`, miks `t2/mix.sh` (iki geçişli doğrusal loudnorm).
+- Render: FPS 25 (12088 kare), 10 parça `FR=a:b`, 3 paralel (~45 dk). Küre kareleri OUT klasöründe `globe/` ve `trans/` olmalı (yoksa symlink). İlk tam sürüm 18.12.2026 teslim edildi (8:03.5, 6 parça); sonraki adım: Boran'ın kontrolü, sonra kapak ve metadata.
 
 ## Tag 5-7 + 1. hafta sonu (Aralık 2026)
 - Ses: `ww2_wbw_t5_6_7.mp3` (144.5 sn), SPL3 35.66 / SPL4 81.75 gün kartları, SPL5 140.0'da 1.2 sn ara ve tarih 8 Eylül'e yuvarlanır ("Am nächsten Morgen"). `tl.py`: `T3`, `END0..ENDTV`, toplam 10:23.
