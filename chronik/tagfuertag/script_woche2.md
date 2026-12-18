@@ -308,7 +308,27 @@ Başlık önerileri (1. haftayla aynı kalıp: kanca + "Die zweite Woche des Zwe
 3. Stalin wartete auf Warschau: Die zweite Woche des Zweiten Weltkriegs
 4. Warschau hält stand: Die zweite Woche des Zweiten Weltkriegs
 
-Kapak (`thumbnails/make_thumbs_w2.py`, kaynak: Julien Bryan, "Siege", Varşova, Eylül 1939, archive.org `34444SiegePoland`; filmin alt ortasındaki Periscope zaman kodu kırpılır):
-- `Woche2_A_Allein_1280.jpg` (öneri): yaralı çocuğunu taşıyan anne (filmde 9:43), "POLEN KÄMPFT ALLEIN", ALLEIN yarı beyaz yarı kırmızı. 1. hafta kapağıyla aynı dil (Bryan, siyah beyaz, çocuk).
-- `Woche2_B_Warschau_haelt_stand_1280.jpg`: siper kazan Varşovalılar (1:06), "WARSCHAU HÄLT STAND".
-1. haftadaki gibi Boran yalnızca anneyle çocuğu renklendirirse o sürüm kullanılır.
+YouTube araştırması (Aralık 2026, hl=de gl=DE; konu: Varşova kuşatması, Bzura, Saar taarruzu, Polonya seferi gün gün):
+| İzlenme | Kanal | Başlık | Kapak |
+|---|---|---|---|
+| 3,26 Mio. | World at War | Battle of Warsaw: Unsung Heroes | film karesi, askerler, yazısız |
+| 2,04 Mio. | The Armchair Historian | Frankreichs gescheiterte Invasion Deutschlands 1939 | harita, Fransa bayrağı ülke şeklinde, Almanya'ya ok |
+| 1,72 Mio. | Real Time History | German-Soviet Invasion of Poland 1939 | siyah beyaz, kısa "FALL OF POLAND" |
+| 0,77 Mio. | Wadera Studio | Der Kampf um Bzura 1939 | savaş sahnesi + sade daktilo başlık |
+| 0,65 / 0,49 Mio. | World War Two (Indy Neidell) | 002 World War Two Begins (8.9.1939) / 003 Poland on Her Own (15.9.1939) | renklendirilmiş yüzler (Daladier + Chamberlain; Polonyalı kadın asker), tarih şeridi, bayrak |
+| 0,18 Mio. | History Hustle | The Forgotten French Invasion of Germany | "The French DID ATTACK in 1939", renkli tank |
+| 0,16 Mio. | Clever Camel | Warum griff Frankreich Deutschland 1939 nicht an? | soru başlık |
+Çıkarımlar: (1) renklendirilmiş yüz (devlet adamı ya da sıradan insan) en sık kullanılan, (2) bayraklı harita ve tek ok, (3) soru ya da itiraz ("Warum griff Frankreich nicht an?", "DID ATTACK"), (4) çok kısa yazı. Bizim 1. hafta videomuz aynı aramada 108 izlenmede.
+
+On kapak seçeneği (`thumbnails/make_thumbs_w2.py`, hepsi tek komutla; özet: `thumbnails/Woche2_10_Kapak_Secenekleri.jpg`):
+- A `Woche2_A_Allein`: yaralı çocuğunu taşıyan anne (Bryan 9:43), POLEN KÄMPFT ALLEIN.
+- B `Woche2_B_Warschau_haelt_stand`: siper kazan Varşovalılar (1:06), WARSCHAU HÄLT STAND.
+- C `Woche2_C_Karte_Allein_gelassen`: 1939 haritası, Polonya kırmızı parlıyor, Fransa'nın oku Westwall önünde HALT çizgisinde, doğuda Sovyetler Birliği koyu kırmızı; ALLEIN GELASSEN.
+- D `Woche2_D_Chamberlain_Und_England`: gülümseyen renkli Chamberlain, arkada yanık Varşova; UND ENGLAND? / KRIEGSERKLÄRUNG OHNE HILFE.
+- E `Woche2_E_Hitler_Rydz_Polen_wehrt_sich`: Hitler (siyah beyaz) ve Rydz-Śmigły (renkli) karşı karşıya, arkada yıkık Varşova; POLEN WEHRT SICH.
+- F `Woche2_F_Telegramm_Glueckwuensche`: Varşova'da gece yangını önünde Molotov telgrafı ve FALSCH damgası; GLÜCKWÜNSCHE AUS MOSKAU.
+- G `Woche2_G_Warschau_brennt`: yanan bina (Bryan 4:48), WARSCHAU BRENNT.
+- H `Woche2_H_Wo_bleibt_die_Hilfe`: kameraya bakan kız ve kadın (9:34), WO BLEIBT DIE HILFE?
+- I `Woche2_I_Karte_Frankreich_bleibt_stehen`: Saar haritası, Fransız okları Westwall'da durmuş; FRANKREICH BLEIBT STEHEN, 12. SEPTEMBER 1939.
+- J `Woche2_J_700_gegen_40000`: barikattaki Polonyalı askerler (1:38), 700 GEGEN 40.000 / DIE VERTEIDIGER VON WIZNA. Not: fotoğraf Varşova'dan, sayılar Wizna'dan (720 asker, 42.000'den fazla Alman); alt yazı bu yüzden yalnızca "Polnische Soldaten".
+1. haftadaki gibi Boran yüzleri renklendirirse (A, H) o sürüm kullanılır.
