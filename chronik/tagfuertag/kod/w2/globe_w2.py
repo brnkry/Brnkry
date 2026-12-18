@@ -5,7 +5,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from globe import Globe
 WK, OUT, MOS, CAMS, PART, NP = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4], int(sys.argv[5]), int(sys.argv[6])
-FPS = 25; W, H = 1920, 1080
+FPS = 50; W, H = 1920, 1080
 def ease(t): t = min(max(t, 0), 1); return t*t*(3-2*t)
 def ss(x, a, b): return ease((x-a)/(b-a))
 GLOBE_T0, GLOBE_T1, XF = 9.0, 14.6, 1.6

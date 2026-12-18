@@ -14,7 +14,7 @@ def D14(v): return TD(14, v)
 WK, CV, ARCH, MED, OUT = sys.argv[1:6]
 PART, NP = int(sys.argv[6]), int(sys.argv[7])
 ONLY = [float(x) for x in sys.argv[8:]]
-W, H, FPS = 1920, 1080, 25
+W, H, FPS = 1920, 1080, 50          # 50 fps: flüssige Fahrten; Körnung und Archivclips bleiben bei 25
 FONT = f'{WK}/fonts/Quarterback.otf'
 WHITE = (240, 238, 232)
 NF = int(DUR*FPS)
@@ -840,8 +840,8 @@ def media_layer(img, t):
         if v <= 0: continue
         if isinstance(fx, tuple): fx, fy = media_x(mi, a0, a1, fx)
         if kind == 'clip':
-            clip = CLIPS[src]; rate = min(1.0, max(0.7, len(clip)/((a1-a0)*FPS)))
-            i = min(int((t-a0)*FPS*rate), len(clip)-1)
+            clip = CLIPS[src]; rate = min(1.0, max(0.7, len(clip)/((a1-a0)*25)))
+            i = min(int((t-a0)*25*rate), len(clip)-1)
             fr = clip[i].astype(np.float32)/255
             fr = np.clip((fr-0.5)*1.12+0.5 + 0.02*math.sin(t*37), 0, 1)
             content = np.stack([fr*0.98+0.01, fr*0.97+0.012, fr*0.94+0.02], -1)
@@ -1381,8 +1381,9 @@ yy, xx = np.mgrid[0:H, 0:W]; RAD = np.sqrt(((xx-W/2)/(W/2))**2 + ((yy-H/2)/(H/2)
 VIG = (1-0.42*np.clip(RAD-0.55, 0, 1))[..., None]
 DSH = (np.clip(1 - np.sqrt(((xx-(W-250))/600.0)**2 + ((yy-60)/150.0)**2), 0, 1)**1.4)[..., None].astype(np.float32)
 def finish(img, fi):
-    g = cv2.resize(GRAIN[fi % 8], (W, H), interpolation=cv2.INTER_LINEAR)
-    fl = 1 + 0.012*math.sin(fi*1.7) + 0.008*math.sin(fi*0.61)
+    fk = int(fi*25/FPS)                 # Filmkörnung/Flackern im 25er-Takt wie Woche 1
+    g = cv2.resize(GRAIN[fk % 8], (W, H), interpolation=cv2.INTER_LINEAR)
+    fl = 1 + 0.012*math.sin(fk*1.7) + 0.008*math.sin(fk*0.61)
     img = img*VIG*fl + g[..., None]*0.016
     img = np.clip(img, 0, 1)
     t = fi/FPS
@@ -1599,7 +1600,7 @@ if __name__ == '__main__':
     for fi in range(n0, n1):
         im = render(fi)
         p.stdin.write((im*255+0.5).astype(np.uint8).tobytes())
-        if (fi-n0) % 25 == 0:
+        if (fi-n0) % 50 == 0:
             el = time.time()-t0; done = fi-n0+1
             open(f'{OUT}/prog{TAG}.txt', 'w').write(f'{done}/{n1-n0} {el:.0f}s eta {el/done*(n1-n0-done):.0f}s\n')
     p.stdin.close(); p.wait()
