@@ -295,3 +295,20 @@ Kaynaklar:
 - https://en.wikipedia.org/wiki/German_submarine_U-39_(1938)
 - https://encyclopedia.ushmm.org/content/en/article/julien-bryan?parent=en%2F11397
 - https://encyclopedia.ushmm.org/content/en/article/siege-1940
+
+---
+
+## Kapak ve başlık (Aralık 2026, taslak)
+
+Genel konu: Polonya ikinci haftada yalnız kalıyor. Varşova ilk saldırıyı püskürtür ve kuşatılır, Bzura'da büyük karşı saldırı yapılır; Batı ise Saar'da durur (Abbeville), Moskova da Varşova'nın düşmesini bekler.
+
+Başlık önerileri (1. haftayla aynı kalıp: kanca + "Die zweite Woche des Zweiten Weltkriegs"):
+1. Polen kämpft allein: Die zweite Woche des Zweiten Weltkriegs (öneri)
+2. Warum Frankreich nicht angriff: Die zweite Woche des Zweiten Weltkriegs
+3. Stalin wartete auf Warschau: Die zweite Woche des Zweiten Weltkriegs
+4. Warschau hält stand: Die zweite Woche des Zweiten Weltkriegs
+
+Kapak (`thumbnails/make_thumbs_w2.py`, kaynak: Julien Bryan, "Siege", Varşova, Eylül 1939, archive.org `34444SiegePoland`; filmin alt ortasındaki Periscope zaman kodu kırpılır):
+- `Woche2_A_Allein_1280.jpg` (öneri): yaralı çocuğunu taşıyan anne (filmde 9:43), "POLEN KÄMPFT ALLEIN", ALLEIN yarı beyaz yarı kırmızı. 1. hafta kapağıyla aynı dil (Bryan, siyah beyaz, çocuk).
+- `Woche2_B_Warschau_haelt_stand_1280.jpg`: siper kazan Varşovalılar (1:06), "WARSCHAU HÄLT STAND".
+1. haftadaki gibi Boran yalnızca anneyle çocuğu renklendirirse o sürüm kullanılır.
