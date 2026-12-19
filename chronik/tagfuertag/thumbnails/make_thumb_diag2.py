@@ -98,7 +98,27 @@ if ECK:
     L2 = tl('WARSCHAU', qb(LS), 4); yl = y2 - 20 - L2.height - 2*p
     dr.rectangle([W - 40 - L2.width - 2*p, yl, W - 40, yl + L2.height + 2*p], fill=RED + (255,)); put(c, L2, (W - 40 - L2.width - p, yl + p), WHITE, shadow=0)
 MODE = os.environ.get('MODE', 'flach')
-if MODE != 'keine':
+if MODE == 'unten':                               # gut lesbar auch klein: Block unten links, dunkler Verlauf, Kontur, nichts in der Bildmitte
+    A1 = tl(os.environ.get('ZEILE1', '2. WELTKRIEG'), qb(int(E('S1', 74))), 6)
+    A2 = tl(os.environ.get('WOCHE', 'WOCHE 2'), qb(int(E('S2', 230))), 8)
+    x0 = int(E('UX', 48)); yb = H - int(E('UB', 46)); y2 = yb - A2.height; y1 = y2 - int(E('UG', 4)) - A1.height
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+    cx, cy = x0 + A2.width*0.45, (y1 + yb)/2
+    g = np.clip(1 - (((xx - cx)/(A2.width*0.95))**2 + ((yy - cy)/((yb - y1)*1.25))**2), 0, 1)**0.8
+    base = np.asarray(c.convert('RGB')).astype(np.float32)*(1 - E('DUNKEL', 0.72)*g)[..., None]
+    c = Image.fromarray(np.clip(base, 0, 255).astype(np.uint8)).convert('RGBA')
+    def kontur(T, xy, col, r):
+        m = Image.new('L', c.size, 0); m.paste(T, xy); o = m.filter(ImageFilter.MaxFilter(2*r + 1))
+        k = Image.new('RGBA', c.size, BLACK + (0,)); k.putalpha(o.point(lambda v: v*230//255)); c.alpha_composite(k)
+        put(c, T, xy, col, shadow=255, blur=14, off=(4, 6))
+    kontur(A1, (x0 + 6, y1), WHITE, 3)
+    nz = os.environ.get('WOCHE', 'WOCHE 2').split(' ')
+    if len(nz) == 2 and os.environ.get('ROTZAHL', '1') == '1':   # Wochenzahl rot
+        Aw = tl(nz[0], qb(int(E('S2', 230))), 8); An = tl(nz[1], qb(int(E('S2', 230))), 8)
+        kontur(Aw, (x0, y2), WHITE, 5); kontur(An, (x0 + Aw.width + int(E('S2', 230)*0.22), y2), RED, 5)
+    else:
+        kontur(A2, (x0, y2), WHITE, 5)
+elif MODE != 'keine':
     blk = Image.new('L', (1, 1))
     if MODE == 'split':
         A2 = tl(os.environ.get('WOCHE', 'WOCHE 2'), qb(int(E('S2', 190))), 14); blk = Image.new('L', (A2.width + 80, A2.height + 80), 0); blk.paste(A2, (40, 40))
