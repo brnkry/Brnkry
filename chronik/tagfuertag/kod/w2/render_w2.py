@@ -14,7 +14,7 @@ def D14(v): return TD(14, v)
 WK, CV, ARCH, MED, OUT = sys.argv[1:6]
 PART, NP = int(sys.argv[6]), int(sys.argv[7])
 ONLY = [float(x) for x in sys.argv[8:]]
-W, H, FPS = 1920, 1080, 50          # 50 fps: flüssige Fahrten; Körnung und Archivclips bleiben bei 25
+W, H, FPS = 1920, 1080, 25
 FONT = f'{WK}/fonts/Quarterback.otf'
 WHITE = (240, 238, 232)
 NF = int(DUR*FPS)
