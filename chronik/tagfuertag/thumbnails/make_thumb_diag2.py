@@ -33,7 +33,15 @@ def place(path, P, im=None):
     im = cv2.resize(im, (int(w*s), int(h*s)), interpolation=cv2.INTER_AREA)
     pad = 900; im = cv2.copyMakeBorder(im, pad, pad, pad, pad, cv2.BORDER_REFLECT)
     x = int(pad + E(P + 'PX', 0.5)*w*s - E(P + 'CX', 0.5)*W); y = int(pad + E(P + 'PY', 0.5)*h*s - E(P + 'CY', 0.5)*H)
-    return im[y:y + H, x:x + W]
+    out = im[y:y + H, x:x + W]
+    if os.environ.get('FUELL', '0') == '1' and path is not None:
+        # Rand nicht spiegeln: Bereich außerhalb des Fotos mit vergrößerter, unscharfer Fassung desselben Fotos füllen
+        ok = np.ones(im.shape[:2], np.float32); ok[:pad] = 0; ok[-pad:] = 0; ok[:, :pad] = 0; ok[:, -pad:] = 0
+        ok = cv2.GaussianBlur(ok[y:y + H, x:x + W], (0, 0), 30)
+        big = cv2.resize(cv2.cvtColor(cv2.imread(path), cv2.COLOR_BGR2RGB).astype(np.float32)/255, (int(W*1.25), int(H*1.25)), interpolation=cv2.INTER_AREA)
+        ox, oy = (big.shape[1] - W)//2, (big.shape[0] - H)//2; big = cv2.GaussianBlur(big[oy:oy + H, ox:ox + W], (0, 0), 5)*0.8
+        out = out*ok[..., None] + big*(1 - ok[..., None])
+    return out
 def grade(a, mul, sat):
     g = a.mean(2, keepdims=True); a = g + (a - g)*sat
     return np.clip((np.clip(a*np.array(mul), 0, 1) - 0.5)*1.12 + 0.5, 0, 1)
@@ -45,7 +53,7 @@ def fbm(h, w, seed, o=5, base=200):
     for i in range(o): out = out + a*noise(h, w, max(2, base >> i), seed + i); tot += a; a *= 0.5
     return out/tot
 
-A = grade(place(TOP, 'A_'), (0.90, 0.97, 1.08), 0.80)                 # Berlin kühl
+A = grade(place(TOP, 'A_'), (0.90 - 0.08*E('KONTRAST', 0), 0.97, 1.08 + 0.08*E('KONTRAST', 0)), 0.80 - 0.15*E('KONTRAST', 0))                 # Berlin kühl
 CUT = os.environ.get('CUT', '0') == '1'
 if CUT:
     # Panzer freistellen (Polygon in Bildkoordinaten 0..1), steht vorne über dem Übergang
@@ -57,7 +65,7 @@ if CUT:
     K = place(None, 'A_', np.repeat(mk[..., None], 3, 2))[..., 0]
     os.environ.setdefault('G_PX', os.environ.get('A_PX', '0.5')); os.environ.setdefault('G_PY', os.environ.get('A_PY', '0.5'))
     G = grade(place(TOP, 'G_'), (0.90, 0.97, 1.08), 0.70); G = cv2.GaussianBlur(G, (0, 0), E('GBLUR', 3))   # Graben dahinter, leicht unscharf
-Bq = grade(place(BOT, 'B_'), (1.08, 1.00, 0.88), 0.95)                # Warschau warm
+Bq = grade(place(BOT, 'B_'), (1.08 + 0.06*E('KONTRAST', 0), 1.00, 0.88 - 0.08*E('KONTRAST', 0)), 0.95 + 0.10*E('KONTRAST', 0))                # Warschau warm
 y, x = np.mgrid[0:H, 0:W].astype(np.float32)
 TX, BX = E('TX', 0.80), E('BX', 0.30)
 d = (x/W - (TX + (BX - TX)*y/H))*0.95                                 # <0 Berlin (links oben), >0 Warschau
@@ -104,9 +112,9 @@ if MODE != 'keine':
     tm = Image.new('L', (W, H), 0); tm.paste(blk, (int(W*E('MCX', 0.5) - blk.width/2), int(H*E('MCY', 0.5) - blk.height/2)))
     t = np.asarray(tm).astype(np.float32)/255
     base = np.asarray(c.convert('RGB')).astype(np.float32)/255
-    halo = cv2.GaussianBlur(t, (0, 0), 20); base = base*(1 - 0.55*np.clip(halo*1.6, 0, 1))[..., None]
-    if MODE == 'split':
-        ms = np.clip(0.5 + d/0.05, 0, 1)                                # schärferer Wechsel: jede Hälfte gehört zu ihrem Foto
+    halo = cv2.GaussianBlur(t, (0, 0), 20); base = base*(1 - E('HALO', 0.55)*np.clip(halo*1.6, 0, 1))[..., None]
+    if MODE == 'split' or os.environ.get('TEILFARBE') == '1':
+        ms = np.clip(0.5 + ((x/W - (TX + (BX - TX)*y/H))*0.95 if os.environ.get('GERADE') == '1' else d)/0.05, 0, 1)                                # schärferer Wechsel: jede Hälfte gehört zu ihrem Foto
         col = (1 - ms)[..., None]*np.array([0.90, 0.95, 1.0]) + ms[..., None]*np.array([0.86, 0.08, 0.24])
         glow = cv2.GaussianBlur(t, (0, 0), 10); base = base + (glow*ms*0.35)[..., None]*np.array([0.9, 0.2, 0.1])
     else:
