@@ -101,10 +101,10 @@ MODE = os.environ.get('MODE', 'flach')
 if MODE != 'keine':
     blk = Image.new('L', (1, 1))
     if MODE == 'split':
-        A2 = tl('WOCHE 2', qb(int(E('S2', 190))), 14); blk = Image.new('L', (A2.width + 80, A2.height + 80), 0); blk.paste(A2, (40, 40))
+        A2 = tl(os.environ.get('WOCHE', 'WOCHE 2'), qb(int(E('S2', 190))), 14); blk = Image.new('L', (A2.width + 80, A2.height + 80), 0); blk.paste(A2, (40, 40))
         ang = E('ANG', 14)
     else:
-        A1 = tl('DER ZWEITE WELTKRIEG', qb(int(E('S1', 30))), 8); A2 = tl('WOCHE 2', qb(int(E('S2', 96))), 9)
+        A1 = tl('DER ZWEITE WELTKRIEG', qb(int(E('S1', 30))), 8); A2 = tl(os.environ.get('WOCHE', 'WOCHE 2'), qb(int(E('S2', 96))), 9)
         bw = max(A1.width, A2.width) + 80; bh = A1.height + A2.height + 18 + 80
         blk = Image.new('L', (bw, bh), 0); blk.paste(A1, ((bw - A1.width)//2, 40)); blk.paste(A2, ((bw - A2.width)//2, 40 + A1.height + 18))
         ang = E('ANG', 22) if MODE == 'mitte' else 0.0
