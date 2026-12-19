@@ -135,6 +135,10 @@ Heydrich ist Chef der Sicherheitspolizei. Sein Schnellbrief geht an die Führer 
 
 In Bukarest erschießen Mitglieder der faschistischen Eisernen Garde den rumänischen Ministerpräsidenten Armand Călinescu auf offener Straße. Rumänien hat wenige Tage zuvor die polnische Regierung interniert.
 
+Vor Warschau schweigen an diesem Tag für kurze Zeit die Waffen. Die Deutschen lassen die Bürger neutraler Staaten aus der belagerten Stadt, mit dem Zug über Ostpreußen. Unter ihnen ist Julien Bryan, der amerikanische Filmemacher. Er nimmt seine Filmrollen mit. Unterwegs wird er von seinem Koffer mit den Filmen getrennt und hält sie eine Zeit lang für verloren. Sie sind es nicht. Seine Bilder werden der Welt zeigen, was in Warschau geschehen ist.
+
+> Görsel: Julien Bryan'ın kendi Varşova çekimleri (2. haftada kullandığımız kaynak), tren/istasyon görüntüsü varsa onunla bitir. Yeni sahne kurgusu: kısa, sakin.
+
 In Grodno wird weiter gekämpft. Warschau ist eingeschlossen. Polen ist zwischen zwei Armeen geraten, und die beiden Mächte haben ihre Linie schon gezogen.
 
 Drei Wochen nach dem ersten Schuss stellt sich nur noch eine Frage: Wie lange hält Warschau?
@@ -145,6 +149,8 @@ Drei Wochen nach dem ersten Schuss stellt sich nur noch eine Frage: Wie lange h�
 ---
 
 ## Kaynak ve kontrol notları
+
+- Julien Bryan, 21 Eylül 1939: Almanların tarafsız ülke vatandaşları için ilan ettiği ateşkesle trenle Doğu Prusya üzerinden ayrıldı; film bavulundan bir süre ayrı düştü (en.wikipedia.org/wiki/Julien_Bryan, encyclopedia.ushmm.org/content/en/article/julien-bryan, ipn.gov.pl/en/news/4559). AFSA'daki yaklaşık 1.200 kişi sayısı ikinci kaynakla doğrulanmadı, kullanılmadı.
 
 - **Sovyet notası (17 Eylül, saat 3 civarı):** Potemkin'in günlük kaydı ve ABD diplomatik telgrafı (FRUS 1939). "Factually / virtually ceased to exist" iki çeviri. Grzybowski notayı kabul etmedi. Kaynak: [Potemkin kaydı](https://msuweb.montclair.edu/~furrg/research/mlg09/potemkinnote.html), [FRUS](https://history.state.gov/historicaldocuments/frus1939v01/d438), [IPN](https://ipn.gov.pl/en/digital-resources/articles/7371,Under-the-red-boot.html)
 - **Halha (Chalchin Gol) ateşkesi:** 15 Eylül Moskova'da imzalandı (Molotov ve Japon büyükelçi Togo), 16 Eylül'de yürürlüğe girdi. [FRUS](https://history.state.gov/historicaldocuments/frus1939v03/d63)

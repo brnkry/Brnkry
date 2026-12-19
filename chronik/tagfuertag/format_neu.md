@@ -83,3 +83,7 @@ Tag 12. Dienstag, der 12. September. Polen kämpft an der Bzura, in Warschau und
 Tag 13. Mittwoch, der 13. September. Warschau hält seit fünf Tagen stand. An diesem Tag kommt der schwerste Angriff aus der Luft. Sturzkampfflugzeuge und Bomber treffen vor allem den Nordwesten der Stadt ...
 
 Tag 14. Donnerstag, der 14. September. Der letzte Tag dieser Woche beginnt an der Ostsee. Gdynia fällt, der einzige große Hafen Polens ...
+
+## Müzik sırası (Boran, Aralık 2026)
+Her videoda intro müziği (`intro_musik_2026-12-14`, yükseliş başlıktan hemen önce biter) + tek bir devam müziği, videodan videoya değişir:
+Woche 1 B, Woche 2 A, Woche 3 B, Woche 4 A ... (tek haftalar B, çift haftalar A).
