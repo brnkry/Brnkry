@@ -39,7 +39,7 @@ def place(path, P, im=None):
         ok = np.ones(im.shape[:2], np.float32); ok[:pad] = 0; ok[-pad:] = 0; ok[:, :pad] = 0; ok[:, -pad:] = 0
         ok = cv2.GaussianBlur(ok[y:y + H, x:x + W], (0, 0), 30)
         big = cv2.resize(cv2.cvtColor(cv2.imread(path), cv2.COLOR_BGR2RGB).astype(np.float32)/255, (int(W*1.25), int(H*1.25)), interpolation=cv2.INTER_AREA)
-        ox, oy = (big.shape[1] - W)//2, (big.shape[0] - H)//2; big = cv2.GaussianBlur(big[oy:oy + H, ox:ox + W], (0, 0), 5)*0.8
+        ox, oy = (big.shape[1] - W)//2, (big.shape[0] - H)//2; big = cv2.GaussianBlur(big[oy:oy + H, ox:ox + W], (0, 0), E("FBLUR", 5))*E("FDUNKEL", 0.8)
         out = out*ok[..., None] + big*(1 - ok[..., None])
     return out
 def grade(a, mul, sat):
