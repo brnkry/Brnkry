@@ -5,7 +5,7 @@ Boran, Dezember 2026: kein Rückblick auf die Vorwoche, ruhige Erzählung im Sti
 ## Aufbau jeder Folge
 1. **Zitat** (nur Text, Schreibmaschine, keine Stimme, etwa 7 s). Bleibt wie bisher.
 2. **Erzählter Einstieg** (etwa 30 bis 40 s): beginnt direkt mit einer Szene dieser Woche, an einem Ort und zu einer Uhrzeit. Kein Rückblick.
-3. **Serienzeile, gesprochen**, während die Titelkarte steht: "Das ist der Zweite Weltkrieg, Woche für Woche. Woche N: vom ... bis zum ... ."
+3. **Serienzeile, gesprochen**, während die Titelkarte steht: "Wir sind in der N. Woche des Zweiten Weltkriegs. Vom ... bis zum ... ."
 4. **Tageskarten, gesprochen**: "Tag 8. Freitag, der 8. September." Danach sofort der Text des Tages. Keine stumme Karte.
 5. Schluss wie bisher, mit Ausblick auf die nächste Woche.
 
@@ -23,7 +23,7 @@ Boran, Dezember 2026: kein Rückblick auf die Vorwoche, ruhige Erzählung im Sti
 **Einstieg:**
 Moskau, in der Nacht zum 24. August 1939. Im Kreml unterschreiben die Außenminister Joachim von Ribbentrop und Wjatscheslaw Molotow einen Nichtangriffspakt zwischen dem Deutschen Reich und der Sowjetunion. Ein zweites Papier bleibt geheim. Darin teilen beide Mächte Osteuropa unter sich auf. Die Linie läuft mitten durch Polen.
 
-Hitler will drei Tage später angreifen, am Morgen des 26. August. Doch am 25. schließen Großbritannien und Polen ein Beistandsabkommen, und aus Rom kommt die Nachricht, dass Italien nicht kriegsbereit ist. Hitler hält den Angriff an, in letzter Minute. Nicht jede Einheit erfährt davon rechtzeitig. In der Nacht überfällt ein Trupp der Abwehr den Bahnhof Mosty am Jablunkapass und wird von polnischen Soldaten zurückgeschlagen.
+Hitler will am Morgen des 26. August angreifen. Doch am 25. schließen Großbritannien und Polen ein Beistandsabkommen, und aus Rom kommt die Nachricht, dass Italien nicht kriegsbereit ist. Hitler hält den Angriff an, in letzter Minute. Nicht jede Einheit erfährt davon rechtzeitig. In der Nacht überfällt ein Trupp der Abwehr den Bahnhof Mosty am Jablunkapass und wird von polnischen Soldaten zurückgeschlagen.
 
 Polen ruft die Generalmobilmachung aus, verschiebt sie auf Drängen Londons und Paris' und ruft sie erneut aus, für den 31. August. Viele Reservisten werden ihre Einheiten nicht mehr erreichen.
 
@@ -32,7 +32,7 @@ Am 31. August unterschreibt Hitler die Weisung Nr. 1. Angriffsbeginn: 1. Septemb
 Wenige Stunden später stürzen sich Flugzeuge auf die Weichselbrücke bei Dirschau. Bomben fallen auf die Kleinstadt Wieluń. Und vor Danzig eröffnet das Linienschiff Schleswig-Holstein das Feuer auf die Westerplatte.
 
 **Serienzeile (über der Titelkarte):**
-Das ist der Zweite Weltkrieg, Woche für Woche. Woche eins: vom 1. bis zum 7. September 1939.
+Wir sind in der ersten Woche des Zweiten Weltkriegs. Vom 1. bis zum 7. September 1939.
 
 **Tageskarte:**
 Tag 1. Freitag, der 1. September.
@@ -52,7 +52,7 @@ In der Stadt leben mehr als eine Million Menschen. Die Regierung hat Warschau ve
 Im Westen sind Großbritannien und Frankreich seit fünf Tagen im Krieg. An der Saar rücken französische Truppen ein paar Kilometer vor. Dann bleiben sie stehen.
 
 **Serienzeile (über der Titelkarte):**
-Das ist der Zweite Weltkrieg, Woche für Woche. Woche zwei: vom 8. bis zum 14. September 1939.
+Wir sind in der zweiten Woche des Zweiten Weltkriegs. Vom 8. bis zum 14. September 1939.
 
 **Tageskarte:**
 Tag 8. Freitag, der 8. September.
