@@ -26,9 +26,9 @@ def put(c, T, xy, col, shadow=245, blur=12, off=(3, 5)):
         mm = Image.new('L', c.size, 0); mm.paste(T, (x0 + off[0], y0 + off[1]))
         sh = Image.new('RGBA', c.size, (0, 0, 0, 0)); sh.putalpha(mm.filter(ImageFilter.GaussianBlur(blur)).point(lambda v: v*shadow//255)); c.alpha_composite(sh)
     t = Image.new('RGBA', c.size, col + (0,)); mm = Image.new('L', c.size, 0); mm.paste(T, (x0, y0)); t.putalpha(mm); c.alpha_composite(t)
-def place(path, P):
+def place(path, P, im=None):
     # Bildpunkt (PX, PY) landet auf Leinwandpunkt (CX, CY); fehlender Rand wird gespiegelt (liegt unter Vignette)
-    im = cv2.cvtColor(cv2.imread(path), cv2.COLOR_BGR2RGB).astype(np.float32)/255
+    if im is None: im = cv2.cvtColor(cv2.imread(path), cv2.COLOR_BGR2RGB).astype(np.float32)/255
     h, w = im.shape[:2]; s = max(W/w, H/h)*E(P + 'Z', 1.0)
     im = cv2.resize(im, (int(w*s), int(h*s)), interpolation=cv2.INTER_AREA)
     pad = 900; im = cv2.copyMakeBorder(im, pad, pad, pad, pad, cv2.BORDER_REFLECT)
@@ -46,16 +46,30 @@ def fbm(h, w, seed, o=5, base=200):
     return out/tot
 
 A = grade(place(TOP, 'A_'), (0.90, 0.97, 1.08), 0.80)                 # Berlin kühl
+CUT = os.environ.get('CUT', '0') == '1'
+if CUT:
+    # Panzer freistellen (Polygon in Bildkoordinaten 0..1), steht vorne über dem Übergang
+    src = cv2.imread(TOP); hh, ww = src.shape[:2]
+    poly = [(940,35),(1020,35),(1040,110),(1110,185),(1170,235),(1185,285),(1245,275),(1355,330),(1375,450),(1425,495),(1425,545),(1395,585),
+            (1445,800),(1505,1000),(1535,1125),(565,1125),(575,850),(595,640),(635,560),(675,515),(695,420),(735,320),(800,295),(868,325),(868,240),(918,180),(925,100)]
+    mk = np.zeros((hh, ww), np.float32); cv2.fillPoly(mk, [np.array([(px/2000*ww, py/1125*hh) for px, py in poly], np.int32)], 1.0)
+    mk = cv2.GaussianBlur(mk, (0, 0), ww/700)
+    K = place(None, 'A_', np.repeat(mk[..., None], 3, 2))[..., 0]
+    os.environ.setdefault('G_PX', os.environ.get('A_PX', '0.5')); os.environ.setdefault('G_PY', os.environ.get('A_PY', '0.5'))
+    G = grade(place(TOP, 'G_'), (0.90, 0.97, 1.08), 0.70); G = cv2.GaussianBlur(G, (0, 0), E('GBLUR', 3))   # Graben dahinter, leicht unscharf
 Bq = grade(place(BOT, 'B_'), (1.08, 1.00, 0.88), 0.95)                # Warschau warm
 y, x = np.mgrid[0:H, 0:W].astype(np.float32)
 TX, BX = E('TX', 0.80), E('BX', 0.30)
 d = (x/W - (TX + (BX - TX)*y/H))*0.95                                 # <0 Berlin (links oben), >0 Warschau
 d = d + (fbm(H, W, 7, 5, 260) - 0.5)*0.30 + (fbm(H, W, 9, 3, 60) - 0.5)*0.07
 m = np.clip(0.5 + d/0.18, 0, 1); m = m*m*(3 - 2*m)
-a = A*(1 - m[..., None]) + Bq*m[..., None]
+a = (G if CUT else A)*(1 - m[..., None]) + Bq*m[..., None]
 seam = np.exp(-(d/0.10)**2); smoke = fbm(H, W, 21, 6, 180)
 a = a*(1 - 0.35*seam[..., None]) + seam[..., None]*smoke[..., None]*np.array([0.30, 0.27, 0.25])*0.5
 a = a + (seam*np.clip(smoke - 0.5, 0, 1)*2)[..., None]*np.array([0.55, 0.20, 0.05])*0.55
+if CUT:
+    sh = cv2.GaussianBlur(K, (0, 0), 25); a = a*(1 - 0.5*sh*m)[..., None]        # Schatten des Panzers auf Warschau
+    a = a*(1 - K[..., None]) + A*K[..., None]
 ECK = os.environ.get('ECKEN', '1') == '1'
 if ECK:
     a = a*(1 - 0.50*np.exp(-(((x - 60)/560)**2 + ((y - 60)/240)**2)))[..., None]
@@ -65,10 +79,15 @@ a = a + np.random.default_rng(3).normal(0, 0.016, (H, W))[..., None]
 c = Image.fromarray((np.clip(a, 0, 1)*255).astype(np.uint8)).convert('RGBA'); dr = ImageDraw.Draw(c)
 p = 9
 if ECK:
-    L = tl('BERLIN, 8. SEPTEMBER 1939', qb(30), 4); dr.rectangle([40, 40, 40 + L.width + 2*p, 40 + L.height + 2*p], fill=WHITE + (255,)); put(c, L, (40 + p, 40 + p), BLACK, shadow=0)
-    T = fit(os.environ.get('T1', 'WIR SIND IN WARSCHAU!'), 84, 640); put(c, T, (40, 40 + L.height + 2*p + 20), WHITE)
-    T2 = fit(os.environ.get('T2', 'WOVON REDET IHR?'), 84, 640); y2 = H - 100 - T2.height; put(c, T2, (W - 40 - T2.width, y2), WHITE)
-    L2 = tl('WARSCHAU', qb(30), 4); yl = y2 - 20 - L2.height - 2*p
+    LS, TS, TW = int(E('LS', 30)), int(E('TS', 84)), int(E('TW', 640))      # Zeilen mit | trennen
+    L = tl('BERLIN, 8. SEPTEMBER 1939', qb(LS), 4); dr.rectangle([40, 40, 40 + L.width + 2*p, 40 + L.height + 2*p], fill=WHITE + (255,)); put(c, L, (40 + p, 40 + p), BLACK, shadow=0)
+    yy = 40 + L.height + 2*p + 20
+    for z in os.environ.get('T1', 'WIR SIND IN WARSCHAU!').split('|'):
+        T = fit(z, TS, TW); put(c, T, (40, yy), WHITE); yy += T.height + 14
+    Z2 = [fit(z, TS, TW) for z in os.environ.get('T2', 'WOVON REDET IHR?').split('|')]
+    y2 = H - 100 - sum(t.height + 14 for t in Z2) + 14; yy = y2
+    for T2 in Z2: put(c, T2, (W - 40 - T2.width, yy), WHITE); yy += T2.height + 14
+    L2 = tl('WARSCHAU', qb(LS), 4); yl = y2 - 20 - L2.height - 2*p
     dr.rectangle([W - 40 - L2.width - 2*p, yl, W - 40, yl + L2.height + 2*p], fill=RED + (255,)); put(c, L2, (W - 40 - L2.width - p, yl + p), WHITE, shadow=0)
 MODE = os.environ.get('MODE', 'flach')
 if MODE != 'keine':
