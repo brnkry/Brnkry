@@ -94,3 +94,11 @@ Wikimedia büyük dosyalarda 429 veriyor. SVG'ler `upload.wikimedia.org/wikipedi
 - Ses: `audio_w2.py RAWDIR OUT` (mp3'ler 48 kHz float raw'a çevrilir) + `mix_w2.sh STEMDIR OUT.wav` (anlatım -16, müzik -30 + 2.5 kHz -3 dB, son -14 LUFS). Intro müziği dosyada 66.25 sn'den başlar, doruk başlıktan önce biter; devam müziği **A** (Boran seçti), 19. sn'den, 80 sn döngü 58.2-138.2. Daktilo `daktilo_3`, tik `saat_tik_1`.
 - Render: 12 parça `FR=a:b`, `xargs -P3` (kare başına ~0.5 sn/işlem, toplam ~45 dk).
 - Render ortamı (scratchpad, kalıcı değil): `wk/`, `cv/` C1-C10, `arch2/*.raw` klipler, `med2/mosaic.png`, küre kareleri.
+
+## Woche 3 (15. bis 21. September 1939), Aralık 2026
+- Senaryo: `script_woche3.md`. Seslendirme: `assets/audio_w3/` (w3_intro, w3_tag15 ... w3_tag21). Kelime zamanları `kod/w3/*.words.json`.
+- Zaman çizelgesi `kod/w3/tl_w3.py`: alıntı (Sovyet notası 17.9.1939) 0-7.2 sn, ses OFF 7.3, başlık N(38.3), Tag 15 55.5 sn, gün arası 1.2 sn, toplam 8:20.6. Holocaust uyarısı (Inter, sol üst) TD(21, 4.4) ile TD(21, 29.4) arası.
+- Kod `kod/w3/`: `render_w3.py` (w2'den), `globe_w3.py` (küre alıntıdan Moskova'ya döner; kareler QX0'dan), `audio_w3.py ASSETS SFXRAW OUT` + `mix_w3.sh` (-14.0 LUFS). Müzik: intro (dosyada 61.6 sn'den, doruk başlıktan önce biter) + devam **B** (tek hafta B, çift hafta A).
+- Görseller: U 29'un Wilhelmshaven'a dönüşü ve Courageous'un havadan görüntüsü archive.org `20354auboatsinkscourageousmos` (Periscope, 26.2-31.4 ve 40.3-48.2 sn; Hitler ve bayrak kareleri kullanılmadı). Rydz-Śmigły fotoğrafı Polona (kamu malı, `thumbnail?type=large` 800x1200; tam çözünürlük giriş istiyor). DE bayrağındaki gamalı haç yumuşak daireyle bulanık (`_soft_blur`).
+- EKSİK FOTOĞRAFLAR (Wikimedia 429, NAC Incapsula, IWM 403): ORP Orzeł (Commons "ORP Orzel.jpg", "ORP Orzeł w Gdyni.jpg"), Courageous'un batışı, Grudziński, Grzybowski, Chalchin Gol, Dąbek, Piskor, Călinescu. Kod bunları `med3/` içinde bulursa kendisi gösterir (p_orzel1.jpg tam ekran, p_orzel2, p_cour_sink, p_grudz, p_grzyb, p_khalkhin, p_dabek, p_piskor, p_calin). Gelirse yalnızca ilgili gün `FR=a:b` ile yeniden render edilir.
+- Teslim: `WK3_Dritte_Woche.part0-5` (1.46 GB). Render ~45 dk (12 parça, -P3).
