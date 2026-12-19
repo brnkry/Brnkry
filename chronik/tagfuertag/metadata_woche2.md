@@ -2,7 +2,7 @@
 
 Video: `WK2_Zweite_Woche.mp4` (16:9, 1920x1080, 25 fps, 8:03). Zitat Molotow (9. September 1939) + Rückblick + Tag 8 bis Tag 14 (8. bis 14. September 1939).
 Untertitel: `untertitel/TagFuerTag_Woche2.de_DE.srt`, `.en_US.srt` (`make_srt_w2.py`, synchron zu den Wortzeiten der Stimme; EN übersetzt auch das Molotow-Zitat am Anfang).
-Thumbnail: Wahl von Boran aus `thumbnails/Woche2_*_1280.jpg`. Zum empfohlenen Titel passt A `Woche2_A_Allein_1280.jpg` (POLEN KÄMPFT ALLEIN).
+Thumbnail: `thumbnails/Woche2_H_Wo_bleibt_die_Hilfe_farbig_1280.jpg` (`make_thumb_w2_H.py`; Borans farbige Fassung von Julien Bryan, Siege 9:34, Quelle `thumbnails/quellen/`; Titel WO BLEIBT DIE HILFE? ganz weiß; links unten Serienkennung DER ZWEITE WELTKRIEG / WOCHE 2, `serie.py`). Passender Titel: Option 5 unten.
 
 ## YouTube
 **Titel** (gleiches Muster wie Woche 1: Aufhänger + "Die zweite Woche des Zweiten Weltkriegs")
@@ -10,6 +10,7 @@ Thumbnail: Wahl von Boran aus `thumbnails/Woche2_*_1280.jpg`. Zum empfohlenen Ti
 2. Warum Frankreich nicht angriff: Die zweite Woche des Zweiten Weltkriegs
 3. Stalin wartete auf Warschau: Die zweite Woche des Zweiten Weltkriegs
 4. Warschau hält stand: Die zweite Woche des Zweiten Weltkriegs
+5. Wo bleibt die Hilfe? Die zweite Woche des Zweiten Weltkriegs (passt zum Thumbnail H)
 
 **Beschreibung**
 ```
