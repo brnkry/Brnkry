@@ -59,8 +59,8 @@ c = Image.fromarray((np.clip(a, 0, 1)*255).astype(np.uint8)).convert('RGBA'); dr
 p = 9
 L = tl('BERLIN, 8. SEPTEMBER 1939', qb(30), 4); dr.rectangle([40, 40, 40 + L.width + 2*p, 40 + L.height + 2*p], fill=WHITE + (255,)); put(c, L, (40 + p, 40 + p), BLACK, shadow=0)
 T = fit(os.environ.get('T1', 'WIR SIND IN WARSCHAU!'), 92, 720); put(c, T, (40, 40 + L.height + 2*p + 22), WHITE)
-T2 = fit(os.environ.get('T2', 'WOVON REDET IHR?'), 92, 720); y2 = H - 40 - T2.height; put(c, T2, (W - 40 - T2.width, y2), WHITE)
+T2 = fit(os.environ.get('T2', 'WOVON REDET IHR?'), 92, 720); y2 = H - 100 - T2.height; put(c, T2, (W - 40 - T2.width, y2), WHITE)
 L2 = tl('WARSCHAU', qb(30), 4); yl = y2 - 22 - L2.height - 2*p
 dr.rectangle([W - 40 - L2.width - 2*p, yl, W - 40, yl + L2.height + 2*p], fill=RED + (255,)); put(c, L2, (W - 40 - L2.width - p, yl + p), WHITE, shadow=0)
-S = tl('WOCHE 2', qb(34), 4); dr.rectangle([40, H - 40 - S.height - 20, 60 + S.width, H - 40], fill=RED + (255,)); put(c, S, (50, H - 50 - S.height), WHITE, shadow=0)
+from serie import serie; serie(c, 2, qb, tl, put)
 c.convert('RGB').save(OUT, quality=93)
