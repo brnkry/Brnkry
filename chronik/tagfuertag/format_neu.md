@@ -62,3 +62,24 @@ Stadtpräsident Stefan Starzyński ruft über das Radio alle Einwohner auf, Grä
 **Weitere Tageskarten** gleich: "Tag 9. Samstag, der 9. September." usw.
 
 ---
+
+---
+
+## Tagesübergänge (Muster Woche 2)
+
+Regel: Die Stimme nennt den Tag, und gleich danach kommt ein Brückensatz, der den Faden vom Vortag aufnimmt oder neugierig auf den Tag macht. Die Tageskarte erscheint, während die Stimme spricht (Datum tickt um, etwa 2 s), die Karte bewegt sich schon zum ersten Ort. Keine stumme Karte.
+Innerhalb eines Tages führen Ortsbrücken weiter: "Zur selben Stunde ...", "Weiter im Norden ...", "Weit im Osten ..." (nur wenn Zeit und Ort stimmen).
+
+Tag 8. Freitag, der 8. September. Warschau hat eine Nacht Zeit gehabt, sich vorzubereiten. Stadtpräsident Stefan Starzyński ruft über das Radio ...
+
+Tag 9. Samstag, der 9. September. Die falsche Meldung aus Berlin ist inzwischen in Moskau angekommen. Kurz nach Mitternacht kabelt der deutsche Botschafter ...
+
+Tag 10. Sonntag, der 10. September. Der Gegenangriff an der Bzura trifft die Deutschen unvorbereitet. Die 30. Infanteriedivision muss eine Front von rund dreißig Kilometern halten ...
+
+Tag 11. Montag, der 11. September. Einen Tag hat es gedauert. Jetzt begreift die deutsche Führung, was an der Bzura geschieht. Große Teile der 10. und der 4. Armee schwenken um ...
+
+Tag 12. Dienstag, der 12. September. Polen kämpft an der Bzura, in Warschau und im Süden. Seine Verbündeten treffen sich an diesem Tag in Frankreich. In Abbeville an der Küste tagt zum ersten Mal der Oberste Kriegsrat ...
+
+Tag 13. Mittwoch, der 13. September. Warschau hält seit fünf Tagen stand. An diesem Tag kommt der schwerste Angriff aus der Luft. Sturzkampfflugzeuge und Bomber treffen vor allem den Nordwesten der Stadt ...
+
+Tag 14. Donnerstag, der 14. September. Der letzte Tag dieser Woche beginnt an der Ostsee. Gdynia fällt, der einzige große Hafen Polens ...
