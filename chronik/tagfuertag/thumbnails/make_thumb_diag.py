@@ -62,5 +62,25 @@ T = fit(os.environ.get('T1', 'WIR SIND IN WARSCHAU!'), 92, 720); put(c, T, (40, 
 T2 = fit(os.environ.get('T2', 'WOVON REDET IHR?'), 92, 720); y2 = H - 100 - T2.height; put(c, T2, (W - 40 - T2.width, y2), WHITE)
 L2 = tl('WARSCHAU', qb(30), 4); yl = y2 - 22 - L2.height - 2*p
 dr.rectangle([W - 40 - L2.width - 2*p, yl, W - 40, yl + L2.height + 2*p], fill=RED + (255,)); put(c, L2, (W - 40 - L2.width - p, yl + p), WHITE, shadow=0)
-from serie import serie; serie(c, 2, qb, tl, put)
+MODE = os.environ.get('MODE', 'ecke')                        # ecke | mitte (gedreht entlang Übergang) | flach (mittig waagerecht)
+if MODE == 'ecke':
+    from serie import serie; serie(c, 2, qb, tl, put)
+else:
+    # Serientitel im Übergang: kein Feld, Schrift nimmt links das kalte, rechts das warme Licht auf, Rauch zieht darüber
+    A1 = tl('DER ZWEITE WELTKRIEG', qb(int(E('S1', 38))), 9); A2 = tl('WOCHE 2', qb(int(E('S2', 128))), 10)
+    bw = max(A1.width, A2.width) + 80; bh = A1.height + A2.height + 22 + 80
+    blk = Image.new('L', (bw, bh), 0); blk.paste(A1, ((bw - A1.width)//2, 40)); blk.paste(A2, ((bw - A2.width)//2, 40 + A1.height + 22))
+    ang = float(np.degrees(np.arctan(0.95*H/W))) if MODE == 'mitte' else 0.0
+    blk = blk.rotate(ang, resample=Image.BICUBIC, expand=True)
+    tm = Image.new('L', (W, H), 0); tm.paste(blk, (int(W/2 - blk.width/2 + E('MX', 0)), int(H/2 - blk.height/2 + E('MY', 0))))
+    t = np.asarray(tm).astype(np.float32)/255
+    base = np.asarray(c.convert('RGB')).astype(np.float32)/255
+    halo = cv2.GaussianBlur(t, (0, 0), 22); base = base*(1 - 0.55*np.clip(halo*1.6, 0, 1))[..., None]
+    glow = cv2.GaussianBlur(t, (0, 0), 9)
+    base = base + (glow*m*0.55)[..., None]*np.array([0.95, 0.38, 0.10]) + (glow*(1 - m)*0.35)[..., None]*np.array([0.45, 0.60, 0.95])
+    col = (1 - m)[..., None]*np.array([0.86, 0.92, 1.0]) + m[..., None]*np.array([1.0, 0.91, 0.78])
+    wisp = np.clip((fbm(H, W, 33, 5, 120) - 0.42)*2.2, 0, 1)*seam             # Rauchfahnen über der Schrift
+    ta = (t*(1 - 0.55*wisp))[..., None]
+    out = base*(1 - ta) + col*ta + np.random.default_rng(5).normal(0, 0.018, (H, W))[..., None]*t[..., None]
+    c = Image.fromarray((np.clip(out, 0, 1)*255).astype(np.uint8)).convert('RGBA')
 c.convert('RGB').save(OUT, quality=93)
