@@ -115,6 +115,7 @@ def V1():
     dd = ImageDraw.Draw(M); f = ImageFont.truetype(SERIF_R, 30*S2)
     for name, ll in (('DEUTSCHES REICH', (10.2, 51.0)), ('FRANKREICH', (2.3, 47.0)), ('SOWJETUNION', (30.5, 55.5)), ('OSTSEE', (17.0, 56.0))):
         px, py = XY(*ll); dd.text((px, py), name, font=f, fill=(60, 45, 30), anchor='mm')
+    global BURN; BURN = (M.copy(), cx, cy, R)
     # Perspektive: Karte liegt auf dem Tisch
     src = np.float32([[0, 0], [w, 0], [w, h], [0, h]])
     dst = np.float32([[w*0.10, h*0.02], [w*0.98, h*0.05], [w*1.08, h*1.02], [w*-0.08, h*0.98]])
@@ -237,7 +238,82 @@ def V4():
     T3 = fit(s, 36, 500, 4); put(c, T3, (54, 200 + T0.height + 44 + T.height), IVORY)
     return c
 
-VARS = {'1': ('Brandkarte', V1), '2': ('Kalender', V2), '3': ('Gesicht', V3), '4': ('Extrablatt', V4)}
+
+# ---------------------------------------------------------------- 5/6 Kalender auf dem Foto, Kalenderhintergrund = brennendes Polen
+def cal_card(style):
+    if 'BURN' not in globals(): V1()
+    M, cx, cy, R = BURN
+    cw_, ch_ = 500, 600
+    # Ausschnitt um Polen (Kartenauflösung 3200x2000)
+    bw = 1500; bh = int(bw*ch_/cw_) if style == 'b' else int(bw*0.42)
+    x0 = int(cx - bw*0.48); y0 = int(cy - bh*0.5)
+    crop = M.crop((x0, y0, x0 + bw, y0 + bh))
+    card = Image.new('RGBA', (cw_, ch_), (16, 14, 13, 235))
+    if style == 'b':
+        img = np.asarray(crop.resize((cw_, ch_), Image.LANCZOS)).astype(np.float32)/255
+        img = img*0.55; img[:150] *= 0.7
+        card = Image.fromarray((np.clip(img, 0, 1)*255).astype(np.uint8)).convert('RGBA'); top = 0
+    else:
+        hh = 230; img = np.asarray(crop.resize((cw_, hh), Image.LANCZOS)).astype(np.float32)/255
+        g = np.linspace(1, 0.35, hh)[:, None, None]; img = img*np.minimum(1, g + 0.4)
+        card.paste(Image.fromarray((np.clip(img, 0, 1)*255).astype(np.uint8)), (0, 0)); top = hh
+    d = ImageDraw.Draw(card)
+    # Kopf
+    T = tl('SEPTEMBER 1939', qb(50), 6)
+    hy = 22 if style == 'b' else top - T.height - 18
+    put(card, T, ((cw_ - T.width)/2, hy), WHITE, shadow=255, blur=8, off=(0, 3))
+    gy = (hy + T.height + 30) if style == 'b' else top + 26
+    cw = (cw_ - 40)/7; x0g = 20
+    for i, n in enumerate(['MO', 'DI', 'MI', 'DO', 'FR', 'SA', 'SO']):
+        t = tl(n, qb(22), 2); put(card, t, (x0g + cw*i + (cw - t.width)/2, gy), IVORY if i < 6 else (235, 90, 100), shadow=200, blur=4, off=(0, 2))
+    rh = (ch_ - gy - 50)/5
+    lo, hi = (1, 7) if WEEK == 1 else (8, 14)
+    X = Image.new('RGBA', card.size, (0, 0, 0, 0)); dx = ImageDraw.Draw(X)
+    for day in range(1, 31):
+        col = (day + 3) % 7; row = (day + 3)//7
+        x = x0g + cw*col + cw/2; y = gy + 40 + row*rh + rh/2
+        cur = lo <= day <= hi; past = day < lo
+        if cur:
+            dx.rounded_rectangle([x - cw/2 + 3, y - rh/2 + 3, x + cw/2 - 3, y + rh/2 - 3], 8, fill=RED + (235,))
+        t = tl(str(day), qb(40 if cur else 34), 2)
+        fill = WHITE if cur else ((150, 140, 130) if past else IVORY)
+        put(card, t, (x - t.width/2, y - t.height/2), fill, shadow=200 if not cur else 0, blur=4, off=(0, 2))
+        if past or cur:
+            j = lambda: rng.normal(0, 2)
+            k = 20 if cur else 17; cc = (255, 255, 255, 230) if cur else (200, 30, 50, 220)
+            if past:
+                dx.line([(x - k + j(), y - k + j()), (x + k + j(), y + k + j())], fill=cc, width=5)
+                dx.line([(x + k + j(), y - k + j()), (x - k + j(), y + k + j())], fill=cc, width=5)
+    card.alpha_composite(X)
+    card.alpha_composite(X.filter(ImageFilter.GaussianBlur(10)).point(lambda v: v) if False else Image.new('RGBA', card.size, (0, 0, 0, 0)))
+    # Rand
+    ImageDraw.Draw(card).rectangle([0, 0, cw_ - 1, ch_ - 1], outline=(255, 255, 255, 60), width=2)
+    return card
+def V5(style='a'):
+    if WEEK == 2:
+        bg = cover(Image.open(os.path.join(HERE, 'quellen', 'Woche2_H_Bryan_0934_farbig_Boran.jpg')).convert('RGB'), W, H, 0.05, 1.0)
+    else:
+        bg = cover(Image.open(BOY).convert('RGB'), W, H, 0.85, 0.65)
+    a = np.asarray(bg).astype(np.float32)/255
+    side = np.clip((np.linspace(0, 1, W) - 0.5)/0.3, 0, 1)[None, :, None]
+    a = vignette(a*(1 - 0.7*side), 0.6)
+    c = grain(Image.fromarray((np.clip(a, 0, 1)*255).astype(np.uint8)), 0.02).convert('RGBA')
+    card = cal_card(style); sc = 0.84; card = card.resize((int(card.width*sc), int(card.height*sc)), Image.LANCZOS)
+    T = tl(f'WOCHE {WEEK}', qb(70), 6); pad = 14; L = tl('DER ZWEITE WELTKRIEG', qb(30), 4)
+    bh = T.height + 2*pad; tot = L.height + 10 + bh + 12 + card.height
+    ox = W - card.width - 56; top = (H - tot)//2
+    put(c, L, (ox, top), IVORY)
+    by = top + L.height + 10
+    ImageDraw.Draw(c).rectangle([ox, by, ox + T.width + 2*pad, by + bh], fill=RED + (255,)); put(c, T, (ox + pad, by + pad), WHITE, shadow=0)
+    oy = by + bh + 12
+    shd = Image.new('RGBA', c.size, (0, 0, 0, 0)); ImageDraw.Draw(shd).rectangle([ox + 10, oy + 16, ox + card.width + 10, oy + card.height + 16], fill=(0, 0, 0, 200))
+    c.alpha_composite(shd.filter(ImageFilter.GaussianBlur(20)))
+    gl = Image.new('RGBA', c.size, (0, 0, 0, 0)); ImageDraw.Draw(gl).rectangle([ox, oy, ox + card.width, oy + card.height], outline=RED + (150,), width=6)
+    c.alpha_composite(gl.filter(ImageFilter.GaussianBlur(14)))
+    c.alpha_composite(card, (ox, oy))
+    return c
+
+VARS = {'5': ('KalenderFoto_A', lambda: V5('a')), '6': ('KalenderFoto_B', lambda: V5('b')), '1': ('Brandkarte', V1), '2': ('Kalender', V2), '3': ('Gesicht', V3), '4': ('Extrablatt', V4)}
 for k, (name, fn) in VARS.items():
     if ONLY and k not in ONLY: continue
     fn().convert('RGB').save(f'{OUT}/Woche{WEEK}_K{k}_{name}_1280.jpg', quality=93); print(k, name, flush=True)
