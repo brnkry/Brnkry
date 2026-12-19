@@ -27,7 +27,7 @@ Moskau, Sonntag, 17. September 1939, drei Uhr morgens. Der polnische Botschafter
 
 Grzybowski weigert sich, die Note anzunehmen. Polen kämpft noch. Seine Hauptstadt hält stand, seine Armeen stehen an der Bzura, in Lemberg und auf Hela.
 
-Eine Stunde später überschreiten sowjetische Truppen die polnische Ostgrenze, auf ihrer ganzen Länge.
+Wenig später überschreiten sowjetische Truppen die polnische Ostgrenze, auf ihrer ganzen Länge.
 
 **Serienzeile (Titelkarte):**
 Wir sind in der dritten Woche des Zweiten Weltkriegs. Vom 15. bis zum 21. September 1939.
@@ -64,7 +64,7 @@ An der Bzura beginnt der deutsche Gegenangriff mit voller Kraft. Sturzkampfflugz
 
 ## TAG 17 · SONNTAG, 17. SEPTEMBER 1939
 
-Tag 17. Sonntag, der 17. September. Kurz nach vier Uhr morgens beginnt im Osten ein zweiter Krieg.
+Tag 17. Sonntag, der 17. September. Im Morgengrauen beginnt im Osten ein zweiter Krieg.
 
 Hunderttausende sowjetische Soldaten rücken auf ganzer Länge der Grenze vor. Dort stehen nur die Einheiten des polnischen Grenzschutzes. Die meisten Truppen sind im Westen, gegen die Deutschen. Moskau erklärt, es komme den Ukrainern und Weißrussen in Polen zu Hilfe.
 
@@ -80,15 +80,20 @@ Am Abend, im Atlantik westlich von Irland, feuert das deutsche U-Boot U 29 drei 
 
 ## TAG 18 · MONTAG, 18. SEPTEMBER 1939
 
-Tag 18. Montag, der 18. September. In den Zeitungen erscheint eine Erklärung aus Berlin und Moskau.
+Tag 18. Montag, der 18. September. Kurz nach Mitternacht beginnt im Hafen von Tallinn eine Flucht.
 
-Die beiden Regierungen teilen gemeinsam mit, ihre Truppen sollten in Polen Ruhe und Ordnung wiederherstellen, die durch den Zerfall des polnischen Staates zerstört worden seien. Den Text hat Stalin selbst umgeschrieben. Der deutsche Entwurf war ihm zu offen.
+Dort liegt seit drei Tagen das polnische U-Boot Orzeł, eines der modernsten Boote der polnischen Marine, erst in diesem Jahr in den Niederlanden gebaut. Seit Kriegsbeginn hat es in der Ostsee gekreuzt. Dann ist sein Kommandant erkrankt, und das Boot ist in den neutralen Hafen eingelaufen, um ihn an Land zu bringen. Estland hat es auf deutschen Druck festgesetzt. Die Esten haben die Seekarten von Bord geholt und begonnen, das Boot zu entwaffnen.
 
-In der Nacht ist im Hafen von Tallinn etwas geschehen, das niemand erwartet hat. Das polnische U-Boot Orzeł war in Estland festgesetzt worden. Seine Besatzung überwältigt die Wachen, kappt die Leinen und läuft ohne Seekarten aus, zwei estnische Soldaten an Bord. Vier Wochen später wird das Boot Großbritannien erreichen.
+In dieser Nacht überwältigt die Besatzung unter Kapitänleutnant Jan Grudziński die beiden estnischen Wachen. Sie kappt die Leinen, und das Boot läuft im Dunkeln aus dem Hafen. Die Wachen bleiben an Bord.
 
-Im Nordosten stehen sowjetische Panzer vor Wilna. Die Stadt hat kaum noch Soldaten. Freiwillige und Schüler verteidigen sie einen Tag lang.
+Ohne Karten fährt Orzeł in die Ostsee hinaus. Der Navigationsoffizier zeichnet die Küsten aus dem Gedächtnis. Ein paar Tage später setzt die Besatzung die beiden Esten bei Gotland an der schwedischen Küste ab. Dann bleibt das Boot wochenlang in der Ostsee, auf der Suche nach einem Weg hinaus. Am 14. Oktober wird es Schottland erreichen.
 
-> Görsel: ortak bildiri kartı, iki başlık (Berlin, Moskau), daktilo. "Stalin selbst" cümlesinde Stalin portresi YOK (elimizde yok); Kremlin işareti yeter. Tallinn: harita Baltık'a kayar, küçük denizaltı simgesi gece limandan çıkar, kesik çizgiyle batıya. Kart "ORP ORZEL / FLUCHT AUS TALLINN". Wilna: kuzeydoğu, koyu kırmızı ok şehre.
+In den Zeitungen erscheint an diesem Montag eine gemeinsame Erklärung aus Berlin und Moskau. Ihre Truppen sollten in Polen Ruhe und Ordnung wiederherstellen, die durch den Zerfall des polnischen Staates zerstört worden seien. Den Text hat Stalin selbst umgeschrieben. Der deutsche Entwurf war ihm zu offen.
+
+Im Nordosten stehen sowjetische Panzer vor Wilna. Die Stadt hat kaum noch Soldaten. Freiwillige und Schüler verteidigen sie.
+
+> Görsel: Tallinn bölümü (bu haftanın en uzun hikâyesi, yaklaşık 50 sn): harita Baltık'a kayar, gece tonu. Liman yakın planı, küçük denizaltı simgesi rıhtımda. Kart "ORP ORZEL / IN TALLINN INTERNIERT, 15. SEPTEMBER". Kaçış: simge karanlıkta limandan çıkar, arkasında ince iz. "Ohne Karten" cümlesinde harita detayları solar, yalnızca el çizimi gibi ince kıyı çizgisi kalır. Gotland noktası, sonra Baltık'ta dolaşan kesik çizgi, Danimarka boğazları, Kuzey Denizi, İskoçya; kart "14. OKTOBER 1939: ANKUNFT IN SCHOTTLAND". Medya: Orzeł fotoğrafı (1939, kamu malı, kontrol et).
+> Görsel: ortak bildiri kartı, iki başlık (Berlin, Moskau), daktilo. Stalin portresi YOK; Kremlin işareti yeter. Wilna: kuzeydoğu, koyu kırmızı ok şehre.
 
 ---
 
@@ -98,7 +103,7 @@ Tag 19. Dienstag, der 19. September. In Danzig spricht Hitler.
 
 Im Artushof, dem alten Gildehaus der Stadt, feiert er den Anschluss Danzigs an das Deutsche Reich. Großbritannien und Frankreich droht er: Für jede Bombe auf eine deutsche Stadt würden fünf auf ihre Städte fallen.
 
-Wenige Kilometer entfernt endet zur selben Zeit der Kampf auf der Oxhöfter Kämpe bei Gdynia. Zehn Tage haben die Marinesoldaten und Reservisten von Oberst Stanisław Dąbek ausgehalten. Am Morgen scheitert ein letzter Gegenangriff. Dąbek ist verwundet. Er befiehlt, das Feuer einzustellen, und nimmt sich das Leben.
+Wenige Kilometer entfernt endet zur selben Zeit der Kampf auf der Oxhöfter Kämpe bei Gdynia. Zehn Tage haben die Marinesoldaten und Reservisten von Oberst Stanisław Dąbek ausgehalten. Ein letzter Gegenangriff scheitert. Dąbek ist verwundet. Er befiehlt, das Feuer einzustellen, und nimmt sich das Leben.
 
 An der Bzura ist der Kessel zusammengebrochen. Die meisten Soldaten der Armeen Posen und Pommerellen gehen in Gefangenschaft. Bei Wólka Węglowa reiten polnische Ulanen gegen deutsche Stellungen an, um nach Warschau durchzukommen. Einige schaffen es. General Kutrzeba erreicht die Hauptstadt wenige Tage später.
 
@@ -124,16 +129,17 @@ In Grodno, an der Memel, beginnt der Kampf gegen die Rote Armee. Soldaten, Poliz
 
 ## TAG 21 · DONNERSTAG, 21. SEPTEMBER 1939
 
-Tag 21. Donnerstag, der 21. September. In Berlin entsteht ein Dokument, das die Zukunft der Juden in Polen festlegt.
+Tag 21. Donnerstag, der 21. September. In Berlin unterschreibt Reinhard Heydrich eine Anweisung über die Juden im besetzten Polen.
 
-Reinhard Heydrich, Chef der Sicherheitspolizei, schickt einen Schnellbrief an die Führer der Einsatzgruppen. Die Juden in den besetzten Gebieten sollen in wenigen größeren Städten zusammengezogen werden, nahe an Bahnlinien. In jeder Gemeinde soll ein Judenrat die deutschen Befehle ausführen. Das Endziel, schreibt Heydrich, sei streng geheim zu halten.
+Heydrich ist Chef der Sicherheitspolizei. Sein Schnellbrief geht an die Führer der Einsatzgruppen. Die Juden in den besetzten Gebieten sollen in wenigen größeren Städten zusammengezogen werden, nahe an Bahnlinien. In jeder Gemeinde soll ein Judenrat die deutschen Befehle ausführen. Das Endziel, schreibt Heydrich, sei streng geheim zu halten.
 
-In Bukarest erschießen Mitglieder der faschistischen Eisernen Garde den rumänischen Ministerpräsidenten Armand Călinescu auf offener Straße. Das Land, das gerade die polnische Regierung aufgenommen hat, gerät selbst unter Druck.
+In Bukarest erschießen Mitglieder der faschistischen Eisernen Garde den rumänischen Ministerpräsidenten Armand Călinescu auf offener Straße. Rumänien hat wenige Tage zuvor die polnische Regierung interniert.
 
 In Grodno wird weiter gekämpft. Warschau ist eingeschlossen. Polen ist zwischen zwei Armeen geraten, und die beiden Mächte haben ihre Linie schon gezogen.
 
 Drei Wochen nach dem ersten Schuss stellt sich nur noch eine Frage: Wie lange hält Warschau?
 
+> Uyarı: bu bölüm boyunca sol üstte küçük, sade bir not (Quarterback değil, ince yazı, yarı saydam koyu zemin): "HINWEIS: DIESER ABSCHNITT BEHANDELT DIE VERFOLGUNG DER JUDEN IM BESETZTEN POLEN." Ses efekti yok, müzik hafifçe alçalır.
 > Görsel: Heydrich: belge kartı daktilo "SCHNELLBRIEF, BERLIN, 21. SEPTEMBER 1939", üç satır (Konzentration in Städten / Judenräte / Endziel geheim). Harita kararır, sade. Bükreş: güneydoğu, kart "ARMAND CALINESCU ERMORDET". Final: geniş harita, batıdan Alman, doğudan Sovyet rengi; arada gizli protokol çizgisi (1. haftanın intro'sundaki çizgi) parlak; ortada bordo Varşova ve Modlin, Hela küçük nokta. Tarih 22 Eylül'e yuvarlanmaya başlar, küre, "WOCHE 4", karartma.
 
 ---
