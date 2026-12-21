@@ -59,7 +59,7 @@ Bu dosya `RAPOR.md`'deki doğrulanmış bilgilere dayanıyor (kaynak tablosu ora
 
 ---
 
-## 2. Yapı (9 bölüm, ~9 dk)
+## 2. Yapı (9 bölüm, ~8,5 dk)
 
 | # | Bölüm kartı (ekranda) | Süre | İçerik |
 |---|---|---|---|
@@ -82,7 +82,7 @@ Her bölüm geçişinde ekranın altında **zaman çizgisi** görünür (1814 ·
 
 ## 3. Senaryo v2 (Almanca, altında Türkçe)
 
-Köşeli parantez görsel notudur, seslendirilmez. ~1.270 kelime, ~9 dk.
+Köşeli parantez görsel notudur, seslendirilmez. ~1.130 kelime, ~8,5 dk.
 **Çerçeve fotoğraf:** Feldwebel portresi (yakada Tresse, omuzda tek yıldız). Sen indireceksin, liste bölüm 6'da. Bulduğun fotoğraf Unteroffizier ya da Oberfeldwebel olursa yalnızca "Dönüş" bölümündeki iki cümleyi değiştiririm.
 
 ### 0 · Kanca
@@ -222,14 +222,14 @@ Benim Wikimedia ve Bundesarchiv erişimim kapalı, bu yüzden aşağıdakileri s
 |---|---|---|---|---|
 | 1 | **Çerçeve fotoğraf + kapak:** Feldwebel portresi, belden ya da göğüsten yukarı. Yakada Tresse, omuzda tek yıldız net görünmeli. 3-4 aday indir, okunabilirliğe göre ben seçerim. | [Commons: Feldwebel Porträt](https://commons.wikimedia.org/w/index.php?search=Bundesarchiv+Bild+101I+Feldwebel+Portr%C3%A4t&title=Special:MediaSearch&type=image) · [Commons: Unteroffizier Porträt](https://commons.wikimedia.org/w/index.php?search=Bundesarchiv+Bild+101I+Unteroffizier+Portr%C3%A4t&title=Special:MediaSearch&type=image) | Omuz apoleti ve yaka kenarı keskin olmalı; kol kadrajda olursa daha iyi | Renkli + SB |
 | 2 | **Er (Mannschaft) portresi:** Tresse yok, sade Litze, mümkünse kolunda Winkel (Gefreiter) | [Commons: Gefreiter](https://commons.wikimedia.org/w/index.php?search=Bundesarchiv+Bild+101I+Gefreiter&title=Special:MediaSearch&type=image) · [Commons: Soldat Porträt 1940](https://commons.wikimedia.org/w/index.php?search=Bundesarchiv+Bild+101I+Soldat+Portr%C3%A4t&title=Special:MediaSearch&type=image) | Sol üst kol görünmeli | Renkli + SB |
-| 3 | **Gerçek renkli yaka yamaları (müze/koleksiyon fotoğrafları):** Mannschaft Litze, subay Litze, general Larisch, fare grisi Einheitslitze | [Commons: Kragenspiegel Heer](https://commons.wikimedia.org/w/index.php?search=Kragenspiegel+Heer&title=Special:MediaSearch&type=image) · [Commons: Larisch](https://commons.wikimedia.org/w/index.php?search=Larisch+Stickerei&title=Special:MediaSearch&type=image) · [Commons: Litzen Wehrmacht](https://commons.wikimedia.org/w/index.php?search=Litzen+Wehrmacht&title=Special:MediaSearch&type=image) | Zaten renkli, renklendirme gerekmez. Lisansına bak (CC-BY-SA uygun) | — |
-| 4 | **Omuz apoletleri, renkli kenarlı (Waffenfarbe), mümkünse numaralı** | [Commons: Schulterklappe Wehrmacht](https://commons.wikimedia.org/w/index.php?search=Schulterklappe+Wehrmacht&title=Special:MediaSearch&type=image) · [Commons: Schulterstück Heer](https://commons.wikimedia.org/w/index.php?search=Schulterst%C3%BCck+Heer&title=Special:MediaSearch&type=image) | Gerçek renkli | — |
+| 3 | **Gerçek renkli yaka yamaları (müze/koleksiyon fotoğrafları):** Mannschaft Litze, subay Litze, general Larisch, fare grisi Einheitslitze | [Commons: Kragenspiegel Heer](https://commons.wikimedia.org/w/index.php?search=Kragenspiegel+Heer&title=Special:MediaSearch&type=image) · [Commons: Larisch](https://commons.wikimedia.org/w/index.php?search=Larisch+Stickerei&title=Special:MediaSearch&type=image) · [Commons: Litzen Wehrmacht](https://commons.wikimedia.org/w/index.php?search=Litzen+Wehrmacht&title=Special:MediaSearch&type=image) | Zaten renkli, renklendirme gerekmez. Lisansına bak (CC-BY-SA uygun) | - |
+| 4 | **Omuz apoletleri, renkli kenarlı (Waffenfarbe), mümkünse numaralı** | [Commons: Schulterklappe Wehrmacht](https://commons.wikimedia.org/w/index.php?search=Schulterklappe+Wehrmacht&title=Special:MediaSearch&type=image) · [Commons: Schulterstück Heer](https://commons.wikimedia.org/w/index.php?search=Schulterst%C3%BCck+Heer&title=Special:MediaSearch&type=image) | Gerçek renkli | - |
 
 ### Öncelik 2 (bölümleri zenginleştirir)
 
 | # | Bölüm | Ne | Link | Renk |
 |---|---|---|---|---|
-| 5 | 2 Garde | Prusya Muhafız üniforma gravürleri (Knötel vb., zaten renkli, kamu malı) | [Commons: Garde-Regiment zu Fuß](https://commons.wikimedia.org/w/index.php?search=Garde-Regiment+zu+Fu%C3%9F+Uniform&title=Special:MediaSearch&type=image) · [Commons: Knötel Garde](https://commons.wikimedia.org/w/index.php?search=Kn%C3%B6tel+Garde+Uniformenkunde&title=Special:MediaSearch&type=image) | — |
+| 5 | 2 Garde | Prusya Muhafız üniforma gravürleri (Knötel vb., zaten renkli, kamu malı) | [Commons: Garde-Regiment zu Fuß](https://commons.wikimedia.org/w/index.php?search=Garde-Regiment+zu+Fu%C3%9F+Uniform&title=Special:MediaSearch&type=image) · [Commons: Knötel Garde](https://commons.wikimedia.org/w/index.php?search=Kn%C3%B6tel+Garde+Uniformenkunde&title=Special:MediaSearch&type=image) | - |
 | 6 | 2 Garde | Kaiser dönemi Garde geçit töreni ya da yakası görünen Garde askeri fotoğrafı | [Commons: Gardekorps Parade](https://commons.wikimedia.org/w/index.php?search=Gardekorps+Parade+Berlin&title=Special:MediaSearch&type=image) | SB (istersen renkli) |
 | 7 | 4 Reichswehr | 1920'ler Reichswehr askerleri, yakaları net | [Commons: Reichswehr Soldaten](https://commons.wikimedia.org/w/index.php?search=Bundesarchiv+Reichswehr+Soldaten&title=Special:MediaSearch&type=image) | Renkli + SB |
 | 8 | 5 Renkler | Her sınıftan birer fotoğraf: topçu, Panzer, muhabere, istihkâm, dağ avcısı, sağlık | [Commons: Bild 101I Artillerie](https://commons.wikimedia.org/w/index.php?search=Bundesarchiv+Bild+101I+Artillerie&title=Special:MediaSearch&type=image) · [Gebirgsjäger](https://commons.wikimedia.org/w/index.php?search=Bundesarchiv+Bild+101I+Gebirgsj%C3%A4ger&title=Special:MediaSearch&type=image) · [Nachrichtentruppe](https://commons.wikimedia.org/w/index.php?search=Bundesarchiv+Bild+101I+Nachrichten+Funker&title=Special:MediaSearch&type=image) · [Pioniere](https://commons.wikimedia.org/w/index.php?search=Bundesarchiv+Bild+101I+Pioniere&title=Special:MediaSearch&type=image) · [Sanitäter](https://commons.wikimedia.org/w/index.php?search=Bundesarchiv+Bild+101I+Sanit%C3%A4ter&title=Special:MediaSearch&type=image) | SB yeter, renkli olursa iyi olur |
@@ -237,11 +237,11 @@ Benim Wikimedia ve Bundesarchiv erişimim kapalı, bu yüzden aşağıdakileri s
 | 10 | 7 Rütbe | Hauptfeldwebel, alt kolda iki halka (Kolbenringe) görünen fotoğraf | [Commons: Hauptfeldwebel](https://commons.wikimedia.org/w/index.php?search=Bundesarchiv+Hauptfeldwebel&title=Special:MediaSearch&type=image) | Renkli + SB |
 | 11 | 7 Rütbe | Leutnant ya da Hauptmann portresi (gümüş Litze ve apolet net) | [Commons: Leutnant Porträt](https://commons.wikimedia.org/w/index.php?search=Bundesarchiv+Bild+101I+Leutnant+Portr%C3%A4t&title=Special:MediaSearch&type=image) | Renkli + SB |
 | 12 | 7 Rütbe | General portresi, yakada Larisch işlemesi net | [Commons: Generalmajor Porträt](https://commons.wikimedia.org/w/index.php?search=Bundesarchiv+Generalmajor+Portr%C3%A4t&title=Special:MediaSearch&type=image) | Renkli + SB |
-| 13 | 8 İstisnalar | Luftwaffe yaka yaması (müze parçası) | [Commons: Luftwaffe Kragenspiegel](https://commons.wikimedia.org/w/index.php?search=Luftwaffe+Kragenspiegel&title=Special:MediaSearch&type=image) | — |
+| 13 | 8 İstisnalar | Luftwaffe yaka yaması (müze parçası) | [Commons: Luftwaffe Kragenspiegel](https://commons.wikimedia.org/w/index.php?search=Luftwaffe+Kragenspiegel&title=Special:MediaSearch&type=image) | - |
 | 14 | 8 İstisnalar | Kamuflaj giysili asker; mümkünse koldaki rütbe işareti | [Commons: Tarnjacke Bild 101I](https://commons.wikimedia.org/w/index.php?search=Bundesarchiv+Bild+101I+Tarnjacke&title=Special:MediaSearch&type=image) | SB |
 | 15 | 9 Ritchie | Camp Ritchie fotoğrafları (ABD Ordusu, kamu malı) | [USHMM koleksiyonu: Camp Ritchie](https://collections.ushmm.org/search/?q=Camp+Ritchie) · [NARA: Camp Ritchie](https://catalog.archives.gov/search?q=Camp%20Ritchie) · [Commons: Camp Ritchie](https://commons.wikimedia.org/w/index.php?search=Camp+Ritchie&title=Special:MediaSearch&type=image) | SB |
 | 16 | Bugün | NVA askeri, taş grisi yaka yaması net | [Commons: Bild 183 NVA](https://commons.wikimedia.org/w/index.php?search=Bundesarchiv+Bild+183+NVA+Soldat&title=Special:MediaSearch&type=image) | Renkli + SB |
-| 17 | Bugün | Bundeswehr Heer hizmet üniforması yakası (bugün) | [Commons: Kragenspiegel Bundeswehr](https://commons.wikimedia.org/w/index.php?search=Kragenspiegel+Bundeswehr+Heer&title=Special:MediaSearch&type=image) | — |
+| 17 | Bugün | Bundeswehr Heer hizmet üniforması yakası (bugün) | [Commons: Kragenspiegel Bundeswehr](https://commons.wikimedia.org/w/index.php?search=Kragenspiegel+Bundeswehr+Heer&title=Special:MediaSearch&type=image) | - |
 
 **Bende hazır olanlar (indirmen gerekmez):**
 - 1943 el kitabı (kamu malı): https://archive.org/details/handbookongerman02unit. 7 levha `gorsel/` klasöründe; gerisini ben keserim.
