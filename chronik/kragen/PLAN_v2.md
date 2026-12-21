@@ -205,6 +205,47 @@ Kurallar: Görüntü en geç 4-5 saniyede bir değişir. Rütbe bölümünde her
 
 ---
 
+## 5b. Belgeler ve fosforlu kalem (senaryoyla eş zamanlı)
+
+Kural: Anlatıcı bir bilgiyi söylerken o bilginin geçtiği belge ekrana gelir. Kamera satıra yaklaşır ve fosforlu kalem satırın üstünden, cümleyle aynı hızda geçer. Belge kendi dilinde kalır (İngilizce ya da Almanca Fraktur). Deneme klibi: `Kragen_Fosforlu_Deneme.mp4`. Araçlar: `kod/fosforlu_demo.py` (render), `kod/pdf_satirlar.py` (el kitabında satır ve kelime konumu), `kod/tarama_satirlar.py` (Reibert taramalarında satır konumu).
+
+HB = ABD *Handbook on German Army Identification* 1943 (sayfa numarası basılı numara; PDF sayfası = +6). R41 = Reibert 1941. R38 = Reibert 1938.
+
+| Bölüm | Anlatıcının cümlesi (kısaca) | Belge, sayfa | İşaretlenecek satır |
+|---|---|---|---|
+| 1 | "…Handbook on German Army Identification" | HB kapak | Kitabın adı |
+| 1 | "…in Camp Ritchie, Maryland" | HB önsöz | "This handbook was prepared at the Military Intelligence Training Center, Camp Ritchie, Maryland" |
+| 1 | "Gleich auf den ersten Seiten…" | HB s.4 | "Collar patch (Kragenspiegel)" başlığı |
+| 2 | "Zwei nebeneinander nennt man Doppellitze" | HB s.4 | "Two horizontal bars of an aluminum woven lace (Doppellitze)" |
+| 5 | "…die Waffenfarbe" | HB s.4 + R41 s.79 | "The color of arm of service is the 'Waffenfarbe.'" → "Die Waffenfarben sind ein äußeres Kennzeichen der Truppengattungen." |
+| 5 | Renkler tek tek (Weiß … Blau) | R41 s.79 | Tablo satırları, söylenen sırayla: Infanterie-Regimenter weiß, Artillerie hochrot, Panzer-Einheiten rosa, Kavallerie goldgelb, Nachrichten zitronengelb, Pioniere schwarz, Gebirgsjäger hellgrün, Sanitäts kornblumenblau |
+| 5 | "Dieselbe Farbe lief als Vorstoß um die Schulterklappe und um die Mütze" | R41 s.79 | "Sie sind aus den Vorstößen der Schirmmütze, … den Einfassungen der Schulterklappen … zu ersehen." |
+| 5 | "…die Nummer des Regiments" | HB s.5 + R41 s.79 | "The regimental number is shown in the color of the arm of service" → tablonun "Nr. des Regiments" sütunu |
+| 5 | "…eine ganze Seite mit solchen Kennungen" | HB s.20 | Sayfanın tamamı, harf ve numaralar sırayla |
+| 6 | Panzer: Totenkopf, rosa eingefasst | HB s.5 | "Collar patches of tank units are black with pink piping and white skull and crossbones." |
+| 6 | "…mausgraue Einheitslitze" | HB s.4 | "All three color lines of mouse gray color (Einheitslitze)." |
+| 6 | "…nicht mehr ausgegeben … an der Front kaum noch zu sehen" | HB s.4 | "Note. The collar patch … is no longer issued and will be rarely found on the front" |
+| 7 | "Deutsche Rekruten lernten es aus dem Reibert…" | R41 s.100 | "Rangklassen und Dienstgradabzeichen des Heeres" başlığı; yanında HB kapağı |
+| 7 | Tresse rund um den Kragen | R41 s.101 + HB s.19 | "an der Feldbluse am unteren Kragenrand, eine mattsilberne Tressenborte." → "dull silver lacing all around the collar of the field blouse" |
+| 7 | Unteroffizier: Tresse unten offen | R41 s.101 | "Unteroffiziere: an den Seiten und dem oberen Rand der Schulterklappen eine mattsilberne Tressenborte" |
+| 7 | Unterfeldwebel: geschlossen | R41 s.101 | "Unterfeldwebel: … dazu eine Tressenborte an dem unteren Rand der Schulterklappen." |
+| 7 | Feldwebel 1, Oberfeldwebel 2, Stabsfeldwebel 3 Sterne | R41 s.101 | Üç satır sırayla: "mit 1 weißen Metallstern", "mit 2 weißen Metallsternen", "mit 3 weißen Metallsternen" |
+| 7 | Hauptfeldwebel, der Spieß | R41 s.101 | "2 mattsilberne Tressenstreifen (Dienststellungsabzeichen!)" |
+| 7 | Winkel: Gefreiter, Obergefreiter, Oberschütze | R41 s.101 | Kol işaretleri çizimi: önce "Gefreite", sonra "Obergefreite", sonra "Oberschützen" etrafında halka (çizim olduğu için fosforlu kalem yerine halka) |
+| 7 | Offiziere: glatt / geflochten, goldene Sterne | HB s.5 | "For company officers it is flat, solid silver laces … gold stars except for the second lieutenant" → "For field officers it is heavy braided silver lace" |
+| 7 | Generale: Gold und Silber | HB s.5 | "For generals, the strap is two heavy gold strands braided with one silver strand" |
+| 7 | Apoletler genel görünüm | R41 s.102 | "Uniformen des Heeres" levhası; söylenen apoletin etrafında halka |
+| 8 | Luftwaffe: Schwingen zeigen den Dienstgrad | HB s.34 + R38 renkli levha | "…rank insignia are mounted on the collar patch" → renkli levhada kanatlar halkayla sayılır |
+| 9 | Camp Ritchie, Uniformen lesen | HB önsöz | "…to provide a ready reference manual for intelligence personnel in combat operations." |
+
+Notlar:
+- Bir sahnede en fazla iki işaretleme olur. Kalem cümlenin anahtar kelimesiyle aynı anda başlar ve en fazla 1 saniyede biter.
+- Fraktur okunması zor olduğu için işaretlenen Almanca satırın altında birkaç saniye küçük, sade bir altyazı (modern yazıyla aynı cümle) görünür.
+- Reibert sayfalarında filigran olan kenarlar kadrajın dışında kalır; s.79, s.100 ve s.101'deki taramalarda filigran yok.
+- Sayfalardaki gamalı haçlar (s.102 kartalları, kapaklar) gösterilmez ya da küçük daireyle bulanıklaştırılır.
+
+---
+
 ## 6. İndirme listesi (senin yapacakların)
 
 Benim Wikimedia ve Bundesarchiv erişimim kapalı, bu yüzden aşağıdakileri senin indirmen gerekiyor. LOC fotoğraflarını ve el kitabını ben indirdim, repoda duruyorlar: `gorsel/` ve `gorsel/loc/`.
