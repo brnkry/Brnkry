@@ -33,66 +33,67 @@ function years(yr,t,a,marks,spd){X.save();X.globalAlpha=a;const cy=H-150,px=17;c
  const s=String(Math.round(yr));const q=txt('0',190,700,0),wd=q.w+6;for(let i=0;i<4;i++){const n=Math.min(6,1+Math.floor(spd*(i==3?.12:i==2?.02:0)));for(let j=0;j<n;j++)T2(s[i],W/2+(i-1.5)*wd,cy-172+(j-(n-1)/2)*13,{sz:190,wt:700,sp:0,al:'c',a:a/Math.pow(n,.72)})}}
 
 // ===== SAHNELER =====
+const fr2=k=>{k.free=1;return k};
 const SH=[];const add=(a,b,mk)=>{const o=mk();o.a=a;o.b=b;SH.push(o);return o};
-const mcam=k=>{const[x,y,h,ox,ro]=k;const z=h/1000;return[(x-876)/1000,(1168-y)/1000,.06,z,ox||0,0,ro||0,1]};
+const mcam=k=>{let[x,y,h,ox,ro]=k;ox*=.32;ro*=.5;const z=h/1000;return[(x-876)/1000,(1168-y)/1000,.06,z,ox||0,0,ro||0,1]};
 const MAN=(()=>{const s=mkS(),m=man();s.add(m);return{s,m}})();
 const manLook=(sx,sy,r,p)=>MAN.m.u.uS.value.set((sx-876)/1000,(1168-sy)/1000,r,p);
 const pulse=(t,a)=>ss(a,a+.18,t)*(1-ss(a+.25,a+1.1,t));
 // 1 Kanca: yüz -> yaka -> omuz -> kurdele
-add(0,7.92,()=>({s:MAN.s,cam:t=>hand(mcam(K(t,[[0,800,1080,640,-24,-1.2],[1.1,830,1170,700,-14,-.8],[2.55,985,1470,470,6,.6],[4.55,1012,1488,385,16,1.2],[5.15,1250,1452,400,8,-.6],[6.0,1262,1456,372,2,-.8],[6.5,790,1880,330,-8,.8],[7.95,780,1882,285,-16,1.4]])),t,.8),
- up(t){MAN.m.u.uC.value.set(up(t,2.75,.8)*(1-ss(4.6,5.1,t)),up(t,5.0,.7)*(1-ss(6.05,6.5,t)),up(t,6.35,.7));MAN.m.u.uG.value.set(pulse(t,2.95),pulse(t,5.15),pulse(t,6.5));const l=K(t,[[0,800,1060,.62],[2.6,1000,1480,.36],[4.6,1012,1488,.32],[5.2,1255,1455,.32],[6.0,1255,1455,.32],[6.5,780,1882,.27]]);manLook(l[0],l[1],l[2],.8+.25*ss(0,.4,t));PO.shaft.value=.35;PO.bloom.value=.5},
- ov(t,c){tag(c,MAN.m.px(1022,1470),210,-150,'ZWEI STREIFEN',t,3.35,4.72,{sz:50});tag(c,MAN.m.px(1335,1440),120,-190,'DIENSTGRAD',t,5.2,6.1,{sz:50});tag(c,MAN.m.px(790,1868),230,-120,'TAPFERKEIT',t,6.5,7.85,{sz:50})}}));
+add(0,7.92,()=>({s:MAN.s,cam:t=>hand(mcam(K(t,fr2([[0,800,1080,640,-24,-1.2],[1.1,830,1170,700,-14,-.8],[2.55,985,1470,470,6,.6],[4.40,1010,1487,400,14,1.0],[5.32,1245,1452,410,8,-.3],[5.82,1258,1455,392,4,-.4],[6.72,795,1878,350,-8,.6],[7.95,780,1882,285,-16,1.4]]))),t,.8),
+ up(t){MAN.m.u.uC.value.set(up(t,2.75,.8)*(1-ss(4.55,5.2,t)),up(t,5.0,.8)*(1-ss(5.95,6.5,t)),up(t,6.3,.8));MAN.m.u.uG.value.set(pulse(t,2.95),pulse(t,5.15),pulse(t,6.5));const l=K(t,[[0,800,1060,.62],[2.6,1000,1480,.36],[4.4,1012,1488,.34],[5.3,1255,1455,.34],[5.8,1255,1455,.34],[6.7,780,1882,.29]]);manLook(l[0],l[1],l[2],.8+.25*ss(0,.4,t));PO.shaft.value=.35;PO.bloom.value=.5},
+ ov(t,c){tag(c,MAN.m.px(1022,1470),210,-150,'ZWEI STREIFEN',t,3.35,4.72,{sz:50});tag(c,MAN.m.px(1335,1440),120,-190,'DIENSTGRAD',t,5.15,6.05,{sz:50});tag(c,MAN.m.px(790,1868),230,-120,'TAPFERKEIT',t,6.5,7.85,{sz:50})}}));
 // 2 Dokuma şerit, yıllar geriye
 const LI=(()=>{const s=mkS(),m=litze();s.add(m);return{s,m}})();
-add(7.92,10.78,()=>({s:LI.s,cam:t=>hand(K(t,[[7.9,-.62,.10,0,.62,-30,52,-3],[10.8,.18,.02,0,.52,-16,58,1.5]]),t,.6),dof:[1.9],up(t){const k=up(t,7.9,2.9);LI.m.u.uLp.value.set(lerp(-1.3,.9,k),.62,.34);LI.m.u.uI.value=1.0*ss(7.9,8.2,t);PO.shaft.value=.25},
+add(7.92,10.78,()=>({s:LI.s,cam:t=>hand(K(t,fr2([[7.9,-.62,.10,0,.62,-30,52,-3],[10.8,.18,.02,0,.52,-16,58,1.5]])),t,.6),dof:[1.9],up(t){const k=up(t,7.9,2.9);LI.m.u.uLp.value.set(lerp(-1.3,.9,k),.62,.34);LI.m.u.uI.value=1.0*ss(7.9,8.2,t);PO.shaft.value=.25},
  ov(t){const e=x=>1943-108*io(up(x,8.2,3.1));years(e(t),t,ss(8.0,8.35,t),[[1871,'1871  DEUTSCHES REICH']],Math.abs(e(t+.04)-e(t))*25)}}));
 // 3 wer ein Mann war
-add(10.78,15.22,()=>({s:MAN.s,cam:t=>hand(mcam(K(t,[[10.75,905,1500,900,18,.6],[12.3,960,1440,820,8,.2],[14.0,900,1230,700,-6,-.4],[15.3,850,1100,520,-14,-.8]])),t,.8),
+add(10.78,15.22,()=>({s:MAN.s,cam:t=>hand(mcam(K(t,fr2([[10.75,905,1500,900,18,.6],[12.3,960,1440,820,8,.2],[14.0,900,1230,700,-6,-.4],[15.3,850,1100,520,-14,-.8]]))),t,.8),
  up(t){const o=1-ss(14.0,14.9,t);MAN.m.u.uC.value.set(up(t,11.9,.8)*o,up(t,12.7,.8)*o,up(t,13.2,.8)*o);MAN.m.u.uG.value.set(pulse(t,12.0),pulse(t,12.8),pulse(t,13.3));const l=K(t,[[10.8,900,1500,.8],[13.6,900,1400,.75],[15,800,1070,.5]]);manLook(...l,1.02);PO.shaft.value=.5;PO.bloom.value=.45},
  ov(t){const a=1-ss(14.35,14.75,t),r=[['TRUPPE',11.95,250],['WAFFE',12.55,205],['RANG',13.15,290]];r.forEach(([s,t0,w],i)=>{const y=400+i*104,x=1330;T2(s,x,y,{sz:46,wt:700,sp:.14,p:up(t,t0,.45),a});const k=io(up(t,t0+.12,.5));X.save();X.globalAlpha=a;X.fillStyle='#0A0D12';X.shadowColor='rgba(0,0,0,.5)';X.shadowBlur=12;X.fillRect(x+205,y-24,w*k,46);X.fillStyle='rgba(128,162,204,.9)';if(k>0&&k<1)X.fillRect(x+205+w*k,y-26,4,50);X.globalAlpha=a*.35*k;X.fillStyle='#80A2CC';X.fillRect(x,y+40,455*k,1.5);X.restore()})}}));
 // 4 Reibert: talim sayfasından künyeye dönen sayfalar
 add(15.22,19.62,()=>{const s=mkS();desk(s);const w=.645,h=1;const pr=page('drill'),pl=page('ehr'),b=book(w,h,.07,.05,pl,pr);s.add(b);const r38=page('r38');const blk=page(null);
- const lv=[[page('gew'),page('ehr')],[page('ehr'),page('drill')],[page('drill'),page('gew')],[page('gew'),page('ehr')],[r38,page(null)]].map(([f,k])=>{const l=leaf(w,h,f,k);b.add(l);return l});
- return{s,cam:t=>hand(K(t,[[15.2,.30,.23,.05,.50,-22,40,-2],[16.7,.36,.20,.05,.56,-12,36,-1],[17.7,.18,.06,.05,1.12,2,30,0],[18.6,.33,.40,.06,.52,8,26,.8],[19.7,.335,.415,.06,.36,12,24,1.2]]),t),dof:[1.5],
- up(t){lamp(lerp(.1,.35,up(t,15.2,4))-.2*pulse(t,16.8),.25,.8,lerp(.70,.92,ss(17.2,18.4,t)),lerp(.30,.16,ss(17.8,18.5,t)));b.L.material=t<17.0?pl:blk;lv.forEach((l,i)=>{const t0=16.62+i*.23,p=io(up(t,t0,.62));l.visible=t>t0;const th=Math.PI*(1-p);l.bend(th,.55,.002*(i+1),p>.5?b.pr:b.pl)});r38.hl(t,[[bx('r38',376,592,60,118,5),18.55,.6]],[18.35,.7]);PO.shaft.value=.8;PO.bloom.value=.5},ov(){}}});
+ const lv=[[page('gew'),page('ehr')],[page('ehr'),page('drill')],[r38,page(null)]].map(([f,k])=>{const l=leaf(w,h,f,k);b.add(l);return l});
+ return{s,cam:t=>hand(K(t,fr2([[15.2,.30,.23,.05,.50,-22,40,-2],[16.7,.36,.20,.05,.56,-12,36,-1],[17.7,.18,.06,.05,1.12,2,30,0],[18.6,.33,.40,.06,.52,8,26,.8],[19.7,.335,.415,.06,.36,12,24,1.2]])),t),dof:[1.5],
+ up(t){lamp(lerp(.1,.35,up(t,15.2,4))-.2*pulse(t,16.8),.25,.8,lerp(.70,.92,ss(17.2,18.4,t)),lerp(.30,.16,ss(17.8,18.5,t)));b.L.material=t<17.0?pl:blk;lv.forEach((l,i)=>{const t0=16.45+i*.42,p=io(up(t,t0,.95));l.visible=t>t0;const th=Math.PI*(1-p);l.bend(th,.55,.002*(i+1),p>.5?b.pr:b.pl)});r38.hl(t,[[bx('r38',376,592,60,118,5),18.55,.6]],[18.35,.7]);PO.shaft.value=.8;PO.bloom.value=.5},ov(){}}});
 // 5 Amerikan el kitabı ışığa kayar
 add(19.62,25.42,()=>{const s=mkS();desk(s);const cv=page('hbc'),b=hard(.72,1.12,.075,page('hbt'),cv);s.add(b);
- return{s,cam:t=>hand(K(t,[[19.6,.12,-.12,.05,1.15,26,50,3],[21.3,.02,-.30,.08,.62,12,40,1],[22.6,0,-.36,.08,.46,4,34,.2],[23.6,0,.12,.08,.86,-8,36,-.8],[25.5,0,.20,.08,.76,-15,40,-1.4]]),t),dof:[1.2],
+ return{s,cam:t=>hand(K(t,fr2([[19.6,.12,-.12,.05,1.15,26,50,3],[21.3,.02,-.30,.08,.62,12,40,1],[22.6,0,-.36,.08,.46,4,34,.2],[23.6,0,.12,.08,.86,-8,36,-.8],[25.5,0,.20,.08,.76,-15,40,-1.4]])),t),dof:[1.2],
  up(t){const p=eo(up(t,19.55,1.25));b.position.set(lerp(1.5,0,p),lerp(-.5,0,p),0);b.rotation.z=lerp(-.7,-.015,p);lamp(-.05,lerp(-.15,.15,up(t,22,2)),.72,1.25);cv.hl(t,[[bx('hbc',820,1360,2745,3010,20),21.5,.75]],[21.4,.5,22.9]);PO.shaft.value=.9},
  ov(t){T2('HANDBUCH DES US-NACHRICHTENDIENSTES',120,H-120,{sz:44,wt:700,sp:.1,p:up(t,23.45,.9),a:1-ss(25.1,25.4,t)});X.save();X.fillStyle='#80A2CC';X.fillRect(120,H-168,120*io(up(t,23.4,.6))*(1-ss(25.1,25.4,t)),4);X.restore()}}});
 // 6 Bu adamın yakası: 1, 2, 3
-add(25.42,29.05,()=>({s:MAN.s,cam:t=>hand(mcam(K(t,[[25.4,850,1330,1010,16,.4],[27.2,880,1500,930,4,0],[29.1,905,1590,800,-8,-.4]])),t,.7),
- up(t){MAN.m.u.uC.value.set(up(t,27.25,.6),up(t,27.85,.6),up(t,28.35,.6));MAN.m.u.uG.value.set(pulse(t,27.3),pulse(t,27.9),pulse(t,28.4));manLook(880,lerp(1200,1560,ss(25.6,27.4,t)),.75,1.02);PO.shaft.value=.5;PO.bloom.value=.5;PO.fade.value=1-ss(28.86,29.05,t)},
+add(25.42,29.05,()=>({raw:1,s:MAN.s,cam:t=>hand(mcam(K(t,fr2([[25.4,850,1330,1010,16,.4],[27.2,880,1500,930,4,0],[30.1,900,1575,815,-8,-.3]]))),t,.7),
+ up(t){MAN.m.u.uC.value.set(up(t,27.25,.6),up(t,27.85,.6),up(t,28.35,.6));MAN.m.u.uG.value.set(pulse(t,27.3),pulse(t,27.9),pulse(t,28.4));manLook(880,lerp(1200,1560,ss(25.6,27.4,t)),.75,1.02);PO.shaft.value=.5;PO.bloom.value=.5;PO.fade.value=1-ss(29.72,30.02,t)},
  ov(t,c){[[1,1015,1470,27.38],[2,1262,1450,27.98],[3,780,1880,28.46]].forEach(([n,x,y,t0])=>{const k=eo(up(t,t0,.45));if(k<=0)return;const[a,b]=P2(MAN.m.px(x,y),c),r=lerp(150,n==3?88:112,k);X.save();X.globalAlpha=k;X.strokeStyle='rgba(205,224,248,.95)';X.lineWidth=2.5;X.shadowColor='rgba(0,0,0,.6)';X.shadowBlur=10;X.beginPath();X.arc(a,b,r,-1.2,-1.2+6.283*k);X.stroke();X.restore();const q=.707*r+26;T2(String(n),a+(n==3?-q:q),b-q,{sz:62,wt:700,sp:0,al:'c',a:k})})}}));
 // 7 Başlık
-add(29.05,32.78,()=>({s:LI.s,cam:t=>hand(K(t,[[29,.30,.03,0,.95,-10,34,-1.5],[32.8,.12,.0,0,.80,6,28,1]]),t,.4),dof:[.9],up(t){const k=up(t,29.0,3.7);LI.m.u.uLp.value.set(lerp(-1.7,1.6,k),.5,.30);LI.m.u.uI.value=.62*ss(29.05,29.7,t);LI.m.u.uB.value=1.6;PO.shaft.value=.2;PO.fade.value=1-ss(32.6,32.78,t);PO.bloom.value=.7},
+add(29.05,32.78,()=>({s:LI.s,cam:t=>hand(K(t,fr2([[29,.30,.03,0,.95,-10,34,-1.5],[32.8,.12,.0,0,.80,6,28,1]])),t,.4),dof:[.9],up(t){const k=up(t,29.0,3.7);LI.m.u.uLp.value.set(lerp(-1.7,1.6,k),.5,.30);LI.m.u.uI.value=.62*ss(29.05,29.7,t);LI.m.u.uB.value=1.6;PO.shaft.value=.2;PO.fade.value=1-ss(32.6,32.78,t);PO.bloom.value=.7},
  ov(t){const a=ss(29.35,29.9,t),k=up(t,29.3,3.6);X.save();X.globalAlpha=.42*a;X.fillStyle='#020408';X.fillRect(0,0,W,H);X.restore();const z=1+.035*k;X.save();X.translate(W/2,H/2);X.scale(z,z);const q1='DIE ZWEI STREIFEN',q2='AM KRAGEN',w=1130*io(up(t,29.35,1.1));X.save();X.globalAlpha=a;X.fillStyle='#A9C4E6';X.shadowColor='rgba(128,170,230,.8)';X.shadowBlur=22;X.fillRect(-w/2,-196,w,5);X.fillRect(-w/2,-180,w,5);X.fillRect(-w/2,168,w,5);X.fillRect(-w/2,184,w,5);X.restore();
   T2(q1,0,-72,{sz:146,wt:700,sp:.05,al:'c',p:up(t,29.55,.9),a:1});T2(q2,0,78,{sz:146,wt:700,sp:.05,al:'c',p:up(t,29.95,.9),a:1});X.restore()}}));
 // 8 Künye: Berlin, Mittler & Sohn, başlık, Reibert
 add(32.78,42.92,()=>{const s=mkS();desk(s);const w=.63,h=1;const p=page('r41'),b=book(w,h,.012,.09,page(null),p);s.add(b);const P=(u,v)=>{const q=b.pt(1,u,v);return[q.x,q.y,q.z]};const Y=(1117-26)/1274;
  const i1=P(.86,Y),i2=P(.42,Y),i3=P(.5,.80),t1=P(.47,.155),t2=P(.48,.19),r=P(.475,.055);
- return{s,cam:t=>hand(K(t,[[32.7,...i3,.62,-26,48,-2.5],[34.0,...i1,.24,-14,38,-1.2],[35.1,...i1,.225,-10,36,-.8],[36.0,...P(.47,Y),.355,4,33,.5],[36.9,...P(.45,.78),.38,8,31,.6],[37.7,...t1,.44,6,30,.4],[39.4,...t2,.40,0,28,0],[41.3,...P(.48,.10),.36,-8,28,-.6],[43,...r,.22,-14,30,-1.2]]),t),dof:[1.8],
+ return{s,cam:t=>hand(K(t,fr2([[32.7,...i3,.62,-26,48,-2.5],[34.0,...i1,.24,-14,38,-1.2],[35.1,...i1,.225,-10,36,-.8],[36.0,...P(.47,Y),.355,4,33,.5],[36.9,...P(.45,.78),.38,8,31,.6],[37.7,...t1,.44,6,30,.4],[39.4,...t2,.40,0,28,0],[41.3,...P(.48,.10),.36,-8,28,-.6],[43,...r,.22,-14,30,-1.2]])),t),dof:[1.8],
  up(t){const c=K(t,[[32.8,.4,-.3],[36.5,.35,-.35],[38,.32,.3],[43,.32,.42]]);lamp(c[0],c[1],.5,0.86);p.hl(t,[[bx('r41',552,722,1098,1136,4),34.15,.7],[bx('r41',95,542,1098,1136,4),35.05,1.5],[bx('r41',85,722,148,222,4),37.45,1.25],[bx('r41',288,517,243,298,4),38.85,.55],[bx('r41',294,518,70,112,4),41.6,.9]],[33.7,.8]);PO.shaft.value=.8},
  ov(t){const a=1-ss(36.1,36.5,t),x=120;{const g=X.createRadialGradient(150,120,0,150,120,760);g.addColorStop(0,'rgba(3,5,9,.86)');g.addColorStop(.45,'rgba(3,5,9,.62)');g.addColorStop(1,'rgba(3,5,9,0)');X.save();X.globalAlpha=a*ss(32.8,33.1,t);X.fillStyle=g;X.fillRect(0,0,1000,900);X.restore()}T2('1',x,150,{sz:120,wt:700,sp:0,p:up(t,33.0,.4),a,col:'#A9C4E6'});X.save();X.globalAlpha=a;X.fillStyle='#A9C4E6';X.fillRect(x+86,104,3,92*io(up(t,33.05,.5)));X.restore();T2('KAPITEL',x+112,120,{sz:28,wt:600,sp:.3,p:up(t,33.2,.5),a,col:'#C4D4E4'});T2('ZWEI BÜCHER',x+112,170,{sz:62,wt:700,sp:.07,p:up(t,33.3,.7),a})}}});
 // 9 Her sınıfa kendi baskısı
 add(42.92,48.52,()=>{const s=mkS();desk(s);const a=page('r38'),b=page('r41'),A=card(.645,1,a,.03),B=card(.63,1,b,.03);s.add(A,B);
- return{s,cam:t=>hand(K(t,[[42.9,.05,-.05,0,1.75,-12,38,-2],[44.9,0,.02,0,1.22,-4,34,-.6],[46.15,-.40,.20,.03,.40,-6,30,.6],[47.0,-.37,.20,.03,.36,-3,29,.8],[47.65,.42,.215,.03,.40,5,30,-.6],[48.6,.44,.215,.03,.35,9,30,-1]]),t),dof:[1.2],
+ return{s,cam:t=>hand(K(t,fr2([[42.9,.05,-.05,0,1.75,-12,38,-2],[44.9,0,.02,0,1.22,-4,34,-.6],[46.10,-.40,.20,.03,.42,-6,30,.5],[46.85,-.385,.20,.03,.40,-3,29,.5],[47.85,.41,.215,.03,.42,4,30,-.4],[48.6,.44,.215,.03,.35,9,30,-1]])),t),dof:[1.2],
  up(t){const f=(o,t0,x,y,r,sx,sy)=>{const p=eo(up(t,t0,.95));o.position.set(lerp(x+sx,x,p),lerp(y+sy,y,p),lerp(.35,0,p));o.rotation.z=lerp(r+sx*.5,r,p)};f(A,43.0,-.40,0,.045,-1.6,-.5);f(B,43.75,.40,0,-.035,1.6,.4);
-  const c=K(t,[[43,0,0,1.15],[45.5,0,.1,1.05],[46.2,-.4,.2,.55],[47.0,-.4,.2,.55],[47.7,.42,.2,.55]]);lamp(c[0],c[1],c[2],lerp(1.3,.86,ss(45.3,46.3,t)));const k=bx('r38',290,664,318,372,4);a.hl(t,[[k,46.1,.95]],[45.7,.6]);b.hl(t,[[bx('r41',158,655,340,397,4),47.45,.9]],[47.0,.6]);PO.shaft.value=.7},ov(){}}});
+  const c=K(t,[[43,0,0,1.15],[45.5,0,.1,1.05],[46.2,-.4,.2,.55],[46.85,-.4,.2,.55],[47.8,.42,.2,.55]]);lamp(c[0],c[1],c[2],lerp(1.3,.86,ss(45.3,46.3,t)));const k=bx('r38',290,664,318,372,4);a.hl(t,[[k,46.1,.95]],[45.7,.6]);b.hl(t,[[bx('r41',158,655,340,397,4),47.45,.9]],[47.0,.6]);PO.shaft.value=.7},ov(){}}});
 // 10 Selamdan tüfeğe
 add(48.52,53.3,()=>{const s=mkS();desk(s);const w=.63,h=1;const e=page('ehr'),g=page('gew'),b=book(w,h,.05,.06,page('drill'),g);s.add(b);
  const lv=[[page('drill'),page('ehr')],[page('gew'),page('drill')],[e,page('drill')]].map(([f,k])=>{const l=leaf(w,h,f,k);b.add(l);return l});const P=(u,v)=>{const q=b.pt(1,u,v);return[q.x,q.y,q.z]};
- return{s,cam:t=>hand(K(t,[[48.5,-.05,.12,.05,1.0,24,46,2.5],[49.9,.12,.0,.05,.92,12,38,1],[51.2,...P(.5,.70),.40,4,32,.4],[51.9,...P(.5,.69),.37,0,31,.2],[52.55,...P(.5,.28),.46,-6,31,-.5],[53.4,...P(.5,.29),.42,-9,32,-.8]]),t),dof:[1.5],
- up(t){lv.forEach((l,i)=>{const t0=[48.62,49.35,51.92][i],p=io(up(t,t0,[.95,.95,.62][i]));l.bend(Math.PI*p,-.6,.002*(4-i),p>.5?b.pl:b.pr);l.children[0].material.uniforms.uShade.value=1;l.visible=true});lv[1].visible=t>48.7;lv[2].visible=true;
+ return{s,cam:t=>hand(K(t,fr2([[48.5,-.05,.12,.05,1.0,24,46,2.5],[49.9,.12,.0,.05,.92,12,38,1],[51.2,...P(.5,.70),.40,4,32,.4],[51.75,...P(.5,.69),.39,0,31,.2],[52.75,...P(.5,.28),.46,-6,31,-.5],[53.4,...P(.5,.29),.42,-9,32,-.8]])),t),dof:[1.5],
+ up(t){lv.forEach((l,i)=>{const t0=[48.62,49.35,51.80][i],p=io(up(t,t0,[1.1,1.1,.85][i]));l.bend(Math.PI*p,-.6,.002*(4-i),p>.5?b.pl:b.pr);l.children[0].material.uniforms.uShade.value=1;l.visible=true});lv[1].visible=t>48.7;lv[2].visible=true;
   const c=K(t,[[48.5,.0,.1,.85],[51,.32,-.2,.55],[52,.32,-.2,.55],[52.6,.32,.2,.6]]);lamp(c[0],c[1],c[2],0.9,lerp(.36,.16,ss(50.2,51,t)));e.hl(t,[[[.327,.709,.690,.7285],51.2,.6]],[50.9,.5,51.85]);g.hl(t,[[bx('gew',510,808,420,466,4),52.35,.55]],[52.2,.5]);PO.shaft.value=.8},ov(){}}});
 // 11 Handbook: kapak açılır, tarih ve başlık
 add(53.3,61.05,()=>{const s=mkS();desk(s);const p=page('hbt'),cv=page('hbc'),b=hard(.70,1.12,.075,p,cv);s.add(b);const P=(u,v)=>{const q=b.pt(u,v);return[q.x,q.y,q.z]};
  p.tr(0,'(Kriegsministerium, Washington,\n9. April 1943)',.40,.072,.62);p.tr(1,'(Handbuch zur Identifizierung\ndes deutschen Heeres)',.5,.315,.80);const q=k=>bx('hbt',...k,5);const h1=q([728,1172,318,377]),h2=q([742,1252,372,420]),h3=q([180,1205,472,528]);
- return{s,cam:t=>hand(K(t,[[53.2,-.12,.0,.08,1.45,18,48,2],[54.7,.06,.16,.08,.92,10,40,1],[55.9,...P(.56,.135),.42,6,31,.7],[57.1,...P(.55,.140),.38,1,29,.2],[58.1,...P(.5,.24),.40,-3,28,-.2],[61.1,...P(.5,.265),.35,-9,29,-.9]]),t),dof:[1.2],
+ return{s,cam:t=>hand(K(t,fr2([[53.2,-.12,.0,.08,1.45,18,48,2],[54.7,.06,.16,.08,.92,10,40,1],[55.9,...P(.56,.135),.42,6,31,.7],[57.1,...P(.55,.140),.38,1,29,.2],[58.1,...P(.5,.24),.40,-3,28,-.2],[61.1,...P(.5,.265),.35,-9,29,-.9]])),t),dof:[1.2],
  up(t){b.cv.bend(Math.PI*.985*io(up(t,53.42,1.35)),-.10,.002);lamp(lerp(-.1,.05,up(t,53,3)),.22,.72,0.88,lerp(.36,.16,ss(54.6,55.4,t)));p.hl(t,[[h1,55.0,.6],[h2,55.75,1.15],[h3,57.65,2.3]],[55.0,.7]);p.trp(t,56.35,58.55,57.75);PO.shaft.value=.8},ov(){}}});
 // 12 Önsöz: Camp Ritchie
 add(61.05,65.32,()=>{const s=mkS();desk(s);const p=page('hbf'),b=book(.68,1.1,.03,.07,page(null),p);s.add(b);const P=(u,v)=>{const q=b.pt(1,u,v);return[q.x,q.y,q.z]};p.tr(0,'(Dieses Handbuch wurde im Military\nIntelligence Training Center, Camp Ritchie,\nMaryland, erstellt.)',.49,.302,.84);
- return{s,cam:t=>hand(K(t,[[61,...P(.62,.225),.46,16,40,1.6],[62.6,...P(.50,.245),.40,6,33,.6],[65.4,...P(.48,.255),.385,-7,31,-.7]]),t),dof:[1.4],
+ return{s,cam:t=>hand(K(t,fr2([[61,...P(.62,.225),.46,16,40,1.6],[62.6,...P(.50,.245),.40,6,33,.6],[65.4,...P(.48,.255),.385,-7,31,-.7]])),t),dof:[1.4],
  up(t){lamp(.33,.28,.55,0.86);p.hl(t,[[jl('hbf',0,1,6,8),61.3,.95],[jl('hbf',0,2,0,2),62.3,.65],[jl('hbf',0,2,2,5),63.25,1.3]],[61.05,.45]);p.trp(t,61.95);PO.shaft.value=.8},ov(){}}});
 // 13 Ordu haritası, kurşun kalem rota
 add(65.32,68.25,()=>{const s=mkS();desk(s,-.012);const mm=flat(`uniform sampler2D tP;uniform float uFd,uDof;void main(){vec4 q=texture2D(tP,vUv);float g=mix(q.r,q.g,clamp((abs(vD-uFd)-.10)*uDof,0.,1.));float f=.93+.07*smoothstep(0.,.02,abs(fract(vUv.x*4.)-.5))*1.;float fo=.5-abs(fract(vUv.x*3.+.5)-.5);g*=1.-.10*exp(-fo*fo*9000.);g*=.96+.08*fb(vUv*vec2(420.,240.));gl_FragColor=vec4(vec3(.99,1.,1.)*g*lit(vP,vec3(0,0,1)),1.);}`,{tP:{value:TEX.map}});
@@ -100,7 +101,7 @@ add(65.32,68.25,()=>{const s=mkS();desk(s,-.012);const mm=flat(`uniform sampler2
  const O=[1400,620],SC=2;const w2=(px,py)=>[(px-1920)/1000,(1080-py)/1000];const ink=new T.Mesh(new T.PlaneGeometry(.9,.75),flat(`uniform sampler2D tI;void main(){vec4 q=texture2D(tI,vUv);float g=.72+.45*vn(vUv*vec2(900.,750.));gl_FragColor=vec4(q.rgb*lit(vP,vec3(0,0,1))*1.05,clamp(q.a*g,0.,1.));}`,{tI:{value:tx}},{transparent:true,depthWrite:false}));const[cx,cy]=w2(O[0]+450,O[1]+375);ink.position.set(cx,cy,.001);ink.renderOrder=3;s.add(ink);
  const RI=[1658.7,804.3],WA=[1898.7,1355.7],Q=k=>{const u=k,cxp=1735,cyp=1130;return[(1-u)**2*WA[0]+2*u*(1-u)*cxp+u*u*(RI[0]+26),(1-u)**2*WA[1]+2*u*(1-u)*cyp+u*u*(RI[1]+58)]};const pen=pencil();s.add(pen);
  const C=(px,py)=>[(px-O[0])*SC,(py-O[1])*SC];
- return{s,cam:t=>hand(K(t,[[65.3,.0,-.02,0,1.30,-20,44,-2],[66.6,-.14,-.01,0,.90,-8,36,-.6],[68.3,-.17,.03,0,.80,2,33,.4]]),t),dof:[.9],
+ return{s,cam:t=>hand(K(t,fr2([[65.3,.0,-.02,0,1.30,-20,44,-2],[66.6,-.14,-.01,0,.90,-8,36,-.6],[68.3,-.17,.03,0,.80,2,33,.4]])),t),dof:[.9],
  up(t){x.clearRect(0,0,c.width,c.height);x.lineCap='round';x.lineJoin='round';const col='rgb(16,50,130)';x.strokeStyle=col;x.fillStyle=col;const[wx,wy]=C(...WA),[rx,ry]=C(...RI);x.beginPath();x.arc(wx,wy,13,0,7);x.fill();
   const r=io(up(t,65.42,.55));x.lineWidth=14;x.beginPath();for(let i=0;i<=70*r;i++){const a=-1.9+i/70*6.75,rr=66+i*.13+2*Math.sin(i*.4);x[i?'lineTo':'moveTo'](rx+Math.cos(a)*rr*1.06,ry+Math.sin(a)*rr*.96)}x.stroke();
   const k=io(up(t,66.0,1.15));x.lineWidth=12;x.setLineDash([26,20]);x.beginPath();for(let i=0;i<=60*k;i++){const[a,b]=C(...Q(i/60));x[i?'lineTo':'moveTo'](a,b)}x.stroke();x.setLineDash([]);
@@ -108,25 +109,29 @@ add(65.32,68.25,()=>{const s=mkS();desk(s,-.012);const mm=flat(`uniform sampler2
   let tp=t<66?[rx/SC+O[0]+Math.cos(-1.9+6.75*r)*34,ry/SC+O[1]+Math.sin(-1.9+6.75*r)*32]:Q(k);if(t>65.97&&t<66.02)tp=Q(0);const lift=t<66?ss(65.97,65.99,t)*0:ss(67.15,67.9,t)*.5;const[a,b]=w2(...tp);pen.position.set(a+lift*1.7,b-lift*.9,.003+lift*.5);pen.rotation.set(.62,0,-.75);lamp(-.15,.05,.95,.98);PO.shaft.value=.8},ov(){}}});
 // 14 Düşmanı neyinden tanırsın: levha
 add(68.25,70.62,()=>{const s=mkS();desk(s);const p=page('hbp'),b=book(.68,1.1,.05,.06,page('hbt'),p);s.add(b);const P=(u,v)=>{const q=b.pt(1,u,v);return[q.x,q.y,q.z]};p.tr(0,'(Unteroffiziere)',.5,.028,.36);const vs=[.137,.223,.302,.377,.455,.545,.636,.728].map(v=>v);
- return{s,cam:t=>hand(K(t,[[68.2,...P(.55,.16),.52,14,38,1.6],[70.7,...P(.52,.34),.56,-8,33,-.8]]),t),dof:[1.0],up(t){lamp(.36,lerp(.35,.15,up(t,68.3,2.2)),.55,0.86);const a=[[jl('hbp',2,3),68.3,.45]];vs.slice(0,4).forEach((v,i)=>a.push([[.398,v-.034,.598,v+.032],68.85+i*.2,.32]));p.hl(t,a,[68.25,.4]);p.ex=[.385,.09,.90,.60];p.trp(t,68.5);PO.shaft.value=.7},ov(){}}});
+ return{s,cam:t=>hand(K(t,fr2([[68.2,...P(.55,.16),.52,14,38,1.6],[70.7,...P(.52,.34),.56,-8,33,-.8]])),t),dof:[1.0],up(t){lamp(.36,lerp(.35,.15,up(t,68.3,2.2)),.55,0.86);const a=[[jl('hbp',2,3),68.3,.45]];vs.slice(0,4).forEach((v,i)=>a.push([[.398,v-.034,.598,v+.032],68.85+i*.2,.32]));p.hl(t,a,[68.25,.4]);p.ex=[.385,.09,.90,.60];p.trp(t,68.5);PO.shaft.value=.7},ov(){}}});
 // 15 İki kitap karşı karşıya
 add(70.62,75.72,()=>{const s=mkS();desk(s);const a=page('r41'),A=card(.655,1.04,a,.06),B=hard(.67,1.04,.06,page('hbt'),page('hbc'));s.add(A,B);
- return{s,cam:t=>hand(K(t,[[70.6,0,-.05,0,1.95,-10,30,-1.4],[73.6,0,-.07,0,1.50,2,24,0],[74.9,0,-.03,.03,1.42,5,22,.5],[75.8,0,-.03,.03,1.36,6,22,.6]]),t),dof:[.5],
+ return{s,cam:t=>hand(K(t,fr2([[70.6,0,-.05,0,1.95,-10,30,-1.4],[73.6,0,-.07,0,1.50,2,24,0],[74.9,0,-.03,.03,1.42,5,22,.5],[75.8,0,-.03,.03,1.36,6,22,.6]])),t),dof:[.5],
  up(t){const i=eo(up(t,70.55,1.0)),o=io(up(t,71.6,1.5)),j=io(up(t,74.35,1.0));const x=lerp(.52,.68,o)-j*.325;A.position.x=-x-lerp(1.4,0,i);B.position.x=x+lerp(1.4,0,i);A.rotation.z=lerp(.05,.0,j)+(1-i)*.5;B.rotation.z=lerp(-.05,.0,j)-(1-i)*.5;lamp(0,.05,lerp(1.25,1.1,j),1.4);L.uSw.value.set(lerp(-1.6,1.6,up(t,74.9,.8)),.12,0,.25*Math.sin(Math.PI*up(t,74.9,.8)));PO.shaft.value=.8;this.A=A;this.B=B},
  ov(t,c){const a=1-ss(74.2,74.6,t);const f=(o,s1,s2,t0,k)=>{const q=P2(o.position.clone().add(V(0,-.60,.0)),c);T2(s1,q[0],q[1]+16,{sz:26,wt:600,sp:.22,al:'c',p:up(t,t0-.7,.5),a,col:'#C4D4E4'});T2(s2,q[0],q[1]+62,{sz:56,wt:700,sp:.08,al:'c',p:up(t,t0,.6),a})};f(this.A,'BERLIN 1941','AUSBILDUNG',71.95);f(this.B,'WASHINGTON 1943','FEINDERKENNUNG',72.45)}}});
 // 16 İkisi de önce iki şeridi anlatır
 add(75.72,78.85,()=>{const s=mkS();desk(s);const p=page('hb4'),b=book(.68,1.1,.03,.07,page('hbt'),p);s.add(b);const P=(u,v)=>{const q=b.pt(1,u,v);return[q.x,q.y,q.z]};const l=lj[1][34],e=l[5].slice();e[2]-=(e[2]-e[0])*.31;const cp=fr('hb4',l[3][0],e[2],l[3][1],l[3][3],7),tw=jl('hb4',1,37,1,4);p.tr(0,'(Zwei waagerechte Streifen)',.50,.806,.74);
- return{s,cam:t=>hand(K(t,[[75.7,...P(.62,.69),.42,-14,40,-1.6],[77.2,...P(.56,.72),.33,-4,33,-.3],[78.9,...P(.50,.765),.345,6,31,.9]]),t),dof:[1.6],up(t){lamp(.34,-.25,.5,0.86);p.hl(t,[[cp,75.95,1.0],[tw,77.35,.85]],[75.75,.45]);p.trp(t,77.75);PO.shaft.value=.8},ov(){}}});
+ return{s,cam:t=>hand(K(t,fr2([[75.7,...P(.62,.69),.42,-14,40,-1.6],[77.2,...P(.56,.72),.33,-4,33,-.3],[78.9,...P(.50,.765),.345,6,31,.9]])),t),dof:[1.6],up(t){lamp(.34,-.25,.5,0.86);p.hl(t,[[cp,75.95,1.0],[tw,77.35,.85]],[75.75,.45]);p.trp(t,77.75);PO.shaft.value=.8},ov(){}}});
 // 17 1943 -> 1814
-add(78.85,81.5,()=>({s:LI.s,cam:t=>hand(K(t,[[78.8,.35,.02,0,.85,20,40,2],[81.5,-.62,.06,0,.40,-10,54,-1.5]]),t,.5),dof:[1.9],up(t){const k=up(t,78.8,2.7);LI.m.u.uLp.value.set(lerp(1.4,-.75,k),.55,.32);LI.m.u.uI.value=1.05;LI.m.u.uB.value=0;PO.shaft.value=.25;PO.bloom.value=.6},
+add(78.85,81.5,()=>({s:LI.s,cam:t=>hand(K(t,fr2([[78.8,.35,.02,0,.85,20,40,2],[81.5,-.62,.06,0,.40,-10,54,-1.5]])),t,.5),dof:[1.9],up(t){const k=up(t,78.8,2.7);LI.m.u.uLp.value.set(lerp(1.4,-.75,k),.55,.32);LI.m.u.uI.value=1.05;LI.m.u.uB.value=0;PO.shaft.value=.25;PO.bloom.value=.6},
  ov(t){const e=x=>1943-129*io(up(x,78.95,2.25));years(e(t),t,ss(78.9,79.15,t),[[1871,'1871  DEUTSCHES REICH']],Math.abs(e(t+.04)-e(t))*25)}}));
-// ışık patlamalı geçişler
-const FL=[7.92,29.05+99,42.92,61.05,70.62];
-const cam=new T.PerspectiveCamera(FOV,W/H,.02,60),cp=cam.clone();
-export function frame(t){X.globalAlpha=1;X.setTransform(1,0,0,1,0,0);X.fillStyle='#000';const s=SH.find(q=>t>=q.a&&t<q.b);if(!s){X.fillRect(0,0,W,H);return}
- PO.t.value=t;PO.fade.value=1;PO.bloom.value=.55;PO.soft.value=0;LI.m.u.uB.value=0;PO.fl.value=0;for(const f of FL){const d=t-f;if(d>-.12&&d<.3)PO.fl.value=.42*(d<0?1+d/.12:Math.exp(-d*14))}
+// zaman: cümle araları uzar, hareket oraya yayılır (zaman.json)
+const INS=await (await fetch('/a/zaman.json')).json();
+const cum=t=>INS.reduce((q,[p,a,w])=>q+a*ss(p-w,p+w,t),0),inv=n=>{let a=0,b=n;for(let i=0;i<40;i++){const m=(a+b)/2;m+cum(m)<n?a=m:b=m}return(a+b)/2};
+export const TOTAL=END+INS.reduce((q,i)=>q+i[1],0);
+const cam=new T.PerspectiveCamera(FOV,W/H,.02,60),cp=cam.clone(),tmp=document.createElement('canvas');tmp.width=W;tmp.height=H;const TX2=tmp.getContext('2d');
+const HARD=[29.05,32.78,81.5],DW=.21;
+function shot(s,tn){const off=s.raw?INS.filter(i=>i[0]<s.a+.2).reduce((q,i)=>q+i[1],0):0,f=n=>s.raw?n-off:inv(n),t=f(tn);
+ X.globalAlpha=1;X.setTransform(1,0,0,1,0,0);PO.t.value=tn;PO.fade.value=1;PO.bloom.value=.55;PO.soft.value=0;LI.m.u.uB.value=0;PO.fl.value=0;
  const k=s.cam(t);setCam(cam,k);F.uFd.value=cam.dd;F.uDof.value=s.dof?s.dof[0]*Math.min(3,1/cam.dd)*1.6:0;s.up(t);
- const dt=.02,t2=Math.max(s.a,Math.min(s.b,t-dt));setCam(cp,s.cam(t2));const v=V(k[0],k[1],k[2]).project(cp);let wx=v.x*.5*dt/(t-t2||dt),wy=v.y*.5*dt/(t-t2||dt);
- const e=Math.max(0,1-(t-s.a)/.14),e2=Math.max(0,1-(s.b-t)/.10);if(s.a>0&&s.a!=29.05&&s.a!=32.78)wx+=.05*e*e;if(![29.05,32.78,81.5].includes(s.b))wx+=.05*e2*e2;
- const ml=Math.hypot(wx,wy);if(ml<.0022){wx=wy=0}PO.wh.value.set(wx,wy);
- draw(s.s,cam);X.drawImage(gl,0,0);if(PO.fade.value>0)dust(t,PO.fade.value);s.ov(t,cam)}
+ setCam(cp,s.cam(f(tn-.02)));const v=V(k[0],k[1],k[2]).project(cp);let wx=v.x*.3,wy=v.y*.3;if(Math.hypot(wx,wy)<.0022)wx=wy=0;PO.wh.value.set(wx,wy);
+ draw(s.s,cam);X.drawImage(gl,0,0);if(PO.fade.value>0)dust(tn,PO.fade.value);s.ov(t,cam)}
+export function frame(tn){const t=inv(tn),i=SH.findIndex(q=>t>=q.a&&t<q.b);X.globalAlpha=1;X.setTransform(1,0,0,1,0,0);if(i<0){X.fillStyle='#000';X.fillRect(0,0,W,H);return}
+ const s=SH[i],p=SH[i-1],n=SH[i+1];let o=null,k=0;if(p&&!HARD.includes(s.a)&&t-s.a<DW){o=p;k=ss(-DW,DW,t-s.a)}else if(n&&!HARD.includes(s.b)&&s.b-t<DW){o=n;k=ss(-DW,DW,s.b-t)}
+ if(!o)return shot(s,tn);shot(o,tn);TX2.drawImage(out,0,0);shot(s,tn);X.globalAlpha=1-k;X.drawImage(tmp,0,0);X.globalAlpha=1}

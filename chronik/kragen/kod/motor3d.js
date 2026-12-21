@@ -6,7 +6,7 @@ export const W=1920,H=1080;
 export const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)), ss=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)}, lerp=(a,b,k)=>a+(b-a)*k;
 export const io=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2}, eo=x=>1-Math.pow(1-cl(x),4), up=(t,a,d)=>cl((t-a)/d);
 // anahtar kareler arası yumuşak eğri (durmadan akan kamera)
-export function K(t,k){const n=k.length;if(t<=k[0][0])return k[0].slice(1);if(t>=k[n-1][0])return k[n-1].slice(1);
+export function K(t,k){const n=k.length;const ex=(a,b,o)=>o.slice(1).map((v,j)=>v+(b[j+1]-a[j+1])/(b[0]-a[0])*cl(t-o[0],-.6,.6)*(k.free?1:0));if(t<=k[0][0])return ex(k[0],k[1],k[0]);if(t>=k[n-1][0])return ex(k[n-2],k[n-1],k[n-1]);
  let i=0;while(t>k[i+1][0])i++;const a=k[i],b=k[i+1],p=k[i-1],q=k[i+2],h=b[0]-a[0],x=(t-a[0])/h,r=[];
  for(let j=1;j<a.length;j++){let d=(b[j]-a[j])/h,m0=p?((a[j]-p[j])/(a[0]-p[0])+d)/2:0,m1=q?((q[j]-b[j])/(q[0]-b[0])+d)/2:0;
   if(p&&(a[j]-p[j])*d<=0)m0=0;if(q&&(q[j]-b[j])*d<=0)m1=0;const L=3*Math.abs(d);m0=cl(m0,-L,L);m1=cl(m1,-L,L);
@@ -105,12 +105,12 @@ export function card(w,h,m,Tk=.004){const g=new T.Group();const b=box(w,h,Tk,edg
 // adam: siyah beyaz, yalnızca armalar renklenir
 export function man(){const g=new T.Group(),w=1.752,h=2.336;const u={tM:{value:TX.man},tK:{value:TX.man_mask},tB:{value:TX.man_bg},uC:{value:new T.Vector3()},uG:{value:new T.Vector3()},uS:{value:new T.Vector4(0,0,1,1)},uDim:{value:0}};
  const light=`float sp(vec2 p){float d=length((p-uS.xy)*vec2(1.,.9))/uS.z;return mix(.20,1.,exp(-d*d));}`;
- const b=new T.Mesh(new T.PlaneGeometry(w*3,h*1.75),flat(`uniform sampler2D tB;uniform vec4 uS;void main(){vec2 q=(vUv-.5)*vec2(1.7,1.36)+.5;q.x=1.-abs(1.-abs(q.x));q.x=clamp(q.x,.002,.998);q.y=clamp(q.y,.002,.998);float g=texture2D(tB,q,2.).r;g=pow(g,1.5)*.46*(.62+.38*smoothstep(1.,.2,vUv.y));g*=.78+.35*fb(vUv*vec2(3.,2.2));gl_FragColor=vec4(vec3(.96,1.,1.05)*g*uS.w,1.);}`,u));b.position.set(0,0,-.75);g.add(b);
- const gm=new T.PlaneGeometry(w,h,60,80),p=gm.attributes.position;for(let i=0;i<p.count;i++){const X=p.getX(i),Y=p.getY(i);const hd=Math.exp(-(((X+.08)/.30)**2)-(((Y-.20)/.42)**2)),bd=Math.exp(-((X/.75)**4))*ss(.0,-.4,Y);p.setZ(i,.15*hd+.10*bd)}
+ const b=new T.Mesh(new T.PlaneGeometry(w*3,h*1.75),flat(`uniform sampler2D tB;uniform vec4 uS;void main(){vec2 q=(vUv-.5)*vec2(1.7,1.36)+.5;q.x=1.-abs(1.-abs(q.x));q.x=clamp(q.x,.002,.998);q.y=clamp(q.y,.002,.998);float g=texture2D(tB,q,2.).r;g=pow(g,1.35)*.60*(.62+.38*smoothstep(1.,.2,vUv.y));g*=.78+.35*fb(vUv*vec2(3.,2.2));gl_FragColor=vec4(vec3(.96,1.,1.05)*g*uS.w,1.);}`,u));b.position.set(0,0,-.42);g.add(b);
+ const gm=new T.PlaneGeometry(w,h,60,80),p=gm.attributes.position;for(let i=0;i<p.count;i++){const X=p.getX(i),Y=p.getY(i);const hd=Math.exp(-(((X+.08)/.30)**2)-(((Y-.20)/.42)**2)),bd=Math.exp(-((X/.75)**4))*ss(.0,-.4,Y);p.setZ(i,.035*hd+.03*bd)}
  const q=new T.Mesh(gm,flat(`uniform sampler2D tM,tK;uniform vec3 uC,uG;uniform vec4 uS;${light}void main(){vec4 s=texture2D(tM,vUv);vec4 d=texture2D(tM,vUv,2.2);vec3 k=texture2D(tK,vUv).rgb;float g=dot(s.rgb,vec3(.299,.587,.114));g+=(g-dot(d.rgb,vec3(.299,.587,.114)))*.55;g=clamp((g-.045)/.86,0.,1.);g=pow(g,1.12);
   vec3 b=vec3(.97,1.,1.03)*g*sp(vP.xy);vec3 c=s.rgb+(s.rgb-d.rgb)*.5;float y=dot(c,vec3(.3,.59,.11));c=max(mix(vec3(y),c,1.42),0.)*1.12;float n=fb(vUv*vec2(26.,34.));
-  vec3 a=smoothstep(0.,.35,uC*1.4-n*.4)*k;float A=max(a.r,max(a.g,a.b));float gg=dot(k*uG,vec3(1.));b=mix(b,c*(.55+.45*sp(vP.xy)),A);b+=c*gg*.36;
-  gl_FragColor=vec4(b*uS.w,s.a);}`,u,{transparent:true}));q.position.z=0;g.add(q);g.u=u;g.px=(x,y)=>{const X=(x-876)/1000,Y=(1168-y)/1000;const hd=Math.exp(-(((X+.08)/.30)**2)-(((Y-.20)/.42)**2)),bd=Math.exp(-((X/.75)**4))*ss(.0,-.4,Y);return new T.Vector3(X,Y,.15*hd+.10*bd)};return g}
+  vec3 a=smoothstep(0.,.35,uC*1.4-n*.4)*k;float A=max(a.r,max(a.g,a.b));float gg=dot(k*uG,vec3(1.));b=mix(b,c*(.55+.45*sp(vP.xy)),A);b+=c*gg*.20;
+  float al=mix(s.a,texture2D(tM,vUv,2.).a,.6);al=smoothstep(.12,.95,al);b=mix(b+vec3(.05,.055,.06)*(1.-al)*2.,b,al);gl_FragColor=vec4(b*uS.w,al);}`,u,{transparent:true}));q.position.z=0;g.add(q);g.u=u;g.px=(x,y)=>{const X=(x-876)/1000,Y=(1168-y)/1000;const hd=Math.exp(-(((X+.08)/.30)**2)-(((Y-.20)/.42)**2)),bd=Math.exp(-((X/.75)**4))*ss(.0,-.4,Y);return new T.Vector3(X,Y,.035*hd+.03*bd)};return g}
 // dokuma şeritler, ışık yalayarak geçer
 export function litze(){const u={tA:{value:TX.litze},tN:{value:TX.litze_n},uLp:{value:new T.Vector3(0,0,.5)},uI:{value:1},uB:{value:0}};
  const m=new T.Mesh(new T.PlaneGeometry(2.4,1.2),new T.ShaderMaterial({vertexShader:VS,fragmentShader:N+`uniform sampler2D tA,tN;uniform vec3 uLp;uniform float uI,uB,uFd,uDof;varying vec2 vUv;varying vec3 vP,vN;varying float vD;void main(){float bl=clamp((abs(vD-uFd)-.03)*uDof,0.,1.)*4.5+uB;vec3 a=pow(texture2D(tA,vUv,bl).rgb,vec3(2.2));vec3 n=normalize(texture2D(tN,vUv,bl).rgb*2.-1.);

@@ -380,3 +380,4 @@ Evet, var. ABD el kitabının Alman karşılığı **Reibert, *Der Dienstunterri
 - **Kod:** `kod/hazirla3d.py` (dokular, maskeler, dokuma şerit), `kod/motor3d.js` (three.js motoru), `kod/teil1_3d.js` (1. bölüm sahneleri), `kod/render3d.mjs` (kare ve parça render), `kod/ses3d.py` (müzik + sentez efekt, kredisiz).
 - **Çalıştırma:** `npm i three@0.170.0`, `python3 hazirla3d.py IMG V3D`, fontlar `V3D/fonts/`, sonra 4 süreç `node render3d.mjs V3D KOD IMG seg A B cikti.mp4`, ffmpeg concat.
 - Başlık (28,98 s sonrası) için sese 3,6 s boşluk eklendi.
+- **Boran'ın v3 düzeltmeleri (kalan bölümlerde de geçerli):** fosfor çizim sesi YOK; diğer efektler müziğin çok altında, yumuşak. Sahne geçişleri sert kesme değil, kısa erime; kamera sakin. Portrede 3D etkisi hafif. Cümle aralarına nefes konur (`kod/zaman3d.py`, `kod/zaman3d.json`). Bir liste ya da numara tamamlanınca görüntü 1 s daha kalır.
