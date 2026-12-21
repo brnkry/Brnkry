@@ -43,23 +43,30 @@ def man():
     fg=cv2.morphologyEx(fg,cv2.MORPH_CLOSE,np.ones((9,9)))
     cs,_=cv2.findContours(fg,cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_NONE); fg=cv2.drawContours(np.zeros_like(fg),cs,-1,1,-1)
     al=cv2.GaussianBlur(cv2.resize(fg*1.,(w,h)),(0,0),2.2)
+    y0,y1,x0,x1=1130,1400,560,1010; f=im[y0:y1,x0:x1]; gy=cv2.cvtColor(f,cv2.COLOR_BGR2GRAY).astype(np.float32)   # yüzdeki toz izleri
+    df=np.abs(gy-cv2.medianBlur(f,13).astype(np.float32).mean(-1)); dm=cv2.dilate((df>np.percentile(df,99.93)).astype(np.uint8),np.ones((5,5))); im[y0:y1,x0:x1]=cv2.inpaint(f,dm,4,cv2.INPAINT_TELEA)
     g=cv2.cvtColor(im,cv2.COLOR_BGR2GRAY)/255.
     hz=np.zeros((h,w)); hz[560:900,440:1080]=1; hz=cv2.GaussianBlur(hz,(0,0),20)   # ince saç telleri: açık gökte koyuluk
     core=cv2.erode((al>.5).astype(np.uint8),np.ones((61,61))); ring=np.zeros((h,w)); ring[560:1420,430:1120]=1   # baş kenarında kalan parlak gök
-    al=al*(1-ring*(1-cv2.GaussianBlur(core*1.,(0,0),6))*np.clip((g-.70)/.08,0,1))
+    al=al*(1-ring*(1-cv2.GaussianBlur(core*1.,(0,0),6))*np.clip((g-.60)/.08,0,1))
     al=np.clip((al-.45)/.5,0,1)
-    al=cv2.morphologyEx(al.astype(np.float32),cv2.MORPH_CLOSE,np.ones((17,17)))
+    al=al.astype(np.float32); al[1335:]=cv2.morphologyEx(al,cv2.MORPH_CLOSE,np.ones((17,17)))[1335:]
+    cs,_=cv2.findContours((al>.5).astype(np.uint8),cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_NONE); ic=cv2.drawContours(np.zeros((h,w),np.uint8),[max(cs,key=cv2.contourArea)],-1,1,-1)
+    al=np.maximum(al,cv2.erode(ic,np.ones((13,13))).astype(np.float32))   # yüz içindeki delikler
+    T=lambda p:(np.array(p,float)/1.3846+[150,1330])*8
+    kr=[[(552,58),(572,62),(566,150),(594,258),(590,285),(560,330),(520,415),(498,428),(498,400),(512,250),(530,130)],
+        [(1176,0),(1205,15),(1230,90),(1226,250),(1197,440),(1180,450),(1108,325),(1112,285),(1128,262),(1150,180),(1180,120)]]
+    st=[[(70,330),(82,250),(180,150),(345,120),(385,72),(408,74),(408,130),(372,210),(230,265),(95,352)],
+        [(1328,75),(1350,48),(1570,62),(1690,160),(1732,210),(1735,292),(1700,292),(1590,235),(1400,175),(1340,130)]]
+    z=np.zeros((h,w),np.uint8)
+    for p in st+kr: cv2.fillPoly(z,[np.round(T(p)).astype(np.int32)],255,cv2.LINE_AA,3)
+    al=np.maximum(al,cv2.GaussianBlur(cv2.erode(z,np.ones((5,5))),(0,0),1.5).astype(np.float32)/255)
     al=np.maximum(al,hz*np.clip((.74-g)/.22,0,1)); al=np.clip(al,0,1)
     dl=cv2.dilate((al>.04).astype(np.uint8),np.ones((25,25)))
     sm=cv2.inpaint(cv2.resize(im,(w//4,h//4)),cv2.resize(dl,(w//4,h//4)),9,cv2.INPAINT_TELEA)
     bg=cv2.resize(sm,(w,h),interpolation=cv2.INTER_CUBIC); d3=dl[...,None]; bg=np.where(d3>0,bg,im)
     bgg=cv2.GaussianBlur(cv2.cvtColor(bg.astype(np.uint8),cv2.COLOR_BGR2GRAY),(0,0),5); cv2.imwrite(A+'man_bg.png',bgg)
     cv2.imwrite(A+'man.png',np.dstack([im,(al*255).astype(np.uint8)]))
-    T=lambda p:(np.array(p,float)/1.3846+[150,1330])*8
-    kr=[[(552,58),(572,62),(566,150),(594,258),(590,285),(560,330),(520,415),(498,428),(498,400),(512,250),(530,130)],
-        [(1176,0),(1205,15),(1230,90),(1226,250),(1197,440),(1180,450),(1108,325),(1112,285),(1128,262),(1150,180),(1180,120)]]
-    st=[[(70,330),(82,250),(180,150),(345,120),(385,72),(408,74),(408,130),(372,210),(230,265),(95,352)],
-        [(1328,75),(1350,48),(1570,62),(1690,160),(1732,210),(1735,292),(1700,292),(1590,235),(1400,175),(1340,130)]]
     ek=[[(782,712),(850,698),(868,690),(905,680),(962,674),(925,740),(850,828),(812,855),(766,856)]]
     out=[]
     for grp in(ek,st,kr):

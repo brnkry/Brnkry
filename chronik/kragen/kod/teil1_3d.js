@@ -131,7 +131,7 @@ function shot(s,tn){const off=s.raw?INS.filter(i=>i[0]<s.a+.2).reduce((q,i)=>q+i
  X.globalAlpha=1;X.setTransform(1,0,0,1,0,0);PO.t.value=tn;PO.fade.value=1;PO.bloom.value=.55;PO.soft.value=0;LI.m.u.uB.value=0;PO.fl.value=0;
  const k=s.cam(t);setCam(cam,k);F.uFd.value=cam.dd;F.uDof.value=s.dof?s.dof[0]*Math.min(3,1/cam.dd)*1.6:0;s.up(t);
  setCam(cp,s.cam(f(tn-.02)));const v=V(k[0],k[1],k[2]).project(cp);let wx=v.x*.3,wy=v.y*.3;if(Math.hypot(wx,wy)<.0022)wx=wy=0;PO.wh.value.set(wx,wy);
- draw(s.s,cam);X.drawImage(gl,0,0);if(PO.fade.value>0)dust(tn,PO.fade.value);s.ov(t,cam)}
+ draw(s.s,cam);X.drawImage(gl,0,0);if(PO.fade.value>0)dust(tn,PO.fade.value);s.ov(t,cam);if(PO.fade.value<1){X.globalAlpha=1-PO.fade.value;X.fillStyle='#000';X.fillRect(0,0,W,H);X.globalAlpha=1}}
 export function frame(tn){const t=inv(tn),i=SH.findIndex(q=>t>=q.a&&t<q.b);X.globalAlpha=1;X.setTransform(1,0,0,1,0,0);if(i<0){X.fillStyle='#000';X.fillRect(0,0,W,H);return}
  const s=SH[i],p=SH[i-1],n=SH[i+1];let o=null,k=0;if(p&&!HARD.includes(s.a)&&t-s.a<DW){o=p;k=ss(-DW,DW,t-s.a)}else if(n&&!HARD.includes(s.b)&&s.b-t<DW){o=n;k=ss(-DW,DW,s.b-t)}
  if(!o)return shot(s,tn);shot(o,tn);TX2.drawImage(out,0,0);shot(s,tn);X.globalAlpha=1-k;X.drawImage(tmp,0,0);X.globalAlpha=1}
