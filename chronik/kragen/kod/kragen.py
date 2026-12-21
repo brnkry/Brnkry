@@ -7,12 +7,14 @@ W,H,FPS=1920,1080,25
 FONTS='/home/user/Brnkry/chronik/fonts/'
 TYPE='/usr/share/fonts/X11/Type1/c0419bt_.pfb'; TYPEB='/usr/share/fonts/X11/Type1/c0583bt_.pfb'
 def font(p,s): return ImageFont.truetype(p,s)
-F_SUB=font(FONTS+'Montserrat.ttf',42); F_SUB.set_variation_by_axes([600]) if hasattr(F_SUB,'set_variation_by_axes') else None
-F_LAB=font(TYPEB,34); F_TAG=font(TYPEB,44); F_CRED=font(TYPE,24)
-F_CARDN=font(FONTS+'Anton.ttf',190); F_CARDT=font(TYPEB,64)
+OSW=FONTS+'saira-condensed-latin-{}-normal.woff'
+F_SUB=font(OSW.format(500),44)
+F_LAB=font(OSW.format(600),34); F_TAG=font(OSW.format(600),50); F_CRED=font(OSW.format(500),24)
+F_CARDN=font(OSW.format(700),200); F_CARDT=font(OSW.format(600),70)
+F_MAP=font(OSW.format(600),40)
 import os
 # palette: KRAGEN_PAL="hl_r,hl_g,hl_b;acc_r,acc_g,acc_b" (highlighter colour; accent for rings, bars, card numbers)
-_pal=os.environ.get('KRAGEN_PAL','255,214,40;255,214,40').split(';')
+_pal=os.environ.get('KRAGEN_PAL','128,162,204;196,212,228').split(';')
 YEL=np.array([float(v) for v in _pal[0].split(',')]); YELc=tuple(int(v) for v in _pal[1].split(','))
 INK=np.array([38,32,28],float); PAPER=np.array([242,233,212],float)
 def ease(p): p=max(0.,min(1.,p)); return p*p*(3-2*p)
@@ -95,7 +97,7 @@ def with_hl(pg,hls,t):
         if out is None: out=pg.copy()
         reg=np.asarray(out.crop((X0,Y0,xe,Y1))).astype(float)
         m=asset(('m',X1-X0,Y1-Y0,i),lambda:rough_mask(X1-X0,Y1-Y0,i+7))[:,:xe-X0]
-        a=(0.72*m)[...,None]
+        a=(0.80*m)[...,None]
         rgb=reg[...,:3]*(1-a)+reg[...,:3]*(YEL/255)*a
         reg[...,:3]=rgb
         out.paste(Image.fromarray(reg.astype(np.uint8),'RGBA'),(X0,Y0))
@@ -151,7 +153,36 @@ def render_page(sh,t):
     sd=Image.new('RGBA',(W,H),(0,0,0,0)); sd.putalpha(al.filter(ImageFilter.GaussianBlur(20)).point(lambda v:int(v*0.65)))
     fr=BG.copy().convert('RGBA'); fr.alpha_composite(sd,(16,20)); fr.alpha_composite(out)
     if z>1.15: fr=fr.filter(ImageFilter.UnsharpMask(radius=1.6,percent=55,threshold=2))
+    for tr in sh.get('tr',[]):
+        fr=interlinear(fr,tr,t,cx,cy,z,ang)
     overlays(fr,sh,t,cx,cy,z,ang)
+    return fr
+F_TR={}
+def interlinear(fr,tr,t,cx,cy,z,ang):
+    # tr=(t0,t1,(x0,x1,y0,y1) page box, German text): only the highlighted line stays sharp,
+    # the German translation is written large in dark ink [in brackets] over the blurred page below it
+    t0,t1,(x0,x1,y0,y1),txt=tr
+    a=alpha_t(t,t0,t1,0.4,0.4)
+    if a<=0: return fr
+    p0=to_screen(x0,y0,cx,cy,z,ang); p1=to_screen(x1,y1,cx,cy,z,ang)
+    sx0,sy0,sx1,sy1=min(p0[0],p1[0]),min(p0[1],p1[1]),max(p0[0],p1[0]),max(p0[1],p1[1])
+    lh=sy1-sy0; fs=int(max(54,min(82,lh*1.25)))
+    f=F_TR.get(fs) or F_TR.setdefault(fs,font(OSW.format(600),fs))
+    lines=txt.split('\n'); lines=['[ '+lines[0]]+lines[1:]; lines[-1]+=' ]'
+    m=Image.new('L',(W//4,H//4),0); md=ImageDraw.Draw(m)
+    md.rounded_rectangle(((sx0-18)/4,(sy0-10)/4,(sx1+18)/4,(sy1+8)/4),4,fill=255)
+    m=m.filter(ImageFilter.GaussianBlur(3)).resize((W,H),Image.BILINEAR).point(lambda v:int(v*a+255*(1-a)))
+    bl=fr.filter(ImageFilter.GaussianBlur(10))
+    bl=Image.blend(bl,Image.new('RGBA',(W,H),(236,230,214,255)),0.35)
+    fr=Image.composite(fr,bl,m)
+    lay=Image.new('RGBA',(W,H),(0,0,0,0)); dr=ImageDraw.Draw(lay)
+    tw=max(dr.textbbox((0,0),l,font=f)[2] for l in lines)
+    x=max(60,min(sx0,W-90-tw)); y=sy1+max(14,lh*0.35)
+    n=sum(len(l) for l in lines); k_=int(n*min(1,(t-t0-0.15)/max(0.6,0.022*n)))
+    for l in lines:
+        s=l[:max(0,k_)]; k_-=len(l)
+        dr.text((x,y),s,font=f,fill=(22,42,84,int(255*a)),stroke_width=3,stroke_fill=(240,234,220,int(200*a))); y+=int(fs*1.22)
+    fr.alpha_composite(lay)
     return fr
 def render_photo(sh,t):
     im=sh['img']() if callable(sh['img']) else sh['img']
@@ -186,6 +217,24 @@ def overlays(fr,sh,t,cx,cy,z,ang):
             x,y=to_screen(o[3],o[4],cx,cy,z,ang); f=o[6] if len(o)>6 else F_LAB
             n=int(len(o[5])*min(1,(t-t0)/0.5))
             dr.text((x,y-20),o[5][:n],font=f,fill=(240,232,214,int(250*a)),stroke_width=3,stroke_fill=(12,11,10,int(200*a)))
+        elif kind=='pline':  # pencil line drawn progressively: o[3]=points, o[4]=rgb, o[5]=width
+            pts=[to_screen(x,y,cx,cy,z,ang) for x,y in o[3]]; p=ease((t-t0)/o[6]) if len(o)>6 else ease((t-t0)/1.2)
+            L=[math.dist(pts[i],pts[i+1]) for i in range(len(pts)-1)]; tot=sum(L)*p; acc=[pts[0]]
+            for i,l in enumerate(L):
+                if tot<=0: break
+                q=min(1,tot/l) if l>0 else 1; acc.append((pts[i][0]+(pts[i+1][0]-pts[i][0])*q,pts[i][1]+(pts[i+1][1]-pts[i][1])*q)); tot-=l
+            if len(acc)>1: dr.line(acc,fill=o[4]+(int(235*a),),width=o[5],joint='curve')
+        elif kind=='pcircle':  # hand drawn red pencil ellipse: o[3],o[4] centre, o[5] radius (page px)
+            x,y=to_screen(o[3],o[4],cx,cy,z,ang); r=o[5]*z; p=ease((t-t0)/0.9)
+            pts=[]
+            for i in range(int(90*p*1.12)+1):
+                th=-1.9+i/90*2*math.pi; rr=r*(1+0.06*math.sin(3*th)+0.02*i/90)
+                pts.append((x+rr*1.18*math.cos(th),y+rr*0.9*math.sin(th)))
+            if len(pts)>1:
+                for w_,al in ((9,0.35),(5,0.95)): dr.line(pts,fill=(178,40,32,int(255*a*al)),width=w_,joint='curve')
+        elif kind=='ptext':  # ink text on map paper: o[3],o[4] page pos, o[5] text
+            x,y=to_screen(o[3],o[4],cx,cy,z,ang); n=int(len(o[5])*min(1,(t-t0)/0.5))
+            dr.text((x,y),o[5][:n],font=o[6] if len(o)>6 else F_MAP,fill=(52,40,30,int(250*a)))
         elif kind=='tag':  # centred typewriter tag in page coords
             x,y=to_screen(o[3],o[4],cx,cy,z,ang); n=int(len(o[5])*min(1,(t-t0)/0.6))
             b=dr.textbbox((0,0),o[5],font=F_TAG); s=o[5][:n]
