@@ -372,6 +372,9 @@ Evet, var. ABD el kitabının Alman karşılığı **Reibert, *Der Dienstunterri
 
 ---
 
+## 8b. Karar (v4)
+Geçerli senaryo: SENARYO_v4.md. Başlık kartı yok, müzik kesintisiz tek parça, sesin cümle içine asla boşluk konmaz (yalnızca cümle sonuna). 1-2-3 = KRAGEN, SCHULTER, ÄRMEL.
+
 ## 9. Üretim kararları (Boran'ın onayladıkları) ve 3D motor
 - **Ses:** Jon (Catalyst), National Geographic tarzı. Kalan bölümler yalnızca onaydan sonra seslendirilir.
 - **Görünüm:** her şey siyah beyaz, yalnızca armalar renkli. Fosfor ve vurgular buz mavisi (palet 6). Yazı tipi Saira Condensed. Bu videoda gamalı haç bulanıklaştırılmaz.

@@ -117,7 +117,7 @@ export function litze(){const u={tA:{value:TX.litze},tN:{value:TX.litze_n},uLp:{
   vec3 Lv=uLp-vP;float d=length(Lv);Lv/=d;vec3 V=normalize(cameraPosition-vP);vec3 Hh=normalize(Lv+V);float df=max(dot(n,Lv),0.);float me=smoothstep(.10,.25,a.r);float sp=pow(max(dot(n,Hh),0.),mix(9.,34.,me))*mix(.02,1.15,me);
   float at=1./(1.+d*d*5.);float e=smoothstep(0.,.06,vUv.x)*smoothstep(1.,.9,vUv.x)*smoothstep(0.,.1,vUv.y)*smoothstep(1.,.9,vUv.y);
   vec3 c=a*(.05+df*2.6*at)*vec3(1.,.985,.96)+vec3(.93,.97,1.)*sp*at*1.5;c=c*uI*e;c=c/(1.+c*.35);gl_FragColor=vec4(pow(c,vec3(1./2.2)),1.);}`,uniforms:{...u,...F}}));const g=new T.Group();g.add(m);g.u=u;return g}
-export function pencil(){const g=new T.Group(),m=flat(`void main(){float a=.5+.5*vn(vec2(vUv.x*6.,1.));gl_FragColor=vec4(vec3(.10,.19,.34)*a*lit(vP,vN)*2.2+pow(max(vN.z*.9+vN.y*.3,0.),24.)*.22,1.);}`),wd=flat(`void main(){gl_FragColor=vec4(mix(vec3(.08,.15,.32),vec3(.62,.60,.57),step(.0,vUv.y*-1.+.72))*lit(vP,vN),1.);}`);
+export function pencil(){const g=new T.Group(),m=flat(`void main(){float a=.5+.5*vn(vec2(vUv.x*6.,1.));gl_FragColor=vec4(vec3(.10,.19,.34)*a*min(lit(vP,vN),1.)*2.2+pow(max(vN.z*.9+vN.y*.3,0.),24.)*.05,1.);}`),wd=flat(`void main(){gl_FragColor=vec4(mix(vec3(.08,.15,.32),vec3(.62,.60,.57),step(.0,vUv.y*-1.+.72))*lit(vP,vN),1.);}`);
  const c=new T.Mesh(new T.CylinderGeometry(.02,.02,1.1,6),m);c.position.y=.63;g.add(c);const k=new T.Mesh(new T.CylinderGeometry(.02,.0015,.08,18),wd);k.position.y=.04;g.add(k);return g}
 // --- son işlem
 const rt=new T.WebGLRenderTarget(W,H,{samples:4,type:T.HalfFloatType}),b0=new T.WebGLRenderTarget(480,270,{type:T.HalfFloatType}),b1=new T.WebGLRenderTarget(480,270,{type:T.HalfFloatType});
