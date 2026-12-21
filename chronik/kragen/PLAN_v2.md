@@ -390,3 +390,9 @@ Geçerli senaryo: SENARYO_v4.md. Başlık kartı yok, müzik kesintisiz tek par�
 - Ses `musik/jon_teil1_v5.mp3` (Jon, eleven_v4), müzik `musik/kragen_musik.mp3` (bu video için üretildi, 3 dk, kesintisiz). Nefes yalnızca cümle sonunda (`kod/zaman3d.json`).
 - Kurgu `kod/teil1_3d.js`: eski sahneler `re()` ile yeni ses zamanına bağlanır, yeniler `nw()`. Miks `kod/ses3d.py`.
 - Bölüm 2-7 metni `SENARYO_v4.md` içinde gözden geçirildi; Boran onaylamadan seslendirilmez.
+
+## 8d. Kısım 1 v6 (Boran'ın v5 notları sonrası)
+- v5'in kitap bölümü reddedildi: anlatım, kâğıtta çizilen satırları birebir okumalı. Kitap bölümü v4 sesi ve v4 kamerasıyla geri geldi (`musik/jon_teil1_v4.mp3`). Bölüm 2-7 yazılırken de vurgulanan satır metinde geçmeli.
+- Giriş iki adamlı (jon v5). Kapanış cümlesi v5'ten.
+- Müzik: `chronik/tagfuertag/assets/musik/devam_musik_B_2026-12-14.mp3`, 28,3 saniyeden, tek parça. `kragen_musik.mp3` beğenilmedi, kullanılmaz.
+- Başlık kartı ve "KAPITEL 1 ZWEI BÜCHER" yazısı kalır. Siyah kutucuklu etiket yok. Son madde söylenince 2-3 saniye beklenir. Sahne geçişi: içeri dalarak (push), düz erime değil.
