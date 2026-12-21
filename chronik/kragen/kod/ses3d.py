@@ -1,22 +1,20 @@
-# python3 ses3d.py VCUT.wav MUSIK_DIR OUT.wav zaman3d.json : anlatım + müzik + efektler (kredisiz, sentez)
-import sys,subprocess,numpy as np
-from scipy.signal import butter,sosfilt,resample_poly
-INS=__import__('json').load(open(sys.argv[4])); ss=lambda a,b,x:np.clip((x-a)/(b-a),0,1)**2*(3-2*np.clip((x-a)/(b-a),0,1))
-mp=lambda x:x+sum(a*ss(p-w,p+w,x) for p,a,w in INS)   # sahne zamanı -> yeni zaman
-SR=48000; END=83.0+sum(i[1] for i in INS); CUT=28.98; D=3.6; n=int(END*SR); rng=np.random.default_rng(7)
-def rd(f,ss=0,af='anull'): 
-    a=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-ss',str(ss),'-i',f,'-af',af,'-ac','2','-ar',str(SR),'-f','f32le','-'],capture_output=True).stdout,np.float32); return a.reshape(-1,2).astype(np.float64)
-V=rd(sys.argv[1],0,'highpass=f=70,loudnorm=I=-16:TP=-2:LRA=9,aresample=48000'); vo=np.zeros((n,2)); q0=0.; sh=0.
-for p,a,w in INS+[[None,0,0]]:   # sesi sessiz noktalardan böl, araya nefes koy
-    e=len(V)/SR if p is None else (CUT if p==29.0 else p-(D if p>29 else 0)); x=V[int(q0*SR):int(e*SR)].copy(); f=min(240,len(x)//2); x[:f]*=np.linspace(0,1,f)[:,None]; x[-f:]*=np.linspace(1,0,f)[:,None]
-    i=int((q0+sh)*SR); x=x[:max(0,n-i)]; vo[i:i+len(x)]+=x; q0=e; sh+=a+(D if p==29.0 else 0)
-M=sys.argv[2].rstrip('/')+'/'; A=rd(M+'devam_musik_A_2026-12-14.mp3',19,'loudnorm=I=-22,aresample=48000'); B=rd(M+'devam_musik_B_2026-12-14.mp3',26,'loudnorm=I=-22,aresample=48000')
-t=np.arange(n)/SR; I=lambda ks:np.interp(t,[k[0] for k in ks],[k[1] for k in ks]); db=lambda x:10**(x/20)
-T0=float(mp(29.05)); mpl=lambda ks:[(float(mp(k)),v) for k,v in ks]
-mb=B[:n]*db(I(mpl([(0,-4),(.6,-6),(2,-9),(24,-8),(27.5,-6),(29.0,-1),(29.6,-60)])))[:len(B[:n]),None]
-ma=np.zeros((n,2)); k=int(T0*SR); q=A[:n-k]; ma[k:k+len(q)]=q; ma*=db(I(mpl([(29.0,-60),(29.1,4),(32.0,3),(33.1,-8),(69,-8),(75.8,-6),(81.45,0),(81.5,0)])))[:,None]
-mu=mb+ma; sos=butter(2,[1800,4200],'band',fs=SR,output='sos'); mu-=.35*sosfilt(sos,mu,axis=0)*(np.abs(t-mp(30.9))>2)[:,None]
-mu*=np.where(t<mp(81.5),1,np.exp(-(t-mp(81.5))*2.2))[:,None]
+# python3 ses3d.py JON.mp3 MUSIK.mp3 OUT.wav zaman3d.json : anlatım + tek kesintisiz müzik + çok hafif efekt
+# Nefesler yalnızca cümle sonundaki sessizliğe eklenir; cümle içine dokunulmaz.
+import sys,json,subprocess,numpy as np
+from scipy.signal import butter,sosfilt
+INS=json.load(open(sys.argv[4])); ss=lambda a,b,x:np.clip((x-a)/(b-a),0,1)**2*(3-2*np.clip((x-a)/(b-a),0,1))
+mp=lambda x:x+sum(a*ss(p-w,p+w,x) for p,a,w in INS)
+SR=48000; END=77.6+sum(i[1] for i in INS); n=int(round(END*SR)); rng=np.random.default_rng(7); db=lambda x:10**(x/20)
+def rd(f,af='anull'):
+    a=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',f,'-af',af,'-ac','2','-ar',str(SR),'-f','f32le','-'],capture_output=True).stdout,np.float32); return a.reshape(-1,2).astype(np.float64)
+V=rd(sys.argv[1],'highpass=f=65'); V*=db(-16-float(subprocess.run(['ffmpeg','-hide_banner','-i',sys.argv[1],'-af','ebur128','-f','null','-'],capture_output=True,text=True).stderr.split('I:')[-1].split()[0]))
+vo=np.zeros((n,2)); q0=0.; sh=0.
+for p,a,w in INS+[[len(V)/SR,0,0]]:
+    x=V[int(q0*SR):int(p*SR)].copy(); m=np.abs(V[int((p-.05)*SR):int((p+.05)*SR)]); print(f'{p:6.2f} kesim cevresi {20*np.log10(m.max()+1e-6) if len(m) else 0:.0f} dB'); f=240; x[:f]*=np.linspace(0,1,f)[:,None]; x[-f:]*=np.linspace(1,0,f)[:,None]
+    i=int((q0+sh)*SR); vo[i:i+len(x)]+=x; q0=p; sh+=a
+t=np.arange(n)/SR
+mu=rd(sys.argv[2])[:n]*db(-4.5); sos=butter(2,[1500,4000],'band',fs=SR,output='sos'); mu-=.35*sosfilt(sos,mu,axis=0)
+mu*=db(np.interp(t,[0,1.5,6,END-6,END-3.5,END-2.2,END],[-3,-7,-9,-9,-7,-6,-9]))[:,None]; mu*=(1-ss(END-2.4,END-.05,t))[:,None]
 fx=np.zeros((n,2))
 def put(a,t0,g,pan=0.):
     i=int(float(mp(t0))*SR); a=a[:max(0,n-i)]; fx[i:i+len(a),0]+=a*g*(1-max(0,pan)); fx[i:i+len(a),1]+=a*g*(1+min(0,pan))
@@ -32,11 +30,8 @@ def shim(s=1.8): u=np.arange(int(s*SR))/SR; return sum(np.sin(2*np.pi*f*u+i)*np.
 def page(s=1.0):   # yumuşak kâğıt hışırtısı: tek nefes, tiz yok, çıtırtı yok
     u=np.linspace(0,1,int(s*SR)); x=noise(s); return (bp(x,260,1100)+.35*bp(x,1100,2600))*np.sin(np.pi*u**.75)**3
 def soft(): u=np.arange(int(.6*SR))/SR; return (np.sin(2*np.pi*62*u)*np.exp(-u*11)+bp(noise(.6),70,320)*np.exp(-u*16)*.8)*(1-np.exp(-u*220))
-# fosfor, kalem ve sayaç sesi yok (Boran). Kalanlar müziğin altında, belli belirsiz.
-for x in(2.85,5.08,6.42,27.28,27.9,28.38): put(shim(),x,.012)
-for x,s_ in((16.45,1.0),(17.29,1.0),(48.62,1.1),(49.35,1.1),(51.8,.9),(53.42,1.3)): put(page(s_),x,.030)
-for x,g in((20.1,.05),(43.5,.035),(44.25,.035),(54.7,.035),(70.95,.04)): put(soft(),x,g)
-put(whoosh(1.4,120,600),19.4,.02); put(boom(41,4.2),29.05,.20); put(boom(38,3.),81.48,.16)
+for x,g in((34.4,.022),(41.2,.022),(54.6,.022)): put(page(1.1),x,g)
+for x,g in((48.2,.03),(61.9,.03),(72.3,.035)): put(soft(),x,g)
 wet=np.zeros_like(fx)   # küçük oda
 for dl,g in((.031,.28),(.047,.22),(.071,.16),(.113,.11),(.167,.07)): j=int(dl*SR); wet[j:]+=fx[:-j,::-1]*g
 fx=fx+wet
@@ -49,4 +44,4 @@ def out(g,f):
 g=0.
 for _ in range(3): g+=-14-out(g,sys.argv[3])
 print('LUFS',out(g,sys.argv[3]))
-for nm,x in(('ses',vo),('müzik',mu*duck[:,None]*db(1.5)),('efekt',fx)): print(nm,[round(20*np.log10(np.sqrt((x[int(a*SR):int((a+4)*SR)]**2).mean())+1e-6),1) for a in(0,8,20,29,40,60,76)])
+for nm,x in(('ses',vo),('müzik',mu*duck[:,None]*db(1.5)),('efekt',fx)): print(nm,[round(20*np.log10(np.sqrt((x[int(a*SR):int((a+4)*SR)]**2).mean())+1e-6),1) for a in(0,10,20,30,45,60,72)])

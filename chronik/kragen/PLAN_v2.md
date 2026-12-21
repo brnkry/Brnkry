@@ -384,3 +384,9 @@ Geçerli senaryo: SENARYO_v4.md. Başlık kartı yok, müzik kesintisiz tek par�
 - **Çalıştırma:** `npm i three@0.170.0`, `python3 hazirla3d.py IMG V3D`, fontlar `V3D/fonts/`, sonra 4 süreç `node render3d.mjs V3D KOD IMG seg A B cikti.mp4`, ffmpeg concat.
 - Başlık (28,98 s sonrası) için sese 3,6 s boşluk eklendi.
 - **Boran'ın v3 düzeltmeleri (kalan bölümlerde de geçerli):** fosfor çizim sesi YOK; diğer efektler müziğin çok altında, yumuşak. Sahne geçişleri sert kesme değil, kısa erime; kamera sakin. Portrede 3D etkisi hafif. Cümle aralarına nefes konur (`kod/zaman3d.py`, `kod/zaman3d.json`). Bir liste ya da numara tamamlanınca görüntü 1 s daha kalır.
+
+## 8c. Kısım 1 v5 (21 Aralık 2026)
+- İki adam: Gefreiter (`gorsel/renk/gefreiter_renk.jpg`, kolda köşeli şerit) ve Feldwebel. 1 KRAGEN ve 2 SCHULTER Feldwebel'de, 3 ÄRMEL Gefreiter'de.
+- Ses `musik/jon_teil1_v5.mp3` (Jon, eleven_v4), müzik `musik/kragen_musik.mp3` (bu video için üretildi, 3 dk, kesintisiz). Nefes yalnızca cümle sonunda (`kod/zaman3d.json`).
+- Kurgu `kod/teil1_3d.js`: eski sahneler `re()` ile yeni ses zamanına bağlanır, yeniler `nw()`. Miks `kod/ses3d.py`.
+- Bölüm 2-7 metni `SENARYO_v4.md` içinde gözden geçirildi; Boran onaylamadan seslendirilmez.
