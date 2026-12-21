@@ -28,7 +28,7 @@ function dust(t,a=1){X.save();X.globalCompositeOperation='lighter';for(let i=0;i
 // yıl sayacı + kayan zaman cetveli
 function years(yr,t,a,marks,spd){X.save();X.globalAlpha=a;const cy=H-150,px=17;const g=X.createLinearGradient(0,H-330,0,H);g.addColorStop(0,'rgba(2,4,8,0)');g.addColorStop(1,'rgba(2,4,8,.78)');X.fillStyle=g;X.fillRect(0,H-330,W,330);
  X.strokeStyle='rgba(205,220,240,.75)';for(let y=Math.floor(yr-62);y<yr+62;y++){const x=W/2+(y-yr)*px,k=Math.exp(-(((x-W/2)/620)**2));X.globalAlpha=a*k;X.lineWidth=y%10==0?2.4:1.3;X.beginPath();X.moveTo(x,cy+34);X.lineTo(x,cy+(y%10==0?62:47));X.stroke();if(y%10==0)T2(String(y),x,cy+88,{sz:24,wt:500,sp:.06,al:'c',a:a*k*.8,col:'#C4D4E4'})}
- for(const[y,s]of marks){const x=W/2+(y-yr)*px,k=Math.exp(-(((x-W/2)/620)**2));if(k<.02)continue;X.globalAlpha=a*k;X.strokeStyle='#80A2CC';X.lineWidth=4;X.beginPath();X.moveTo(x,cy-44);X.lineTo(x,cy+64);X.stroke();T2(s,x+18,cy-24,{sz:32,wt:700,sp:.08,a:a*k,col:'#BCD4F4'})}
+ for(const[y,s]of marks){const x=W/2+(y-yr)*px,k=Math.exp(-(((x-W/2)/620)**2));if(k<.02)continue;X.globalAlpha=a*k;X.strokeStyle='#80A2CC';X.lineWidth=4;X.beginPath();X.moveTo(x,cy-44);X.lineTo(x,cy+64);X.stroke();T2(s,x+18,cy-22,{sz:40,wt:700,sp:.08,a:a*k,col:'#BCD4F4'})}
  X.restore();X.save();X.globalAlpha=a;X.fillStyle='#EEF3FA';X.beginPath();X.moveTo(W/2,cy+28);X.lineTo(W/2-9,cy+14);X.lineTo(W/2+9,cy+14);X.fill();X.restore();
  const s=String(Math.round(yr));const q=txt('0',190,700,0),wd=q.w+6;for(let i=0;i<4;i++){const n=Math.min(6,1+Math.floor(spd*(i==3?.12:i==2?.02:0)));for(let j=0;j<n;j++)T2(s[i],W/2+(i-1.5)*wd,cy-172+(j-(n-1)/2)*13,{sz:190,wt:700,sp:0,al:'c',a:a/Math.pow(n,.72)})}}
 
@@ -54,7 +54,7 @@ add(10.78,15.22,()=>({s:MAN.s,cam:t=>hand(mcam(K(t,[[10.75,905,1500,900,18,.6],[
 add(15.22,19.62,()=>{const s=mkS();desk(s);const w=.645,h=1;const pr=page('drill'),pl=page('ehr'),b=book(w,h,.07,.05,pl,pr);s.add(b);const r38=page('r38');const blk=page(null);
  const lv=[[page('gew'),page('ehr')],[page('ehr'),page('drill')],[page('drill'),page('gew')],[page('gew'),page('ehr')],[r38,page(null)]].map(([f,k])=>{const l=leaf(w,h,f,k);b.add(l);return l});
  return{s,cam:t=>hand(K(t,[[15.2,.30,.23,.05,.50,-22,40,-2],[16.7,.36,.20,.05,.56,-12,36,-1],[17.7,.18,.06,.05,1.12,2,30,0],[18.6,.33,.40,.06,.52,8,26,.8],[19.7,.335,.415,.06,.36,12,24,1.2]]),t),dof:[1.5],
- up(t){lamp(lerp(.1,.35,up(t,15.2,4))-.2*pulse(t,16.8),.25,.8,1.0,lerp(.34,.16,ss(17.8,18.5,t)));b.L.material=t<17.0?pl:blk;lv.forEach((l,i)=>{const t0=16.62+i*.23,p=io(up(t,t0,.62));l.visible=t>t0;const th=Math.PI*(1-p);l.bend(th,.55,.002*(i+1),p>.5?b.pr:b.pl)});r38.hl(t,[[bx('r38',376,592,60,118,5),18.55,.6]],[18.35,.7]);PO.shaft.value=.8;PO.bloom.value=.5},ov(){}}});
+ up(t){lamp(lerp(.1,.35,up(t,15.2,4))-.2*pulse(t,16.8),.25,.8,lerp(.70,.92,ss(17.2,18.4,t)),lerp(.30,.16,ss(17.8,18.5,t)));b.L.material=t<17.0?pl:blk;lv.forEach((l,i)=>{const t0=16.62+i*.23,p=io(up(t,t0,.62));l.visible=t>t0;const th=Math.PI*(1-p);l.bend(th,.55,.002*(i+1),p>.5?b.pr:b.pl)});r38.hl(t,[[bx('r38',376,592,60,118,5),18.55,.6]],[18.35,.7]);PO.shaft.value=.8;PO.bloom.value=.5},ov(){}}});
 // 5 Amerikan el kitabı ışığa kayar
 add(19.62,25.42,()=>{const s=mkS();desk(s);const cv=page('hbc'),b=hard(.72,1.12,.075,page('hbt'),cv);s.add(b);
  return{s,cam:t=>hand(K(t,[[19.6,.12,-.12,.05,1.15,26,50,3],[21.3,.02,-.30,.08,.62,12,40,1],[22.6,0,-.36,.08,.46,4,34,.2],[23.6,0,.12,.08,.86,-8,36,-.8],[25.5,0,.20,.08,.76,-15,40,-1.4]]),t),dof:[1.2],
@@ -78,7 +78,7 @@ add(32.78,42.92,()=>{const s=mkS();desk(s);const w=.63,h=1;const p=page('r41'),b
 add(42.92,48.52,()=>{const s=mkS();desk(s);const a=page('r38'),b=page('r41'),A=card(.645,1,a,.03),B=card(.63,1,b,.03);s.add(A,B);
  return{s,cam:t=>hand(K(t,[[42.9,.05,-.05,0,1.75,-12,38,-2],[44.9,0,.02,0,1.22,-4,34,-.6],[46.15,-.40,.20,.03,.40,-6,30,.6],[47.0,-.37,.20,.03,.36,-3,29,.8],[47.65,.42,.215,.03,.40,5,30,-.6],[48.6,.44,.215,.03,.35,9,30,-1]]),t),dof:[1.2],
  up(t){const f=(o,t0,x,y,r,sx,sy)=>{const p=eo(up(t,t0,.95));o.position.set(lerp(x+sx,x,p),lerp(y+sy,y,p),lerp(.35,0,p));o.rotation.z=lerp(r+sx*.5,r,p)};f(A,43.0,-.40,0,.045,-1.6,-.5);f(B,43.75,.40,0,-.035,1.6,.4);
-  const c=K(t,[[43,0,0,1.15],[45.5,0,.1,1.05],[46.2,-.4,.2,.55],[47.0,-.4,.2,.55],[47.7,.42,.2,.55]]);lamp(c[0],c[1],c[2],0.86);const k=bx('r38',290,664,318,372,4);a.hl(t,[[k,46.1,.95]],[45.7,.6]);b.hl(t,[[bx('r41',158,655,340,397,4),47.45,.9]],[47.0,.6]);PO.shaft.value=.7},ov(){}}});
+  const c=K(t,[[43,0,0,1.15],[45.5,0,.1,1.05],[46.2,-.4,.2,.55],[47.0,-.4,.2,.55],[47.7,.42,.2,.55]]);lamp(c[0],c[1],c[2],lerp(1.3,.86,ss(45.3,46.3,t)));const k=bx('r38',290,664,318,372,4);a.hl(t,[[k,46.1,.95]],[45.7,.6]);b.hl(t,[[bx('r41',158,655,340,397,4),47.45,.9]],[47.0,.6]);PO.shaft.value=.7},ov(){}}});
 // 10 Selamdan tüfeğe
 add(48.52,53.3,()=>{const s=mkS();desk(s);const w=.63,h=1;const e=page('ehr'),g=page('gew'),b=book(w,h,.05,.06,page('drill'),g);s.add(b);
  const lv=[[page('drill'),page('ehr')],[page('gew'),page('drill')],[e,page('drill')]].map(([f,k])=>{const l=leaf(w,h,f,k);b.add(l);return l});const P=(u,v)=>{const q=b.pt(1,u,v);return[q.x,q.y,q.z]};
@@ -112,7 +112,7 @@ add(68.25,70.62,()=>{const s=mkS();desk(s);const p=page('hbp'),b=book(.68,1.1,.0
 // 15 İki kitap karşı karşıya
 add(70.62,75.72,()=>{const s=mkS();desk(s);const a=page('r41'),A=card(.655,1.04,a,.06),B=hard(.67,1.04,.06,page('hbt'),page('hbc'));s.add(A,B);
  return{s,cam:t=>hand(K(t,[[70.6,0,-.05,0,1.95,-10,30,-1.4],[73.6,0,-.07,0,1.50,2,24,0],[74.9,0,-.03,.03,1.42,5,22,.5],[75.8,0,-.03,.03,1.36,6,22,.6]]),t),dof:[.5],
- up(t){const i=eo(up(t,70.55,1.0)),o=io(up(t,71.6,1.5)),j=io(up(t,74.35,1.0));const x=lerp(.52,.68,o)-j*.325;A.position.x=-x-lerp(1.4,0,i);B.position.x=x+lerp(1.4,0,i);A.rotation.z=lerp(.05,.0,j)+(1-i)*.5;B.rotation.z=lerp(-.05,.0,j)-(1-i)*.5;lamp(0,.05,lerp(1.15,1.0,j),1.05);L.uSw.value.set(lerp(-1.6,1.6,up(t,74.9,.8)),.12,0,.25*Math.sin(Math.PI*up(t,74.9,.8)));PO.shaft.value=.8;this.A=A;this.B=B},
+ up(t){const i=eo(up(t,70.55,1.0)),o=io(up(t,71.6,1.5)),j=io(up(t,74.35,1.0));const x=lerp(.52,.68,o)-j*.325;A.position.x=-x-lerp(1.4,0,i);B.position.x=x+lerp(1.4,0,i);A.rotation.z=lerp(.05,.0,j)+(1-i)*.5;B.rotation.z=lerp(-.05,.0,j)-(1-i)*.5;lamp(0,.05,lerp(1.25,1.1,j),1.4);L.uSw.value.set(lerp(-1.6,1.6,up(t,74.9,.8)),.12,0,.25*Math.sin(Math.PI*up(t,74.9,.8)));PO.shaft.value=.8;this.A=A;this.B=B},
  ov(t,c){const a=1-ss(74.2,74.6,t);const f=(o,s1,s2,t0,k)=>{const q=P2(o.position.clone().add(V(0,-.60,.0)),c);T2(s1,q[0],q[1]+16,{sz:26,wt:600,sp:.22,al:'c',p:up(t,t0-.7,.5),a,col:'#C4D4E4'});T2(s2,q[0],q[1]+62,{sz:56,wt:700,sp:.08,al:'c',p:up(t,t0,.6),a})};f(this.A,'BERLIN 1941','AUSBILDUNG',71.95);f(this.B,'WASHINGTON 1943','FEINDERKENNUNG',72.45)}}});
 // 16 İkisi de önce iki şeridi anlatır
 add(75.72,78.85,()=>{const s=mkS();desk(s);const p=page('hb4'),b=book(.68,1.1,.03,.07,page('hbt'),p);s.add(b);const P=(u,v)=>{const q=b.pt(1,u,v);return[q.x,q.y,q.z]};const l=lj[1][34],e=l[5].slice();e[2]-=(e[2]-e[0])*.31;const cp=fr('hb4',l[3][0],e[2],l[3][1],l[3][3],7),tw=jl('hb4',1,37,1,4);p.tr(0,'(Zwei waagerechte Streifen)',.50,.806,.74);
