@@ -1,0 +1,285 @@
+# Kragenlitzen v2: örnek video analizi, yeni senaryo (DE + TR), indirme listesi
+
+Örnek: Kriegs Chronik, *Was die Streifen am Kragen deutscher Soldaten WIRKLICH bedeuteten*, 9:23, 10 Aralık 2026, 11 günde 194 bin izlenme, 1 bin beğeni.
+Bu dosya `RAPOR.md`'deki doğrulanmış bilgilere dayanıyor (kaynak tablosu orada). Yeni olan: örnek videonun parça parça analizi, örnekten aldığımız yapı, yeni senaryo, Türkçe çevirisi, animasyon planı ve senin indireceğin görsellerin listesi.
+
+---
+
+## 1. Örnek video nasıl yapılmış
+
+### 1.1 Başlık ve kapak
+- **Başlık:** "Was die Streifen am Kragen deutscher Soldaten WIRKLICH bedeuteten" (63 karakter). Bir yanlış inanışı düzeltme vaadi var, büyük harfli "WIRKLICH" de "size yanlış anlatıldı" hissi veriyor. Konu çok geniş bir kitleye hitap ediyor: evinde dedesinin üniformalı fotoğrafı olan herkes.
+- **Kapak:** Yapay zekâyla üretilmiş bir Alman askeri: çelik miğfer, yanan yıkıntılar, kameraya bakan yüz. Sağ üstte beyaz ve kırmızı bant üstünde "WARUM DIESE STREIFEN?", kırmızı bir ok yakadaki şeritleri gösteriyor. İşe yarayan şeyler: büyük yüz, göz teması, tek soru, ok. Zayıf yanı: fotoğraf gerçek değil, yakadaki işaretler de tarihsel olarak doğru değil.
+- **Açıklama:** "Habt ihr ein altes Uniformfoto…? Dann schaut an drei Stellen hin" diye başlıyor ve 3 adımlı kontrol listesini veriyor. İzleyiciyi kendi aile fotoğrafına bakmaya çağırıyor; yorum yazdıran şey de bu.
+
+### 1.2 Bölüm bölüm akış
+
+| Süre | Bölüm | Anlatılan | Görüntü | İzleyiciyi tutan teknik |
+|---|---|---|---|---|
+| 0:00-0:51 | Kanca | Çekmecedeki dede fotoğrafı, arkasında "Für Mutter, Weihnachten 1940". Biri yakayı gösterip "Opa bestimmt was Höheres" diyor. "War er wahrscheinlich nicht." Vaat: "Heute lernst du diesen Kragen zu lesen, danach siehst du in fünf Sekunden mehr als andere nach einer Stunde googeln." | Stok video (çekmece, eller, bebek fotoğrafı), beyaz çerçeveli arşiv fotoğrafı, yakada daire büyüteç, el yazısı alıntılar | Duygusal ve kişisel çerçeve, yanlış inanış, net vaat, "du" diye hitap |
+| 0:51-0:53 | Kanal adı | "Willkommen bei Kriegs Chronik" | Başlık kartı | Kısa tutulmuş |
+| 0:53-1:43 | Kap. 1 "Vom Knopfloch zur Litze" | Litze / Doppellitze / Kragenspiegel terimleri; 18. yy. düğme ilikleri; Garde ayrıcalığı. "Merkt euch das. Denn 1921 passiert etwas Erstaunliches." | Düz vektör çizim (iki yuvarlak çubuk), etiketli çizgiler, renkli üniforma gravürleri, iplik makarası stok videosu | Terimleri çizimle öğretme, açık döngü ("merkt euch das") |
+| 1:43-2:40 | Kap. 2 "Plötzlich sind alle Garde" | Versay, 100.000 kişilik ordu, 1921'de herkese Litze, 1935 Wehrmacht, milyonlarca dikilmiş şerit | Kırmızı büyük sayılar (100.000), Litze sırası Soldat → Oberst, kırmızı "NUR DIE GENERÄLE NICHT" etiketi | Tek cümlelik sonuç: "Eine ganze Armee erklärt sich selbst zur Garde." |
+| 2:40-4:10 | Kap. 3 "Die Farbe dazwischen" | Sınıf renkleri tek tek; renklerin omuza taşınması; 1935 → 1938 → Mayıs 1940 | Renkler sırayla ekleniyor; omuz apoleti çizimi; daktilo belgesi + kırmızı "ZU VIEL ARBEIT" damgası | Mizah ("Rosa… damals hat niemand gelacht, zumindest nicht laut"), kişisel yorum ("Ehrlich gesagt mag ich diese Stelle") |
+| 4:10-5:43 | Kap. 4 "Vier Welten an einem Kragen" | Erler, astsubaylar (Tresse), subaylar (işlemeli), generaller (Larisch). Rütbe omuzda. Diğer videoya link | 4 yaka yaması kartı, sırayla vurgulanıyor; gerçek yaka fotoğrafları; büyüteç | Tekrar eden görsel sistem: 4 kart her bölümde geri geliyor |
+| 5:43-6:00 | "3 Blicke" | Çerçeve: yaka kenarı, kol, omuz rengi | Dede fotoğrafı, numaralı daireler | Vaadin ilk karşılığı |
+| 6:00-7:14 | Kap. 5 "Die Ausnahmen" | Panzer kuru kafası (SS değil, hussarlardan), Luftwaffe'de yaka rütbe gösterir, Waffen-SS ayrı, 1942 kamuflaj kol işaretleri | Arşiv fotoğrafları, sarı Luftwaffe kanatları sayılıyor, "SS? ✗" | Yanlış inanışları tek tek düzeltme |
+| 7:14-8:10 | Kap. 6 "Warum ausgerechnet der Kragen?" | Yaka yüzün hemen altında, ilk bakılan yer; gelenek; "Tradition ist nicht unschuldig": aynı üniforma bir yok etme savaşının üniformasıydı | 4 kart + "GRÜSSEN? GEHORCHEN?"; Garde 1813 ile 1939 askeri yan yana | Ahlaki not (kısa ve dengeli) |
+| 8:10-8:30 | Bugün | Bundeswehr Dienstanzug, generallerde altın işleme, "250 yıl" | Zaman çizgisi 18. yy → bugün | Döngüyü kapatma |
+| 8:30-9:23 | Dönüş + CTA | Fotoğrafa geri dönüş: "Kein Rahmen, kein Winkel? Dann war er Soldat. Einer von Millionen." Yorum CTA: "Rahmen? Winkel? Farbe? Schreibt es in die Kommentare." | Fotoğraf, büyüteç, kontrol listesi, kanal kartı | Duygusal kapanış, izleyiciye görev verme |
+
+**Tempo:** ~1.250 kelime, 9:06 konuşma, dakikada ~137 kelime. Görüntü ortalama 4-5 saniyede bir değişiyor: ya yeni bir kesme ya da grafiğe yeni bir öğe ekleniyor. Anlatım kısa cümlelerle ilerliyor, sakin bir erkek sesi.
+
+**Görsel dil:** Koyu, dokulu gri zemin. Fotoğraflar beyaz çerçeveli, eğik, arkalarında aynı fotoğrafın bulanık hâli. Serif başlıklar (Playfair benzeri), küçük kırmızı üst etiketler, kırmızı kutulu vurgular. Bütün grafikler tek bir sistemde.
+
+### 1.3 Güçlü yanları (alıyoruz, kendi biçimimizle)
+1. **Somut bir çerçeve ve vaat.** İzleyici başta bir fotoğraf görüyor ve "sonunda bunu okuyacaksın" sözü alıyor. Final aynı fotoğrafa dönüyor.
+2. **Bölüm kartları.** Altı numaralı bölüm var; izleyici nerede olduğunu biliyor.
+3. **Tek grafik sistemi.** Aynı Litze çizimi baştan sona geri geliyor, her seferinde biraz değişerek.
+4. **Kontrol listesi.** "3 Blicke" kolay hatırlanıyor ve yorum yazdırıyor.
+5. **Yanlış inanış düzeltme:** "Opa war was Höheres" → hayır.
+6. **Yorum çağrısı bir görev veriyor:** "Ne görüyorsunuz?" Kendi fotoğrafını yorumlara yazan çok olur.
+
+### 1.4 Zayıf yanları ve hatalar (bizim fırsatımız)
+1. **Finaldeki hata.** Büyüteç fotoğraftaki adamın sol kolundaki köşeli şeridi (Winkel) açıkça gösteriyor (8:35 civarı). Kol şeridi onu Gefreiter yapar. Anlatıcı ise "kein Winkel am Ärmel? Dann war er Soldat" deyip ekrana "Soldat." yazıyor. Video kendi öğrettiği kuralı kendi finalinde yanlış uyguluyor. Ekran görüntüsü: `hata_winkel.jpg` (scratchpad).
+2. **Uydurma çerçeve.** "Für Mutter, Weihnachten 1940" ve dede hikâyesi kurgu; fotoğraf başka bir arşiv fotoğrafı.
+3. **Stok videolar.** Eczane çekmecesi (Rusça "hidroksiprogesteron" etiketi okunuyor), dikiş makinesi, iplik makarası, bebek fotoğrafı, modern ofis. Tarihle ilgisi yok.
+4. **Kapak yapay zekâ ürünü** ve yakadaki işaretler doğru değil.
+5. **Eksik konular:** Larisch işlemesinin kökeni (IR 26, 1900 emri), 1915 sınıf renkleri sistemi, omuzdaki alay numaraları ve istihbarat, Amerikan el kitabı ve Camp Ritchie.
+6. **Kaynak yok.** Ne ekranda ne açıklamada.
+7. **Küçük yanlışlar:** "Garde von 1813" (kaynaklar 1814 modeli diyor). "Die Waffenfarbe zog um auf die Schulterklappe" eksik bir ifade: renkli omuz kenarı 1935'ten beri zaten vardı, renk yalnızca yakadan kalktı.
+
+### 1.5 Bizim farkımız (özet)
+- **Çerçeve gerçek:** Uydurma dede hikâyesi yerine gerçek bir arşiv fotoğrafı ve gerçek bir belge kullanıyoruz: ABD Ordusu'nun 1943 el kitabı, *Handbook on German Army Identification*. Video, Amerikan istihbaratının 1943'te bu yakayı nasıl okuduğunu gösteriyor. Finalde bu kitabın yöntemiyle fotoğrafı doğru okuyoruz.
+- **Duygusal düğüm de gerçek:** El kitabını Camp Ritchie'de inceleyenlerin yaklaşık 2.000'i Almanya ve Avusturya'dan kaçmış Yahudi mültecilerdi. Kaçtıkları ülkenin üniformasını okumayı öğreniyorlardı.
+- **Stok video yok.** Yalnızca arşiv fotoğrafı, arşiv filmi, el kitabı sayfaları, müzedeki gerçek parçalar ve bizim çizimlerimiz var.
+- **Kapak gerçek fotoğraftan,** senin renklendirmenle.
+- **Daha derin tarih** (Larisch, 1915, alay numaraları, Ritchie) ve rütbe okuma bölümü daha ayrıntılı. Rütbeleri el kitabı levhalarından kesip animasyonla gösteriyoruz.
+- **Doğru final.**
+
+---
+
+## 2. Yapı (9 bölüm, ~9 dk)
+
+| # | Bölüm kartı (ekranda) | Süre | İçerik |
+|---|---|---|---|
+| 0 | (kanca) | 0:00-0:35 | Fotoğraf, paradoks, vaat |
+| 1 | Das Handbuch | 0:35-1:05 | 1943, Camp Ritchie, el kitabı |
+| 2 | Das Vorrecht der Garde | 1:05-1:50 | Terimler, 1814, Garde ayrıcalığı |
+| 3 | Gold auf Rot | 1:50-2:30 | Larisch, IR 26, 1900, Hindenburg |
+| 4 | Ein Zeichen für alle | 2:30-3:25 | 1915, Reichswehr, 1921; neden rütbe göstermez |
+| 5 | Die Farbe in der Mitte | 3:25-4:25 | Sınıf renkleri, omuz numaraları, istihbarat |
+| 6 | Feldgrau auf Feldgrau | 4:25-5:25 | 1935 yeşil, Panzer, savaş, Einheitslitze |
+| 7 | Den Kragen lesen | 5:25-7:00 | 3 bakış: yaka kenarı, omuz, kol; subay, general |
+| 8 | Wo die Regeln nicht gelten | 7:00-7:35 | Luftwaffe, Waffen-SS, kamuflaj 1942 |
+| 9 | Camp Ritchie | 7:35-8:05 | Ritchie Boys |
+| | (dönüş) | 8:05-8:35 | Fotoğrafı okumak |
+| | (bugün) | 8:35-9:10 | NVA, Bundeswehr, sessiz kapanış, CTA |
+
+Her bölüm geçişinde ekranın altında **zaman çizgisi** görünür (1814 · 1900 · 1915 · 1921 · 1935 · 1940 · 1943 · 1959) ve o bölümün yılı yanar. İzleyici hem nerede olduğunu hem ne kaldığını görür.
+
+---
+
+## 3. Senaryo v2 (Almanca, altında Türkçe)
+
+Köşeli parantez görsel notudur, seslendirilmez. ~1.270 kelime, ~9 dk.
+**Çerçeve fotoğraf:** Feldwebel portresi (yakada Tresse, omuzda tek yıldız). Sen indireceksin, liste bölüm 6'da. Bulduğun fotoğraf Unteroffizier ya da Oberfeldwebel olursa yalnızca "Dönüş" bölümündeki iki cümleyi değiştiririm.
+
+### 0 · Kanca
+**[Çerçeve fotoğraf, önce siyah-beyaz. Yavaş zoom yakaya, Litzen'in etrafında ince halka. "älter als das Deutsche Reich" cümlesinde fotoğraf renklenir.]**
+
+DE: Dieser Mann trägt am Kragen zwei schmale Streifen, die fast jeder Soldat des deutschen Heeres trug, die weder seinen Dienstgrad noch seine Tapferkeit zeigen und deren Muster älter ist als das Deutsche Reich, und trotzdem lässt sich an diesem Kragen ziemlich genau ablesen, wer er war. Amerikanische Soldaten lernten das 1943 aus einem kleinen Handbuch. Am Ende dieses Videos könnt ihr es auch.
+
+TR: Bu adamın yakasında iki ince şerit var. Alman ordusunun neredeyse her askeri bunları taşıyordu; ne rütbesini ne cesaretini gösteriyorlar, desenleri de Alman İmparatorluğu'ndan eski. Yine de bu yakadan onun kim olduğu oldukça net okunabiliyor. Amerikan askerleri bunu 1943'te küçük bir el kitabından öğrendi. Bu videonun sonunda siz de okuyabileceksiniz.
+
+### 1 · Das Handbuch
+**[El kitabının kapağı masada; sayfalar çevriliyor (gerçek tarama). Harita: ABD → Maryland, Camp Ritchie işareti. Kitabın Litze sayfası yakınlaşır.]**
+
+DE: Im Frühjahr 1943 erschien in Washington ein Buch mit dem Titel Handbook on German Army Identification. Zusammengestellt wurde es im Military Intelligence Training Center in Camp Ritchie, Maryland. Es zeigte amerikanischen Soldaten, woran man einen deutschen Gegner erkennt, seine Truppengattung, seine Einheit und seinen Dienstgrad. Gleich auf den ersten Seiten ging es um die beiden Streifen am Kragen. Ihre Geschichte begann mehr als hundert Jahre früher.
+
+TR: 1943 baharında Washington'da *Handbook on German Army Identification* başlıklı bir kitap çıktı. Maryland'deki Camp Ritchie'de, Askerî İstihbarat Eğitim Merkezi'nde hazırlanmıştı. Amerikan askerlerine bir Alman askerini neyinden tanıyacaklarını gösteriyordu: sınıfını, birliğini ve rütbesini. Kitabın daha ilk sayfaları yakadaki iki şeridi anlatıyordu. Bu şeritlerin hikâyesi yüz yıldan daha önce başlamıştı.
+
+### 2 · Das Vorrecht der Garde
+**[Animasyon: Doppellitze el kitabı çizimi tarzında çizilir; etiketler "Litze", "Doppellitze", "Kragenspiegel". Sonra renkli Knötel gravürleri (Garde), Kaiser dönemi geçit fotoğrafı. Garde askeri ile sıradan bir piyade yan yana; Garde'nin yakası halkayla işaretlenir.]**
+
+DE: Die Streifen heißen Litzen. Zwei nebeneinander nennt man Doppellitze, und das Stück Stoff darunter Kragenspiegel. Ihr Vorbild stammt aus Preußen, von der Garde, den Regimentern, die dem König am nächsten standen. Deren Soldaten trugen Doppellitzen nach einem Muster von 1814. Lange blieb das ein Vorrecht. Bis 1918 trugen nur die Generale, das Gardekorps, der Generalstab, das Kriegsministerium, die Kadetten und einige wenige Regimenter Stickerei oder Litzen am Kragen, vor allem Grenadiere. Ein Musketier eines gewöhnlichen Linienregiments hatte nichts dergleichen. Wer Litzen trug, gehörte zur Elite, und jeder konnte es sehen.
+
+TR: Bu şeritlerin adı Litze. Yan yana iki tanesine Doppellitze, altlarındaki kumaş parçasına da Kragenspiegel denir. Örnekleri Prusya'dan, kralın en yakınındaki alaylardan, yani Muhafızlar'dan (Garde) gelir. Bu alayların askerleri yakalarında 1814 modeline göre çift şerit taşıyordu. Bu uzun süre bir ayrıcalık olarak kaldı. 1918'e kadar yakada işleme ya da şerit yalnızca generallerde, Muhafız Kolordusu'nda, Genelkurmay'da, Savaş Bakanlığı'nda, Harbiyelilerde ve başta grenadiyerler olmak üzere birkaç alayda vardı. Sıradan bir hat alayının piyadesinde (Musketier) böyle bir şey yoktu. Şerit taşıyan seçkinlerdendi ve bunu herkes görebiliyordu.
+
+### 3 · Gold auf Rot
+**[LOC fotoğrafı: Hindenburg masada (`loc_hindenburg_masa_larisch.jpg`), yavaş zoom yakaya; yakadaki işleme kesilip büyütülür, yanında el kitabı s.26'daki general yaka çizimi. Renkli bir Larisch yaması (müze fotoğrafı). Tarih kartı: 23.3.1900.]**
+
+DE: Die Generale hatten ein eigenes Zeichen, und es kam von einem einzigen Regiment. Das preußische Infanterie-Regiment Nummer 26 trug seit dem 18. Jahrhundert eine besondere Stickerei an den Knopflöchern seiner Offiziere. Von 1795 bis 1800 führte es den Namen seines Chefs, Generalleutnant Johann Karl Leopold von Larisch. Am 23. März 1900 machte Kaiser Wilhelm II. diese Stickerei zum Kragenabzeichen aller preußischen Generale, in Gold auf hochrotem Grund. Paul von Hindenburg trug sie im Ersten Weltkrieg. Generale der Bundeswehr tragen sie bis heute.
+
+TR: Generallerin kendi işareti vardı ve bu işaret tek bir alaydan geliyordu. Prusya'nın 26 numaralı Piyade Alayı, 18. yüzyıldan beri subaylarının düğme iliklerinde özel bir işleme taşıyordu. Alay 1795-1800 arasında komutanı Korgeneral Johann Karl Leopold von Larisch'in adını taşıdı. Kaiser II. Wilhelm, 23 Mart 1900'de bu işlemeyi tüm Prusya generallerinin yaka işareti yaptı: parlak kırmızı zemin üzerine altın. Paul von Hindenburg onu Birinci Dünya Savaşı'nda taşıdı. Bundeswehr generalleri bugün hâlâ taşıyor.
+
+### 4 · Ein Zeichen für alle
+**[LOC: Kaiser piyadeyi teftiş ediyor (1915). Sonra Reichswehr fotoğrafları. Animasyon: 1918 öncesi tek tük Litze'li yakalar, 1921'de bütün sıra (Soldat → Oberst) aynı anda Litze alır; en sonda general Larisch'le ayrı durur. Kırmızı not: "KEIN DIENSTGRAD".]**
+
+DE: Der Erste Weltkrieg verlangte schlichtere Uniformen. 1915 wurde die Kragenlitze für die Felduniform gekürzt, und ein kaiserlicher Erlass ordnete im selben Jahr ein einheitliches System von Waffenfarben an. Nach der Niederlage von 1918 durfte Deutschland nur noch ein Heer von 100.000 Mann unterhalten, die Reichswehr. Sie bekam 1919 zum ersten Mal eine einheitliche Uniform für das ganze Heer, und 1921 wurde sie endgültig festgelegt. Dabei geschah etwas Bemerkenswertes. Das alte Vorrecht der Garde wurde allen gegeben. Jeder Soldat, vom Rekruten bis zum Oberst, trug nun Doppellitzen am Kragen. Nur die Generale behielten ihre Stickerei. Das Zeichen der Elite war zum Zeichen der ganzen Armee geworden, und genau deshalb verrät es keinen Dienstgrad.
+
+TR: Birinci Dünya Savaşı daha sade üniformalar gerektirdi. 1915'te sahra üniformasındaki yaka şeridi kısaltıldı ve aynı yıl bir imparatorluk emriyle sınıf renkleri (Waffenfarbe) tek bir sisteme bağlandı. 1918 yenilgisinden sonra Almanya yalnızca 100.000 kişilik bir ordu tutabiliyordu: Reichswehr. Bu ordu 1919'da ilk kez bütün kara ordusu için tek tip bir üniforma aldı, üniforma 1921'de kesinleşti. Bu sırada dikkat çekici bir şey oldu. Muhafızların eski ayrıcalığı herkese verildi. Erden albaya kadar her asker artık yakasında çift şerit taşıyordu. Yalnızca generaller kendi işlemelerini korudu. Seçkinlerin işareti bütün ordunun işareti olmuştu ve tam da bu yüzden rütbe göstermez.
+
+### 5 · Die Farbe in der Mitte
+**[Animasyon: Litze'nin ortasındaki çizgi her renk söylendiğinde o renge döner; yanında o sınıftan küçük bir arşiv fotoğrafı açılır. Sonra omuz apoleti çizimi: kenar aynı renkte, üstünde "18" numarası; numaranın üstüne bir kılıf (Schlaufe) kayar. El kitabı s.20 sayfası.]**
+
+DE: In der Mitte jeder Litze lief ein schmaler farbiger Streifen, die Waffenfarbe. Weiß stand für die Infanterie, Hochrot für die Artillerie, Rosa für die Panzertruppe, Goldgelb für Kavallerie und Aufklärer, Zitronengelb für die Nachrichtentruppe, Schwarz für die Pioniere, Hellgrün für Jäger und Gebirgsjäger, Dunkelblau für die Sanitäter. Dieselbe Farbe lief als Vorstoß um die Schulterklappe und um die Mütze. Auf der Schulterklappe stand außerdem die Nummer des Regiments. Für einen feindlichen Nachrichtendienst war das ein Geschenk, denn jeder Gefangene verriet so, welche Einheit an diesem Abschnitt der Front lag. Ab 1940 sollten die Nummern deshalb verschwinden. Ganz gelang das nie, und das amerikanische Handbuch druckte 1943 eine ganze Seite mit solchen Kennungen ab.
+
+TR: Her şeridin ortasından ince, renkli bir çizgi geçiyordu: sınıf rengi. Beyaz piyadeydi, parlak kırmızı topçu, pembe zırhlı birlikler, altın sarısı süvari ve keşif, limon sarısı muhabere, siyah istihkâm, açık yeşil avcılar ve dağ avcıları, lacivert sağlık. Aynı renk omuz apoletinin ve şapkanın kenarında da vardı. Apoletin üstünde ayrıca alayın numarası yazıyordu. Bu, düşman istihbaratı için bir armağandı: her esir, cephenin o kesiminde hangi birliğin durduğunu böylece ele veriyordu. Bu yüzden numaraların 1940'tan itibaren kalkması istendi. Bu hiçbir zaman tam olarak başarılamadı; Amerikan el kitabı 1943'te bu işaretlerle dolu bir sayfa bastı.
+
+### 6 · Feldgrau auf Feldgrau
+**[1935-39 dönemi (UFA 1939 klipleri, yalnızca üniforma yakın çekimleri): koyu yeşil yaka. Panzer siyah ceket fotoğrafı, yakadaki kuru kafa halkayla. Savaş filmleri. Animasyon: yeşil yaka sahra grisine döner, Litze'deki renk söner, fare grisi kalır.]**
+
+DE: Als die Reichswehr 1935 zur Wehrmacht wurde, behielt das Heer die Litzen. Kragen und Kragenspiegel wurden dunkel flaschengrün. Die Panzertruppe bekam eine kurze schwarze Jacke, und an ihrem Kragen saß statt der Litzen ein metallener Totenkopf auf schwarzem, rosa eingefasstem Grund, ein Zeichen, das schon die Leibhusaren der Kaiserzeit getragen hatten. Ab 1939 führte die Wehrmacht in dieser Uniform einen Angriffs- und Vernichtungskrieg. Rund 18 Millionen Männer dienten bis 1945 in ihr. Für so viele Uniformen war die alte Machart zu langsam und zu teuer. Die Litzen der Mannschaften wurden in Fabriken gewebt, die Waffenfarbe verschwand von ihnen und blieb nur an der Schulterklappe. Im Krieg setzte sich eine schlichte mausgraue Einheitslitze durch, und auch der grüne Kragen wurde feldgrau. Das amerikanische Handbuch hielt 1943 fest, dass die farbigen Litzen nicht mehr ausgegeben würden und an der Front kaum noch zu sehen seien.
+
+TR: Reichswehr 1935'te Wehrmacht olduğunda kara ordusu şeritleri korudu. Yaka ve yaka yaması koyu şişe yeşiline döndü. Zırhlı birlikler kısa, siyah bir ceket aldı; yakalarında şerit yerine, pembe kenarlı siyah zemin üzerinde metal bir kuru kafa vardı. Bu işareti Kaiser döneminin Leibhusar'ları da taşımıştı. Wehrmacht 1939'dan itibaren bu üniformayla bir saldırı ve imha savaşı yürüttü. 1945'e kadar bu orduda yaklaşık 18 milyon kişi hizmet etti. Bu kadar üniforma için eski yapım yöntemi fazla yavaş ve pahalıydı. Erlerin şeritleri fabrikada dokunmaya başladı, sınıf rengi şeritten kalktı ve yalnızca apolette kaldı. Savaşta sade, fare grisi tek tip bir şerit (Einheitslitze) yaygınlaştı, yeşil yaka da sahra grisine döndü. Amerikan el kitabı 1943'te renkli şeritlerin artık verilmediğini ve cephede neredeyse hiç görülmediğini yazıyordu.
+
+### 7 · Den Kragen lesen (ana animasyon bölümü)
+**[El kitabı levhalarından kesilmiş tek tek işaretler. Ekranda büyük "1 · 2 · 3" sayaç. 1: Tresse yakanın kenarında parlayarak çizilir. 2: Apoletler sırayla yan yana dizilir (açık, kapalı, 1-2-3 yıldız); yıldızlar tek tek "pop" eder. Kolbenringe kol çizimi. 3: Kol, Winkel 1 ve 2, Oberschütze yıldızı. Sonra subay apoletleri (düz/örgülü), general (altın-gümüş örgü + Larisch). Her rütbede kısa bir gerçek fotoğraf örneği.]**
+
+DE: Wer den Dienstgrad wissen wollte, musste also woanders hinsehen, und das Handbuch zeigte genau, wohin. Der erste Blick gilt dem Kragenrand. Lief eine silbergraue Tresse rund um den Kragen, war der Mann Unteroffizier oder höher. Der zweite Blick gilt der Schulterklappe. War die Tresse dort unten offen, war er Unteroffizier. War sie ringsum geschlossen, Unterfeldwebel. Ein Stern darauf bedeutete Feldwebel, zwei Oberfeldwebel, drei Stabsfeldwebel. Trug er dazu zwei Tressenringe an den Unterärmeln, war er der Hauptfeldwebel seiner Kompanie, bei den Soldaten der Spieß. Fehlte die Tresse ganz, half der dritte Blick, auf den linken Oberarm. Ein Winkel stand für den Gefreiten, zwei für den Obergefreiten, ein einzelner Stern für den Oberschützen. Offiziere erkannte man schon am Kragen, denn ihre Litzen waren nicht gewebt, sondern in Silber gestickt. Auf der Schulter trugen sie Silbergeflecht, glatt bei Leutnant, Oberleutnant und Hauptmann, mit keinem, einem oder zwei goldenen Sternen, geflochten bei Major, Oberstleutnant und Oberst. Die Generale trugen Gold und Silber auf der Schulter und am Kragen die Stickerei aus dem Regiment von Larisch.
+
+TR: Rütbeyi öğrenmek isteyen başka yere bakmalıydı ve el kitabı tam olarak nereye bakılacağını gösteriyordu. İlk bakış yakanın kenarına. Yakanın çevresinden gümüş-gri bir şerit (Tresse) geçiyorsa adam astsubay ya da daha üstüydü. İkinci bakış apolete. Şerit altta açıksa Unteroffizier'di. Dört yanı kapalıysa Unterfeldwebel. Üstünde bir yıldız Feldwebel, iki yıldız Oberfeldwebel, üç yıldız Stabsfeldwebel demekti. Ayrıca alt kollarında iki şerit halka varsa bölüğünün başçavuşuydu (Hauptfeldwebel), askerlerin deyişiyle "Spieß". Tresse hiç yoksa üçüncü bakış sol üst kola. Bir köşeli şerit Gefreiter, iki şerit Obergefreiter, tek bir yıldız Oberschütze demekti. Subaylar yakalarından tanınırdı, çünkü şeritleri dokunmuş değil gümüşle işlenmişti. Omuzlarında gümüş örgü vardı: Leutnant, Oberleutnant ve Hauptmann'da düz, üstünde sıfır, bir ya da iki altın yıldız; Major, Oberstleutnant ve Oberst'te örgülü. Generaller omuzlarında altın ve gümüş, yakalarında ise Larisch alayının işlemesini taşıyordu.
+
+### 8 · Wo die Regeln nicht gelten
+**[Luftwaffe yaka yaması (müze fotoğrafı) + animasyon: kanat sayısı 1 → 2 → 3. Waffen-SS için görsel yok, yalnızca yazı kartı. Kamuflaj giysili asker fotoğrafı; kol işareti animasyonu (siyah zemin üzerinde yeşil çubuklar).]**
+
+DE: Diese Regeln galten für das Heer. Bei der Luftwaffe war es umgekehrt, ihre Kragenspiegel zeigten den Dienstgrad, mit kleinen Schwingen, je mehr Schwingen, desto höher der Rang. Die Waffen-SS gehörte nicht zur Wehrmacht und trug eigene Kragenspiegel, auf denen der Dienstgrad links saß. Und an der Front sah man den Kragen oft gar nicht, unter Tarnjacken, Wintermänteln und Schmutz. Ab 1942 gab es deshalb eigene Dienstgradabzeichen für Tarn- und Sonderbekleidung, am Ärmel, grüne Balken auf schwarzem Stoff.
+
+TR: Bu kurallar kara ordusu (Heer) için geçerliydi. Luftwaffe'de durum tersineydi: yaka yamaları rütbeyi küçük kanatlarla gösteriyordu, kanat ne kadar çoksa rütbe o kadar yüksekti. Waffen-SS Wehrmacht'a bağlı değildi, kendi yaka yamalarını taşıyordu ve rütbe sol yakadaydı. Cephede ise yaka çoğu zaman hiç görünmüyordu: kamuflaj ceketleri, kışlık montlar ve çamur altında kalıyordu. Bu yüzden 1942'den itibaren kamuflaj ve özel giysiler için ayrı rütbe işaretleri çıktı: kolda, siyah kumaş üzerinde yeşil çubuklar.
+
+### 9 · Camp Ritchie
+**[Camp Ritchie fotoğrafları (ABD Ordusu, kamu malı): sınıflar, Alman üniforması giydirilmiş eğitim mankenleri, el kitabı açık masada. Yavaş, müzik sessizleşir.]**
+
+DE: In Camp Ritchie wurden während des Krieges rund 20.000 amerikanische Soldaten für den Nachrichtendienst ausgebildet. Etwa 2.000 von ihnen waren jüdische Flüchtlinge aus Deutschland und Österreich. Sie lernten dort, Gefangene zu verhören und Uniformen zu lesen, Litze für Litze, Stern für Stern, die Uniform des Landes, aus dem sie hatten fliehen müssen.
+
+TR: Camp Ritchie'de savaş boyunca yaklaşık 20.000 Amerikan askeri istihbarat için eğitildi. Bunların yaklaşık 2.000'i Almanya ve Avusturya'dan kaçmış Yahudi mültecilerdi. Orada esir sorgulamayı ve üniforma okumayı öğrendiler; şerit şerit, yıldız yıldız. Okudukları, kaçmak zorunda kaldıkları ülkenin üniformasıydı.
+
+### Dönüş · Fotoğrafı okumak
+**[Çerçeve fotoğraf, renkli. Sağda kontrol listesi; her bakışta halka ve ✓. 1: yaka kenarı Tresse. 2: apolet, yıldız sayılır. 3: alt kol boş.]**
+
+DE: Und jetzt zurück zu unserem Foto. Erster Blick, der Kragenrand. Eine helle Tresse läuft rund um den Kragen, der Mann ist also mindestens Unteroffizier. Zweiter Blick, die Schulterklappe. Die Tresse ist geschlossen, und darauf sitzt ein Stern. Er ist Feldwebel. Dritter Blick, die Ärmel. Keine Tressenringe, er ist also nicht der Spieß seiner Kompanie. Und die beiden Litzen sagen nur, was sie fast jedem Soldaten sagten, dass er zum Heer gehörte.
+
+TR: Şimdi fotoğrafımıza dönelim. İlk bakış: yaka kenarı. Yakanın çevresinden açık renkli bir Tresse geçiyor, yani adam en az astsubay. İkinci bakış: apolet. Şerit kapalı ve üstünde bir yıldız var. Feldwebel. Üçüncü bakış: kollar. Şerit halka yok, yani bölüğün başçavuşu değil. Yakadaki iki şerit ise neredeyse her askere söylediğini söylüyor: kara ordusuna ait olduğunu.
+
+*(Fotoğraf başka rütbe çıkarsa 2. ve 3. bakış cümlelerini ona göre yazarım.)*
+
+### Bugün · Kapanış
+**[NVA fotoğrafı (taş grisi yaka). Bundeswehr Dienstanzug yakası. Zaman çizgisi tamamlanır: 1814 → bugün. Son karede ilk fotoğrafın yakası ile Bundeswehr yakası yan yana.]**
+
+DE: Nach 1945 schien die Geschichte der Litzen zu Ende. Doch beide deutschen Armeen griffen auf sie zurück. Die Nationale Volksarmee der DDR übernahm die Kragenspiegel im Grunde nach dem Muster des alten Heeres, auf steingrauem Grund. Die Bundeswehr begann 1955 mit Metallabzeichen nach amerikanischem Vorbild, doch seit 1959 tragen Heer und Luftwaffe wieder Kragenspiegel. Am Dienstanzug des Heeres sitzen sie bis heute, zwei schmale Streifen am Kragen, deren Muster aus der preußischen Garde von 1814 stammt. Wenn euch solche Geschichten interessieren, abonniert Chronik der Macht.
+
+TR: 1945'ten sonra şeritlerin hikâyesi bitmiş gibiydi. Ama iki Alman ordusu da onlara geri döndü. Doğu Almanya'nın Ulusal Halk Ordusu (NVA) yaka yamalarını temelde eski kara ordusunun modelinden aldı, taş grisi zemin üzerinde. Bundeswehr 1955'te Amerikan örneğinde metal işaretlerle başladı, ama 1959'dan beri kara ve hava kuvvetleri yeniden yaka yaması taşıyor. Kara kuvvetlerinin hizmet üniformasında bugün hâlâ duruyorlar: yakada iki ince şerit, deseni 1814'teki Prusya Muhafızları'ndan. Bu tür hikâyeler ilginizi çekiyorsa Chronik der Macht'a abone olun.
+
+---
+
+## 4. TTS için düz metin (ElevenLabs, tek paragraf)
+
+Dieser Mann trägt am Kragen zwei schmale Streifen, die fast jeder Soldat des deutschen Heeres trug, die weder seinen Dienstgrad noch seine Tapferkeit zeigen und deren Muster älter ist als das Deutsche Reich, und trotzdem lässt sich an diesem Kragen ziemlich genau ablesen, wer er war. Amerikanische Soldaten lernten das 1943 aus einem kleinen Handbuch. Am Ende dieses Videos könnt ihr es auch. Im Frühjahr 1943 erschien in Washington ein Buch mit dem Titel Handbook on German Army Identification. Zusammengestellt wurde es im Military Intelligence Training Center in Camp Ritchie, Maryland. Es zeigte amerikanischen Soldaten, woran man einen deutschen Gegner erkennt, seine Truppengattung, seine Einheit und seinen Dienstgrad. Gleich auf den ersten Seiten ging es um die beiden Streifen am Kragen. Ihre Geschichte begann mehr als hundert Jahre früher. Die Streifen heißen Litzen. Zwei nebeneinander nennt man Doppellitze, und das Stück Stoff darunter Kragenspiegel. Ihr Vorbild stammt aus Preußen, von der Garde, den Regimentern, die dem König am nächsten standen. Deren Soldaten trugen Doppellitzen nach einem Muster von 1814. Lange blieb das ein Vorrecht. Bis 1918 trugen nur die Generale, das Gardekorps, der Generalstab, das Kriegsministerium, die Kadetten und einige wenige Regimenter Stickerei oder Litzen am Kragen, vor allem Grenadiere. Ein Musketier eines gewöhnlichen Linienregiments hatte nichts dergleichen. Wer Litzen trug, gehörte zur Elite, und jeder konnte es sehen. Die Generale hatten ein eigenes Zeichen, und es kam von einem einzigen Regiment. Das preußische Infanterie-Regiment Nummer 26 trug seit dem 18. Jahrhundert eine besondere Stickerei an den Knopflöchern seiner Offiziere. Von 1795 bis 1800 führte es den Namen seines Chefs, Generalleutnant Johann Karl Leopold von Larisch. Am 23. März 1900 machte Kaiser Wilhelm II. diese Stickerei zum Kragenabzeichen aller preußischen Generale, in Gold auf hochrotem Grund. Paul von Hindenburg trug sie im Ersten Weltkrieg. Generale der Bundeswehr tragen sie bis heute. Der Erste Weltkrieg verlangte schlichtere Uniformen. 1915 wurde die Kragenlitze für die Felduniform gekürzt, und ein kaiserlicher Erlass ordnete im selben Jahr ein einheitliches System von Waffenfarben an. Nach der Niederlage von 1918 durfte Deutschland nur noch ein Heer von 100.000 Mann unterhalten, die Reichswehr. Sie bekam 1919 zum ersten Mal eine einheitliche Uniform für das ganze Heer, und 1921 wurde sie endgültig festgelegt. Dabei geschah etwas Bemerkenswertes. Das alte Vorrecht der Garde wurde allen gegeben. Jeder Soldat, vom Rekruten bis zum Oberst, trug nun Doppellitzen am Kragen. Nur die Generale behielten ihre Stickerei. Das Zeichen der Elite war zum Zeichen der ganzen Armee geworden, und genau deshalb verrät es keinen Dienstgrad. In der Mitte jeder Litze lief ein schmaler farbiger Streifen, die Waffenfarbe. Weiß stand für die Infanterie, Hochrot für die Artillerie, Rosa für die Panzertruppe, Goldgelb für Kavallerie und Aufklärer, Zitronengelb für die Nachrichtentruppe, Schwarz für die Pioniere, Hellgrün für Jäger und Gebirgsjäger, Dunkelblau für die Sanitäter. Dieselbe Farbe lief als Vorstoß um die Schulterklappe und um die Mütze. Auf der Schulterklappe stand außerdem die Nummer des Regiments. Für einen feindlichen Nachrichtendienst war das ein Geschenk, denn jeder Gefangene verriet so, welche Einheit an diesem Abschnitt der Front lag. Ab 1940 sollten die Nummern deshalb verschwinden. Ganz gelang das nie, und das amerikanische Handbuch druckte 1943 eine ganze Seite mit solchen Kennungen ab. Als die Reichswehr 1935 zur Wehrmacht wurde, behielt das Heer die Litzen. Kragen und Kragenspiegel wurden dunkel flaschengrün. Die Panzertruppe bekam eine kurze schwarze Jacke, und an ihrem Kragen saß statt der Litzen ein metallener Totenkopf auf schwarzem, rosa eingefasstem Grund, ein Zeichen, das schon die Leibhusaren der Kaiserzeit getragen hatten. Ab 1939 führte die Wehrmacht in dieser Uniform einen Angriffs- und Vernichtungskrieg. Rund 18 Millionen Männer dienten bis 1945 in ihr. Für so viele Uniformen war die alte Machart zu langsam und zu teuer. Die Litzen der Mannschaften wurden in Fabriken gewebt, die Waffenfarbe verschwand von ihnen und blieb nur an der Schulterklappe. Im Krieg setzte sich eine schlichte mausgraue Einheitslitze durch, und auch der grüne Kragen wurde feldgrau. Das amerikanische Handbuch hielt 1943 fest, dass die farbigen Litzen nicht mehr ausgegeben würden und an der Front kaum noch zu sehen seien. Wer den Dienstgrad wissen wollte, musste also woanders hinsehen, und das Handbuch zeigte genau, wohin. Der erste Blick gilt dem Kragenrand. Lief eine silbergraue Tresse rund um den Kragen, war der Mann Unteroffizier oder höher. Der zweite Blick gilt der Schulterklappe. War die Tresse dort unten offen, war er Unteroffizier. War sie ringsum geschlossen, Unterfeldwebel. Ein Stern darauf bedeutete Feldwebel, zwei Oberfeldwebel, drei Stabsfeldwebel. Trug er dazu zwei Tressenringe an den Unterärmeln, war er der Hauptfeldwebel seiner Kompanie, bei den Soldaten der Spieß. Fehlte die Tresse ganz, half der dritte Blick, auf den linken Oberarm. Ein Winkel stand für den Gefreiten, zwei für den Obergefreiten, ein einzelner Stern für den Oberschützen. Offiziere erkannte man schon am Kragen, denn ihre Litzen waren nicht gewebt, sondern in Silber gestickt. Auf der Schulter trugen sie Silbergeflecht, glatt bei Leutnant, Oberleutnant und Hauptmann, mit keinem, einem oder zwei goldenen Sternen, geflochten bei Major, Oberstleutnant und Oberst. Die Generale trugen Gold und Silber auf der Schulter und am Kragen die Stickerei aus dem Regiment von Larisch. Diese Regeln galten für das Heer. Bei der Luftwaffe war es umgekehrt, ihre Kragenspiegel zeigten den Dienstgrad, mit kleinen Schwingen, je mehr Schwingen, desto höher der Rang. Die Waffen-SS gehörte nicht zur Wehrmacht und trug eigene Kragenspiegel, auf denen der Dienstgrad links saß. Und an der Front sah man den Kragen oft gar nicht, unter Tarnjacken, Wintermänteln und Schmutz. Ab 1942 gab es deshalb eigene Dienstgradabzeichen für Tarn- und Sonderbekleidung, am Ärmel, grüne Balken auf schwarzem Stoff. In Camp Ritchie wurden während des Krieges rund 20.000 amerikanische Soldaten für den Nachrichtendienst ausgebildet. Etwa 2.000 von ihnen waren jüdische Flüchtlinge aus Deutschland und Österreich. Sie lernten dort, Gefangene zu verhören und Uniformen zu lesen, Litze für Litze, Stern für Stern, die Uniform des Landes, aus dem sie hatten fliehen müssen. Und jetzt zurück zu unserem Foto. Erster Blick, der Kragenrand. Eine helle Tresse läuft rund um den Kragen, der Mann ist also mindestens Unteroffizier. Zweiter Blick, die Schulterklappe. Die Tresse ist geschlossen, und darauf sitzt ein Stern. Er ist Feldwebel. Dritter Blick, die Ärmel. Keine Tressenringe, er ist also nicht der Spieß seiner Kompanie. Und die beiden Litzen sagen nur, was sie fast jedem Soldaten sagten, dass er zum Heer gehörte. Nach 1945 schien die Geschichte der Litzen zu Ende. Doch beide deutschen Armeen griffen auf sie zurück. Die Nationale Volksarmee der DDR übernahm die Kragenspiegel im Grunde nach dem Muster des alten Heeres, auf steingrauem Grund. Die Bundeswehr begann 1955 mit Metallabzeichen nach amerikanischem Vorbild, doch seit 1959 tragen Heer und Luftwaffe wieder Kragenspiegel. Am Dienstanzug des Heeres sitzen sie bis heute, zwei schmale Streifen am Kragen, deren Muster aus der preußischen Garde von 1814 stammt. Wenn euch solche Geschichten interessieren, abonniert Chronik der Macht.
+
+---
+
+## 5. Animasyonlar (benim tarafım)
+
+Görsel kimlik: Örneğin koyu gri zemini yerine **"1943 istihbarat dosyası"**. Açık fildişi kâğıt dokusu, mürekkep çizgisi, daktilo etiketleri, CDM kırmızısı vurgu. Bütün çizimler el kitabının teknik çizim tarzında. Böylece görüntü hem örnekten ayrışıyor hem de kendi hikâyemize bağlanıyor.
+
+| # | Animasyon | Nerede |
+|---|---|---|
+| A1 | El kitabı nesne olarak: kapak, gerçek taranmış sayfalar çevriliyor, bölüm aralarında geri geliyor | 1, 5, 6, 7 |
+| A2 | Büyüteç + açıklama çizgisi: fotoğrafın bir parçası kesilip 3-4 kat büyütülür, ince çizgiyle etiketlenir | her bölüm |
+| A3 | Doppellitze çizimi: mürekkeple çizilir, etiketler yazılır (Litze, Doppellitze, Kragenspiegel) | 2 |
+| A4 | Garde ile Linie yan yana, ayrıcalık halkası | 2 |
+| A5 | Hindenburg'un yakasından Larisch işlemesi kesilir, el kitabı çizimi ve renkli müze parçasıyla eşleşir | 3 |
+| A6 | Zaman çizgisi şeridi (1814 → 1959), bölüm geçişlerinde ilerler | geçişler |
+| A7 | "1921": sıra hâlinde 7 yaka, Litze'ler aynı anda belirir; general ayrı durur | 4 |
+| A8 | Renk çarkı: Litze'nin ortası renk değiştirir, yanında o sınıfın fotoğrafı açılır | 5 |
+| A9 | Apolet numarası "18" ve üstüne kayan kılıf (Schlaufe) | 5 |
+| A10 | Yaka morfu: yeşil → sahra grisi, renkli Litze → fare grisi | 6 |
+| A11 | Rütbe merdiveni: el kitabı levhalarından kesilen apoletler alttan yukarı dizilir, yıldızlar tek tek "pop" eder; Tresse yakanın kenarında ışıkla çizilir; Winkel 1 → 2 | 7 |
+| A12 | Luftwaffe kanatları 1 → 2 → 3 | 8 |
+| A13 | Harita: ABD → Maryland → Camp Ritchie | 1, 9 |
+| A14 | Final kontrol listesi: 3 halka, ✓ işaretleri, "FELDWEBEL" damgası | dönüş |
+| A15 | Kapanış: 1814 Garde yakası ile bugünkü Bundeswehr yakası yan yana, zaman çizgisi tamamlanır | son |
+
+Kurallar: Görüntü en geç 4-5 saniyede bir değişir. Rütbe bölümünde her söylenen rütbe aynı anda ekranda görünür. Ses efektleri hafif: kâğıt, daktilo, damga, kalem. Müzik: RAPOR'daki gibi sakin belgesel müziği. Göğüs kartalındaki gamalı haç seçilebiliyorsa küçük yumuşak daireyle bulanıklaştırılır. Kuru kafa ve rütbe işaretleri bulanıklaştırılmaz. Waffen-SS için fotoğraf kullanılmaz.
+
+---
+
+## 6. İndirme listesi (senin yapacakların)
+
+Benim Wikimedia ve Bundesarchiv erişimim kapalı, bu yüzden aşağıdakileri senin indirmen gerekiyor. LOC fotoğraflarını ve el kitabını ben indirdim, repoda duruyorlar: `gorsel/` ve `gorsel/loc/`.
+
+**Nasıl:**
+- Her linkte arama sonucu açılır. Birkaç aday seç ve dosyayı **en yüksek çözünürlükte** indir (Commons'ta "Download" → "Original file").
+- **Dosya adını değiştirme.** Bundesarchiv numarası adın içinde; açıklamadaki kaynak satırı için lazım.
+- Renklendirdiğin hâli `_renk` ekiyle kaydet. Bana hem orijinali hem renkli hâlini gönder: `chronik/kragen/gelen/` klasörüne koyabilir ya da sohbete yükleyebilirsin.
+- **Lisans:** Commons'taki Bundesarchiv fotoğrafları CC-BY-SA 3.0 DE lisanslı. Açıklamaya "Bundesarchiv, Bild …" kaynak satırı yazılması gerekiyor, ben eklerim. Renklendirilmiş hâli de aynı lisansla paylaşılır.
+- **Seçerken:** Yüz değil, **yaka, omuz ve kol net** görünmeli. Büyük ve keskin dosyalar seç (en az 2000 px).
+
+### Öncelik 1 (bunlar olmadan başlayamam)
+
+| # | Ne | Link | Neye dikkat | Renk |
+|---|---|---|---|---|
+| 1 | **Çerçeve fotoğraf + kapak:** Feldwebel portresi, belden ya da göğüsten yukarı. Yakada Tresse, omuzda tek yıldız net görünmeli. 3-4 aday indir, okunabilirliğe göre ben seçerim. | [Commons: Feldwebel Porträt](https://commons.wikimedia.org/w/index.php?search=Bundesarchiv+Bild+101I+Feldwebel+Portr%C3%A4t&title=Special:MediaSearch&type=image) · [Commons: Unteroffizier Porträt](https://commons.wikimedia.org/w/index.php?search=Bundesarchiv+Bild+101I+Unteroffizier+Portr%C3%A4t&title=Special:MediaSearch&type=image) | Omuz apoleti ve yaka kenarı keskin olmalı; kol kadrajda olursa daha iyi | Renkli + SB |
+| 2 | **Er (Mannschaft) portresi:** Tresse yok, sade Litze, mümkünse kolunda Winkel (Gefreiter) | [Commons: Gefreiter](https://commons.wikimedia.org/w/index.php?search=Bundesarchiv+Bild+101I+Gefreiter&title=Special:MediaSearch&type=image) · [Commons: Soldat Porträt 1940](https://commons.wikimedia.org/w/index.php?search=Bundesarchiv+Bild+101I+Soldat+Portr%C3%A4t&title=Special:MediaSearch&type=image) | Sol üst kol görünmeli | Renkli + SB |
+| 3 | **Gerçek renkli yaka yamaları (müze/koleksiyon fotoğrafları):** Mannschaft Litze, subay Litze, general Larisch, fare grisi Einheitslitze | [Commons: Kragenspiegel Heer](https://commons.wikimedia.org/w/index.php?search=Kragenspiegel+Heer&title=Special:MediaSearch&type=image) · [Commons: Larisch](https://commons.wikimedia.org/w/index.php?search=Larisch+Stickerei&title=Special:MediaSearch&type=image) · [Commons: Litzen Wehrmacht](https://commons.wikimedia.org/w/index.php?search=Litzen+Wehrmacht&title=Special:MediaSearch&type=image) | Zaten renkli, renklendirme gerekmez. Lisansına bak (CC-BY-SA uygun) | — |
+| 4 | **Omuz apoletleri, renkli kenarlı (Waffenfarbe), mümkünse numaralı** | [Commons: Schulterklappe Wehrmacht](https://commons.wikimedia.org/w/index.php?search=Schulterklappe+Wehrmacht&title=Special:MediaSearch&type=image) · [Commons: Schulterstück Heer](https://commons.wikimedia.org/w/index.php?search=Schulterst%C3%BCck+Heer&title=Special:MediaSearch&type=image) | Gerçek renkli | — |
+
+### Öncelik 2 (bölümleri zenginleştirir)
+
+| # | Bölüm | Ne | Link | Renk |
+|---|---|---|---|---|
+| 5 | 2 Garde | Prusya Muhafız üniforma gravürleri (Knötel vb., zaten renkli, kamu malı) | [Commons: Garde-Regiment zu Fuß](https://commons.wikimedia.org/w/index.php?search=Garde-Regiment+zu+Fu%C3%9F+Uniform&title=Special:MediaSearch&type=image) · [Commons: Knötel Garde](https://commons.wikimedia.org/w/index.php?search=Kn%C3%B6tel+Garde+Uniformenkunde&title=Special:MediaSearch&type=image) | — |
+| 6 | 2 Garde | Kaiser dönemi Garde geçit töreni ya da yakası görünen Garde askeri fotoğrafı | [Commons: Gardekorps Parade](https://commons.wikimedia.org/w/index.php?search=Gardekorps+Parade+Berlin&title=Special:MediaSearch&type=image) | SB (istersen renkli) |
+| 7 | 4 Reichswehr | 1920'ler Reichswehr askerleri, yakaları net | [Commons: Reichswehr Soldaten](https://commons.wikimedia.org/w/index.php?search=Bundesarchiv+Reichswehr+Soldaten&title=Special:MediaSearch&type=image) | Renkli + SB |
+| 8 | 5 Renkler | Her sınıftan birer fotoğraf: topçu, Panzer, muhabere, istihkâm, dağ avcısı, sağlık | [Commons: Bild 101I Artillerie](https://commons.wikimedia.org/w/index.php?search=Bundesarchiv+Bild+101I+Artillerie&title=Special:MediaSearch&type=image) · [Gebirgsjäger](https://commons.wikimedia.org/w/index.php?search=Bundesarchiv+Bild+101I+Gebirgsj%C3%A4ger&title=Special:MediaSearch&type=image) · [Nachrichtentruppe](https://commons.wikimedia.org/w/index.php?search=Bundesarchiv+Bild+101I+Nachrichten+Funker&title=Special:MediaSearch&type=image) · [Pioniere](https://commons.wikimedia.org/w/index.php?search=Bundesarchiv+Bild+101I+Pioniere&title=Special:MediaSearch&type=image) · [Sanitäter](https://commons.wikimedia.org/w/index.php?search=Bundesarchiv+Bild+101I+Sanit%C3%A4ter&title=Special:MediaSearch&type=image) | SB yeter, renkli olursa iyi olur |
+| 9 | 6 Panzer | Siyah Panzer ceketi, yakada kuru kafa görünen portre | [Commons: Panzermann Porträt](https://commons.wikimedia.org/w/index.php?search=Bundesarchiv+Bild+101I+Panzer+Besatzung+Portr%C3%A4t&title=Special:MediaSearch&type=image) | Renkli + SB |
+| 10 | 7 Rütbe | Hauptfeldwebel, alt kolda iki halka (Kolbenringe) görünen fotoğraf | [Commons: Hauptfeldwebel](https://commons.wikimedia.org/w/index.php?search=Bundesarchiv+Hauptfeldwebel&title=Special:MediaSearch&type=image) | Renkli + SB |
+| 11 | 7 Rütbe | Leutnant ya da Hauptmann portresi (gümüş Litze ve apolet net) | [Commons: Leutnant Porträt](https://commons.wikimedia.org/w/index.php?search=Bundesarchiv+Bild+101I+Leutnant+Portr%C3%A4t&title=Special:MediaSearch&type=image) | Renkli + SB |
+| 12 | 7 Rütbe | General portresi, yakada Larisch işlemesi net | [Commons: Generalmajor Porträt](https://commons.wikimedia.org/w/index.php?search=Bundesarchiv+Generalmajor+Portr%C3%A4t&title=Special:MediaSearch&type=image) | Renkli + SB |
+| 13 | 8 İstisnalar | Luftwaffe yaka yaması (müze parçası) | [Commons: Luftwaffe Kragenspiegel](https://commons.wikimedia.org/w/index.php?search=Luftwaffe+Kragenspiegel&title=Special:MediaSearch&type=image) | — |
+| 14 | 8 İstisnalar | Kamuflaj giysili asker; mümkünse koldaki rütbe işareti | [Commons: Tarnjacke Bild 101I](https://commons.wikimedia.org/w/index.php?search=Bundesarchiv+Bild+101I+Tarnjacke&title=Special:MediaSearch&type=image) | SB |
+| 15 | 9 Ritchie | Camp Ritchie fotoğrafları (ABD Ordusu, kamu malı) | [USHMM koleksiyonu: Camp Ritchie](https://collections.ushmm.org/search/?q=Camp+Ritchie) · [NARA: Camp Ritchie](https://catalog.archives.gov/search?q=Camp%20Ritchie) · [Commons: Camp Ritchie](https://commons.wikimedia.org/w/index.php?search=Camp+Ritchie&title=Special:MediaSearch&type=image) | SB |
+| 16 | Bugün | NVA askeri, taş grisi yaka yaması net | [Commons: Bild 183 NVA](https://commons.wikimedia.org/w/index.php?search=Bundesarchiv+Bild+183+NVA+Soldat&title=Special:MediaSearch&type=image) | Renkli + SB |
+| 17 | Bugün | Bundeswehr Heer hizmet üniforması yakası (bugün) | [Commons: Kragenspiegel Bundeswehr](https://commons.wikimedia.org/w/index.php?search=Kragenspiegel+Bundeswehr+Heer&title=Special:MediaSearch&type=image) | — |
+
+**Bende hazır olanlar (indirmen gerekmez):**
+- 1943 el kitabı (kamu malı): https://archive.org/details/handbookongerman02unit. 7 levha `gorsel/` klasöründe; gerisini ben keserim.
+- LOC Bain koleksiyonu (kamu malı, "No known restrictions"), `gorsel/loc/` klasöründe:
+  - Hindenburg portresi: https://www.loc.gov/pictures/item/2014698027/
+  - Hindenburg masada, Larisch işlemesi görünüyor: https://www.loc.gov/pictures/item/2014699837/
+  - Hindenburg ve Ludendorff: https://www.loc.gov/pictures/item/2014700402/
+  - Kaiser piyadeyi teftiş ediyor: https://www.loc.gov/pictures/item/2014697332/
+  - Siper girişinde subaylar: https://www.loc.gov/pictures/item/2014698627/
+  - Hendekte subaylar: https://www.loc.gov/pictures/item/2014706141/
+- Arşiv filmleri (archive.org'dan kendim keserim): 1939 UFA klipleri; Wochenschau 517, 561, 579, 582, 628, 632, 672, 684. Yalnızca üniforma yakın çekimleri kullanılır.
+
+**Renklendirme notu:** Waffenfarbe renkleri tarihsel olarak doğru olmalı (yukarıdaki tablo). Feldgrau yeşilimsi gri, 1935-39 yakası koyu şişe yeşili, 1940 sonrası yaka sahra grisi, Tresse gümüş-gri, subay Litze'si gümüş, general yaması parlak kırmızı üzerine altın. Fotoğrafın tarihini bilmiyorsan bana sor; yakanın rengini tarihe göre söylerim.
+
+---
+
+## 7. Başlık ve kapak
+
+Örneğin başlığı merak + yanlış inanış düzeltme üzerine kurulu ve 63 karakter. CDM kuralı ~40-45 karakter ve içinde sayı, isim ya da tarih. Kapak yazısı başlıktan farklı olmalı.
+
+**Başlık seçenekleri**
+1. **Die 2 Streifen am Kragen: Erbe der Garde von 1814** (49), önerim
+2. So lasen die Amerikaner 1943 den deutschen Kragen (49)
+3. Kragenlitzen: Warum sie keinen Dienstgrad zeigen (48)
+
+**Kapak (önerilen)**
+- Senin renklendirdiğin çerçeve fotoğraf (1 numara). Yüz göğüsten yukarı, göz teması, yaka büyük ve net. Örnekteki yapay zekâ yüzü yerine gerçek bir insan.
+- Yakaya kırmızı bir halka ve kısa, kalın bir ok.
+- Büyük yazı, 2 satır: **"KEIN DIENSTGRAD"**, altında küçük kırmızı plaka **"SEIT 1814"**.
+- Sol üstte küçük, eğik bir el kitabı kapağı ("HANDBOOK 1943"). Gerçek belge izlenimi verir, örnekte yok.
+- Sağ alt köşe boş kalır (süre etiketi).
+- Alternatif B: fotoğrafın yanında "1 · 2 · 3" halkaları (yaka kenarı, omuz, kol) ve yazı "SO LIEST MAN IHN".
+
+**Yorum çağrısı (CTA) için not:** Örnekteki gibi bir görev vermek yorumu artırır. Ama CDM sonu sessiz biter, bu yüzden görevi sabitlenmiş yoruma koyuyoruz: "Habt ihr ein altes Foto zu Hause? Kragenrand, Schulterklappe, Ärmel: Was seht ihr?"
+
+---
+
+## 8. Sıradaki adımlar
+1. Sen: senaryoyu oku (Türkçesi her paragrafın altında), düzeltmeleri tek mesajda yaz. Öncelik 1'deki fotoğrafları indir, renklendir, gönder.
+2. Ben: onaydan sonra seslendirme (ElevenLabs, tek deneme), el kitabı levhalarından rütbe kesimleri, animasyonlar, arşiv film kesimleri.
+3. Ben: fotoğraflar gelince montaj, kapak, ardından yükleme paketi (`metadata.md`), İngilizce SRT ve story.
