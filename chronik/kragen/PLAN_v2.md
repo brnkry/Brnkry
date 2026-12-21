@@ -369,3 +369,14 @@ Evet, var. ABD el kitabının Alman karşılığı **Reibert, *Der Dienstunterri
 1. Sen: senaryoyu oku (Türkçesi her paragrafın altında), düzeltmeleri tek mesajda yaz. Öncelik 1'deki fotoğrafları indir, renklendir, gönder.
 2. Ben: onaydan sonra seslendirme (ElevenLabs, tek deneme), el kitabı levhalarından rütbe kesimleri, animasyonlar, arşiv film kesimleri.
 3. Ben: fotoğraflar gelince montaj, kapak, ardından yükleme paketi (`metadata.md`), İngilizce SRT ve story.
+
+---
+
+## 9. Üretim kararları (Boran'ın onayladıkları) ve 3D motor
+- **Ses:** Jon (Catalyst), National Geographic tarzı. Kalan bölümler yalnızca onaydan sonra seslendirilir.
+- **Görünüm:** her şey siyah beyaz, yalnızca armalar renkli. Fosfor ve vurgular buz mavisi (palet 6). Yazı tipi Saira Condensed. Bu videoda gamalı haç bulanıklaştırılmaz.
+- **Fosfor ve çeviri:** kâğıdın kendi koordinatına basılır (kamera hareketinde kaymaz). Yalnızca okunan satır net, sayfanın kalanı bulanık. Çeviri bulanık alana, parantez içinde, lacivert ve büyük yazılır.
+- **Harita:** ordu haritası + kurşun kalemle çizilen rota.
+- **Kod:** `kod/hazirla3d.py` (dokular, maskeler, dokuma şerit), `kod/motor3d.js` (three.js motoru), `kod/teil1_3d.js` (1. bölüm sahneleri), `kod/render3d.mjs` (kare ve parça render), `kod/ses3d.py` (müzik + sentez efekt, kredisiz).
+- **Çalıştırma:** `npm i three@0.170.0`, `python3 hazirla3d.py IMG V3D`, fontlar `V3D/fonts/`, sonra 4 süreç `node render3d.mjs V3D KOD IMG seg A B cikti.mp4`, ffmpeg concat.
+- Başlık (28,98 s sonrası) için sese 3,6 s boşluk eklendi.
