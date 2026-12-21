@@ -246,6 +246,28 @@ Notlar:
 
 ---
 
+## 6a. Otomatik indirilen fotoğraflar (benim indirdiklerim)
+
+Wikimedia ve Bundesarchiv kapalı (429 / ücretli). Yerine üç açık kaynak çalışıyor; hepsi telifsiz ya da açık lisanslı. 30 foto `gorsel/` altında, kaynak ve lisans `gorsel/KAYNAKLAR_yeni.tsv` içinde.
+
+| Kaynak | Ne verdi | Lisans |
+|---|---|---|
+| NARA (ABD Ulusal Arşivi) | esir Alman askerleri (yaka net), 1943 renkli ABD "German Army" posteri, esirlerin posterde rütbelerini göstermesi, Friedeburg 1945, Hindenburg, NVA 1961, Bundeswehr 2004-05 | kamu malı |
+| Deutsche Fotothek (Europeana) | cephe portreleri (yaka şeritleri görünür), Reichswehr geçidi 1928 | Public Domain Mark |
+| Müzeler (Europeana) | Krammer stüdyo portresi (şeritler çok net), gerçek renkli Feldbluse, Kaiser manevrası 1898 | CC BY 4.0 / CC0 / PDM |
+
+Videoda kullanım önerisi:
+- `nara_german_army_poster_renkli`: "Kragen lesen" bölümünün ana belgesi; fosforlu kalemle "COLLAR PATCHES" ve "COLOR OF THE ARMS".
+- `nara_esirler_rutbe_posteri`: Amerikalıların rütbe okumayı esirlerle öğrendiği an (Camp Ritchie bölümü köprüsü).
+- `krammer_portre_litzen`, `nara_er_portre_litzen`: Mannschaft yakası yakın plan.
+- `feldbluse_gercek_renk`: gerçek renk (koyu yeşil yaka, apolet).
+- `reichswehr_parade_1928_a/b`: Reichswehr.
+- `kaisermanover_1898_subaylar`, `nara_hindenburg`: Kaiser dönemi.
+- `nara_nva_*`, `nara_bundeswehr_*`: bugüne bağlanış.
+- Krammer fotoğrafları CC BY: açıklamaya "Foto: Museum für Alltagsgeschichte Neupölla, CC BY 4.0" yazılır.
+
+Hâlâ eksik: Camp Ritchie fotoğrafı (NARA'da çıkmadı), Panzer siyah üniforma, Luftwaffe yaka, Tarn 1942. Bunlar için belge ve animasyon (HB çizimleri, Reibert levhası) yeter; istersen §6 listesinden yalnız bu 3-4 tanesini indirirsin.
+
 ## 6. İndirme listesi (senin yapacakların)
 
 Benim Wikimedia ve Bundesarchiv erişimim kapalı, bu yüzden aşağıdakileri senin indirmen gerekiyor. LOC fotoğraflarını ve el kitabını ben indirdim, repoda duruyorlar: `gorsel/` ve `gorsel/loc/`.
