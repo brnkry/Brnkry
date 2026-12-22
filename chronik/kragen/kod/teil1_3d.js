@@ -177,6 +177,9 @@ sf(89.73,95.1,14,19.11);
 re(95.1,98.0,15,[[95.0,75.7],[95.7,77.0],[96.5,78.0],[98.1,78.95]]);
 re(98.0,100.12,16,[[98,78.85],[100.2,81.4]]);
 nw(100.12,105.3,{s:gard.s,cam:t=>hand(K(t,fr2([[100.1,.12,-.02,0,1.18,-14,30,-1.6],[102.3,-.10,.0,0,.92,-4,22,-.4],[105.4,-.30,.02,0,.66,4,18,.5]])),t),dof:[.9],up(t){lamp(-.15,.05,1.0,1.15);PO.shaft.value=.8;PO.bloom.value=.5;PO.fade.value=1-ss(104.2,105.2,t)},ov(t){T2('PREUSSISCHE GARDE, BERLIN',120,H-120,{sz:44,wt:700,sp:.1,p:up(t,101.3,.8),a:1-ss(104.0,104.7,t)})}});
+const {kesit,pre}=await import('./kesit.js');export {pre};
+// 1944: ABD askerleri bir Alman esirin başında
+kesit(SH,84.95,87.75,'us',{n0:85.85,f:105,k:[.96,.86,.36,.5],g:1.12});
 // sinematik geçiş: çıkan sahne içeri dalar, giren sahne geriden gelip yerine oturur
 for(const p of[10.82,27.42,37.64,46.96,50.02,81.45,84.95,100.12]){const o=SH.find(q=>q.b==p),n=SH.find(q=>q.a==p),zc=(q,f)=>{const g=q.cam,u=q.up;q.cam=t=>{const k=g(t).slice();k[3]*=f(t)[0];return k};q.up=t=>{u(t);PO.soft.value=Math.max(PO.soft.value,f(t)[1])}};
  zc(o,t=>{const x=up(t,p-.6,.72);return[1-.66*x*x*x,1.5*x*x*x]});zc(n,t=>{const x=1-up(t,p-.21,.95);return[1+.85*x*x*x,1.4*x*x*x*x]})}

@@ -46,13 +46,13 @@ nw(B[2],B[3],{s:DUO.s,cam:t=>hand(k3(t,[[S(25.6),.02,-.10,.06,1.60,4,0,.3,1],[S(
  ov(t,c){const a=1-ss(S(31.6),S(32.1),t),q=io(up(t,S(26.4),.8)),e=B[3]+.1;for(const[k,o,m]of[['gl',0,DUO.g],['gr',0,DUO.g],['ly',1,DUO.f],['lz',1,DUO.f]])trace(c,k,q,1-ss(e-.3,e,t),o,2.2,m);foot(ss(S(27.4),S(27.8),t)*(1-ss(e-.2,e,t)),420,.88);for(const[m,s]of[[DUO.g,'GEFREITER'],[DUO.f,'FELDWEBEL']]){const x=P2(m.px(870,1168),c)[0];T2(s,x,H-118,{sz:58,wt:700,sp:.12,al:'c',p:up(t,S(27.5),.45),a})}wort('SOLDATEN DES HEERES',t,S(32.2),e,{sz:92,d:.45})}});
 // 4 Nach 1945: Licht geht aus
 const LZ=(()=>{const s=mkS(),m=litze();s.add(m);return{s,m}})();
-nw(B[3],B[4],{s:LZ.s,cam:t=>hand(k3(t,[[S(33.2),-.30,.05,0,.62,-18,44,-1.4],[S(37.2),.05,.0,0,.95,4,34,.4]]),t,.5),dof:[1.6],up(t){const k=up(t,S(33.3),3.6);LZ.m.u.uLp.value.set(lerp(-.8,.6,k),.55,.35);LZ.m.u.uI.value=lerp(1.0,.10,ss(S(35.0),S(36.7),t));po(.25,.5)},ov(t){wort('NACH 1945',t,S(33.9),B[4]+.1,{sz:120,d:.5})}});
+nw(B[3],B[4],{s:LZ.s,cam:t=>hand(k3(t,[[S(33.2),-.30,.05,0,.62,-18,44,-1.4],[S(37.2),.05,.0,0,.95,4,34,.4]]),t,.5),dof:[1.6],up(t){const k=up(t,S(33.3),3.6);LZ.m.u.uLp.value.set(lerp(-.8,.6,k),.55,.35);LZ.m.u.uI.value=lerp(1.0,.10,ss(S(35.0),S(36.7),t));po(.25,.5)},ov(t){wort('NACH 1945',t,39.8,B[4]+.1,{sz:120,d:.5})}});
 // 5 Zwei deutsche Armeen
 const BT=foto('bra',1.9);
-nw(B[4],B[5],{s:BT.s,cam:t=>hand(k3(t,[[S(36.7),...BT.P(.28,.36),.62,-6,18,-.5],[S(40),...BT.P(.48,.50),1.05,3,16,.3]]),t),dof:[.8],up(t){lamp(-.2,.1,1.3,1.05);po(.6,.4)},ov(t){cap('BRANDENBURGER TOR, BERLIN 1961',t,S(37.4),B[5]+.1,.6)}});
+nw(B[4],B[5],{s:BT.s,cam:t=>hand(k3(t,[[S(36.7),...BT.P(.28,.36),.62,-6,18,-.5],[S(40),...BT.P(.48,.50),1.05,3,16,.3]]),t),dof:[.8],up(t){lamp(-.2,.1,1.3,1.05);po(.6,.4)},ov(t){cap('BRANDENBURGER TOR, BERLIN 1961',t,S(37.15),45.25,.6)}});
 const S6=(()=>{const s=mkS(),d=desk(s);d.scale.setScalar(2);const a=[stk(s,['nv'],LI,0)[0],stk(s,['bk'],LI,2.5)[0]];a[1].u.uW.value.set(.80,.84,.82);a[0].u.uW.value.set(.95,.95,.95);return{s,a}})();
 const unt=(s,d,t,a,b)=>{const al=1-ss(b-.3,b,t);if(t<a-.2||al<=0)return;foot(al*ss(a-.2,a+.1,t),440,.86);T2(s,W/2,H-176,{sz:96,wt:700,sp:.1,al:'c',p:up(t,a,.5),a:al});T2(d,W/2,H-88,{sz:44,wt:700,sp:.18,al:'c',p:up(t,a+.25,.4),a:al,col:'#C4D4E4'})};
-nw(B[5],B[6],{s:S6.s,cam:t=>hand(k3(t,[[S(39.4),-.40,.12,0,1.05,-14,36,-1],[S(41.3),.0,-.14,0,1.75,-3,27,-.1],[S(41.9),.1,-.14,0,1.75,-2,26,0],[S(42.9),2.45,-.14,0,1.72,2,26,.1],[S(45),2.52,-.14,0,1.60,5,27,.4]]),t,.6),dof:[.7],up(t){lamp(1.2,0,2.8,.55);po(.3,.45);S6.a.forEach(m=>m.lit(lerp(-.7,.3,up(t,S(39.6),5)),.5,.85,1.8))},ov(t){unt('NATIONALE VOLKSARMEE','DDR, STEINGRAUER GRUND',t,S(39.95),S(42.15));unt('BUNDESWEHR','SEIT DEN FÜNFZIGER JAHREN',t,S(42.5),B[6]+.1)}});
+nw(B[5],B[6],{s:S6.s,cam:t=>hand(k3(t,[[S(39.4),-.40,.12,0,1.05,-14,36,-1],[S(41.3),.0,-.14,0,1.75,-3,27,-.1],[S(41.9),.1,-.14,0,1.75,-2,26,0],[S(42.9),2.45,-.14,0,1.72,2,26,.1],[S(45),2.52,-.14,0,1.60,5,27,.4]]),t,.6),dof:[.7],up(t){lamp(1.2,0,2.8,.55);po(.3,.45);S6.a.forEach(m=>m.lit(lerp(-.7,.3,up(t,S(39.6),5)),.5,.85,1.8))},ov(t){unt('NATIONALE VOLKSARMEE','DDR, STEINGRAUER GRUND',t,45.2,S(42.15));unt('BUNDESWEHR','SEIT DEN FÜNFZIGER JAHREN',t,S(42.5),B[6]+.1)}});
 // 6 Auch der Reibert
 const RB=(()=>{const s=mkS();desk(s);const p=page('r41'),A=card(.63,1,p,.05);s.add(A);return{s,p,P:(u,v)=>{const q=A.pt(u,v);return[q.x,q.y,q.z]}}})();
 nw(B[6],B[7],{s:RB.s,cam:t=>hand(k3(t,[[S(44.3),...RB.P(.50,.34),.86,12,34,1.1],[S(45.6),...RB.P(.48,.15),.48,3,29,.3],[S(47.2),...RB.P(.48,.13),.42,-4,28,-.3]]),t),dof:[1.2],up(t){lamp(.0,.32,.7,.95);po(.7,.4);RB.p.hl(t,[[bx('r41',294,518,70,112,4),S(44.95),.6]],[S(44.8),.4])},ov(){}});
@@ -68,5 +68,10 @@ nw(B[9],B[10],{s:KP.s,cam:t=>hand(k3(t,[[S(57.7),.15,-.10,0,1.45,18,38,2],[S(59.
 // 9 Schluss: beide Männer, alle Abzeichen farbig
 nw(B[10],END,{s:DUO.s,cam:t=>hand(k3(t,[[S(60.7),.02,-.12,.06,1.42,-4,0,-.3,1],[S(62.6),.22,-.19,.06,1.74,0,0,0,1],[S(67),.22,-.19,.06,1.76,1.5,0,.1,1],[END,.14,-.15,.06,1.56,3,0,.2,1]]),t,.6),up(t){const f=DUO.f.u,g=DUO.g.u;f.uC.value.set(up(t,S(61.0),.8),up(t,S(61.0),.8),0);g.uC.value.set(up(t,S(61.0),.8),up(t,S(61.0),.8),up(t,S(61.0),.8));f.uG.value.set(pulse(t,S(62.55)),pulse(t,S(63.5)),0);g.uG.value.set(0,pulse(t,S(64.35)),pulse(t,S(62.55)));look(0,-.15,1.45,1.0);po(.45,.5);PO.fade.value=1-ss(END-1.6,END-.05,t)},
  ov(t,c){const z=1-ss(END-1.7,END-1.1,t),f=DUO.f,g=DUO.g;trace(c,'kr',io(up(t,S(62.5),.7)),z,1,2.2,f);trace(c,'kl',io(up(t,S(62.5),.7)),z,1,2.2,f);trace(c,'sr',io(up(t,S(63.45),.7)),z,0,2.2,f);trace(c,'sl',io(up(t,S(63.45),.7)),z,0,2.2,f);trace(c,'gv',io(up(t,S(64.3),.6)),z,0,2.6,g);num(c,1,'KRAGEN',[1032,1352],70,-215,t,S(62.5),z,f);num(c,2,'SCHULTER',[1400,1430],14,-110,t,S(63.45),z,f);num(c,3,'ÄRMEL',[1345,1905],-70,-40,t,S(64.3),z,g)}});
-export const frame=film(SH,[B[1],B[2],B[3],B[4],B[5],B[6],B[8],B[9],B[10]],kapitel(7,'ZWEI FOTOS'));
+const {kesit,pre}=await import('./kesit.js');export {pre};
+kesit(SH,B[3],39.6,'ka',{f:90,k:[.96,.84,.35,.6],g:1.1,ov(t){cap('KRIEGSENDE, MAI 1945',t,B[3]+.25,39.65,.5)}});
+const btOv=SH.find(q=>q.a==B[4]).ov;
+// aynı yer, 1961: DDR keşif aracı (NAID 6003295), foto
+kesit(SH,43.0,45.15,'btr',{f:1,k:[.90,.80,.62,.42],ov:btOv});
+export const frame=film(SH,[B[1],B[2],B[3],B[4],45.15,B[6],B[8],B[9],B[10]],kapitel(7,'ZWEI FOTOS'));
 window.SHB=B;

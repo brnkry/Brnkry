@@ -59,7 +59,7 @@ nw(55.2,59.8,{s:LA.s,cam:t=>hand(K(t,fr2([[55.1,.45,.0,0,1.0,20,38,1.5],[60,.05,
  ov(t){const q=kademe(TIK[0]),a=ss(55.25,55.5,t)*(1-ss(59.4,59.75,t));years(q.yr,t,a,[[1806,'1806  ENDE DES REGIMENTS']],0,q.y,q.hit?16:0);T2('MÄRZ',W/2,H-475,{sz:64,wt:700,sp:.3,al:'c',p:up(t,56.5,.35),a,col:'#C4D4E4'});
   const p=io(up(t,57.0,.8));if(p>0){const y=H-330,x0=430,x1=W/2-250;T2('1806',120,y,{sz:110,wt:700,sp:0,p:up(t,57.0,.35),a,col:'#A9C4E6'});T2('ENDE DES REGIMENTS',120,y+84,{sz:34,wt:700,sp:.1,p:up(t,57.9,.5),a,col:'#C4D4E4'});X.save();X.globalAlpha=a;X.strokeStyle='#A9C4E6';X.lineWidth=4;X.beginPath();X.moveTo(x0-60,y);X.lineTo(lerp(x0-60,x1,p),y);X.stroke();X.restore();T2('94 JAHRE',(x0-60+x1)/2,y-38,{sz:44,wt:700,sp:.08,al:'c',p:up(t,57.35,.4),a})}}});
 nw(59.8,66.4,{s:LA.s,cam:t=>hand(K(t,fr2([[59.7,-.05,.04,0,1.50,-16,34,-1.2],[62.4,.0,-.04,0,1.40,-5,24,-.3],[64.4,.02,-.02,0,1.22,2,20,.1],[66.6,.03,.0,0,1.10,7,22,.5]])),t,.5),up(t){litP(LA.m,lerp(-.8,.6,up(t,60,6)),.5,.60,1.5+.5*pulse(t,64.3));LA.m.u.uC.value.set(up(t,64.25,.45),up(t,64.95,.6));PO.shaft.value=.3;PO.bloom.value=.5},
- ov(t){wort('KRAGENABZEICHEN DER GENERALE',t,61.55,64.0,{sz:76,d:.9})}});
+ ov(t){wort('KRAGENABZEICHEN DER GENERALE',t,62.5,64.2,{sz:76,d:.5})}});
 nw(66.4,69.35,{s:LA.s,cam:t=>hand(K(t,fr2([[66.3,-.42,.06,0,.62,-22,48,-1.6],[69.5,.10,-.06,0,.78,-4,40,-.2]])),t,.5),dof:[1.5],up(t){litP(LA.m,lerp(-.9,.6,up(t,66.4,3)),.55,.42,1.4);LA.m.u.uC.value.set(1,1);PO.shaft.value=.25;PO.bloom.value=.5},
  ov(t){const q=kademe(TIK[1]),h=ss(68.40,68.52,t),a=ss(66.4,66.6,t)*(1-ss(69.05,69.33,t));years(q.yr,t,a*(1-h),[[1955,'1955  BUNDESWEHR']],0,q.y,q.hit?16:0);if(h>0){foot(a*h,330,.78);T2('HEUTE',W/2,H-322,{sz:190,wt:700,sp:.02,al:'c',a:a*h})}}});
 // 12 Hindenburg: orijinal siyah beyaz fotoğraf, iki şerit
@@ -68,8 +68,13 @@ nw(69.35,78.55,{s:HI.s,cam:t=>hand(K(t,fr2([[69.2,...HI.P(.50,.50),1.06,10,24,.8
  ov(t,c){cap('PAUL VON HINDENBURG',t,70.2,72.6);const a=1-ss(78.1,78.45,t);path(c,HA,io(up(t,73.6,.6)),a,3);path(c,HB2,io(up(t,73.95,.7)),a,3);wort('LITZEN DER GARDE',t,75.05,78.4)}});
 // 13 Reichswehr 1928
 nw(78.55,86.4,{s:RW.s,cam:t=>hand(K(t,fr2([[78.4,...RW.P(.50,.50),1.0,-8,28,-.8],[81.0,...RW.P(.68,.56),.60,-2,22,-.2],[83.6,...RW.P(.78,.58),.44,3,20,.3],[86.6,...RW.P(.82,.585),.37,7,20,.8]])),t),dof:[.8],up(t){lamp(.25,-.05,1.0,1.2);PO.shaft.value=.7;PO.bloom.value=.45;PO.fade.value=1-ss(85.2,86.3,t)},ov(t){cap('SOLDATEN DER REICHSWEHR, 1928',t,80.95,85.3)}});
+const {kesit,pre}=await import('./kesit.js');export {pre};
+const kaOv=SH.find(q=>q.a==22.45).ov,laOv=SH.find(q=>q.a==59.8).ov;
+// Riga, Eylül 1917: generaller, Kaiser Wilhelm II.
+kesit(SH,28.3,33.1,'rigag',{f:135,k:[.96,.84,.62,.55],ov:kaOv});
+kesit(SH,59.8,62.4,'rigak',{f:110,k:[.96,.88,.5,.55],ov(t,c){cap('KAISER WILHELM II. IN RIGA, 1917',t,60.05,62.45)}});
 // geçişler: çıkan sahne içeri dalar, giren geriden oturur (Kısım 1 ile aynı)
-for(const p of[2.95,17.95,22.45,33.1,37.25,44.3,59.8,69.35,78.55]){const o=SH.find(q=>q.b==p),n=SH.find(q=>q.a==p),zc=(q,f)=>{const g=q.cam,u=q.up;q.cam=t=>{const k=g(t).slice();k[3]*=f(t)[0];return k};q.up=t=>{u(t);PO.soft.value=Math.max(PO.soft.value,f(t)[1])}};
+for(const p of[2.95,17.95,22.45,28.3,33.1,37.25,44.3,59.8,69.35,78.55]){const o=SH.find(q=>q.b==p),n=SH.find(q=>q.a==p),zc=(q,f)=>{const g=q.cam,u=q.up;q.cam=t=>{const k=g(t).slice();k[3]*=f(t)[0];return k};q.up=t=>{u(t);PO.soft.value=Math.max(PO.soft.value,f(t)[1])}};
  zc(o,t=>{const x=up(t,p-.6,.72);return[1-.60*x*x*x,1.5*x*x*x]});zc(n,t=>{const x=1-up(t,p-.21,.95);return[1+.75*x*x*x,1.4*x*x*x*x]})}
 // bölüm etiketi
 function kap(t){const a=1-ss(4.5,4.9,t),x=120;if(a<=0)return;const g=X.createRadialGradient(150,120,0,150,120,760);g.addColorStop(0,'rgba(3,5,9,.86)');g.addColorStop(.45,'rgba(3,5,9,.62)');g.addColorStop(1,'rgba(3,5,9,0)');X.save();X.globalAlpha=a*ss(.3,.7,t);X.fillStyle=g;X.fillRect(0,0,1000,900);X.restore();T2('2',x,150,{sz:120,wt:700,sp:0,p:up(t,.5,.4),a,col:'#A9C4E6'});X.save();X.globalAlpha=a;X.fillStyle='#A9C4E6';X.fillRect(x+86,104,3,92*io(up(t,.55,.5)));X.restore();T2('KAPITEL',x+112,120,{sz:28,wt:600,sp:.3,p:up(t,.7,.5),a,col:'#C4D4E4'});T2('DIE GARDE',x+112,170,{sz:62,wt:700,sp:.07,p:up(t,.8,.7),a})}

@@ -1,5 +1,5 @@
 // Kragen Teil 6 "Ausnahmen" (Luftwaffe, Waffen-SS, Tarnkleidung, Camp Ritchie). S(a) = ses -> sahne zamanı (ofs6.json)
-window.KTEX=['desk','map','kt','kt_n','kt_m','sc','sc_n','sc_m','a2','a2_n','a3','a3_n','la','la_n','oz','oz_n','oz_m','ss','ss_n','lw','lw_n','mv','mv_n','pn','pn_n','wf','wf_n','wf_m','tb1','tb1_n','tb2','tb2_n','tb3','tb3_n','ard','pal','pst','gap'];
+window.KTEX=['desk','map','kt','kt_n','kt_m','sc','sc_n','sc_m','a2','a2_n','a3','a3_n','la','la_n','oz','oz_n','oz_m','ss','ss_n','lw','lw_n','mv','mv_n','pn','pn_n','wf','wf_n','wf_m','tb1','tb1_n','tb2','tb2_n','tb3','tb3_n','ard','pal','pst','gap','mk','mk_n','rn','rn_n'];
 const {T,W,H,cl,ss,lerp,io,eo,up,K,L,F,PO,page,bx,flat,book,shadow,M,TEX}=await import('./motor3d.js');
 const {X,V,hand,lamp,mkS,desk,txt,T2,P2,tag,foot,wort,cap,foto,plk,film,kapitel}=await import('./ortak.js');
 const OF=await (await fetch('/a/ofs6.json')).json();
@@ -25,9 +25,9 @@ const S2=(()=>{const s=big(mkS()),a=R2.map((_,i)=>stk(s,['lw'],LW,i*1.62)[0]);re
 nw(B[1],B[2],{s:S2.s,cam:t=>hand(k3(t,[[S(2.9),-.28,.12,0,.70,-20,42,-1.2],[S(5.2),-.06,.02,0,.95,-8,34,-.4],[S(7.0),.0,-.05,0,1.30,-2,28,0],[S(7.7),.35,-.08,0,1.75,0,25,0],[S(9.4),2.43,-.14,0,4.05,1,20,.1],[S(11.7),2.43,-.14,0,3.9,2,20,.2]]),t,.6),dof:[.7],up(t){lamp(lerp(0,2.4,ss(S(7.6),S(9.8),t)),0,lerp(1.6,3.4,ss(S(7.6),S(9.8),t)),.6);po(.3,.45);S2.a.forEach(m=>m.lit(lerp(-.7,-.2,up(t,S(3),8)),.45,.85,1.75));
   S2.w.forEach((q,i)=>q.forEach((p,j)=>p.at(t,i?S(8.05+(i-1)*.55+j*.13):S(7.35),1.5)))},
  ov(t,c){wort('LUFTWAFFE',t,S(3.5),S(6.2),{d:.45});foot(ss(S(7.5),S(7.9),t)*(1-ss(B[2]-.1,B[2]+.1,t)),380,.7);R2.forEach(([n,a],i)=>lab(S2.a[i],c,n,t,S(a),B[2]+.1,-.52,40,(i+1)+(i?' SCHWINGEN':' SCHWINGE')))}});
-// 3 Waffen-SS: eigene Organisation (nur Schrift, leeres Tuch)
-const S3=(()=>{const s=big(mkS()),X0=[0,2.2,4.4,6.9],a=[['wf',LI],['lw',{...LW,s:.9}],['pn',LI],['pn',LI]].map(([n,o],i)=>stk(s,[n],o,X0[i])[0]);const w=wing(s,a[1],2);const g=s.children.filter(q=>q.position.x>6.5);return{s,a,w,g,x0:g.map(q=>q.position.x)}})();
-nw(B[2],B[3],{s:S3.s,cam:t=>hand(k3(t,[[S(11.3),5.2,-.05,0,3.2,-8,30,-.6],[S(12.9),3.72,.0,0,5.9,-1,20,0],[S(16.2),3.72,.0,0,5.65,2,20,.2]]),t,.5),up(t){lamp(3.4,0,5.2,.6);po(.3,.45);const d=.42*io(up(t,S(12.4),1.2));S3.g.forEach((q,i)=>q.position.x=S3.x0[i]+d);S3.a.forEach((m,i)=>m.lit(-.4,.5,.9,[1.7,1.5,.55,.38][i]));S3.w.forEach(p=>p.at(t,-9,1.4))},
+// 3 Waffen-SS: eigene Organisation (Matrosenkragen, Runen-Kragenspiegel)
+const S3=(()=>{const s=big(mkS()),X0=[0,2.2,4.4,6.9],a=[['wf',LI],['lw',{...LW,s:.9}],['mk',LI],['rn',LI]].map(([n,o],i)=>stk(s,[n],o,X0[i])[0]);const w=wing(s,a[1],2);const g=s.children.filter(q=>q.position.x>6.5);return{s,a,w,g,x0:g.map(q=>q.position.x)}})();
+nw(B[2],B[3],{s:S3.s,cam:t=>hand(k3(t,[[S(11.3),5.2,-.05,0,3.2,-8,30,-.6],[S(12.9),3.72,.0,0,5.9,-1,20,0],[S(16.2),3.72,.0,0,5.65,2,20,.2]]),t,.5),up(t){lamp(3.4,0,5.2,.6);po(.3,.45);const d=.42*io(up(t,S(12.4),1.2));S3.g.forEach((q,i)=>q.position.x=S3.x0[i]+d);S3.a.forEach((m,i)=>m.lit(-.4,.5,.9,[1.7,1.5,1.75,1.9][i]));S3.w.forEach(p=>p.at(t,-9,1.4))},
  ov(t,c){const e=B[3]+.1,al=1-ss(e-.25,e,t);['HEER','LUFTWAFFE','KRIEGSMARINE'].forEach((n,i)=>lab(S3.a[i],c,n,t,S(12.7+i*.15),e,-.62,38));lab(S3.a[3],c,'WAFFEN-SS',t,S(11.75),e,-.62,50,'EIGENE KRAGENSPIEGEL');
   const L0=P2(S3.a[0].position.clone().add(V(-1.0,.72,0)),c),R0=P2(S3.a[2].position.clone().add(V(1.0,.72,0)),c),k=io(up(t,S(12.9),.7));if(k>0){X.save();X.globalAlpha=al;X.strokeStyle='#A9C4E6';X.lineWidth=3;X.beginPath();X.moveTo(L0[0],L0[1]+16);X.lineTo(L0[0],L0[1]);X.lineTo(lerp(L0[0],R0[0],k),lerp(L0[1],R0[1],k));if(k>=1)X.lineTo(R0[0],R0[1]+16);X.stroke();X.restore();T2('WEHRMACHT',(L0[0]+R0[0])/2,(L0[1]+R0[1])/2-46,{sz:58,wt:700,sp:.14,al:'c',p:up(t,S(13.2),.45),a:al})}}});
 // 4 An der Front: Kragen verdeckt
@@ -58,12 +58,16 @@ nw(B[8],B[10],{s:S8.s,cam:t=>hand(k3(t,[[S(34),0,0,0,2.2,-8,26,-.4],[S(44.2),.2,
 B.splice(9,1);
 // 9 Gefangene zeigen ihren Dienstgrad
 const PS=foto('pst',1.5);
-nw(B[9],B[10],{s:PS.s,cam:t=>hand(k3(t,[[S(43.7),...PS.P(.55,.24),1.02,-7,20,-.5],[S(45.6),...PS.P(.48,.42),.88,-2,18,0],[S(47.8),...PS.P(.36,.62),.60,3,18,.3]]),t),dof:[.8],up(t){lamp(0,lerp(.35,-.05,up(t,S(44.4),3)),1.1,1.15);po(.6,.4)},ov(t){cap('GEFANGENE ZEIGEN IHREN DIENSTGRAD',t,S(44.5),B[10]+.1,.7)}});
+nw(B[9],B[10],{s:PS.s,cam:t=>hand(k3(t,[[S(43.7),...PS.P(.55,.24),1.02,-7,20,-.5],[S(45.6),...PS.P(.48,.42),.88,-2,18,0],[S(47.8),...PS.P(.36,.62),.60,3,18,.3]]),t),dof:[.8],up(t){lamp(0,lerp(.35,-.05,up(t,S(44.4),3)),1.1,1.15);po(.6,.4)},ov(t){cap('UNIFORMEN LESEN',t,49.15,B[10]+.1,.35)}});
 // 10 Litze für Litze, Stern für Stern: US-Lehrtafel
 const GA=foto('gap',1.6);
 const BX=S(48.72);
 nw(B[10],BX,{s:GA.s,cam:t=>hand(k3(t,[[S(47.2),...GA.P(.72,.815),.46,-7,18,-.4],[S(49.0),...GA.P(.54,.812),.42,-2,16,0]]),t),dof:[.35],up(t){lamp(.15,-.65,.6,1.25);po(.6,.4)},ov(){}});
 nw(BX,B[11],{s:GA.s,cam:t=>hand(k3(t,[[S(48.5),...GA.P(.76,.37),.50,-3,16,-.2],[S(50.2),...GA.P(.79,.32),.43,3,16,.2]]),t),dof:[.35],up(t){lamp(.48,.35,.6,1.25);po(.6,.4)},ov(){}});
 nw(B[11],END,{s:GA.s,cam:t=>hand(k3(t,[[S(49.7),...GA.P(.90,.66),.70,8,24,.6],[S(51.6),...GA.P(.78,.60),1.15,2,20,.2],[END,...GA.P(.55,.50),1.9,-3,18,-.2]]),t),dof:[.7],up(t){const k=ss(S(50),S(53.5),t);lamp(lerp(.62,.1,k),lerp(-.3,0,k),lerp(.8,1.7,k),1.1);po(.6,.4);PO.fade.value=1-ss(END-1.1,END-.05,t)},ov(t){cap('LEHRTAFEL DER US-ARMY',t,S(51.2),END-.7,.6)}});
-export const frame=film(SH,[B[1],B[2],B[3],B[5],B[6],B[7],B[8],B[9],B[10]],kapitel(6,'AUSNAHMEN'));
+const {kesit,pre}=await import('./kesit.js');export {pre};
+// Fünfte US-Armee, Italien, Mart/Nisan 1945: sorgu merkezi
+kesit(SH,39.2,42.3,'vz',{f:110,k:[.96,.86,.45,.45],ov(t){cap('US-VERHÖRZENTRUM, ITALIEN 1945',t,39.5,42.35,.6)}});
+kesit(SH,B[9],48.95,'vh',{f:85,k:[.96,.87,.6,.5],ov(t){cap('VERHÖR, ITALIEN 1945',t,47.2,49.0,.4)}});
+export const frame=film(SH,[B[1],B[2],B[3],B[5],B[6],B[7],B[8],39.2,B[9],B[10]],kapitel(6,'AUSNAHMEN'));
 window.SHB=B;

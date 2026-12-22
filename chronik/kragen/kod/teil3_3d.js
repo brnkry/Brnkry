@@ -1,5 +1,5 @@
 // Kragen Teil 3 "Ein Zeichen für alle". S(a) = ses zamanı -> sahne zamanı (nefes payları ses3_3d.py ile aynı: ofs3.json)
-window.KTEX=['desk','rw28b','kram','krc','tab','pow','r79','hb20','pg','pg_n','pn','pn_n','la','la_n','wf','wf_n','wf_m','sk','sk_n','sk_m','sk0','sk0_n','sk0_m'];
+window.KTEX=['desk','rw28b','kram','krc','pow','r79','hb20','pg','pg_n','pn','pn_n','la','la_n','wf','wf_n','wf_m','sk','sk_n','sk_m','sk0','sk0_n','sk0_m'];
 const {T,W,H,cl,ss,lerp,io,eo,up,K,L,F,PO,page,bx,flat,book,shadow,M,TEX}=await import('./motor3d.js');
 const {X,V,hand,lamp,mkS,desk,txt,T2,P2,tag,years,foot,kademe,path,wort,cap,foto,plk,film,kapitel}=await import('./ortak.js');
 const js=async f=>await (await fetch('/a/'+f)).json(),OF=await js('ofs3.json'),TIK=await js('tik3.json');
@@ -51,9 +51,9 @@ const SK=(()=>{const s=mkS(),a=plk('sk'),b=plk('sk0');a.renderOrder=1;b.renderOr
 nw(B[9],B[10],{s:SK.s,cam:t=>hand(k3(t,[[S(55.9),-.20,.62,0,.66,-20,46,-1.6],[S(57.6),-.02,.42,0,.98,-6,32,-.3],[S(59.2),.0,.05,0,1.12,2,26,0],[S(61.2),.02,-.12,0,.86,7,28,.5]]),t,.6),dof:[1.4],up(t){SK.b.visible=SK.q.visible=SK.l.visible=false;const k=ss(S(56.5),S(57.4),t);SK.a.u.uW.value.set(...mixc([.30,.31,.32],WEI,k));SK.a.lit(lerp(-.7,.6,up(t,S(56),5)),.55,.6,1.7);po(.25,.45)},
  ov(t,c){tag(c,SK.a.px(1090,1180),230,-120,'NUMMER DES REGIMENTS',t,S(59.4),B[10],{sz:56});tag(c,SK.a.px(490,720),-190,-90,'WAFFENFARBE',t,S(57.0),S(59.0),{sz:56})}});
 // 11a Esir kaydı, 11b cephe kesimi
-const PW=foto('pow',1.5),TB=foto('tab',1.4),BG=S(62.82);
+const PW=foto('pow',1.5),BG=68.55;
 nw(B[10],BG,{s:PW.s,cam:t=>hand(k3(t,[[S(60.6),...PW.P(.38,.42),.66,-8,22,-.6],[S(61.8),...PW.P(.50,.45),.72,-3,18,-.1],[S(63.2),...PW.P(.60,.44),.60,3,20,.3]]),t),dof:[.8],up(t){lamp(.05,.05,1.1,1.1);po(.7,.45)},ov(){}});
-nw(BG,B[11],{s:TB.s,cam:t=>hand(k3(t,[[S(62.6),...TB.P(.58,.40),.80,-6,22,-.5],[S(63.4),...TB.P(.70,.34),.58,-1,18,0],[S(64.8),...TB.P(.80,.29),.36,4,20,.5]]),t),dof:[.8],up(t){lamp(.30,.22,.8,1.15);po(.6,.45)},ov(){}});
+nw(BG,B[11],{s:PW.s,cam:t=>PW.P(.5,.5).concat([1,0,0]),up(){},ov(){}});
 const fy=x=>.10*Math.sin(x*2.3+.4)+.045*Math.sin(x*6.1+1.),MP=(()=>{const s=mkS(),u={uP:{value:0},uK:{value:0}};s.add(new T.Mesh(new T.PlaneGeometry(6,4),flat(`uniform float uP,uK;float hh(vec2 p){return fb(p*1.5+4.)*.75+fb(p*4.+1.)*.25;}void main(){vec2 p=vP.xy;float e=.012,h=hh(p);vec3 n=normalize(vec3(h-hh(p+vec2(e,0.)),h-hh(p+vec2(0.,e)),e*1.3));float l=lit(vP,n);float f=.10*sin(p.x*2.3+.4)+.045*sin(p.x*6.1+1.),d=p.y-f;
  float g=.20+.10*h-.05*smoothstep(-.02,.02,d);float q=h*22.,w=fwidth(q);float ct=1.-smoothstep(w*.5,w*1.4,abs(fract(q)-.5)*1.);vec3 c=vec3(g)*vec3(.92,.98,1.08);c+=ct*.085;float sx=p.x/.52+.5,in0=step(floor(sx),.5)*step(-.5,floor(sx));float sw=1.-smoothstep(0.,.006,abs(fract(sx+.5)-.5)*.52);
  float on=smoothstep(0.,.02,uP*3.6-1.8-p.x);c+=sw*step(0.,d)*step(d,.42)*.22*on;c+=vec3(.35,.60,1.)*in0*step(0.,d)*(1.-smoothstep(.0,.46,d))*uK*.55;c*=l;
@@ -67,5 +67,7 @@ nw(B[12],B[13],{s:SK.s,cam:t=>hand(k3(t,[[S(67),-.05,-.10,0,1.0,10,30,.6],[S(69)
 const HB=(()=>{const s=mkS();desk(s);const p=page('hb20'),b=book(.684,1.1,.06,.05,p,page(null));s.add(b);return{s,b,p,P:(u,v)=>{const q=b.pt(-1,u,v);return[q.x,q.y,q.z]}}})();
 nw(B[13],END,{s:HB.s,cam:t=>hand(k3(t,[[S(72.6),...HB.P(.62,.20),.34,18,36,1.4],[S(75),...HB.P(.52,.34),.44,8,28,.6],[S(77.6),...HB.P(.48,.52),.86,0,22,0],[S(79.4),...HB.P(.36,.60),.56,-4,22,-.3],[S(82.6),...HB.P(.25,.618),.27,-8,24,-.6]]),t),dof:[1.0],up(t){lamp(-.36,.02,.75,.98);HB.p.hl(t,[[bx('hb20',188,452,1296,1450),S(79.0),1.0]],null);po(.7,.45);PO.fade.value=1-ss(END-1.15,END-.1,t)},
  ov(t,c){const a=1-ss(S(78.3),S(78.7),t);if(t>S(75.9)&&a>0){foot(a*ss(S(75.9),S(76.2),t),460,.84);T2('1943',W/2,H-160,{sz:150,wt:700,sp:.04,al:'c',p:up(t,S(76.05),.5),a})}}});
+const {kesit,pre}=await import('./kesit.js');export {pre};
+kesit(SH,BG,B[11],'pw',{f:85,k:[.96,.80,.45,.45],ov(t){cap('GEFANGENE IN CHERBOURG, 1944',t,BG+.15,B[11]+.1,.4)}});
 export const frame=film(SH,[B[1],B[2],B[3],B[5],B[6],B[7],B[8],B[9],B[10],BG,B[11],B[12],B[13]],kapitel(3,'EIN ZEICHEN FÜR ALLE'));
 window.SHB=B;

@@ -60,5 +60,7 @@ const BL=foto('fb',1.2),BC={uT:{value:TEX.fbc},uA:{value:0}},bp=(x,y)=>BL.P(x/18
 ovl(BL,1.2,0,`uniform sampler2D uT;uniform float uA,uFd,uDof;void main(){float bl=clamp((abs(vD-uFd)-.05)*uDof,0.,1.)*4.;vec4 s=texture2D(uT,vUv,bl);float y=dot(s.rgb,vec3(.3,.59,.11));gl_FragColor=vec4(max(mix(vec3(y),s.rgb*vec3(.94,1.,1.02),.95),0.)*.92*lit(vP,vN),s.a*uA);}`,BC);
 nw(B[11],END,{s:BL.s,cam:t=>hand(k3(t,[[S(64.2),...bp(830,500),.52,-6,20,-.5],[S(65.6),...bp(900,640),.80,-2,17,-.1],[S(67.6),...bp(960,720),.92,2,16,.1],[END,...bp(960,730),.86,4,16,.3]]),t),dof:[.6],up(t){BC.uA.value=ss(S(64.7),S(65.7),t);lamp(0,.25,1.05,1.05);po(.5,.4);PO.fade.value=1-ss(END-1.0,END-.05,t)},
  ov(t,c){const v=(x,y)=>V(...bp(x,y)),e=END-.5;tag(c,v(640,560),-130,130,'KRAGENRAND',t,S(65.7),e,{sz:62});tag(c,v(1400,470),250,-120,'SCHULTER',t,S(66.05),e,{sz:62});tag(c,v(1565,1095),230,60,'ÄRMEL',t,S(66.4),e,{sz:62})}});
+const {kesit,pre}=await import('./kesit.js');export {pre};
+kesit(SH,B[3],22.85,'war',{f:95,k:[.96,.88,.5,.45],ov:SH.find(q=>q.a==B[3]).ov});
 export const frame=film(SH,[B[1],B[3],B[4],B[6],B[7],B[8],B[9],B[10],B[11]],kapitel(4,'FELDGRAU AUF FELDGRAU'));
 window.SHB=B;

@@ -28,8 +28,25 @@ def tarn():
     return tuple(o)
 def nva(): return Z.garde('nv',(.105,.108,.104),1,(.075,.079,.080),(.66,.67,.66))   # steingrauer Grund
 def bund(): return Z.garde('bk',(.018,.120,.040),1,(.115,.120,.124),(.62,.63,.62))   # Jägergrün, grauer Dienstanzug
+def marine():
+    """mk: Matrosenkragen der Kriegsmarine: blaues Tuch, drei weiße Streifen laufen um die Ecke."""
+    h,w=1200,2400; y,x=np.mgrid[0:h,0:w].astype(np.float32); rng=np.random.default_rng(91); al,ht,_=cloth(h,w,rng,(.012,.017,.034)); c,_,q=cloth(h,w,rng,(.020,.075,.27))
+    r=70; dx=1960-x; dy=930-y; e=np.where((dx<r)&(dy<r),r-np.hypot(r-dx,r-dy),np.minimum(dx,dy)); al,ht=over(al,ht,sm(e),c*(1-.4*np.exp(-(e/10)**2))[...,None],.42+.09*q+.05*np.sqrt(np.clip(e/16,0,1)),26,.7)
+    st=np.exp(-((e-30)/3.5)**2)*(np.sin((x+y)*2*np.pi/20.)>-.3); al=al*(1-.45*st)[...,None]; ht=ht-.06*st
+    for a in(110,200,290):
+        d=np.abs(e-a); u=np.where(dx<dy,y,x); rb=.5+.5*np.sin((u+e*.4)*2*np.pi/9.); al,ht=over(al,ht,sm(25-d),(.62+.22*rb)[...,None]*np.float32([.97,1,1.02]),.55+.05*rb+.05*np.sqrt(np.clip((25-d)/8,0,1)),7,.5)
+    Z.save('mk',al,ht,1.6); return 'mk',dict(w=w,h=h)
+def runen():
+    """rn: Kragenspiegel der Waffen-SS (Mannschaften): schwarzes Tuch, Runen in silbergrauer Stickerei, dokumentarisch."""
+    h,w=1200,2400; y,x=np.mgrid[0:h,0:w].astype(np.float32); rng=np.random.default_rng(92); al,ht,_=cloth(h,w,rng,(.105,.112,.104)); c,_,q=cloth(h,w,rng,(.0075,.0078,.0085))
+    p=np.zeros((h,w),np.uint8); cv2.fillPoly(p,[np.array([[560,170],[1930,170],[1830,1030],[460,1030]],np.int32)],1); e=cv2.GaussianBlur(cv2.distanceTransform(p,cv2.DIST_L2,5),(0,0),1.5); m=cv2.GaussianBlur(p.astype(np.float32),(0,0),2.)
+    al,ht=over(al,ht,m,c,.40+.08*q+.05*np.clip(e/14,0,1),22,.65)
+    R=[(.50,0),(.78,0),(.50,.42),(.92,.42),(.50,1.),(.22,1.),(.50,.58),(.10,.58)]; b=np.zeros((h*2,w*2),np.uint8)
+    for x0 in(800,1215): cv2.fillPoly(b,[np.round(np.array([(x0+u*400,300+v*600) for u,v in R])*2).astype(np.int32)],1)
+    f=cv2.resize(b.astype(np.float32),(w,h),interpolation=cv2.INTER_AREA); d=cv2.resize(cv2.GaussianBlur(cv2.distanceTransform(b,cv2.DIST_L2,5)/2,(0,0),2),(w,h)); r=.5+.5*np.sin((y+x*.55)*2*np.pi/9.+.6*np.sin(x/23.))
+    al,ht=over(al,ht,cv2.GaussianBlur(f,(0,0),1.),(.42+.34*r)[...,None]*np.float32([1,1.01,1.0]),.56+.05*r+.10*np.sqrt(np.clip(d/18,0,1)),8,.6); Z.save('rn',al,ht,1.8); return 'rn',dict(w=w,h=h)
 if __name__=='__main__':
-    cv2.setNumThreads(1); M=json.load(open(A+'meta.json')); ks=sys.argv[4:] or ['ard','pal','pst','gap','bw','bra','krp','luft','tarn','nva','bund']
+    cv2.setNumThreads(1); M=json.load(open(A+'meta.json')); ks=sys.argv[4:] or ['ard','pal','pst','gap','bw','bra','krp','luft','tarn','nva','bund','marine','runen']
     with PE(4) as ex: r=[ex.submit(globals()[k]) if k in globals() else ex.submit(H.one,k) for k in ks]; r=[v.result() for v in r]
     for q in r: M.update(zip(q[::2],q[1::2]))
     json.dump(M,open(A+'meta.json','w')); print([q[0] for q in r])

@@ -55,5 +55,10 @@ nw(B[9],B[10],{s:S10.s,cam:t=>hand(k3(t,[[S(57.1),-.12,.45,0,.75,-16,40,-1],[S(5
 // 10 Generale: Larisch
 const S11=(()=>{const s=mkS(),m=plk('la');s.add(m);return{s,m}})();
 nw(B[10],END,{s:S11.s,cam:t=>hand(k3(t,[[S(64),-.55,.16,0,.62,-22,42,-1.4],[S(66.2),-.25,.06,0,.95,-9,32,-.5],[S(68.4),.0,-.06,0,1.24,0,25,0],[END,.04,-.06,0,1.14,5,24,.4]]),t,.6),dof:[1.2],up(t){po(.3,.5);S11.m.lit(lerp(-1,.6,up(t,S(64.2),7)),.5,.6,1.7);PO.fade.value=1-ss(END-1.0,END-.05,t)},ov(t){wort('GENERALE',t,S(64.58),S(66.5),{d:.45});wort('REGIMENT VON LARISCH',t,S(67.7),END-.4,{sz:88,d:.6})}});
-export const frame=film(SH,[B[1],B[2],B[4],B[6],B[8],B[9],B[10]],kapitel(5,'DREI BLICKE'));
+const {kesit,pre}=await import('./kesit.js');export {pre};
+// 200.000. esir (Feldwebel), Belçika, Kasım 1944: Tresse yakada; Beaugency 1944: subaylar
+const S1ov=SH.find(q=>q.a==0).ov;
+kesit(SH,7.35,B[1],'tr',{f:130,k:[.96,.80,.62,.72],ov:S1ov});
+kesit(SH,B[8],60.35,'of',{f:85,k:[.96,.80,.70,.45]});
+export const frame=film(SH,[7.35,B[1],B[2],B[4],B[6],B[8],B[9],B[10]],kapitel(5,'DREI BLICKE'));
 window.SHB=B;
