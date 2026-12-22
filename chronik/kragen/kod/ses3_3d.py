@@ -1,7 +1,7 @@
 # python3 ses3_3d.py jon_teil3.mp3 - MUSIK_B.mp3 OUT.wav tik3.json ofs3.json MUSIK_A.mp3 : Kısım 3 sesi
 import sys,json,subprocess,numpy as np
 from scipy.signal import butter,sosfilt
-SR=48000; END=90.6; n=int(END*SR); rng=np.random.default_rng(7); db=lambda x:10**(x/20); ss=lambda a,b,x:np.clip((x-a)/(b-a),0,1)**2*(3-2*np.clip((x-a)/(b-a),0,1))
+SR=48000; END=89.0; n=int(END*SR); rng=np.random.default_rng(7); db=lambda x:10**(x/20); ss=lambda a,b,x:np.clip((x-a)/(b-a),0,1)**2*(3-2*np.clip((x-a)/(b-a),0,1))
 def rd(f,af='anull'):
     a=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',f,'-af',af,'-ac','2','-ar',str(SR),'-f','f32le','-'],capture_output=True).stdout,np.float32); return a.reshape(-1,2).astype(np.float64)
 lu=lambda f:float(subprocess.run(['ffmpeg','-hide_banner','-i',f,'-af','ebur128','-f','null','-'],capture_output=True,text=True).stderr.split('I:')[-1].split()[0])
@@ -15,7 +15,7 @@ t=np.arange(n)/SR; XF=OS(34.25)
 mb,ma=[rd(f)*db(-27.3-lu(f)) for f in(sys.argv[3],sys.argv[7])]; tb=int((XF+2.2)*SR); ta=int((XF-1.0)*SR); mu=np.zeros((n,2)); xb=mb[int(105*SR):int(105*SR)+tb]; mu[:len(xb)]+=xb*np.cos(ss(XF-1,XF+2.2,t[:len(xb)])*np.pi/2)[:,None]
 xa=ma[int(.0*SR):n-ta]; mu[ta:ta+len(xa)]+=xa*np.sin(ss(XF-1,XF+2.2,t[ta:ta+len(xa)])*np.pi/2)[:,None]*db(-.8)
 mu*=db(1.); mu-=.3*sosfilt(butter(2,[1500,4000],'band',fs=SR,output='sos'),mu,axis=0)
-mu*=db(np.interp(t,[0,.6,1.2,12.9,13.2,14.2,14.8,XF-.8,XF,XF+1.4,88.3,89.2],[-1,-2,-5,-5,-3,-3,-5,-5,-3.5,-5,-5,-1]))[:,None]; mu*=(ss(0,.5,t)*(1-ss(END-2.2,END-.05,t)))[:,None]
+mu*=db(np.interp(t,[0,.6,1.2,12.9,13.2,14.2,14.8,XF-.8,XF,XF+1.4,86.7,87.6],[-1,-2,-5,-5,-3,-3,-5,-5,-3.5,-5,-5,-1]))[:,None]; mu*=(ss(0,.5,t)*(1-ss(END-2.2,END-.05,t)))[:,None]
 fx=np.zeros((n,2))
 def put(a,t0,g): i=int(t0*SR); a=a[:max(0,n-i)]; fx[i:i+len(a)]+=(a*g)[:,None]
 def bp(x,a,b): return sosfilt(butter(2,[a,b],'band',fs=SR,output='sos'),x)

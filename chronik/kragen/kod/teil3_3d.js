@@ -3,7 +3,7 @@ window.KTEX=['desk','rw28b','kram','krc','tab','pow','r79','hb20','pg','pg_n','p
 const {T,W,H,cl,ss,lerp,io,eo,up,K,L,F,PO,page,bx,flat,book,shadow,M,TEX}=await import('./motor3d.js');
 const {X,V,hand,lamp,mkS,desk,txt,T2,P2,tag,years,foot,kademe,path,wort,cap,foto,plk,film,kapitel}=await import('./ortak.js');
 const js=async f=>await (await fetch('/a/'+f)).json(),OF=await js('ofs3.json'),TIK=await js('tik3.json');
-export const END=90.6,TOTAL=END;
+export const END=89.0,TOTAL=END;
 const S=a=>{let o=OF[0][1];for(const[x,y]of OF)if(a>=x-.001)o=y;return a+o},k3=(t,q)=>{q.free=1;return K(t,q)},SH=[],nw=(a,b,o)=>{o.a=a;o.b=b;SH.push(o)};
 const po=(s,b,so)=>{PO.shaft.value=s;PO.bloom.value=b;PO.soft.value=so||0};
 const ROT=[.46,.012,.010],ROSA=[.80,.20,.31],WEI=[1,1,1],SCH=[.018,.018,.02],mixc=(a,b,k)=>a.map((v,i)=>lerp(v,b[i],k));
