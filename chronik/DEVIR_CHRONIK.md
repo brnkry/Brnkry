@@ -29,13 +29,15 @@ Yeni oturum önce bu dosyayı, sonra `CLAUDE.md` ve `chronik/DERSLER.md` dosyala
   - Film: Deutsche Wochenschau Nr. 531 (6.11.1940) yaklaşık 17:27–17:52, Göring Kanal kıyısında, "Major Wick … meldet dem Reichsmarschall das Richthofengeschwader". Nr. 532 HD (archive.org youtube-zUU-LNi7FBc) 14:01–17:06 Bf 109 ve Spitfire. Why We Fight: Battle of Britain (gemeinfrei) RAF sahneleri. Kamera-MG Bf 109.
   - Eksik: Commons'tan 16 dosya (Wick'in kupası ve nişanı, Dundas portresi ve anıtı, 609 Squadron, Isle of Wight), Bundesarchiv'den 6 dosya. İndirilen materyal Boran'a `Wick_Material.zip` olarak gönderildi; bulut bilgisayarı kapanınca kopyası silinir, gerekirse katalogdan yeniden indirilir.
 
-## "Die zwei Streifen am Kragen" (CDM, 16:9, 9:27): yedi kısım, tam film v1
+## "Die zwei Streifen am Kragen" (CDM, 16:9, 9:27): yedi kısım, tam film v2
 - Klasör `chronik/kragen/`: senaryo `SENARYO_v4.md`, üslup kararları `PLAN_v2.md`, kaynaklar `RAPOR.md` ve `gorsel/KAYNAKLAR_yeni.tsv`.
 - Görüntü: three.js (headless Chromium), `kod/teilN_3d.js` + ortak `motor3d.js`, `ortak.js`; doku üretimi `hazirla*.py`; render `render3d.mjs` (60 karelik parçalar, 4 işlem). Bütün film siyah beyaz, yalnızca armalar renkli. Bu videoda gamalı haç bulanıklaştırılmaz (Boran'ın kararı).
 - Ses: Jon (Catalyst), `musik/jon_teil*.mp3`; `ses_film.py` bütün filmin tek miksini yapar (Kısım 1 için `musik/jon_teil1_vcut.flac`). Cümle araları 0,73 ile 0,75 sn (`ara_olc.py` ile ölçülür). Müzik A/B dönüşümlü, geçişler kısım başlarında.
 - Kısım süreleri (kare): 2665, 2160, 2225, 1830, 1920, 1480, 1900 (25 fps).
 - Doğruluk düzeltmeleri: Camp Ritchie "etwa 2.000 jüdische Flüchtlinge aus Deutschland" (USHMM); savaş sonrası Reibert için yıl verilmez.
-- Kalan: Boran'ın onayı, sonra yükleme paketi (thumbnail, metadata.md, İngilizce SRT, story).
+- Kapak (Boran'ın seçtiği tasarım): `thumbnails/Kragen_FINAL.jpg` (WAS BEDEUTET DAS?) ve `Kragen_FINAL_2.jpg` (WAS BEDEUTEN DIESE STREIFEN?): renkli adam, savaş arka planı, kırmızı kutudan çıkan siyah kenarlı ok. Kod: `kapak3_katman.py`, `kapak2_yazi.mjs` (F, F2).
+- Yükleme paketi hazır: `metadata.md`, `untertitel/` (DE + EN SRT, `srt.py`, metin `zeilen.txt`), `social/` (topluluk görseli, story görseli; story videosu `story.mjs` ile üretilir, mp4 depoya girmez).
+- Kalan: Boran'ın yüklemesi.
 
 ## Diğer açık işler
 - Wainwright v2, Balck v2 düzeltmeleri, Bismarck CDM Short (eski görev listesinden).

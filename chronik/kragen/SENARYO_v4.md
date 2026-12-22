@@ -5,6 +5,8 @@ Bilgiler v3 ile aynı kaynaklara dayanır (RAPOR.md). Bölüm adları yalnızca 
 
 ## 1. Kısım: Giriş ve iki kitap
 
+> Not: Filmdeki son seslendirme bu kısımda biraz farklıdır (iki kitap girişte tanıtılır). Filmin kesin metni: `untertitel/zeilen.txt`.
+
 **DE:** Fast jeder Soldat des deutschen Heeres trug am Kragen zwei schmale Streifen, die weder seinen Dienstgrad noch seine Tapferkeit zeigten und deren Muster älter war als das Deutsche Reich. Auf alten Fotos werden sie trotzdem oft für ein Rangabzeichen gehalten. Den Rang verrieten aber drei andere Stellen der Uniform: der Kragenrand, die Schulter und der Ärmel. Wer sie kennt, kann ein altes Soldatenfoto fast wie einen Ausweis lesen. Diese beiden Männer tragen dieselben zwei Streifen und haben doch verschiedene Dienstgrade. Am Ende dieses Videos lest ihr beide Fotos selbst.
 Deutsche Rekruten lernten das aus einem Buch, das bei ihnen nur der Reibert hieß. Sein richtiger Titel war Der Dienstunterricht im Heere, und darin stand alles, was ein Rekrut wissen musste, vom Grüßen bis zum Gewehr. Im Frühjahr 1943 erschien dann in Washington ein zweites Buch, geschrieben für die andere Seite der Front. Es war in Camp Ritchie, Maryland, entstanden, in einem Ausbildungszentrum des Nachrichtendienstes, und es sollte amerikanischen Soldaten zeigen, woran man einen deutschen Gegner erkennt. Die beiden Bücher verfolgten entgegengesetzte Zwecke, doch über den Kragen sagten sie fast dasselbe. Um die zwei Streifen zu verstehen, müssen wir aber zuerst mehr als hundert Jahre zurück, zu den Soldaten, die dem preußischen König am nächsten standen.
 
