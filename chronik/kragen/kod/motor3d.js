@@ -17,7 +17,7 @@ R.setSize(W,H,false);R.outputColorSpace=T.LinearSRGBColorSpace;R.autoClear=true;
 export const M=await (await fetch('/a/meta.json')).json();
 const TX={};
 async function tex(n){const im=new Image();im.src='/a/'+n+'.png';await im.decode();const t=new T.Texture(im);t.colorSpace=T.NoColorSpace;t.generateMipmaps=true;t.minFilter=T.LinearMipmapLinearFilter;t.anisotropy=8;t.premultiplyAlpha=false;t.needsUpdate=true;TX[n]=t}
-await Promise.all(['r38','r41','drill','gew','ehr','hbc','hbt','hbf','hb4','hbp','map','man','man_bg','man_mask','gf','gf_bg','gf_mask','garde','litze','litze_n','desk'].map(tex));
+await Promise.all((window.KTEX||['r38','r41','drill','gew','ehr','hbc','hbt','hbf','hb4','hbp','map','man','man_bg','man_mask','gf','gf_bg','gf_mask','garde','litze','litze_n','desk']).map(tex));
 TX.desk.wrapS=TX.desk.wrapT=T.MirroredRepeatWrapping;
 export const TEX=TX;
 for(const w of[500,600,700]){const f=new FontFace('Saira',`url(/fonts/saira-condensed-latin-${w}-normal.woff)`,{weight:w});await f.load();document.fonts.add(f)}
