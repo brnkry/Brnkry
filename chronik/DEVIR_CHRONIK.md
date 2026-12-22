@@ -35,7 +35,7 @@ Yeni oturum önce bu dosyayı, sonra `CLAUDE.md` ve `chronik/DERSLER.md` dosyala
 - Ses: Jon (Catalyst), `musik/jon_teil*.mp3`; `ses_film.py` bütün filmin tek miksini yapar (Kısım 1 için `musik/jon_teil1_vcut.flac`). Cümle araları 0,73 ile 0,75 sn (`ara_olc.py` ile ölçülür). Müzik A/B dönüşümlü, geçişler kısım başlarında.
 - Kısım süreleri (kare): 2665, 2160, 2225, 1830, 1920, 1480, 1900 (25 fps).
 - Doğruluk düzeltmeleri: Camp Ritchie "etwa 2.000 jüdische Flüchtlinge aus Deutschland" (USHMM); savaş sonrası Reibert için yıl verilmez.
-- Kapak (Boran'ın seçtiği tasarım): `thumbnails/Kragen_FINAL.jpg` (WAS BEDEUTET DAS?) ve `Kragen_FINAL_2.jpg` (WAS BEDEUTEN DIESE STREIFEN?): renkli adam, savaş arka planı, kırmızı kutudan çıkan siyah kenarlı ok. Kod: `kapak3_katman.py` (adam + savaş), `kapak3d_yazi.mjs` (three.js ile 3D yazı ve ok: yıpranmış çelik, koyu lake kırmızı), `kapak3d_birlestir.py`. Boran düz yazıyı beğenmedi, kapak yazısı 3D ve sinematik olacak.
+- Kapak (Boran'ın seçtiği tasarım): `thumbnails/Kragen_FINAL.jpg` (WAS BEDEUTET DAS?) ve `Kragen_FINAL_2.jpg` (WAS BEDEUTEN DIESE STREIFEN?): renkli adam, savaş arka planı, kırmızı kutudan çıkan siyah kenarlı ok. Kod: `kapak3_katman.py` (adam + savaş), `kapak3d_yazi.mjs` (three.js ile 3D yazı ve ok: yıpranmış çelik, koyu lake kırmızı), `kapak3d_birlestir.py`. Boran 3D'den vazgeçti: yeni yön `kapak4.py` (gerçek asker, gerçek yıkıntı, gerçek ateş, yırtık kağıtta düz yazı), üç örnek `Kragen_Ruinen_1/2/3`, seçim bekleniyor.
 - Yükleme paketi hazır: `metadata.md`, `untertitel/` (DE + EN SRT, `srt.py`, metin `zeilen.txt`), `social/` (topluluk görseli, story görseli; story videosu `story.mjs` ile üretilir, mp4 depoya girmez).
 - Kalan: Boran'ın yüklemesi.
 

@@ -1,3 +1,6 @@
+**YENİ YÖN: Kragen_Ruinen_1/2/3** (Boran 3D'den vazgeçti; örnek videodaki gibi yanan yıkıntı ama tamamı gerçek görüntü). `kod/kapak4.py`, kesim `kod/kapak4_kes.py` (ISNet).
+Kaynaklar (kamu malı): yıkıntı = Leipzig, 21.06.1945, US Army, archive.org ADC-4815a (NAID 18616), 178. ve 25. saniye; ateş = To the Shores of Iwo Jima, 1945, archive.org ToTheShoresOfIwoJima; askerler = Fotothek ve Krammer portreleri (renklendirilmiş). Kıvılcım, kağıt ve ok çizim. Şapkadaki gamalı haç küçük daireyle bulanık.
+
 Yeni font turu (Boran görselle uyumlu font istedi): `Kragen_FINAL_Schablone_1/2` (Saira Stencil One, askeri şablon) ve `Kragen_FINAL_Plakat_1/2` (Anton, afiş, `GEN=1.16`). Renk: kırık gümüş yazı, koyu tuğla kırmızısı. Seçim bekleniyor.
 
 # Kapak ve başlık adayları (Boran'ın seçimi bekleniyor)
