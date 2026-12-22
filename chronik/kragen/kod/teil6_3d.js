@@ -61,7 +61,9 @@ const PS=foto('pst',1.5);
 nw(B[9],B[10],{s:PS.s,cam:t=>hand(k3(t,[[S(43.7),...PS.P(.55,.24),1.02,-7,20,-.5],[S(45.6),...PS.P(.48,.42),.88,-2,18,0],[S(47.8),...PS.P(.36,.62),.60,3,18,.3]]),t),dof:[.8],up(t){lamp(0,lerp(.35,-.05,up(t,S(44.4),3)),1.1,1.15);po(.6,.4)},ov(t){cap('GEFANGENE ZEIGEN IHREN DIENSTGRAD',t,S(44.5),B[10]+.1,.7)}});
 // 10 Litze für Litze, Stern für Stern: US-Lehrtafel
 const GA=foto('gap',1.6);
-nw(B[10],B[11],{s:GA.s,cam:t=>hand(k3(t,[[S(47.2),...GA.P(.76,.815),.46,-7,18,-.4],[S(48.2),...GA.P(.50,.815),.42,-2,16,0],[S(48.6),...GA.P(.52,.79),.45,0,16,0],[S(49.25),...GA.P(.78,.35),.46,2,16,.1],[S(50.2),...GA.P(.79,.32),.43,3,16,.2]]),t),dof:[.35],up(t){const k=ss(S(48.5),S(49.2),t);lamp(lerp(.15,.48,k),lerp(-.65,.35,k),.6,1.25);po(.6,.4)},ov(){}});
+const BX=S(48.72);
+nw(B[10],BX,{s:GA.s,cam:t=>hand(k3(t,[[S(47.2),...GA.P(.72,.815),.46,-7,18,-.4],[S(49.0),...GA.P(.54,.812),.42,-2,16,0]]),t),dof:[.35],up(t){lamp(.15,-.65,.6,1.25);po(.6,.4)},ov(){}});
+nw(BX,B[11],{s:GA.s,cam:t=>hand(k3(t,[[S(48.5),...GA.P(.76,.37),.50,-3,16,-.2],[S(50.2),...GA.P(.79,.32),.43,3,16,.2]]),t),dof:[.35],up(t){lamp(.48,.35,.6,1.25);po(.6,.4)},ov(){}});
 nw(B[11],END,{s:GA.s,cam:t=>hand(k3(t,[[S(49.7),...GA.P(.90,.66),.70,8,24,.6],[S(51.6),...GA.P(.78,.60),1.15,2,20,.2],[END,...GA.P(.55,.50),1.9,-3,18,-.2]]),t),dof:[.7],up(t){const k=ss(S(50),S(53.5),t);lamp(lerp(.62,.1,k),lerp(-.3,0,k),lerp(.8,1.7,k),1.1);po(.6,.4);PO.fade.value=1-ss(END-1.1,END-.05,t)},ov(t){cap('LEHRTAFEL DER US-ARMY',t,S(51.2),END-.7,.6)}});
 export const frame=film(SH,[B[1],B[2],B[3],B[5],B[6],B[7],B[8],B[9],B[10]],kapitel(6,'AUSNAHMEN'));
 window.SHB=B;
