@@ -1,3 +1,5 @@
+Yeni font turu (Boran görselle uyumlu font istedi): `Kragen_FINAL_Schablone_1/2` (Saira Stencil One, askeri şablon) ve `Kragen_FINAL_Plakat_1/2` (Anton, afiş, `GEN=1.16`). Renk: kırık gümüş yazı, koyu tuğla kırmızısı. Seçim bekleniyor.
+
 # Kapak ve başlık adayları (Boran'ın seçimi bekleniyor)
 **SON: Kragen_FINAL ve Kragen_FINAL_2 (3D yazı ve ok; `kod/kapak3d_yazi.mjs`, `kod/kapak3d_birlestir.py`).** Aşağıdakiler ara turlar.
 
