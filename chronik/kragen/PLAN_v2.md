@@ -396,3 +396,4 @@ Geçerli senaryo: SENARYO_v4.md. Başlık kartı yok, müzik kesintisiz tek par�
 - Giriş iki adamlı (jon v5). Kapanış cümlesi v5'ten.
 - Müzik: `chronik/tagfuertag/assets/musik/devam_musik_B_2026-12-14.mp3`, 28,3 saniyeden, tek parça. `kragen_musik.mp3` beğenilmedi, kullanılmaz.
 - Başlık kartı ve "KAPITEL 1 ZWEI BÜCHER" yazısı kalır. Siyah kutucuklu etiket yok. Son madde söylenince 2-3 saniye beklenir. Sahne geçişi: içeri dalarak (push), düz erime değil.
+- v6.1: yıl sayacı sesi = telefon alarm tekerleği tıkırtısı (`tock`, 3 yılda bir). Harita "Camp Ritchie, Maryland" cümlesinde; etiketler erschienen/entstanden. Her kısım bitince ses yazıya dökülüp görüntüyle yan yana kontrol edilir.

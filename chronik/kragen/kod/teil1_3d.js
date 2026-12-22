@@ -1,6 +1,6 @@
 // Kragen Teil 1 (v3): sahneler. Zaman = yeni ses zamanı (başlık arası 3,6 s eklendi).
 import {T,W,H,cl,ss,lerp,io,eo,up,K,gl,L,F,PO,page,bx,fr,flat,deskM,leaf,book,hard,card,shadow,man,litze,pencil,draw,M,TEX,prof} from './motor3d.js';
-export const END=103.3;
+export const END=105.3;
 const out=document.getElementById('o');out.width=W;out.height=H;const X=out.getContext('2d');
 const lj=await Promise.all([3,10,28].map(async i=>(await fetch(`/img/hbl${i}.json`)).json()));
 const jl=(k,j,l,a=0,b=99)=>{const w=lj[j][l].slice(a,b);return fr(k,Math.min(...w.map(q=>q[0])),Math.max(...w.map(q=>q[2])),Math.min(...w.map(q=>q[1])),Math.max(...w.map(q=>q[3])),7)};
@@ -110,7 +110,7 @@ add(53.3,61.05,()=>{const s=mkS();desk(s);const p=page('hbt'),cv=page('hbc'),b=h
 // 12 Önsöz: Camp Ritchie
 add(61.05,65.32,()=>{const s=mkS();desk(s);const p=page('hbf'),b=book(.68,1.1,.03,.07,page(null),p);s.add(b);const P=(u,v)=>{const q=b.pt(1,u,v);return[q.x,q.y,q.z]};p.tr(0,'(Dieses Handbuch wurde im Military\nIntelligence Training Center, Camp Ritchie,\nMaryland, erstellt.)',.49,.302,.84);
  return{s,cam:t=>hand(K(t,fr2([[61,...P(.62,.225),.46,16,40,1.6],[62.6,...P(.50,.245),.40,6,33,.6],[65.4,...P(.48,.255),.385,-7,31,-.7]])),t),dof:[1.4],
- up(t){lamp(.33,.28,.55,0.86);p.hl(t,[[jl('hbf',0,1,6,8),61.3,.95],[jl('hbf',0,2,0,2),62.3,.65],[jl('hbf',0,2,2,5),63.25,1.3]],[61.05,.45]);p.trp(t,61.95);PO.shaft.value=.8},ov(){}}});
+ up(t){lamp(.33,.28,.55,0.86);p.hl(t,[[jl('hbf',0,1,6,8),61.3,.95],[jl('hbf',0,2,0,2),62.3,.65],[jl('hbf',0,2,2,5),63.2,1.05]],[61.05,.45]);p.trp(t,61.95);PO.shaft.value=.8},ov(){}}});
 // 13 Ordu haritası, kurşun kalem rota
 add(65.32,68.25,()=>{const s=mkS();desk(s,-.012);const mm=flat(`uniform sampler2D tP;uniform float uFd,uDof;void main(){vec4 q=texture2D(tP,vUv);float g=mix(q.r,q.g,clamp((abs(vD-uFd)-.10)*uDof,0.,1.));float f=.93+.07*smoothstep(0.,.02,abs(fract(vUv.x*4.)-.5))*1.;float fo=.5-abs(fract(vUv.x*3.+.5)-.5);g*=1.-.10*exp(-fo*fo*9000.);g*=.96+.08*fb(vUv*vec2(420.,240.));gl_FragColor=vec4(vec3(.99,1.,1.)*g*lit(vP,vec3(0,0,1)),1.);}`,{tP:{value:TEX.map}});
  const m=new T.Mesh(new T.PlaneGeometry(3.84,2.16),mm);s.add(m);const sd=shadow(3.84,2.16,.08,.9);sd.position.z=-.008;s.add(sd);const c=document.createElement('canvas');c.width=1800;c.height=1500;const x=c.getContext('2d'),tx=new T.CanvasTexture(c);tx.generateMipmaps=true;tx.minFilter=T.LinearMipmapLinearFilter;tx.anisotropy=8;tx.premultiplyAlpha=false;
@@ -121,7 +121,7 @@ add(65.32,68.25,()=>{const s=mkS();desk(s,-.012);const mm=flat(`uniform sampler2
  up(t){x.clearRect(0,0,c.width,c.height);x.lineCap='round';x.lineJoin='round';const col='rgb(16,50,130)';x.strokeStyle=col;x.fillStyle=col;const[wx,wy]=C(...WA),[rx,ry]=C(...RI);x.beginPath();x.arc(wx,wy,13,0,7);x.fill();
   const m=io(up(t,65.75,2.0)),kk=.70,k=Math.min(1,m/kk),r=cl((m-kk)/(1-kk));
   x.lineWidth=12;x.beginPath();for(let i=0;i<=80*k;i++){const[a,b]=C(...Q(i/80));x[i?'lineTo':'moveTo'](a,b)}if(k>0&&k<1)x.lineTo(...C(...Q(k)));if(r>0)for(let i=0;i<=70*r;i++)x.lineTo(...C(...RG(A0-i/70*6.4)));x.stroke();
-  const T3=(s,a,b,sz,p,al='left')=>{if(p<=0)return;x.save();x.globalAlpha=p;x.font=`700 ${sz}px Saira`;x.letterSpacing='4px';x.textAlign=al;x.fillText(s,a,b);x.restore()};T3('CAMP RITCHIE',rx+96,ry-40,104,up(t,67.15,.5));T3('WASHINGTON',wx+36,wy+34,92,up(t,65.6,.5));T3('ca. 100 km',(wx+rx)/2-170,(wy+ry)/2+90,98,up(t,66.9,.5),'right');tx.needsUpdate=true;
+  const T3=(s,a,b,sz,p,al='left')=>{if(p<=0)return;x.save();x.globalAlpha=p;x.font=`700 ${sz}px Saira`;x.letterSpacing='4px';x.textAlign=al;x.fillText(s,a,b);x.restore()};T3('CAMP RITCHIE',rx+96,ry-34,104,up(t,67.15,.5));T3('WASHINGTON',wx+36,wy+34,92,up(t,65.6,.5));T3('ca. 100 km',(wx+rx)/2-170,(wy+ry)/2+90,98,up(t,66.9,.5),'right');T3('entstanden',rx+98,ry+82,84,up(t,67.4,.4));T3('erschienen',wx+40,wy-62,84,up(t,65.95,.4));tx.needsUpdate=true;
   const tp=r>0?RG(A0-6.4*r):Q(k),lift=(1-io(up(t,65.05,.72)))*.45+io(up(t,67.68,.75))*.5;const[a,b]=w2(...tp);pen.position.set(a+lift*1.7,b-lift*.9,.003+lift*.5);pen.rotation.set(.62,0,-.75);lamp(-.15,.05,.95,.98);PO.shaft.value=.8},ov(){}}});
 // 14 Düşmanı neyinden tanırsın: levha
 add(68.25,70.62,()=>{const s=mkS();desk(s);const p=page('hbp'),b=book(.68,1.1,.05,.06,page('hbt'),p);s.add(b);const P=(u,v)=>{const q=b.pt(1,u,v);return[q.x,q.y,q.z]};p.tr(0,'(Unteroffiziere)',.5,.028,.36);const vs=[.137,.223,.302,.377,.455,.545,.636,.728].map(v=>v);
@@ -166,12 +166,17 @@ nw(37.64,46.96,{s:DUO.s,cam:t=>hand(K(t,fr2([[37.6,-.02,-.12,.06,1.44,4,0,.3,1],
   const b=1-ss(46.3,46.7,t);foot(b*ss(41.1,41.5,t),420,.88);for(const v of[DUO.g.px(870,1168),DUO.f.px(876,1168)]){const x=P2(v,c)[0],q=txt('DIENSTGRAD',62,700,.12),l=x-(q.w+70)/2;T2('DIENSTGRAD',l,H-112,{sz:62,wt:700,sp:.12,p:up(t,41.35,.35),a:b});T2('?',l+q.w+28,H-114,{sz:96,wt:700,sp:0,p:up(t,41.75,.3),a:b,col:'#A9C4E6'})}}});
 // başlık, sonra kitap bölümü olduğu gibi v4
 sf(46.96,50.02,6,17.91);
-{const b=[32.78,42.92,48.52,53.3,61.05,65.32,68.25,70.62,75.72],d=17.11;for(let i=0;i<8;i++)sf(i?b[i]+d:50.02,i==7?93.1:b[i+1]+d,7+i,d)}
-re(93.1,96.0,15,[[93.0,75.7],[93.7,77.0],[94.5,78.0],[96.1,78.95]]);
-re(96.0,98.12,16,[[96,78.85],[98.2,81.4]]);
-nw(98.12,103.3,{s:gard.s,cam:t=>hand(K(t,fr2([[98.1,.12,-.02,0,1.18,-14,30,-1.6],[100.3,-.10,.0,0,.92,-4,22,-.4],[103.4,-.30,.02,0,.66,4,18,.5]])),t),dof:[.9],up(t){lamp(-.15,.05,1.0,1.15);PO.shaft.value=.8;PO.bloom.value=.5;PO.fade.value=1-ss(102.2,103.2,t)},ov(t){T2('PREUSSISCHE GARDE, BERLIN',120,H-120,{sz:44,wt:700,sp:.1,p:up(t,99.3,.8),a:1-ss(102.0,102.7,t)})}});
+{const b=[32.78,42.92,48.52,53.3,61.05],d=17.11;for(let i=0;i<4;i++)sf(i?b[i]+d:50.02,b[i+1]+d,7+i,d)}
+// "in Camp Ritchie, Maryland": önsöz satırı, hemen ardından harita; harita cümle bitmeden ve nefeste tamamlanır
+sf(78.16,81.45,11,17.11);sf(81.45,84.95,12,16.13);
+// "Es sollte amerikanischen Soldaten zeigen, woran man ...": açık kitaptan levhaya dalış
+{const o=OLD[13],m=t=>Math.max(68.2,t-19.11);nw(84.95,89.73,{s:o.s,dof:[.6],cam:t=>{const k=hand(o.cam(m(t)),t,.5),x=1-io(up(t,84.7,2.75));k[3]*=1+1.35*x;k[0]-=.30*x;k[1]-=.22*x;return k},up(t){o.up(m(t));const x=1-ss(85.5,87.4,t);L.uL.value.z+=.75*x;L.uL.value.x-=.3*x;L.uL.value.y-=.2*x},ov(){}})}
+sf(89.73,95.1,14,19.11);
+re(95.1,98.0,15,[[95.0,75.7],[95.7,77.0],[96.5,78.0],[98.1,78.95]]);
+re(98.0,100.12,16,[[98,78.85],[100.2,81.4]]);
+nw(100.12,105.3,{s:gard.s,cam:t=>hand(K(t,fr2([[100.1,.12,-.02,0,1.18,-14,30,-1.6],[102.3,-.10,.0,0,.92,-4,22,-.4],[105.4,-.30,.02,0,.66,4,18,.5]])),t),dof:[.9],up(t){lamp(-.15,.05,1.0,1.15);PO.shaft.value=.8;PO.bloom.value=.5;PO.fade.value=1-ss(104.2,105.2,t)},ov(t){T2('PREUSSISCHE GARDE, BERLIN',120,H-120,{sz:44,wt:700,sp:.1,p:up(t,101.3,.8),a:1-ss(104.0,104.7,t)})}});
 // sinematik geçiş: çıkan sahne içeri dalar, giren sahne geriden gelip yerine oturur
-for(const p of[10.82,27.42,37.64,46.96,50.02,98.12]){const o=SH.find(q=>q.b==p),n=SH.find(q=>q.a==p),zc=(q,f)=>{const g=q.cam,u=q.up;q.cam=t=>{const k=g(t).slice();k[3]*=f(t)[0];return k};q.up=t=>{u(t);PO.soft.value=Math.max(PO.soft.value,f(t)[1])}};
+for(const p of[10.82,27.42,37.64,46.96,50.02,81.45,84.95,100.12]){const o=SH.find(q=>q.b==p),n=SH.find(q=>q.a==p),zc=(q,f)=>{const g=q.cam,u=q.up;q.cam=t=>{const k=g(t).slice();k[3]*=f(t)[0];return k};q.up=t=>{u(t);PO.soft.value=Math.max(PO.soft.value,f(t)[1])}};
  zc(o,t=>{const x=up(t,p-.6,.72);return[1-.66*x*x*x,1.5*x*x*x]});zc(n,t=>{const x=1-up(t,p-.21,.95);return[1+.85*x*x*x,1.4*x*x*x*x]})}
 // zaman: cümle araları uzar, hareket oraya yayılır (zaman.json)
 const INS=await (await fetch('/a/zaman.json')).json();
