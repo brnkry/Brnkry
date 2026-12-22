@@ -37,14 +37,8 @@ def page(s=1.0):   # yumuşak kâğıt hışırtısı: tek nefes, tiz yok, çıt
 def soft(): u=np.arange(int(.6*SR))/SR; return (np.sin(2*np.pi*62*u)*np.exp(-u*11)+bp(noise(.6),70,320)*np.exp(-u*16)*.8)*(1-np.exp(-u*220))
 def tock(k=1.):   # telefon alarm tekerleği: kısa, kuru, tok tıkırtı
     u=np.arange(int(.03*SR))/SR; return (np.sin(2*np.pi*1750*k*u)*np.exp(-u*420)+.8*np.sin(2*np.pi*820*k*u)*np.exp(-u*300)+.5*bp(noise(.03),2500,6500)*np.exp(-u*900))*(1-np.exp(-u*9000))
-io=lambda x:np.where(x<.5,4*x**3,1-(-2*x+2)**3/2)
-def rad(sahne,eski,a0,sure,y0,fark):   # her 3 yılda bir tık; hız yıl sayacıyla birebir
-    g=np.linspace(0,1,4000); Y=y0-fark*io(g); last=y0; tl=-9; c=0
-    for x,y in zip(g,Y):
-        s_=np.interp(a0+x*sure,eski,sahne); T=float(mp(s_))
-        if a0+x*sure<=eski[-1] and last-y>=3 and T-tl>.036: i=int(T*SR); a=tock(1+.03*((c%3)-1)); fx[i:i+len(a)]+=(a*(.075+.02*(c%2)))[:len(fx)-i,None]; last=y; tl=T; c+=1
-    print('tik',c,'son yil',round(last))
-rad((8.0,10.82),(7.92,10.78),8.2,3.1,1943,108); rad((98.0,100.2),(78.85,81.4),78.95,2.25,1943,129)
+for q in json.load(open(sys.argv[4].replace('zaman3d','tik'))):   # sayaçla aynı kare listesi: rakam değiştiği karede tek tık
+    for c,(f,y) in enumerate(q[1:]): i=int(f/25*SR); a=tock(1+.02*(c%2)); fx[i:i+len(a)]+=(a*.10)[:n-i,None]
 put(boom(41,3.4),46.98,.11)
 for x,s_ in((28.67,1.0),(29.51,1.0),(65.73,1.1),(66.46,1.1),(68.91,.9),(70.53,1.3)): put(page(s_),x,.030)
 for x,g in((32.32,.05),(60.61,.035),(61.36,.035),(71.81,.035),(90.06,.04)): put(soft(),x,g)

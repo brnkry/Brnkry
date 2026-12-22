@@ -36,12 +36,14 @@ function num(c,n,s,v,dx,dy,t,t0,a,ob=MAN.m,L2=235){const p=io(up(t,t0,.7));if(p<
  X.save();X.globalAlpha=a*.9;X.strokeStyle='#C4D4E4';X.lineWidth=2;X.shadowColor='rgba(0,0,0,.6)';X.shadowBlur=8;X.beginPath();X.moveTo(x,y);X.lineTo(x+dx*k,y+dy*k);if(d>L1)X.lineTo(x1+g*(d-L1),y1);X.stroke();X.restore();
  const X0=g>0?x1+14:x1-L2;T2(String(n),X0,y1-62,{sz:104,wt:700,sp:0,p:up(t,t0+.25,.5),a});T2(s,X0+70,y1-34,{sz:40,wt:700,sp:.12,p:up(t,t0+.35,.55),a,col:'#C4D4E4'})}
 function dust(t,a=1){X.save();X.globalCompositeOperation='lighter';for(let i=0;i<46;i++){const r=(i*73.13)%1,s=.6+((i*37.7)%10)/10*2.2,q=((i*127.1)%97)/97,x=((q*W*1.2+t*(8+s*9)+60*Math.sin(t*.3+i))%(W*1.2))-W*.1,y=(((i*311.7)%89)/89*H*1.2+t*(-5-s*4)+40*Math.sin(t*.23+i*2)+H*24)%(H*1.2)-H*.1;const rr=s*(i%9==0?7:2.1),al=(i%9==0?.05:.16)*(.6+.4*Math.sin(t*.9+i*1.7))*a*Math.exp(-x/W*1.1);const g=X.createRadialGradient(x,y,0,x,y,rr*1.6);g.addColorStop(0,`rgba(200,218,240,${al})`);g.addColorStop(1,'rgba(200,218,240,0)');X.fillStyle=g;X.fillRect(x-rr*2,y-rr*2,rr*4,rr*4)}X.restore()}
-// yıl sayacı + kayan zaman cetveli
-function years(yr,t,a,marks,spd){X.save();X.globalAlpha=a;const cy=H-150,px=17;const g=X.createLinearGradient(0,H-330,0,H);g.addColorStop(0,'rgba(2,4,8,0)');g.addColorStop(1,'rgba(2,4,8,.78)');X.fillStyle=g;X.fillRect(0,H-330,W,330);
+// yıl sayacı + kademeli zaman cetveli: tik.json'daki karede yıl atlar, aynı karede ses tıklar
+const TIK=await (await fetch('/a/tik.json')).json();
+const kademe=i=>{const f=Math.round(PO.t.value*25),q=TIK[i];let j=0;while(j<q.length-1&&f>=q[j+1][0])j++;const y=q[j][1],hit=j>0&&f==q[j][0];return{y,yr:hit?y+.38*(q[j-1][1]-y):y,hit}};
+function years(yr,t,a,marks,spd,yS=yr,dy=0){X.save();X.globalAlpha=a;const cy=H-150,px=17;const g=X.createLinearGradient(0,H-330,0,H);g.addColorStop(0,'rgba(2,4,8,0)');g.addColorStop(1,'rgba(2,4,8,.78)');X.fillStyle=g;X.fillRect(0,H-330,W,330);
  X.strokeStyle='rgba(205,220,240,.75)';for(let y=Math.floor(yr-62);y<yr+62;y++){const x=W/2+(y-yr)*px,k=Math.exp(-(((x-W/2)/620)**2));X.globalAlpha=a*k;X.lineWidth=y%10==0?2.4:1.3;X.beginPath();X.moveTo(x,cy+34);X.lineTo(x,cy+(y%10==0?62:47));X.stroke();if(y%10==0)T2(String(y),x,cy+88,{sz:24,wt:500,sp:.06,al:'c',a:a*k*.8,col:'#C4D4E4'})}
  for(const[y,s]of marks){const x=W/2+(y-yr)*px,k=Math.exp(-(((x-W/2)/620)**2));if(k<.02)continue;X.globalAlpha=a*k;X.strokeStyle='#80A2CC';X.lineWidth=4;X.beginPath();X.moveTo(x,cy-44);X.lineTo(x,cy+64);X.stroke();T2(s,x+18,cy-22,{sz:40,wt:700,sp:.08,a:a*k,col:'#BCD4F4'})}
  X.restore();X.save();X.globalAlpha=a;X.fillStyle='#EEF3FA';X.beginPath();X.moveTo(W/2,cy+28);X.lineTo(W/2-9,cy+14);X.lineTo(W/2+9,cy+14);X.fill();X.restore();
- const s=String(Math.round(yr));const q=txt('0',190,700,0),wd=q.w+6;for(let i=0;i<4;i++){const n=Math.min(6,1+Math.floor(spd*(i==3?.12:i==2?.02:0)));for(let j=0;j<n;j++)T2(s[i],W/2+(i-1.5)*wd,cy-172+(j-(n-1)/2)*13,{sz:190,wt:700,sp:0,al:'c',a:a/Math.pow(n,.72)})}}
+ const s=String(Math.round(yS));const q=txt('0',190,700,0),wd=q.w+6;for(let i=0;i<4;i++){const n=Math.min(6,1+Math.floor(spd*(i==3?.12:i==2?.02:0)));for(let j=0;j<n;j++)T2(s[i],W/2+(i-1.5)*wd,cy-172+dy+(j-(n-1)/2)*13,{sz:190,wt:700,sp:0,al:'c',a:a/Math.pow(n,.72)})}}
 
 // ===== SAHNELER =====
 const fr2=k=>{k.free=1;return k};
@@ -60,7 +62,7 @@ add(0,7.92,()=>({s:MAN.s,cam:t=>hand(mcam(K(t,fr2([[0,800,1080,640,-24,-1.2],[1.
 // 2 Dokuma şerit, yıllar geriye
 const LI=(()=>{const s=mkS(),m=litze();s.add(m);return{s,m}})();
 add(7.92,10.78,()=>({s:LI.s,cam:t=>hand(K(t,fr2([[7.9,-.62,.10,0,.62,-30,52,-3],[10.8,.18,.02,0,.52,-16,58,1.5]])),t,.6),dof:[1.9],up(t){const k=up(t,7.9,2.9);LI.m.u.uLp.value.set(lerp(-1.3,.9,k),.62,.34);LI.m.u.uI.value=1.0*ss(7.9,8.2,t);PO.shaft.value=.25},
- ov(t){const e=x=>1943-108*io(up(x,8.2,3.1));years(e(t),t,ss(8.0,8.35,t),[[1871,'1871  DEUTSCHES REICH']],Math.abs(e(t+.04)-e(t))*25)}}));
+ ov(t){const q=kademe(0);years(q.yr,t,ss(7.95,8.2,t),[[1871,'1871  DEUTSCHES REICH']],0,q.y,q.hit?-16:0)}}));
 // 3 wer ein Mann war
 add(10.78,15.22,()=>({s:MAN.s,cam:t=>hand(mcam(K(t,fr2([[10.75,905,1500,900,18,.6],[12.3,960,1440,820,8,.2],[14.0,900,1230,700,-6,-.4],[15.3,850,1100,520,-14,-.8]]))),t,.8),
  up(t){const o=1-ss(14.0,14.9,t);MAN.m.u.uC.value.set(up(t,11.9,.8)*o,up(t,12.7,.8)*o,up(t,13.2,.8)*o);MAN.m.u.uG.value.set(pulse(t,12.0),pulse(t,12.8),pulse(t,13.3));const l=K(t,[[10.8,900,1500,.8],[13.6,900,1400,.75],[15,800,1070,.5]]);manLook(...l,1.02);PO.shaft.value=.5;PO.bloom.value=.45},
@@ -136,7 +138,7 @@ add(75.72,78.85,()=>{const s=mkS();desk(s);const p=page('hb4'),b=book(.68,1.1,.0
  return{s,cam:t=>hand(K(t,fr2([[75.7,...P(.62,.69),.42,-14,40,-1.6],[77.2,...P(.56,.72),.33,-4,33,-.3],[78.9,...P(.50,.765),.345,6,31,.9]])),t),dof:[1.6],up(t){lamp(.34,-.25,.5,0.86);p.hl(t,[[cp,75.95,1.0],[tw,77.35,.85]],[75.75,.45]);p.trp(t,77.75);PO.shaft.value=.8},ov(){}}});
 // 17 1943 -> 1814
 add(78.85,81.5,()=>({s:LI.s,cam:t=>hand(K(t,fr2([[78.8,.35,.02,0,.85,20,40,2],[81.5,-.62,.06,0,.40,-10,54,-1.5]])),t,.5),dof:[1.9],up(t){const k=up(t,78.8,2.7);LI.m.u.uLp.value.set(lerp(1.4,-.75,k),.55,.32);LI.m.u.uI.value=1.05;LI.m.u.uB.value=0;PO.shaft.value=.25;PO.bloom.value=.6},
- ov(t){const e=x=>1943-129*io(up(x,78.95,2.25));years(e(t),t,ss(78.9,79.15,t),[[1871,'1871  DEUTSCHES REICH']],Math.abs(e(t+.04)-e(t))*25)}}));
+ ov(t){const q=kademe(1);years(q.yr,t,ss(78.85,79.05,t),[[1871,'1871  DEUTSCHES REICH']],0,q.y,q.hit?-16:0)}}));
 
 // ===== YENİ SAHNELER (v5) =====
 const DUO=(()=>{const s=mkS(),f=man(),g=man('gf',-.02,.34);f.position.x=.66;g.position.set(-.67,-.10,.02);g.scale.setScalar(1.04);g.children[0].visible=false;f.children[0].position.x=-.66;s.add(f,g);s.updateMatrixWorld(true);return{s,f,g}})();
@@ -180,7 +182,7 @@ for(const p of[10.82,27.42,37.64,46.96,50.02,81.45,84.95,100.12]){const o=SH.fin
  zc(o,t=>{const x=up(t,p-.6,.72);return[1-.66*x*x*x,1.5*x*x*x]});zc(n,t=>{const x=1-up(t,p-.21,.95);return[1+.85*x*x*x,1.4*x*x*x*x]})}
 // zaman: cümle araları uzar, hareket oraya yayılır (zaman.json)
 const INS=await (await fetch('/a/zaman.json')).json();
-const cum=t=>INS.reduce((q,[p,a,w])=>q+a*ss(p-w,p+w,t),0),inv=n=>{let a=0,b=n;for(let i=0;i<40;i++){const m=(a+b)/2;m+cum(m)<n?a=m:b=m}return(a+b)/2};
+const cum=t=>INS.reduce((q,[p,a,w])=>q+a*ss(p-w,p+w,t),0),inv=n=>{let a=0,b=n+3;for(let i=0;i<40;i++){const m=(a+b)/2;m+cum(m)<n?a=m:b=m}return(a+b)/2};
 export const TOTAL=END+INS.reduce((q,i)=>q+i[1],0);
 const cam=new T.PerspectiveCamera(FOV,W/H,.02,60),cp=cam.clone(),tmp=document.createElement('canvas');tmp.width=W;tmp.height=H;const TX2=tmp.getContext('2d');
 const HARD=[],DW=.21;
