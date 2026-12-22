@@ -11,9 +11,14 @@ const no = (n, x, y) => `<circle cx="${x}" cy="${y}" r="34" fill="#0b1420" strok
 // kavisli, ucu dolgun ok (beyaz)
 const ok = (a, c, e, w = 13, h = 50) => { const an = Math.atan2(e[1] - c[1], e[0] - c[0]), q = [e[0] - h * .8 * Math.cos(an), e[1] - h * .8 * Math.sin(an)], hd = d => [e[0] - h * Math.cos(an - d * .55), e[1] - h * Math.sin(an - d * .55)];
   return `<path d="M${a} Q${c} ${q}" fill="none" stroke="#fff" stroke-width="${w}" stroke-linecap="round"/><polygon points="${hd(-1)} ${e} ${hd(1)}" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round"/>`; };
+const OK = process.env.OK || '#9fd0ff';
+// büyük ok: soru işaretinden apoletin çevresinden yakaya, koyu konturlu
+const okB = (a, c1, c2, e, renk, w = 21, h = 66) => { const an = Math.atan2(e[1] - c2[1], e[0] - c2[0]), q = [e[0] - h * .8 * Math.cos(an), e[1] - h * .8 * Math.sin(an)], hd = d => [e[0] - h * Math.cos(an - d * .56), e[1] - h * Math.sin(an - d * .56)];
+  const g = (r, k) => `<path d="M${a} C${c1} ${c2} ${q}" fill="none" stroke="${r}" stroke-width="${w + k}" stroke-linecap="round"/><polygon points="${hd(-1)} ${e} ${hd(1)}" fill="${r}" stroke="${r}" stroke-width="${6 + k}" stroke-linejoin="round"/>`;
+  return g('#0b0d10', 13) + g(renk, 0); };
 const V = {
-  W1: [T(700, 34, [['WAS', 176, 'w'], ['BEDEUTET', 138, 'w'], ['DAS?', 210, 'b']]), ok([815, 488], [735, 488], [646, 562], 12, 46)],
-  W2: [T(700, 74, [['WAS BEDEUTEN', 92, 'w'], ['DIESE', 176, 'w'], ['STREIFEN?', 134, 'b']]), ok([815, 436], [775, 512], [646, 562], 12, 46)],
+  W1: [T(700, 34, [['WAS', 176, 'w'], ['BEDEUTET', 138, 'w'], ['DAS?', 210, 'b']]), okB([985, 496], [1030, 690], [830, 745], [652, 628], OK)],
+  W2: [T(700, 74, [['WAS BEDEUTEN', 92, 'w'], ['DIESE', 176, 'w'], ['STREIFEN?', 134, 'b']]), okB([985, 440], [1040, 690], [830, 745], [652, 628], OK)],
   N1: [T(44, 118, [['GLEICHE', 124, 'w'], ['STREIFEN', 116, 'w']]) + T(1240, 118, [['ANDERER', 104, 'b'], ['RANG', 160, 'b']], 'right'), ''],
   N2: [T(745, 92, [['KEIN', 250, 'w'], ['RANG', 228, 'b']]), cizgi([840, 520], [722, 520], [632, 572]) + nokta(624, 577, 11)],
   N3: [T(846, 200, [['WER', 228, 'w'], ['BEFIEHLT?', 103, 'b']]), ''],
