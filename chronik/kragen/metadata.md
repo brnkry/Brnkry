@@ -7,7 +7,7 @@ Video: `Kragen_Film_v2.mp4` (am Handy: `Kragen_Film_Handy.mp4`, H.265, eine Date
 |---|---|---|---|
 | A (empfohlen) | Warum deutsche Soldaten zwei Streifen am Kragen trugen | Alman askerleri yakada neden iki şerit taşıdı | `thumbnails/Kragen_FINAL.jpg` (WAS BEDEUTET DAS?) |
 | B | Woran man den Dienstgrad deutscher Soldaten WIRKLICH erkennt | Alman askerinin rütbesi GERÇEKTEN nereden anlaşılır | `thumbnails/Kragen_FINAL_2.jpg` (WAS BEDEUTEN DIESE STREIFEN?) |
-| C | Altes Foto in Uniform: Was der Kragen WIRKLICH verrät | Üniformalı eski fotoğraf: yaka GERÇEKTEN neyi ele verir | wie A |
+| C | Altes Foto in Uniform: Was der Kragen WIRKLICH verrät | Üniformalı eski fotoğraf: yaka GERÇEKTEN neyi ele verir | `thumbnails/Kragen_Ruinen_3.jpg` (Mann mit Schirmmütze, WAS BEDEUTET DAS?) |
 
 ## Beschreibung
 ```
