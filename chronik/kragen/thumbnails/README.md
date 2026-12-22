@@ -1,5 +1,7 @@
 # Kapak ve başlık adayları (Boran'ın seçimi bekleniyor)
-**Güncel adaylar: Kragen_5 (WAS BEDEUTET DAS?) ve Kragen_6 (WAS BEDEUTEN DIESE STREIFEN?).** Boran'ın isteği: arka plan savaş, gözlüklü Feldwebel, armalar önde ve onun renkli fotoğrafından. Arka plan: fotoğrafın kendi siperi + San Pietro (US Army Signal Corps, 1943, gemeinfrei) dumanı ve savaş alanı. Üretim: `kod/kapak3_katman.py ASSET_DIR GORSEL_DIR OUT W1|W2`, sonra `kod/kapak2_yazi.mjs`.
+**SON: Kragen_FINAL ve Kragen_FINAL_2 (3D yazı ve ok; `kod/kapak3d_yazi.mjs`, `kod/kapak3d_birlestir.py`).** Aşağıdakiler ara turlar.
+
+**Önceki adaylar: Kragen_5 (WAS BEDEUTET DAS?) ve Kragen_6 (WAS BEDEUTEN DIESE STREIFEN?).** Boran'ın isteği: arka plan savaş, gözlüklü Feldwebel, armalar önde ve onun renkli fotoğrafından. Arka plan: fotoğrafın kendi siperi + San Pietro (US Army Signal Corps, 1943, gemeinfrei) dumanı ve savaş alanı. Üretim: `kod/kapak3_katman.py ASSET_DIR GORSEL_DIR OUT W1|W2`, sonra `kod/kapak2_yazi.mjs`.
 Büyük konturlu ok: buz mavisi varsayılan, başka renk için `OK='#e5261f'` ortam değişkeni.
 Kırmızı sürümler (Boran istedi): Kragen_7 (önerilen, beyaz yazı kırmızı kutuda, ok beyaz konturlu; R3) ve Kragen_8 (düz kırmızı yazı; R1). Kontrast (gri zeminde): beyaz 11.4, mavi 7.0, düz kırmızı 3.0; kırmızı kutuda beyaz 4.9. Hedef en az 4.5.
 Kragen_1 ile 4 önceki tur, Boran istemedi.
