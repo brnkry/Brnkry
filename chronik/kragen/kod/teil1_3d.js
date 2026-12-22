@@ -172,7 +172,7 @@ re(96.0,98.12,16,[[96,78.85],[98.2,81.4]]);
 nw(98.12,103.3,{s:gard.s,cam:t=>hand(K(t,fr2([[98.1,.12,-.02,0,1.18,-14,30,-1.6],[100.3,-.10,.0,0,.92,-4,22,-.4],[103.4,-.30,.02,0,.66,4,18,.5]])),t),dof:[.9],up(t){lamp(-.15,.05,1.0,1.15);PO.shaft.value=.8;PO.bloom.value=.5;PO.fade.value=1-ss(102.2,103.2,t)},ov(t){T2('PREUSSISCHE GARDE, BERLIN',120,H-120,{sz:44,wt:700,sp:.1,p:up(t,99.3,.8),a:1-ss(102.0,102.7,t)})}});
 // sinematik geçiş: çıkan sahne içeri dalar, giren sahne geriden gelip yerine oturur
 for(const p of[10.82,27.42,37.64,46.96,50.02,98.12]){const o=SH.find(q=>q.b==p),n=SH.find(q=>q.a==p),zc=(q,f)=>{const g=q.cam,u=q.up;q.cam=t=>{const k=g(t).slice();k[3]*=f(t)[0];return k};q.up=t=>{u(t);PO.soft.value=Math.max(PO.soft.value,f(t)[1])}};
- zc(o,t=>{const x=up(t,p-.55,.76);return[1-.42*x*x*x,.9*x*x*x]});zc(n,t=>{const x=1-up(t,p-.21,.95);return[1+.38*x*x*x,.9*x*x*x*x]})}
+ zc(o,t=>{const x=up(t,p-.6,.72);return[1-.66*x*x*x,1.5*x*x*x]});zc(n,t=>{const x=1-up(t,p-.21,.95);return[1+.85*x*x*x,1.4*x*x*x*x]})}
 // zaman: cümle araları uzar, hareket oraya yayılır (zaman.json)
 const INS=await (await fetch('/a/zaman.json')).json();
 const cum=t=>INS.reduce((q,[p,a,w])=>q+a*ss(p-w,p+w,t),0),inv=n=>{let a=0,b=n;for(let i=0;i<40;i++){const m=(a+b)/2;m+cum(m)<n?a=m:b=m}return(a+b)/2};
