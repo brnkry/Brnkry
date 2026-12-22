@@ -1,6 +1,6 @@
 # Kapak 4: gerçek asker + gerçek yıkıntı (Leipzig 1945, US Army) + gerçek ateş (Iwo Jima 1945, US Navy), düz yazı yırtık kağıtta
 # python3 kapak4.py KESIM.png YIKINTI.png ATES_KLASORU FONT.woff OUT.jpg olcek dx dy okx oky METIN1 METIN2 [bulanik x,y,r ...]
-import cv2, numpy as np, sys
+import cv2, json, os, numpy as np, sys
 from PIL import Image, ImageDraw, ImageFont
 KS, YK, AT, FN, OUT = sys.argv[1:6]; sc, dx, dy, ox, oy = map(float, sys.argv[6:11]); T1, T2 = sys.argv[11:13]; BL = [list(map(float, a.split(','))) for a in sys.argv[13:]]
 W, H = 2560, 1440; rng = np.random.default_rng(11)
@@ -37,8 +37,12 @@ k = cv2.imread(KS, -1).astype(np.float32) / 255; al = cv2.erode(k[..., 3], np.on
 gu = cv2.cvtColor(im, cv2.COLOR_BGR2GRAY).astype(np.int16); lk = (np.abs(gu - cv2.medianBlur(gu.astype(np.uint8), 15)) > 40).astype(np.uint8); n, lb, st, _ = cv2.connectedComponentsWithStats(lk)      # toz ve çizik
 ten = cv2.inRange(cv2.cvtColor(cv2.medianBlur(im, 21), cv2.COLOR_BGR2YCrCb), (50, 139, 80), (255, 185, 127)) > 0; tb = np.isin(lb, [i for i in range(1, n) if st[i, 4] < 60]) & ten & (np.mgrid[0:im.shape[0], 0:im.shape[1]][0] > (480 if BL else 9999))
 im = cv2.inpaint(im, cv2.dilate(tb.astype(np.uint8), np.ones((5, 5))), 4, cv2.INPAINT_TELEA); lb = cv2.cvtColor(im.astype(np.float32) / 255, cv2.COLOR_BGR2LAB)            # film kumu yumuşar, çizgi ve kenar kalır
-g1, g3 = blur(lb[..., 0], 1.5), blur(lb[..., 0], 3.0); kn_ = np.clip((np.abs(blur(lb[..., 0], 1.1) - blur(lb[..., 0], 5)) - 2.5) / 6, 0, 1); kn_ = blur(kn_, 1.5); lb[..., 0] = g1 * kn_ + (.55 * g1 + .45 * g3) * (1 - kn_)
+ham = lb[..., 0].copy(); g1, g3 = blur(lb[..., 0], 1.5), blur(lb[..., 0], 3.0); kn_ = np.clip((np.abs(blur(lb[..., 0], 1.1) - blur(lb[..., 0], 5)) - 2.5) / 6, 0, 1); kn_ = blur(kn_, 1.5); lb[..., 0] = g1 * kn_ + (.55 * g1 + .45 * g3) * (1 - kn_)
 for j in (1, 2): lb[..., j] = blur(lb[..., j], 1.6)
+VU = [np.float32(q) for q in json.loads(os.environ.get('VURGU', '[]'))]; vm = np.zeros(im.shape[:2], np.float32)                                    # yaka şeritleri: ışık ve kontrast
+for q in VU:
+    t_ = np.zeros_like(vm); cv2.fillPoly(t_, [np.int32(q * 8)], 1, cv2.LINE_AA, 3); vm = np.maximum(vm, t_); l = blur(ham, 1.3); i_ = t_ > .9; yr_ = blur(l * t_, 16) / (blur(t_, 16) + 1e-3); f_ = l - yr_; y_ = 64 + 17 * np.tanh(f_ / f_[i_].std() * 1.0) - 24 * np.clip(-f_ / f_[i_].std() - .7, 0, 1.4); q_ = blur(t_, 1.0)
+    lb[..., 0] = lb[..., 0] * (1 - q_) + y_ * q_; ko = 1 - .55 * q_; lb[..., 1] *= ko; lb[..., 2] *= ko
 im = cv2.cvtColor(lb, cv2.COLOR_LAB2BGR).clip(0, 1)
 for bx, by, r in BL: yy, xx = np.mgrid[0:im.shape[0], 0:im.shape[1]]; q = np.clip((r - np.hypot(xx - bx, yy - by)) / (r * .3), 0, 1)[..., None].astype(np.float32); im = im * (1 - q) + blur(im, r * .5) * q
 M = np.float32([[sc, 0, dx], [0, sc, dy]]); P = cv2.warpAffine(im, M, (W, H), flags=cv2.INTER_LANCZOS4, borderMode=cv2.BORDER_REPLICATE).clip(0, 1); a = blur(cv2.warpAffine(al, M, (W, H), flags=cv2.INTER_CUBIC), 1.6).clip(0, 1); a = np.clip((a - .12) / .80, 0, 1)
@@ -46,6 +50,9 @@ L = P.mean(2); P = P * np.clip(1 + 1.1 * (blur(L, 1.5) - blur(L, 7)) / (L + .2) 
 P = np.clip(P, 0, 1); P = np.clip(P * 1.20, 0, 1); P = P * (.80 + .28 * P)
 ic = 1 - blur(a, 22); rim = np.clip(ic * 2.1 - .25, 0, 1) * a                                                    # ateşten kenar ışığı
 yon = blur(isi[..., 2], 30); yon = yon / (yon.max() + 1e-6); P = P * (1 + 1.5 * rim[..., None] * np.array([.25, .75, 1.6], np.float32) * (.45 + .9 * yon[..., None])); P = ekran(P, (rim ** 1.6 * (.25 + .75 * yon) * .42)[..., None] * np.array([.10, .42, 1.], np.float32))
+if VU:                                                                       # spot ışık: yaka aydınlık, omuz ve göğüs geri çekilir
+    vw = cv2.warpAffine(vm, M, (W, H)); sp_ = blur(cv2.dilate(vw, np.ones((41, 41))), 46); sp_ = np.clip(sp_ / sp_.max() * 1.25, 0, 1); asg = 1 / (1 + np.exp(-(Y - 1000) / 45))
+    P = P * (1 - asg * .30 * (1 - .8 * np.clip(L * 2.2 - 1.1, 0, 1)) * (1 - sp_))[..., None] * (1 + .22 * sp_ * asg * (1 - vw))[..., None]; P = ekran(P, (blur(vw, 16) * (1 - vw) * .13)[..., None] * np.array([.85, .95, 1.], np.float32))
 bg = bg * (1 - .45 * blur(a, 40))[..., None]; c = bg * (1 - a[..., None]) + P * a[..., None]
 # --- kıvılcım: önde ve arkada
 s = np.zeros((H, W), np.float32); s2 = s.copy()
@@ -78,7 +85,7 @@ def serit(c, t, x, y0, hm, renk, yr, seed, wmax, py=30, px=46):
     asi = np.clip((doku - .27) * 9, 0, 1) * .5 + .5; asi = np.where(gur(26, 26, seed + 9, 4) < .17, .25, asi)                                                                  # matbaa aşınması
     c = c * (1 - (.35 * blur(np.roll(m, (5, 4), (0, 1)), 4) * g)[..., None]) if sum(yr) > 1 else c
     q = (m * asi.clip(.25, 1) if sum(yr) > 1 else m * (.5 * asi + .5))[..., None]; return c * (1 - q) + np.float32(yr) * (.93 + .10 * lek)[..., None] * q, x + w, y0 + h
-XS = 1440
+XS = int(os.environ.get('XS', 1440))
 c, x1, y1 = serit(c, T1, XS + 40, 90, 185, (.70, .80, .85), (.055, .05, .06), 3, 1010)
 c, x2, y2 = serit(c, T2, XS, y1 - 18, 270 if len(T2) < 6 else 230, (.035, .03, .60), (.90, .95, .97), 14, 1070)
 # --- ok: şeritten çıkan fırça darbesi, siyah kenar

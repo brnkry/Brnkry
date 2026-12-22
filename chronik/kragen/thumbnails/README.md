@@ -1,3 +1,5 @@
+**EN GÜNCEL: Kragen_Ruinen_Nah_1/2.** Boran'ın gönderdiği renkli er fotoğrafı (`gorsel/kapak/er_farbe.jpg`), yakın kadraj, yaka şeritleri parlatıldı. Komut: `VURGU=<yaka çokgenleri, kesim pikseli> XS=1430 python3 kapak4.py er_ausgeschnitten.png leipzig_ruinen_178.png gorsel/kapak anton.woff OUT.jpg 1.592 -238 -960 1228 1185 "WAS BEDEUTET" "DAS?"`; çokgenler (1125 px genişlikte, x1.288): sol (418,986)(408,1012)(409,1030)(432,1105)(465,1066)(425,1003), sağ (677,981)(702,1015)(667,1102)(625,1072)(660,1005).
+
 **YENİ YÖN: Kragen_Ruinen_1/2/3** (Boran 3D'den vazgeçti; örnek videodaki gibi yanan yıkıntı ama tamamı gerçek görüntü). `kod/kapak4.py`, kesim `kod/kapak4_kes.py` (ISNet).
 Kaynaklar (kamu malı): yıkıntı = Leipzig, 21.06.1945, US Army, archive.org ADC-4815a (NAID 18616), 178. ve 25. saniye; ateş = To the Shores of Iwo Jima, 1945, archive.org ToTheShoresOfIwoJima; askerler = Fotothek ve Krammer portreleri (renklendirilmiş). Kıvılcım, kağıt ve ok çizim. Şapkadaki gamalı haç küçük daireyle bulanık.
 
