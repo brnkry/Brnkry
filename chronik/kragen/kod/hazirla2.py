@@ -14,11 +14,11 @@ def wool(h,w,rng,n=22000):
         cv2.polylines(z,[np.round(np.array([p,q,r])*8).astype(np.int32)],False,float(rng.uniform(.4,1)),1,cv2.LINE_AA,3)
     s=cv2.GaussianBlur(rng.random((h,w)).astype(np.float32),(0,0),3); return (s-s.mean())/s.std()*.06+cv2.GaussianBlur(z,(0,0),.8)*.42+cv2.GaussianBlur(rng.random((h,w)).astype(np.float32)-.5,(0,0),22)*3
 def save(nm,al,ht,k=3.): cv2.imwrite(A+nm+'.png',np.clip(np.clip(al,0,1)[...,::-1]**(1/2.2)*255,0,255).astype(np.uint8)); cv2.imwrite(A+nm+'_n.png',norm(cv2.GaussianBlur(ht,(0,0),.9),k)); return nm,dict(w=al.shape[1],h=al.shape[0])
-def ziegel(h,w,rng):   # feldgrau zemin (tek renk gri)
-    q=wool(h,w,rng); a=np.zeros((h,w,3),np.float32); a[:]=(.082,.086,.090); return a*(.55+1.1*np.clip(q+.35,0,1.4))[...,None], .16+.10*q
-def garde(nm='pg',col=(.30,.016,.018),mk=0):
+def ziegel(h,w,rng,z=(.082,.086,.090)):   # feldgrau zemin (tek renk gri)
+    q=wool(h,w,rng); a=np.zeros((h,w,3),np.float32); a[:]=z; return a*(.55+1.1*np.clip(q+.35,0,1.4))[...,None], .16+.10*q
+def garde(nm='pg',col=(.30,.016,.018),mk=0,zem=(.082,.086,.090),met=(.70,.69,.655),orta=(.50,.14)):
     """Garde yaka parçası: kırmızı çuha üstünde iki beyaz şerit; altında gri üniforma kumaşı."""
-    rng=np.random.default_rng(4); h,w=1200,2400; y,x=np.mgrid[0:h,0:w].astype(np.float32); al,ht=ziegel(h,w,rng); q=wool(h,w,rng)
+    rng=np.random.default_rng(4); h,w=1200,2400; y,x=np.mgrid[0:h,0:w].astype(np.float32); al,ht=ziegel(h,w,rng,zem); q=wool(h,w,rng)
     X0,X1,Y0,Y1=300,2090,120,1080; pat=((x>X0)&(x<X1)&(y>Y0)&(y<Y1)).astype(np.float32); pat=cv2.GaussianBlur(pat,(0,0),2.2)
     sh=np.roll(cv2.GaussianBlur(pat,(0,0),20),(16,10),(0,1)); al*=(1-.6*sh*(1-pat))[...,None]
     red=np.zeros_like(al); red[:]=col; red*=(.55+1.1*np.clip(q+.35,0,1.4))[...,None]; e=np.minimum(np.minimum(x-X0,X1-x),np.minimum(y-Y0,Y1-y))
@@ -29,9 +29,9 @@ def garde(nm='pg',col=(.30,.016,.018),mk=0):
         v=y-cy; dx=np.maximum(x0+70-x,0); ins=((np.abs(v)<bh)&(x>x0)&(x<X1-3)&((dx<=0)|((dx/70)**2.6+(np.abs(v)/bh)**5<1))).astype(np.float32); ins=cv2.GaussianBlur(ins,(0,0),2.)
         t,pid=thr(x,np.abs(v)); endc=x<x0+128; t2,_=thr(y,x-x0); t=np.where(endc&(np.abs(v)<cs*2),t2,t); rnd=(np.sin(pid*12.9898)*43758.5453)%1
         dome=np.sqrt(np.clip(1-((np.abs(v)-(bh+cs)/2)/((bh-cs)/2+6))**2,0,1)); dome=np.where(endc&(np.abs(v)<cs+8),.9,dome)
-        hb=.62+.16*dome+.115*t; m=np.stack([.70*np.ones_like(t),.69*np.ones_like(t),.655*np.ones_like(t)],-1)*(.34+.68*t[...,None])*(.88+.18*rnd[...,None])
+        hb=.62+.16*dome+.115*t; m=np.stack([c*np.ones_like(t) for c in met],-1)*(.34+.68*t[...,None])*(.88+.18*rnd[...,None])
         s2=cv2.GaussianBlur(((np.abs(v)<cs)&(x>x0+128)).astype(np.float32),(0,0),2.2); tw=.5+.5*np.sin((x*.9+v*1.5)/3.6)
-        cst=np.stack([.50+.14*tw]*3,-1) if mk else np.stack([.24+.12*tw,.016+.01*tw,.018+.01*tw],-1); MK=np.maximum(MK,s2*ins); hb=hb*(1-s2)+(.59+.06*tw)*s2; m=m*(1-s2[...,None])+cst*s2[...,None]
+        cst=np.stack([orta[0]+orta[1]*tw]*3,-1) if mk else np.stack([.24+.12*tw,.016+.01*tw,.018+.01*tw],-1); MK=np.maximum(MK,s2*ins); hb=hb*(1-s2)+(.59+.06*tw)*s2; m=m*(1-s2[...,None])+cst*s2[...,None]
         s=np.roll(cv2.GaussianBlur(ins,(0,0),16),(14,8),(0,1)); al*=(1-.55*s*(1-ins))[...,None]; ht=ht*(1-ins)+hb*ins; al=al*(1-ins[...,None])+m*ins[...,None]
     if mk: cv2.imwrite(A+nm+'_m.png',np.clip(MK*255,0,255).astype(np.uint8))
     return save(nm,al,ht)
