@@ -36,7 +36,7 @@ function path(c,q,p,a,lw=2.6,dash){if(p<=0||a<=0)return;q=q.map(v=>P2(v,c));q.pu
  if(dash){X.setLineDash([16,14]);X.globalAlpha=a*p}else X.setLineDash([D*p,D*2]);X.beginPath();q.forEach((v,i)=>X[i?'lineTo':'moveTo'](...v));X.stroke();X.restore()}
 // alttaki büyük sözcük: tek satır, ince çizgi
 function wort(s,t,a,b,o={}){const al=1-ss(b-.35,b,t),sz=o.sz||92;if(t<a-.25||al<=0)return;foot(al*ss(a-.25,a+.2,t),440,.82);if(t<a)return;const q=T2(s,W/2,H-150,{sz,wt:700,sp:.12,al:'c',p:up(t,a,o.d||.55),a:al,col:o.col}),k=io(up(t,a+.35,.55));X.save();X.globalAlpha=al*.9;X.fillStyle='#A9C4E6';const w=(q.w+10)*k;X.fillRect(W/2-w/2,H-150+sz*.62,w,3);X.restore()}
-const cap=(s,t,a,b)=>{const al=1-ss(b-.4,b,t);if(t<a-.2||al<=0)return;foot(al*ss(a-.2,a+.3,t),300,.6);if(t<a)return;T2(s,120,H-120,{sz:44,wt:700,sp:.1,p:up(t,a,.8),a:al});X.save();X.fillStyle='#80A2CC';X.globalAlpha=al;X.fillRect(120,H-168,120*io(up(t,a,.6)),4);X.restore()};
+const cap=(s,t,a,b,d=.8)=>{const al=1-ss(b-.4,b,t);if(t<a-.2||al<=0)return;foot(al*ss(a-.2,a+.3,t),300,.6);if(t<a)return;T2(s,120,H-120,{sz:44,wt:700,sp:.1,p:up(t,a,d),a:al});X.save();X.fillStyle='#80A2CC';X.globalAlpha=al;X.fillRect(120,H-168,120*io(up(t,a,.6)),4);X.restore()};
 const foto=(nm,w,z=1.0)=>{const s=mkS();desk(s);const p=page(nm),h=w/p.asp,A=card(w,h,p,.006);s.add(A);return{s,p,P:(u,v)=>{const q=A.pt(u,v);return[q.x,q.y,q.z]}}};
 
 const blank1=new T.DataTexture(new Uint8Array([0,0,0,255]),1,1);blank1.needsUpdate=true;
