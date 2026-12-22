@@ -37,7 +37,7 @@ for q in json.load(open(sys.argv[5])):
     for c,(f,y) in enumerate(q[1:]): put(tock(1+.02*(c%2)),f/25,.10)
 put(page(1.0),OS(51.0),.03)
 for x,g in((OS(5.9),.04),(OS(14.2),.04),(OS(19.5),.06),(OS(41.3),.05),(OS(46.85),.05),(OS(49.8),.05),(OS(65.7),.03),(OS(66.05),.03),(OS(66.4),.03)): put(soft(),x,g)
-for k in range(12): put(soft(),OS(34.7)+.25+k*.62,.022)   # bant adımları (teil4_3d.js ile aynı)
+for k in range(8): put(soft(),OS(34.7)+.25+k*1.0,.022)   # bant adımları (teil4_3d.js ile aynı)
 wet=np.zeros_like(fx)
 for dl,g in((.031,.28),(.047,.22),(.071,.16),(.113,.11),(.167,.07)): j=int(dl*SR); wet[j:]+=fx[:-j,::-1]*g
 fx+=wet

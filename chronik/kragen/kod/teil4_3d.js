@@ -6,10 +6,10 @@ const js=async f=>await (await fetch(f)).json(),OF=await js('/a/ofs4.json'),TIK=
 export const END=73.2,TOTAL=END;
 const S=a=>{let o=OF[0][1];for(const[x,y]of OF)if(a>=x-.001)o=y;return a+o},k3=(t,q)=>{q.free=1;return K(t,q)},SH=[],nw=(a,b,o)=>{o.a=a;o.b=b;SH.push(o)};
 const po=(s,b,so)=>{PO.shaft.value=s;PO.bloom.value=b;PO.soft.value=so||0};
-const ROT=[.46,.012,.010],ROSA=[.80,.20,.31],WEI=[1,1,1],SCH=[.018,.018,.02],GRUEN=[.10,.24,.20],MAUS=[.62,.63,.64],mixc=(a,b,k)=>a.map((v,i)=>lerp(v,b[i],k));
+const ROT=[.46,.012,.010],ROSA=[.80,.20,.31],WEI=[1,1,1],SCH=[.018,.018,.02],GRUEN=[.10,.24,.20],MAUS=[.27,.275,.28],mixc=(a,b,k)=>a.map((v,i)=>lerp(v,b[i],k));
 const RC={e:[300,2090,300,2090],y:[120,1080]};
 const put=(s,nm,o,x,y=0)=>{const m=plk(nm,o);m.position.set(x,y,.012);m.renderOrder=2;const q=shadow(1.79,.96,.07,.85);q.material.depthTest=false;q.position.set(x+.02,y-.03,.004);s.add(q);m.sh=q;s.add(m);return m};
-const B=[0,7.1,15.22,19.2,24.15,30.22,34.65,42.08,44.3,51.0,59.85,64.45].map((a,i)=>i?S(a)-.12:0);B.push(END);
+const B=[0,7.1,15.22,19.2,24.15,30.22,34.65,42.3,44.3,51.0,59.85,64.45].map((a,i)=>i?S(a)-.12:0);B.push(END);
 // üst üste kumaşlar: renk geçişi soldan sağa yayılır
 const stk=(...n)=>{const s=mkS(),a=n.map((k,i)=>{const m=plk(k,{s:i&&k!='gk'?.35:.62});m.renderOrder=i+1;s.add(m);return m});return{s,a}};
 // 1 Yaka 1935'te koyu yeşil olur
@@ -37,12 +37,12 @@ nw(B[5],B[6],{s:MK.s,cam:t=>hand(k3(t,[[S(30),-.66,.30,0,.26,-20,46,-1.2],[S(32.
  ov(t){const a=1-ss(B[6]-.3,B[6],t);if(t<S(32.5)||a<=0)return;foot(a*ss(S(32.5),S(32.9),t),460,.86);T2('ZU LANGSAM',W/2-60,H-150,{sz:96,wt:700,sp:.1,al:'r',p:up(t,S(32.8),.45),a});T2('ZU TEUER',W/2+60,H-150,{sz:96,wt:700,sp:.1,p:up(t,S(33.86),.4),a})}});
 // 7 Fabrik: gleiche Stücke auf dem Band, die Farben verschwinden
 const FB=(()=>{const s=mkS(),d=desk(s);d.scale.setScalar(2);const C=[WEI,ROT,ROSA,SCH],a=[];for(let j=-1;j<=1;j++)for(let i=0;i<11;i++){const m=put(s,'wf',{...RC,s:.62},0);m.j=j;m.i=i;m.c=C[(i+j*2+4)%4];a.push(m)}return{s,a}})();
-const T7=S(34.65)+.25,ST=.62;
-nw(B[6],B[7],{s:FB.s,cam:t=>hand(k3(t,[[S(34.4),-.2,.05,0,1.5,-12,40,-.8],[S(36.8),.0,.0,0,2.3,-6,36,-.4],[S(39.6),.1,.0,0,3.1,-1,34,0],[S(42.4),.0,.02,0,2.0,4,30,.4]]),t,.6),up(t){lamp(0,0,3.6,.5);po(.25,.45);const u=Math.max(0,(t-T7)/ST),n=Math.min(12,Math.floor(u)),q=n>=12?12:n+io(cl((u-n)*1.7));for(const m of FB.a){let x=(m.i*2.0+(m.j?-1:1)*q*.9+(m.j?1:0))%22;if(x<0)x+=22;x-=11;const y=m.j*1.14;m.position.x=x;m.position.y=y;m.sh.position.set(x+.02,y-.03,.004);m.u.uW.value.set(...mixc(m.c,GRUEN,ss(S(41.1)+Math.abs(x)*.06,S(41.8)+Math.abs(x)*.06,t)));m.lit(-.3-x*.35,.5,.95,1.75*Math.exp(-x*x*.035))}},
+const T7=S(34.65)+.25,ST=1.0;
+nw(B[6],B[7],{s:FB.s,cam:t=>hand(k3(t,[[S(34.4),-.2,.05,0,1.5,-12,40,-.8],[S(36.8),.0,.0,0,2.3,-6,36,-.4],[S(39.6),.1,.0,0,3.1,-1,34,0],[S(42.6),.0,.02,0,2.0,4,30,.4]]),t,.6),up(t){lamp(0,0,3.6,.5);po(.25,.45);const u=Math.max(0,(t-T7)/ST),n=Math.min(8,Math.floor(u)),q=n>=8?8:n+ss(0,.85,u-n);for(const m of FB.a){let x=(m.i*2.0+(m.j?-1:1)*q*.9+(m.j?1:0))%22;if(x<0)x+=22;x-=11;const y=m.j*1.14;m.position.x=x;m.position.y=y;m.sh.position.set(x+.02,y-.03,.004);m.u.uW.value.set(...mixc(m.c,GRUEN,ss(S(41.0)+Math.abs(x)*.05,S(41.55)+Math.abs(x)*.05,t)));m.lit(-.3-x*.35,.5,.95,1.75*Math.exp(-x*x*.035))}},
  ov(t){wort('AUS DER FABRIK',t,S(38.4),S(40.6),{sz:92,d:.6})}});
 // 8 Die Farbe bleibt an der Schulter
 const SK=(()=>{const s=mkS(),b=plk('sk0');s.add(b);return{s,b}})();
-nw(B[7],B[8],{s:SK.s,cam:t=>hand(k3(t,[[S(41.9),-.24,.44,0,.56,-20,44,-1.4],[S(43.2),-.05,.30,0,.92,-7,32,-.3],[S(44.6),.0,.18,0,1.04,1,28,.1]]),t,.6),dof:[1.4],up(t){SK.b.u.uW.value.set(...mixc([.30,.31,.32],ROT,ss(S(42.2),S(42.9),t)));SK.b.lit(lerp(-.7,.4,up(t,S(42),3)),.6,.62,1.7);po(.25,.45)},ov(t,c){tag(c,SK.b.px(1105,900),110,-110,'WAFFENFARBE',t,S(42.6),B[8]+.1,{sz:60})}});
+nw(B[7],B[8],{s:SK.s,cam:t=>hand(k3(t,[[S(42.1),-.24,.44,0,.56,-20,44,-1.4],[S(43.2),-.05,.30,0,.92,-7,32,-.3],[S(44.6),.0,.18,0,1.04,1,28,.1]]),t,.6),dof:[1.4],up(t){SK.b.u.uW.value.set(...mixc([.30,.31,.32],ROT,ss(S(42.4),S(43.0),t)));SK.b.lit(lerp(-.7,.4,up(t,S(42),3)),.6,.62,1.7);po(.25,.45)},ov(t,c){tag(c,SK.b.px(1105,900),110,-110,'WAFFENFARBE',t,S(42.75),B[8]+.1,{sz:60})}});
 // 9 Einheitslitze, dann feldgrauer Kragen
 const S9=stk('gk','gm','gf4');
 nw(B[8],B[9],{s:S9.s,cam:t=>hand(k3(t,[[S(44),-.60,.22,0,.50,-22,42,-1.4],[S(46.6),-.34,.16,0,.64,-9,36,-.5],[S(48.6),-.16,.06,0,.84,-3,30,-.1],[S(51.4),.0,-.02,0,1.04,4,25,.4]]),t,.6),dof:[1.2],up(t){const a=ss(S(46.6),S(47.4),t),b=ss(S(49.5),S(50.4),t),[g,m,f]=S9.a;m.u.uO.value=a;f.u.uO.value=b;g.u.uW.value.set(...ROT);m.u.uW.value.set(...MAUS);f.u.uW.value.set(...MAUS);const x=lerp(-.95,.35,up(t,S(44),7));g.lit(x,.5,.58,1.5);m.lit(x,.5,.58,2.7);f.lit(x,.5,.58,2.6);po(.25,.45)},
