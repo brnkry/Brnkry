@@ -1,12 +1,12 @@
 # Kapak ve başlık adayları (Boran'ın seçimi bekleniyor)
 | Kapak | Yazı | Eşleşen başlık |
 |---|---|---|
-| Kragen_B (önerilen) | WER BEFIEHLT? | Woran man den Dienstgrad deutscher Soldaten WIRKLICH erkennt |
-| Kragen_A | KEIN DIENSTGRAD | Warum deutsche Soldaten zwei Streifen am Kragen trugen |
-| Kragen_C | WAS WAR ER? | Altes Foto in Uniform: Was der Kragen WIRKLICH verrät |
-| Kragen_A2 | WARUM 2 STREIFEN? | (örneğe en yakın metin) |
+| Kragen_1 (önerilen) | GLEICHE STREIFEN / ANDERER RANG | Woran man den Dienstgrad deutscher Soldaten WIRKLICH erkennt |
+| Kragen_2 | KEIN RANG | Warum deutsche Soldaten zwei Streifen am Kragen trugen |
+| Kragen_3 | WER BEFIEHLT? | Zwei Streifen am Kragen: Das Zeichen der Garde von 1814 |
+| Kragen_4 | WELCHER RANG? | Altes Foto in Uniform: Was der Kragen WIRKLICH verrät |
 
-Yedek başlık: Zwei Streifen am Kragen: Das Zeichen der Garde von 1814
-
+`taslak_okla/`: örnek videoya benzeyen ilk deneme, kullanılmıyor (Boran kendi üslubumuzu istedi).
+Üslup: filmin görünümü (siyah beyaz, yalnızca armalar renkli, buz mavisi, Saira Condensed), bant ve kırmızı ok yok.
 Fotoğraflar: Deutsche Fotothek / SLUB Dresden, Public Domain Mark. Göğüs kartalları kadraj dışında.
-Üretim: `kod/kapak_katman.py ASSET_DIR OUT` sonra `kod/kapak_yazi.mjs OUT FONT_DIR(anton) HEDEF`.
+Üretim: `kod/kapak2_katman.py ASSET_DIR OUT [N1..N4]`, sonra `kod/kapak2_yazi.mjs OUT FONT_DIR(saira-condensed) HEDEF`.
