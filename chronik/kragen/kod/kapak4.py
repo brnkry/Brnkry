@@ -86,6 +86,13 @@ def serit(c, t, x, y0, hm, renk, yr, seed, wmax, py=30, px=46):
     c = c * (1 - (.35 * blur(np.roll(m, (5, 4), (0, 1)), 4) * g)[..., None]) if sum(yr) > 1 else c
     q = (m * asi.clip(.25, 1) if sum(yr) > 1 else m * (.5 * asi + .5))[..., None]; return c * (1 - q) + np.float32(yr) * (.93 + .10 * lek)[..., None] * q, x + w, y0 + h
 XS = int(os.environ.get('XS', 1440))
+if os.environ.get('KATMAN'):                                                   # story/topluluk için ayrı katmanlar
+    K_ = os.environ['KATMAN']; cv2.imwrite(f'{K_}/sahne.jpg', (np.clip(c + rng.normal(0, .012, (H, W, 1)), 0, 1) * 255).astype(np.uint8), [1, 95]); s0, s1 = np.zeros_like(c), np.ones_like(c)
+    A1 = (T1, XS + 40, 90, 185, (.70, .80, .85), (.055, .05, .06), 3, 1010); y_ = serit(s0, *A1)[2]; A2 = (T2, XS, y_ - 18, 270 if len(T2) < 6 else 230, (.035, .03, .60), (.90, .95, .97), 14, 1070)
+    for ad, q in (('t1', A1), ('t2', A2)):
+        k0, k1 = serit(s0, *q)[0].clip(0, 1), serit(s1, *q)[0].clip(0, 1); al_ = (1 - (k1 - k0).mean(2)).clip(0, 1); r_ = np.where(al_[..., None] > .01, k0 / np.maximum(al_, .01)[..., None], 0).clip(0, 1)
+        cv2.imwrite(f'{K_}/{ad}.png', (np.dstack([r_, al_]) * 255).astype(np.uint8)[20:620, 1380:2560])
+    sys.exit()
 c, x1, y1 = serit(c, T1, XS + 40, 90, 185, (.70, .80, .85), (.055, .05, .06), 3, 1010)
 c, x2, y2 = serit(c, T2, XS, y1 - 18, 270 if len(T2) < 6 else 230, (.035, .03, .60), (.90, .95, .97), 14, 1070)
 # --- ok: şeritten çıkan fırça darbesi, siyah kenar

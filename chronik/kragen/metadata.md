@@ -1,6 +1,6 @@
 # Zwei Streifen am Kragen (16:9, 9:27)
 
-Video: `Kragen_Film_v2.mp4`. Untertitel: `untertitel/captions.de.srt`, `untertitel/captions.en_US.srt`.
+Video: `Kragen_Film_v2.mp4` (am Handy: `Kragen_Film_Handy.mp4`, H.265, eine Datei). Untertitel: `untertitel/captions.de.srt`, `untertitel/captions.en_US.srt`.
 
 ## Titel und Thumbnails (für „Test & Vergleich“)
 | | Titel | Türkçesi | Thumbnail |
@@ -26,7 +26,7 @@ Kapitel:
 Habt ihr zu Hause ein altes Soldatenfoto? Schreibt in die Kommentare, was ihr am Kragen, an der Schulter und am Ärmel erkennt! 👇
 
 Quellen (Auswahl): W. Reibert, Der Dienstunterricht im Heere · Handbook on German Army Identification, Washington 1943 · National Archives (NARA)
-Bilder und Filme: NARA / US Army Signal Corps · Deutsche Fotothek / SLUB Dresden · Armémuseum Stockholm · FHXB Friedrichshain-Kreuzberg Museum · Museum Kaumberg · Erstes Österreichisches Museum für Alltagsgeschichte Neupölla (CC BY 4.0) · Bundesarchiv, Bild 101I-210-0124-08A / Koch (CC BY-SA 3.0 DE). Bilder teilweise bearbeitet und koloriert.
+Bilder und Filme: NARA / US Army Signal Corps · Deutsche Fotothek / SLUB Dresden · Armémuseum Stockholm · FHXB Friedrichshain-Kreuzberg Museum · Museum Kaumberg · Erstes Österreichisches Museum für Alltagsgeschichte Neupölla (CC BY 4.0) · Bundesarchiv, Bild 101I-210-0124-08A / Koch (CC BY-SA 3.0 DE). Bilder teilweise bearbeitet und koloriert. Das Vorschaubild ist eine Montage aus historischen Aufnahmen.
 
 📸 Hinweis: Die historischen Originalaufnahmen wurden von uns restauriert, in der Qualität verbessert und teilweise koloriert.
 
@@ -42,7 +42,7 @@ Zweiter Weltkrieg, 2. Weltkrieg, Wehrmacht, deutsche Geschichte, Zweiter Weltkri
 
 ## Angepinnter Kommentar
 ```
-Schaut euch das Vorschaubild noch einmal an: Welchen Dienstgrad hat dieser Mann? Achtet auf den Kragenrand und die Schulter. Die Auflösung kommt ab 8:11. Und was erkennt ihr auf den alten Fotos bei euch zu Hause? 👇
+Schaut euch das Vorschaubild noch einmal an: kein heller Rand am Kragen, keine Tresse auf der Schulter. Was verrät das über den Dienstgrad dieses Mannes? Die Auflösung kommt ab 8:11. Und was erkennt ihr auf den alten Fotos bei euch zu Hause? 👇
 ```
 **Einstellungen:** Kategorie Bildung · Sprache Deutsch · „Veränderte oder synthetische Inhalte“: Ja (KI-Stimme, mit KI verbesserte und kolorierte Fotos) · nicht für Kinder · Untertitel Deutsch und Englisch hochladen („Mit Zeitangaben“) · Endbildschirm: Abonnieren + nächstes Video.
 **Englisch (Übersetzung von Titel und Beschreibung):** Titel `Why German Soldiers Wore Two Stripes on Their Collars`, Beschreibung: `What do the two stripes on a German soldier's collar mean? In old photos they are often mistaken for rank insignia, yet from recruit to colonel almost every soldier of the army wore them. This documentary explains where they came from, how a privilege of the Prussian Guard became the mark of a whole army, and which three parts of the uniform really reveal the rank. #WW2 #History #Documentary`
@@ -56,11 +56,11 @@ Fast jeder Soldat des deutschen Heeres trug sie, vom Rekruten bis zum Oberst. Si
 
 Die ganze Geschichte in neun Minuten, und am Ende lest ihr zwei Soldatenfotos selbst. 👇
 ```
-Umfrage: „Welchen Dienstgrad hat der Mann auf dem Bild?“
-- Gefreiter
-- Unteroffizier
-- Feldwebel (richtig)
-- Leutnant
+Umfrage: „Zu welcher Gruppe gehört der Mann auf dem Bild?“ (Türkçe: Resimdeki adam hangi gruptan?)
+- Mannschaften (richtig, er ist Gefreiter)
+- Unteroffiziere
+- Offiziere
+- Generale
 
 ## Facebook (Video)
 Kein Titel nötig. Text:
@@ -87,15 +87,15 @@ Was bedeuten die zwei Streifen am Kragen?
 
 Fast jeder Soldat des deutschen Heeres trug sie, vom Rekruten bis zum Oberst. Ein Rangabzeichen sind sie trotzdem nicht. Woher sie kommen und woran man den Dienstgrad wirklich erkennt: die ganze Doku jetzt auf YouTube, Link in Bio.
 
-Welchen Dienstgrad hat dieser Mann? Schreibt es in die Kommentare! 👇
+Kein heller Rand am Kragen, keine Tresse auf der Schulter: Was verrät das über den Dienstgrad dieses Mannes? Schreibt es in die Kommentare! 👇
 
-📸 Hinweis: Die historische Originalaufnahme wurde von uns restauriert, in der Qualität verbessert und koloriert.
+📸 Hinweis: Die historische Originalaufnahme wurde von uns restauriert, in der Qualität verbessert und koloriert. Das Bild ist eine Montage aus mehreren historischen Aufnahmen.
 
 ⚠️ Dieser Beitrag dient ausschließlich der historischen Bildung und Dokumentation. Er verfolgt keine ideologische, politische oder propagandistische Absicht.
 
 #ZweiterWeltkrieg #WW2 #DeutscheGeschichte #Wehrmacht #Uniform
 ```
-**Alternativtext:** `Koloriertes Porträt eines deutschen Feldwebels mit runder Brille. Ein roter Pfeil zeigt auf die zwei Streifen an seinem Kragen, dazu die Frage: Was bedeuten diese Streifen?`
+**Alternativtext:** `Koloriertes Porträt eines jungen deutschen Soldaten mit Feldmütze, dahinter brennende Ruinen (Montage). Ein roter Pfeil zeigt auf die zwei Streifen an seinem Kragen, dazu die Frage: Was bedeuten diese Streifen?`
 
 ## Stories (Instagram / Facebook)
 1. **Video-Story** `social/Kragen_Story_Video.mp4` (9:16, 19 s): Porträt mit dem Einstieg der Stimme, Pfeil auf den Kragen, dann „JETZT AUF YOUTUBE · LINK IN BIO“. Ohne Link-Sticker.
