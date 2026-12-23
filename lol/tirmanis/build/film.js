@@ -20,7 +20,7 @@ export function pose(t,X){X.TITLE.f.value=0;const {cam,U,ST,EM,spk,ash,fin,pathA
   const a=(t-C.dive)/(C.impact-C.dive),q=x=>1-.955*Math.pow(cl(x),1.42),u=q(a),dt=.012,off=mix(2.1,1.15,ss(0,.4,a));
   const at=x=>{const p=pathAt(x);p.lerp(pathAt(x+.03),.5);return p};
   const p=at(u+.035).add(v(.45*Math.sin(a*9),mix(1.9,.85,ss(0,.7,a)),off));p.y=Math.max(p.y,hAt(p.x,p.z)+.42,hAt(p.x,p.z+.5)+.2);const l=at(u-.085).add(v(0,.45,0));if(a>.86)l.lerp(ST[0].g.clone().add(v(.1,-.2,1.2)),ss(.86,1,a));
-  look(p,l,.20*Math.sin(a*8.5+.6),mix(40,62,ss(0,.8,a)));shake(mix(.004,.035,a),13);sub=a>.12?3:2;F.rad.value=mix(.02,.17,ss(.1,.9,a));F.ca.value=mix(.008,.03,a);
+  look(p,l,.20*Math.sin(a*8.5+.6),mix(40,62,ss(0,.8,a)));shake(mix(.004,.035,a),13);sub=a>.12?10:6;F.rad.value=mix(.02,.17,ss(.1,.9,a));F.ca.value=mix(.008,.03,a);
   U.cloudH.value=mix(13.9,9.5,ss(0,.35,a));U.cloudA.value=mix(1,.35,ss(.1,.5,a));U.mist.value=.6;ash.amt.value=.5;
   for(let k=8;k>=1;k--){const e=EM[k];// time the camera gets there
    let tk=0;for(let x=0;x<=1;x+=.004)if(q(x)+.02<=ST[k].u+.055){tk=x;break}const tb=C.dive+tk*(C.impact-C.dive),s=t-tb;e.g.lookAt(p.x,e.g.position.y,p.z);
