@@ -83,11 +83,11 @@ Habt ihr zu Hause ein altes Foto? Schreibt in die Kommentare, was ihr darauf erk
 ## Facebook 9:16 (Video, Text unter 400 Zeichen, Tags im eigenen Feld)
 Video: `Kragen_Film_9x16.mp4`. Untertitel: `captions.de_DE.srt`, `en_US`, `es_LA`, `pt_BR`.
 ```
-Viele halten diese zwei Streifen am Kragen für ein Rangabzeichen. Falsch! Den Dienstgrad verraten drei andere Stellen der Uniform. 👀
-
-Habt ihr zu Hause ein altes Soldatenfoto? Was erkennt ihr darauf? 👇
+Fast jeder Soldat des deutschen Heeres trug sie: zwei schmale Streifen am Kragen. Woher stammen sie, und woran erkannte man den Dienstgrad wirklich?
 
 ⚠️ Dieser Beitrag dient ausschließlich der historischen Bildung und Dokumentation. Er verfolgt keine ideologische, politische oder propagandistische Absicht.
+
+#ZweiterWeltkrieg #WW2 #DeutscheGeschichte #Geschichte #Doku #Wehrmacht
 ```
 Tags: Zweiter Weltkrieg, WW2, Deutsche Geschichte, Geschichte, Dokumentation, Militärgeschichte, Wehrmacht, Bundeswehr, Deutsche Soldaten, Alte Fotos
 
