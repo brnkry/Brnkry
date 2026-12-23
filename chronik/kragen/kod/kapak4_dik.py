@@ -34,6 +34,11 @@ isi = blur(F, 70); bg = bg * (1 + 3.0 * isi[..., 2:3] * np.array([.5, 1.05, 1.75
 d = np.clip((gur(900, 420, 21) - .42) * 1.7, 0, .42)[..., None] * np.clip(1.25 - Y / 1467, .15, 1)[..., None]; bg = bg * (1 - d) + d * np.array([.12, .125, .15], np.float32)
 # --- asker
 k = cv2.imread(KS, -1).astype(np.float32) / 255; al = cv2.erode(k[..., 3], np.ones((3, 3))); im = (k[..., :3] * 255).astype(np.uint8)
+# Freisteller-Saum entfernen: Maske nach innen, Randfarbe durch die nächste Farbe weiter innen ersetzen
+EL = lambda n: cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (n, n)); fest = (k[..., 3] > .9).astype(np.uint8); al = blur(cv2.erode(cv2.copyMakeBorder(fest, 30, 30, 30, 30, cv2.BORDER_REPLICATE), EL(9))[30:-30, 30:-30].astype(np.float32), 1.0)
+inn = cv2.erode(cv2.copyMakeBorder(fest, 30, 30, 30, 30, cv2.BORDER_REPLICATE), EL(19))[30:-30, 30:-30]; _, lab_ = cv2.distanceTransformWithLabels(1 - inn, cv2.DIST_L2, 5, labelType=cv2.DIST_LABEL_PIXEL)
+yy_, xx_ = np.where(inn > 0); tab = np.zeros((lab_.max() + 1, 3), np.uint8); tab[lab_[yy_, xx_]] = im[yy_, xx_]; dol = tab[lab_]; q_ = blur(inn.astype(np.float32), 1.5)[..., None]
+im = (im * q_ + cv2.GaussianBlur(dol, (0, 0), 2.0) * (1 - q_)).astype(np.uint8)
 gu = cv2.cvtColor(im, cv2.COLOR_BGR2GRAY).astype(np.int16); lk = (np.abs(gu - cv2.medianBlur(gu.astype(np.uint8), 15)) > 40).astype(np.uint8); n, lb, st, _ = cv2.connectedComponentsWithStats(lk)      # toz ve çizik
 ten = cv2.inRange(cv2.cvtColor(cv2.medianBlur(im, 21), cv2.COLOR_BGR2YCrCb), (50, 139, 80), (255, 185, 127)) > 0; tb = np.isin(lb, [i for i in range(1, n) if st[i, 4] < 60]) & ten & (np.mgrid[0:im.shape[0], 0:im.shape[1]][0] > (480 if BL else 9999))
 im = cv2.inpaint(im, cv2.dilate(tb.astype(np.uint8), np.ones((5, 5))), 4, cv2.INPAINT_TELEA); lb = cv2.cvtColor(im.astype(np.float32) / 255, cv2.COLOR_BGR2LAB)            # film kumu yumuşar, çizgi ve kenar kalır
@@ -49,7 +54,7 @@ M = np.float32([[sc, 0, dx], [0, sc, dy]]); P = cv2.warpAffine(im, M, (W, H), fl
 L = P.mean(2); P = P * np.clip(1 + 1.1 * (blur(L, 1.5) - blur(L, 7)) / (L + .2) + .40 * (L - blur(L, 45)) / (L + .25), .5, 1.6)[..., None]     # netlik ve hacim
 P = np.clip(P, 0, 1); P = np.clip(P * 1.20, 0, 1); P = P * (.80 + .28 * P)
 ic = 1 - blur(a, 22); rim = np.clip(ic * 2.1 - .25, 0, 1) * a                                                    # ateşten kenar ışığı
-yon = blur(isi[..., 2], 30); yon = yon / (yon.max() + 1e-6); P = P * (1 + 1.5 * rim[..., None] * np.array([.25, .75, 1.6], np.float32) * (.45 + .9 * yon[..., None])); P = ekran(P, (rim ** 1.6 * (.25 + .75 * yon) * .42)[..., None] * np.array([.10, .42, 1.], np.float32))
+yon = blur(isi[..., 2], 30); yon = yon / (yon.max() + 1e-6); P = P * (1 + 0 * rim[..., None] * np.array([.25, .75, 1.6], np.float32) * (.45 + .9 * yon[..., None])); P = ekran(P, (rim ** 1.6 * (.25 + .75 * yon) * 0)[..., None] * np.array([.10, .42, 1.], np.float32))
 if VU:                                                                       # spot ışık: yaka aydınlık, omuz ve göğüs geri çekilir
     vw = cv2.warpAffine(vm, M, (W, H)); sp_ = blur(cv2.dilate(vw, np.ones((41, 41))), 46); sp_ = np.clip(sp_ / sp_.max() * 1.25, 0, 1); asg = 1 / (1 + np.exp(-(Y - 1400) / 60))
     P = P * (1 - asg * .30 * (1 - .8 * np.clip(L * 2.2 - 1.1, 0, 1)) * (1 - sp_))[..., None] * (1 + .22 * sp_ * asg * (1 - vw))[..., None]; P = ekran(P, (blur(vw, 16) * (1 - vw) * .13)[..., None] * np.array([.85, .95, 1.], np.float32))
