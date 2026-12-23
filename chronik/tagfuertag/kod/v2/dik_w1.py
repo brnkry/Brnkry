@@ -17,7 +17,7 @@ c = open(f'{K}/canvases.py').read()
 import math
 fov = lambda h, f: 2*math.degrees(math.atan(h/2/f))
 F1, F2 = 1620/math.tan(math.radians(14)), 1080/math.tan(math.radians(14))
-c = rep(c, ('D=2.25), W=5760, H=3240', f'D=2.25, fov={fov(4800, F1)!r}), W=4800, H=4800'),
+c = rep(c, ('D=2.25), W=5760, H=3240', f'D=2.25, fov={fov(6400, F1)!r}), W=4800, H=6400'),
         ('D=1.5), W=3840, H=2160', f'D=1.5, fov={fov(4320, F2)!r}), W=3840, H=4320'))
 for d in ('1.09', '1.10', '1.03', '1.04'):
     c = re.sub(r"('C[3-6]'.*D=%s)\), W=3840, H=2160" % re.escape(d), r"\1, fov=%r), W=2880, H=4320" % fov(4320, F2), c)
@@ -34,7 +34,8 @@ g = open(f'{HIER}/globe_v2.py').read()
 SC = 1.25                                    # Globus im Hochformat: 1.25x (passt gerade in die Breite)
 FP = 540/math.tan(math.radians(14))*SC
 g = rep(g, ('W, H = 1920, 1080', 'W, H = 1080, 1920'), ('g = Globe(WK, ss=1.0)', 'g = Globe(WK, W=W, H=H, ss=1.0); V0 = g.v.copy()\nOYL = json.load(open(os.environ["OYF"]))'),
-        ('    img = g.render(**cam,', '    g.v = V0 - np.float32(OYL[min(fi, len(OYL)-1)])\n    img = g.render(**cam, fov=%r,' % fov(1920, FP)))
+        ('    img = g.render(**cam,', '    g.v = V0 - np.float32(OYL[min(fi, len(OYL)-1)])\n    img = g.render(**cam, fov=%r,' % fov(1920, FP)),
+        ('    t = fi/FPS\n', "    t = fi/FPS\n    if os.path.exists(f'{OUT}/{sub}/{fi:05d}.jpg'): continue\n"))
 open(f'{Z}/v2/globe_v2.py', 'w').write(g)
 # ---------------------------------------------------------------- Renderer
 s = open(f'{HIER}/intro_v2.py').read()
@@ -52,7 +53,7 @@ _oy = None
 def oy_build():
     """Versatz der Bildmitte nach unten, solange oben ein Bild oder eine Tafel steht (weich)"""
     n = int(DUR*FPS) + 50; z = np.zeros(n)
-    iv = [(m[0], m[1], 420) for m in MEDIA] + [(c[0], c[1], 190) for c in CARDS[1:]]
+    iv = [(m[0], m[1], 420 if m[0] > 26 else 300) for m in MEDIA] + [(c[0], c[1], 190) for c in CARDS[1:]]
     for a, b, h in iv: z[max(0, int((a-0.35)*FPS)):int((b+0.05)*FPS)] = np.maximum(z[max(0, int((a-0.35)*FPS)):int((b+0.05)*FPS)], h)
     i = 0                                        # kurze Lücken schließen: kein Pendeln
     while i < n:
@@ -115,7 +116,7 @@ for a_, b_ in zip(KEYS, KEYS[1:]): assert'''),
  ("_qbg = None\n_fog = None\n", "QDIK = ['„ICH WERDE PROPAGANDISTISCHEN', 'ANLASS ZUR AUSLÖSUNG DES', 'KRIEGES GEBEN, GLEICHGÜLTIG,', 'OB GLAUBHAFT. DER SIEGER WIRD',\n        'SPÄTER NICHT DANACH GEFRAGT,', 'OB ER DIE WAHRHEIT GESAGT', 'HAT ODER NICHT.“']\nassert ''.join(QDIK).replace(' ', '') == ''.join(QUOTE).replace(' ', '')\n_qbg = None\n_fog = None\n"),
  ('WHITE, -10), (\'TAG FÜR TAG\', 44', 'WHITE, -10), (\'TAG FÜR TAG\', 52'), ('WELTKRIEG\', 92', 'WELTKRIEG\', 94'),
  ("SEPTEMBER 1939', 34,", "SEPTEMBER 1939', 42,", 2), (", 96, WHITE, 0)", ", 124, WHITE, 172)", 2), ('(196, 204, 214), 64)', '(196, 204, 214), 252)', 2), ('(_by-(H/2+14))/170.0', '(_by-(H/2+194))/170.0'),
- ('min(max((150 - y)/50, 0), 1)', 'min(max((230 - y)/50, 0), 1)'), ('small = 58\n', 'small = 64\n'), ('112-h2/2+14', '134-h2/2+14'), ('f2 = font(26*2)', 'f2 = font(30*2)'),
+ ('min(max((150 - y)/50, 0), 1)', 'min(max((230 - y)/50, 0), 1)'), ('USAC = (-70.0, 38.0, 3.4)', 'USAC = (-85.0, 38.0, 3.4)'), ('(H/2-10)*e_', '(H/2-190)*e_'), ('small = 58\n', 'small = 64\n'), ('112-h2/2+14', '134-h2/2+14'), ('f2 = font(26*2)', 'f2 = font(30*2)'),
 )
 # Tafeln: Lage nach der Liste berechnen
 i = s.index('# ---------------------------------------------------------------- Archivbilder und -filme')
