@@ -170,3 +170,20 @@ Kural: başlık ~40-45 karakter, isim, sayı ya da tarih içerir. Kapak bir vaat
 - de-academic.com/dic.nsf/dewiki/494850 (Kragenspiegel, eski sürüm)
 - bundeswehr.de, "Litzen beim Heer - mehr als nur ein bunter Streifen auf der Schulter" (20.08.2025)
 - USHMM Holocaust Encyclopedia, "Ritchie Boys": https://encyclopedia.ushmm.org/content/en/article/ritchie-boys
+
+## 9. İkinci doğruluk kontrolü (22.12.2026) ve düzeltmeler (SENARYO_v4)
+
+| Eski ifade | Sorun | Yeni ifade | Kaynak |
+|---|---|---|---|
+| Hindenburg'un yakasında general işlemesi var | Yanlış: LOC orijinalinde iki Garde şeridi görülüyor; altın işlemeyi YZ renklendirmesi uydurdu. Renkli sürüm kullanılmaz | İki şerit, Garde Litzen | LOC orijinali, german1914.com |
+| 23 Mart 1900 | Kaynaklar ayrışıyor: Wikipedia 23, Deutsches Historisches Museum 22 Mart | Mart 1900 | DHM, de.wikipedia Larisch-Stickerei |
+| Subaylar 18. yüzyıldan beri taşıyordu | Alay 1806'da dağıldı, işleme o tarihte zaten kalkmıştı; ad sonradan verildi | 18. yüzyılda taşımıştı, adı sonradan aldı | DHM, de.wikipedia (IR 26) |
+| Yalnızca zırhlı birlikler farklıydı | Fazla kesin (generaller vb.) | En göze çarpan istisna | en/de.wikipedia |
+| Yaklaşık 18 milyon | Overmans: Wehrmacht 17,3; Waffen-SS ile 18,2 milyon | 17 milyondan fazla | de.wikipedia Wehrmacht |
+| Litzen "artık" fabrikadan | Tek tip üretim savaştan kısa süre önce başladı | Savaştan kısa süre önce | en.wikipedia Ranks and insignia |
+| Numaralar 1940'tan itibaren | El kitabı: 1939'dan beri örtülüyordu | Önce örtüldü, 1940'tan kalkması istendi | Handbook s. 5, en.wikipedia |
+| Bundeswehr 1959'dan beri | Kragenspiegel en geç ilkbahar 1957'de döndü | Ellili yıllardan beri | de.wikipedia Kragenspiegel (Bundeswehr) |
+| Reibert bugün hâlâ basılıyor | Son baskı 2019; yeni Reibert 1959'da çıktı | 1959'da geri döndü | de.wikipedia Reibert |
+
+Tek türden (ikincil) kaynağa dayananlar: 22 Ağustos 1942 kol işareti tarihi (medalbook.com), Hindenburg'un şeritlerinin hangi alaya ait olduğu (german1914.com).
+"Kragenspiegel" adı 1945 öncesinde günlük dildeydi; senaryodaki "heißt Kragenspiegel" bugünkü adı verir, yanlış değildir.

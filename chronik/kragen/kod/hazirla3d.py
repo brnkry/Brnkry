@@ -10,6 +10,7 @@ P=dict(
  ehr=(V+'p120-120.png',None,2600,1), hbc=(I+'hb_cover.jpg',(12,12,2155,3334),2600,0),
  hbt=(I+'hb_p5.png',(10,10,1365,2221),2900,1), hbf=(I+'hb_fw.png',(12,12,2000,3290),2900,1),
  hb4=(I+'hb_p4.png',(12,12,2076,3334),2900,1), hbp=(I+'hbp-28.png',(10,10,1382,2221),2900,1),
+ garde=(I+'garde.jpg',(70,60,2235,1440),1500,0),
  map=(I+'map_ordu.png',(0,0,3840,2160),2160,0))
 def one(k):
     f,c,H,fl=P[k]; a=G(f)
@@ -77,6 +78,32 @@ def man():
     v=cv2.cvtColor(cv2.cvtColor(im,cv2.COLOR_BGR2GRAY),cv2.COLOR_GRAY2BGR).astype(float); mm=np.dstack(out).max(-1)[...,None]/255.
     pv=v*(1-mm)+im*mm; pv=pv*(al[...,None]*.75+.25); cv2.imwrite(V+'man_pv.jpg',np.hstack([cv2.resize(pv,(876,1168)),cv2.resize(pv[1330:1990,150:1450],(1300,660)) if 0 else cv2.copyMakeBorder(cv2.resize(pv[1330:1990,150:1450],(1300,660)),0,508,0,0,cv2.BORDER_CONSTANT)]))
     return 'man',dict(w=w,h=h)
+def gf():
+    """İkinci adam (Gefreiter): kesim, arka plan, arma maskesi (R yaka şeritleri, G kol, B omuz biyesi)."""
+    im=cv2.imread(I+'gf_col.jpg'); h,w=im.shape[:2]
+    m=np.full((h//2,w//2),cv2.GC_PR_BGD,np.uint8); s=cv2.resize(im,(w//2,h//2),interpolation=cv2.INTER_AREA)
+    m[:235]=cv2.GC_BGD; m[:,:150]=cv2.GC_BGD; m[:,745:]=cv2.GC_BGD; m[:560,:305]=cv2.GC_BGD; m[:560,555:]=cv2.GC_BGD
+    body=np.array([[335,300],[400,265],[470,275],[525,330],[525,460],[500,520],[520,575],[650,640],[690,760],[715,920],[715,1030],[650,1100],[650,1168],[195,1168],[185,1060],[175,900],[185,740],[215,650],[355,580],[360,500],[335,440]])
+    cv2.fillPoly(m,[body],cv2.GC_FGD)
+    cv2.grabCut(s,m,None,np.zeros((1,65)),np.zeros((1,65)),6,cv2.GC_INIT_WITH_MASK)
+    fg=((m==1)|(m==3)).astype(np.uint8); fg=cv2.morphologyEx(fg,cv2.MORPH_OPEN,np.ones((5,5))); n,l,st,_=cv2.connectedComponentsWithStats(fg); fg=(l==1+st[1:,4].argmax()).astype(np.uint8)
+    fg=cv2.morphologyEx(fg,cv2.MORPH_CLOSE,np.ones((9,9))); cs,_=cv2.findContours(fg,cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_NONE); fg=cv2.drawContours(np.zeros_like(fg),cs,-1,1,-1)
+    al=np.clip((cv2.GaussianBlur(cv2.resize(fg*1.,(w,h)),(0,0),2.2)-.45)/.5,0,1)
+    g0=cv2.GaussianBlur(cv2.cvtColor(im,cv2.COLOR_BGR2GRAY),(0,0),1.5)/255.; sky=(g0>.72).astype(np.uint8); n,l,st,_=cv2.connectedComponentsWithStats(sky); big=1+st[1:,4].argmax(); sky=(l==big).astype(np.uint8); sky[1165:]=0
+    al=al*(1-np.clip(cv2.GaussianBlur(cv2.dilate(sky,np.ones((5,5)))*1.,(0,0),1.2),0,1)*(np.arange(h)[:,None]<1165))
+    f=im[720:1130,680:1040]; gy=cv2.cvtColor(f,cv2.COLOR_BGR2GRAY).astype(np.float32); df=np.abs(gy-cv2.medianBlur(f,13).astype(np.float32).mean(-1)); dm=cv2.dilate((df>np.percentile(df,99.93)).astype(np.uint8),np.ones((5,5))); im[720:1130,680:1040]=cv2.inpaint(f,dm,4,cv2.INPAINT_TELEA)
+    dl=cv2.dilate((al>.04).astype(np.uint8),np.ones((25,25)))
+    sm=cv2.inpaint(cv2.resize(im,(w//4,h//4)),cv2.resize(dl,(w//4,h//4)),9,cv2.INPAINT_TELEA); bg=np.where(dl[...,None]>0,cv2.resize(sm,(w,h),interpolation=cv2.INTER_CUBIC),im)
+    cv2.imwrite(A+'gf_bg.png',cv2.GaussianBlur(cv2.cvtColor(bg.astype(np.uint8),cv2.COLOR_BGR2GRAY),(0,0),5)); cv2.imwrite(A+'gf.png',np.dstack([im,(al*255).astype(np.uint8)]))
+    kr=[[(692,1150),(750,1242),(712,1290),(706,1280),(680,1196)],[(994,1143),(1025,1186),(983,1287),(934,1250)]]
+    ar=[[(1314,1845),(1327,1850),(1382,1962),(1437,1826),(1450,1828),(1387,2000),(1377,2000),(1312,1868)]]
+    om=[[(392,1290),(405,1262),(440,1244),(540,1238),(585,1212),(597,1180),(584,1168),(603,1170),(606,1190),(590,1224),(545,1249),(440,1254),(410,1270)],[(1143,1166),(1160,1182),(1215,1222),(1290,1258),(1320,1290),(1336,1322),(1326,1322),(1308,1294),(1280,1264),(1205,1228),(1148,1188)]]
+    out=[]
+    for grp in(kr,ar,om):
+        z=np.zeros((h,w),np.uint8)
+        for p in grp: cv2.fillPoly(z,[np.array(p,np.int32)],255,cv2.LINE_AA)
+        out.append(cv2.GaussianBlur(cv2.dilate(z,np.ones((5,5))),(0,0),2.2))
+    cv2.imwrite(A+'gf_mask.png',np.dstack(out[::-1]) if 0 else np.dstack(out)); return 'gf',dict(w=w,h=h)
 def litze():
     """Dokuma Doppellitze: albedo (RGB) + yükseklik (A). 2400x1200; iki ayrı şerit, ortada renk çizgisi."""
     rng=np.random.default_rng(4); H,W=1200,2400; y,x=np.mgrid[0:H,0:W].astype(np.float32)
@@ -132,9 +159,9 @@ def desk():
     for _ in range(240):
         p=rng.uniform(0,W,2); an=rng.normal(0,.5); L=rng.uniform(20,220); cv2.line(sc,tuple(map(int,p)),tuple(map(int,p+np.array([np.cos(an),np.sin(an)])*L)),float(rng.uniform(.01,.05)),1,cv2.LINE_AA)
     cv2.imwrite(A+'desk.png',np.clip((a+sc)*255,0,255).astype(np.uint8)); return 'desk',dict(w=W,h=H)
-def run(k): return dict(man=man,litze=litze,desk=desk).get(k,lambda:one(k))()
+def run(k): return dict(man=man,gf=gf,litze=litze,desk=desk).get(k,lambda:one(k))()
 if __name__=='__main__':
-    cv2.setNumThreads(1); ks=sys.argv[3:] or ['litze','man','desk']+list(P)
+    cv2.setNumThreads(1); ks=sys.argv[3:] or ['litze','man','gf','desk']+list(P)
     try: M=json.load(open(A+'meta.json'))
     except Exception: M={}
     with PE(4) as ex: M.update(dict(ex.map(run,ks)))

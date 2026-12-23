@@ -372,6 +372,9 @@ Evet, var. ABD el kitabının Alman karşılığı **Reibert, *Der Dienstunterri
 
 ---
 
+## 8b. Karar (v4)
+Geçerli senaryo: SENARYO_v4.md. Başlık kartı yok, müzik kesintisiz tek parça, sesin cümle içine asla boşluk konmaz (yalnızca cümle sonuna). 1-2-3 = KRAGEN, SCHULTER, ÄRMEL.
+
 ## 9. Üretim kararları (Boran'ın onayladıkları) ve 3D motor
 - **Ses:** Jon (Catalyst), National Geographic tarzı. Kalan bölümler yalnızca onaydan sonra seslendirilir.
 - **Görünüm:** her şey siyah beyaz, yalnızca armalar renkli. Fosfor ve vurgular buz mavisi (palet 6). Yazı tipi Saira Condensed. Bu videoda gamalı haç bulanıklaştırılmaz.
@@ -381,3 +384,16 @@ Evet, var. ABD el kitabının Alman karşılığı **Reibert, *Der Dienstunterri
 - **Çalıştırma:** `npm i three@0.170.0`, `python3 hazirla3d.py IMG V3D`, fontlar `V3D/fonts/`, sonra 4 süreç `node render3d.mjs V3D KOD IMG seg A B cikti.mp4`, ffmpeg concat.
 - Başlık (28,98 s sonrası) için sese 3,6 s boşluk eklendi.
 - **Boran'ın v3 düzeltmeleri (kalan bölümlerde de geçerli):** fosfor çizim sesi YOK; diğer efektler müziğin çok altında, yumuşak. Sahne geçişleri sert kesme değil, kısa erime; kamera sakin. Portrede 3D etkisi hafif. Cümle aralarına nefes konur (`kod/zaman3d.py`, `kod/zaman3d.json`). Bir liste ya da numara tamamlanınca görüntü 1 s daha kalır.
+
+## 8c. Kısım 1 v5 (21 Aralık 2026)
+- İki adam: Gefreiter (`gorsel/renk/gefreiter_renk.jpg`, kolda köşeli şerit) ve Feldwebel. 1 KRAGEN ve 2 SCHULTER Feldwebel'de, 3 ÄRMEL Gefreiter'de.
+- Ses `musik/jon_teil1_v5.mp3` (Jon, eleven_v4), müzik `musik/kragen_musik.mp3` (bu video için üretildi, 3 dk, kesintisiz). Nefes yalnızca cümle sonunda (`kod/zaman3d.json`).
+- Kurgu `kod/teil1_3d.js`: eski sahneler `re()` ile yeni ses zamanına bağlanır, yeniler `nw()`. Miks `kod/ses3d.py`.
+- Bölüm 2-7 metni `SENARYO_v4.md` içinde gözden geçirildi; Boran onaylamadan seslendirilmez.
+
+## 8d. Kısım 1 v6 (Boran'ın v5 notları sonrası)
+- v5'in kitap bölümü reddedildi: anlatım, kâğıtta çizilen satırları birebir okumalı. Kitap bölümü v4 sesi ve v4 kamerasıyla geri geldi (`musik/jon_teil1_v4.mp3`). Bölüm 2-7 yazılırken de vurgulanan satır metinde geçmeli.
+- Giriş iki adamlı (jon v5). Kapanış cümlesi v5'ten.
+- Müzik: `chronik/tagfuertag/assets/musik/devam_musik_B_2026-12-14.mp3`, 28,3 saniyeden, tek parça. `kragen_musik.mp3` beğenilmedi, kullanılmaz.
+- Başlık kartı ve "KAPITEL 1 ZWEI BÜCHER" yazısı kalır. Siyah kutucuklu etiket yok. Son madde söylenince 2-3 saniye beklenir. Sahne geçişi: içeri dalarak (push), düz erime değil.
+- v6.1: yıl sayacı sesi = telefon alarm tekerleği tıkırtısı (`tock`, 3 yılda bir). Harita "Camp Ritchie, Maryland" cümlesinde; etiketler erschienen/entstanden. Her kısım bitince ses yazıya dökülüp görüntüyle yan yana kontrol edilir.
