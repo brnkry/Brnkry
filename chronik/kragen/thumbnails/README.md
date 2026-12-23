@@ -28,3 +28,5 @@ Fotoğraflar: Deutsche Fotothek / SLUB Dresden, Public Domain Mark. Göğüs kar
 Üretim: `kod/kapak2_katman.py ASSET_DIR OUT [N1..N4]`, sonra `kod/kapak2_yazi.mjs OUT FONT_DIR(saira-condensed) HEDEF`.
 
 **9:16 Cover: Kragen_9x16.jpg** (`kod/kapak4_dik.py` Szene, dann `kod/kapak_dik.mjs`). Text und Streifen liegen im mittleren 3:4 Ausschnitt.
+
+**ALEVSİZ TUR (Boran alevli arka planı fazla buldu, tıklama oranı %3,7): Kragen_Ruhig_1_Lupe (önerilen), _2_Handbuch, _3_Ruinen_kalt.** Seçim bekleniyor. Üretim: `kod/kapak4_kalt.py` (asker katmanı `MANN=` ve soğuk yıkıntı), `kod/kapak5.mjs` (büyüteç ve el kitabı). Büyüteçteki yaka filmin 3D sahnesinden (288,8 s).
