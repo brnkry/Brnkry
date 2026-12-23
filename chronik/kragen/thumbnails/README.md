@@ -26,3 +26,5 @@ Kragen_1 ile 4 önceki tur, Boran istemedi.
 Üslup: filmin görünümü (siyah beyaz, yalnızca armalar renkli, buz mavisi, Saira Condensed), bant ve kırmızı ok yok.
 Fotoğraflar: Deutsche Fotothek / SLUB Dresden, Public Domain Mark. Göğüs kartalları kadraj dışında.
 Üretim: `kod/kapak2_katman.py ASSET_DIR OUT [N1..N4]`, sonra `kod/kapak2_yazi.mjs OUT FONT_DIR(saira-condensed) HEDEF`.
+
+**9:16 Cover: Kragen_9x16.jpg** (`kod/kapak4_dik.py` Szene, dann `kod/kapak_dik.mjs`). Text und Streifen liegen im mittleren 3:4 Ausschnitt.
