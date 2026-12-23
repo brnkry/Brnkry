@@ -1,0 +1,3 @@
+build/ter.npz
+build/*.bin
+build/route.json

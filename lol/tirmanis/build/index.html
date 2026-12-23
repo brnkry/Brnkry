@@ -1,0 +1,27 @@
+<!doctype html><html lang="tr"><meta charset="utf-8"><style>
+@font-face{font-family:Mc;src:url(node_modules/@fontsource/marcellus/files/marcellus-latin-ext-400-normal.woff2)}
+@font-face{font-family:Mc;src:url(node_modules/@fontsource/marcellus/files/marcellus-latin-400-normal.woff2);unicode-range:U+0000-00FF}
+@font-face{font-family:Arc;font-weight:100 900;font-stretch:62% 125%;src:url(node_modules/@fontsource-variable/archivo/files/archivo-latin-ext-standard-normal.woff2)}
+@font-face{font-family:Arc;font-weight:100 900;font-stretch:62% 125%;src:url(node_modules/@fontsource-variable/archivo/files/archivo-latin-standard-normal.woff2);unicode-range:U+0000-00FF,U+0131}
+@font-face{font-family:Big;font-weight:900;src:url(node_modules/@fontsource/big-shoulders-display/files/big-shoulders-display-latin-ext-900-normal.woff2)}
+@font-face{font-family:Big;font-weight:900;src:url(node_modules/@fontsource/big-shoulders-display/files/big-shoulders-display-latin-900-normal.woff2);unicode-range:U+0000-00FF,U+0131}
+@font-face{font-family:Unb;font-weight:800;src:url(node_modules/@fontsource/unbounded/files/unbounded-latin-ext-800-normal.woff2)}
+@font-face{font-family:Unb;font-weight:800;src:url(node_modules/@fontsource/unbounded/files/unbounded-latin-800-normal.woff2);unicode-range:U+0000-00FF,U+0131}
+html,body{margin:0;background:#000;overflow:hidden}#c{position:absolute;left:0;top:138px;width:1920px;height:804px}
+.w{position:absolute;font-family:Mc;color:#F3E6D3;white-space:nowrap;line-height:1.12;text-shadow:0 0 26px rgba(0,0,0,.75),0 0 4px rgba(0,0,0,.5)}
+.w span{display:inline-block}
+.a{left:0;width:1920px;text-align:center;top:770px;font-size:64px}
+.s{left:0;width:1920px;text-align:center;top:496px;font-size:78px;color:#E2B967}
+.r{left:1130px;top:470px;font-size:128px}.r .l2{color:#D88A5E}
+.t{left:0;width:1920px;text-align:center;top:772px;font-size:128px}
+</style><canvas id="c" width="1920" height="804"></canvas><div id="o"></div>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js"}}</script>
+<script type="module">
+import {WORDS} from './film.js';const o=document.getElementById('o');
+WORDS.forEach((w,i)=>{if(!w[2])return;const d=document.createElement('div');d.className='w '+w[3];d.id='w'+i;d.innerHTML=w[2].split('|').map((l,j)=>`<div class="l${j+1}">`+[...l].map(c=>c==' '?'&nbsp;':`<span>${c}</span>`).join('')+'</div>').join('');o.append(d)});
+window.words=t=>WORDS.forEach((w,i)=>{const d=document.getElementById('w'+i);if(!d)return;const on=t>=w[0]&&t<w[1];d.style.display=on?'block':'none';if(!on)return;const big=w[3]=='t'||w[3]=='r';const S=d.querySelectorAll('span'),n=S.length,out=Math.max(0,Math.min(1,(w[1]-t)/.45));
+ d.style.letterSpacing=(w[3]=='t'?.03:.10)+(t-w[0])*(big?.006:.012)+'em';
+ S.forEach((s,k)=>{const m=Math.abs(k-(n-1)/2)/n,p=Math.max(0,Math.min(1,(t-w[0]-m*.55)/.75)),q=1-Math.pow(1-p,3);s.style.opacity=q*(w[3]=='t'?1:out);s.style.filter=p<1?`blur(${(1-q)*14}px)`:'none'})});
+document.fonts.load('100px Mc','AİŞ').then(()=>window.FONT=true);
+import('./scene.js').catch(e=>{console.error(e.stack||e)});
+</script></html>
