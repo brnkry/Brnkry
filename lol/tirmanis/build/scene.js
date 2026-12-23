@@ -191,7 +191,7 @@ window.seek=(t,sub=0)=>{const n=sub||pose(t,X).sub||1;let k=0;
   EM.forEach(e=>{e.sl.visible=e.u.brk.value<0&&e.u.crack.value<.02;e.g.visible=e.u.brk.value<6;e.ha.quaternion.copy(e.g.quaternion).invert().multiply(cam.quaternion)});spk.forEach(s=>s.m.visible=s.st.value>=0&&s.st.value<5);
   R.setRenderTarget(A);R.render(scene,cam);
   vol.uniforms.iv.value.multiplyMatrices(cam.matrixWorld,cam.projectionMatrixInverse);vol.uniforms.cp.value.copy(cam.position);vol.uniforms.seed.value=(Math.round(t*24)*.618+i*.37)%1;
-  run(vol,Vo);run(vbl,Vb);run(cmb,HDR);acc.uniforms.b.value=ACC[k].texture;acc.uniforms.k.value=1/n;run(acc,ACC[1-k]);k=1-k}
+  run(vol,Vo);run(vbl,Vb);run(cmb,HDR);acc.uniforms.b.value=ACC[k].texture;acc.uniforms.k.value=1/n;run(acc,ACC[1-k]);k=1-k;if(n>2)R.readRenderTargetPixels(BL[5][0],0,0,1,1,new Uint16Array(4))}   // finish each sub-frame, so work never piles up
  let src=ACC[k],w=W,h=H;fin.uniforms.a.value=src.texture;
  BL.forEach((b,i)=>{dwn.uniforms.a.value=src.texture;dwn.uniforms.px.value.set(1/w,1/h);dwn.uniforms.th.value=i?0:.75;run(dwn,b[0]);w=b[0].width;h=b[0].height;gau.uniforms.a.value=b[0].texture;gau.uniforms.d.value.set(1/w,0);run(gau,b[1]);gau.uniforms.a.value=b[1].texture;gau.uniforms.d.value.set(0,1/h);run(gau,b[0]);src=b[0]});
  run(fin,null)};
