@@ -1,0 +1,21 @@
+# Senaryo v5 (onaylandı): "Dieser Mann trägt eine schwarze Uniform"
+v4 metni yeni sırayla, iki kısaltmayla; yeniden seslendirme yok. Ekranda başlık ya da bölüm kartı yok. Almanca tam metin: `script_de.txt`.
+
+## Türkçe
+**Giriş.** Bu adam siyah bir üniforma giyiyor, yakasında iki kurukafa var ve buna rağmen SS'ten değil. Savaşta bu ceketi giyen esir askerlerin, SS sanıldıkları için vurulduğu anlatılır. Bu videonun sonunda farkı kendiniz göreceksiniz, bu fotoğraftaki üç yerden. Bu üniformayı 1934'te getiren emir gizliydi ve siyahın nedenini söylemiyordu.
+
+**Yağ.** Cevap bir damla yağda. Feldgrau kumaşta koyu bir leke olarak kalır. Siyahta neredeyse kaybolur. Ve bir tank yağ doludur. Tekerleklerde gres, ellerde yakıt, topun kamasında is vardır. Rengin nedenini 1945'te karşı tarafın bir el kitabı yazar: Kumaş, kiri ve yağ lekelerini gizlemek için siyaha boyanmıştır. İngilizler 1924'te aynı şeyi düşünmüş ve tank birliklerine siyah bere vermişti.
+
+**Blatt 7.** Berlin, 17 Kasım 1934. Reichswehr Bakanlığı Genel Ordu Bildirileri'nin 7. sayısını gönderir. En üstte yazar: Yalnızca hizmete özel. 23. sayfada, 85 numara altında yeni bir giysi getirilir. Araçları resmen neredeyse var olmaması gereken mürettebat içindir, çünkü Versay Antlaşması Almanya'ya tankı yasaklar. Kâğıt "taklitler"den söz eder. Liste kısadır: süngerimsi kauçuk astarlı siyah koruyucu başlık, ceket, siyah kumaş pantolon, koyu gri gömlek, araç dışında takılacak siyah kravat. Bir kişilik maliyet: yaklaşık 60 Reichsmark. Kumaşın neden siyah olduğu tek kelimeyle bile yazmaz.
+
+**Kesim.** Kesim de çalışma yerinden gelir. İçeride yer yok denecek kadar azdır. Orta tankta ileride beş adam kolların, kenarların ve mühimmatın dibinde oturur. Bu yüzden ceket kısa ve dardır, dışında cep yoktur. Alt düğmeler takılmasın diye kumaşın altında kalır. Ön taraf üst üste biner ve rüzgârı keser. Dolgulu başlık başı koruyacaktır ama telsiz kulaklığıyla iyi gitmez. Mart 1940'ta ordu ayrıca düz siyah bir kep getirir. Sonraki fotoğrafların neredeyse hepsinde o görülür.
+
+**İsteyenler.** Yeni üniforma hızla istek uyandırır. Daha 1935 yazında piyade birlikleri ve bir istihkâm taburu siyah ceket ve pantolon sipariş eder. Kara kuvvetleri komutanı siyahı kimin giyebileceğini hatırlatır: yalnızca zırhlı savaş aracı olan birlikler.
+
+**Kurukafa.** Yakanın iki yanında metalden küçük bir kurukafa vardır. Nereden geldiği tartışmalıdır. Bir iz, onu 18. yüzyılda başlığında taşıyan siyahlı Prusya Leib hussarlarına gider. Diğeri ilk Alman tanklarına: 1921'de konan mürettebat rozeti bir tankı, üzerinde de bir kurukafayı gösterir. Tartışmayı bitiren bir emir bulamadık. Kesin olan, işaretin ne kadar istendiğidir. Hücum topu mürettebatı 1940'ta aynı kesimi feldgrau olarak aldı ve Ocak 1943'te ordu onlara tank kurukafasını takmayı açıkça yasaklamak zorunda kaldı.
+
+**Karışıklık.** Aynı kafatasını SS 1923'ten beri başlığında taşıyordu, 1932'den beri de siyah hizmet üniforması vardı. Savaşta Waffen-SS feldgrau ve kamuflajla savaştı, ama tank mürettebatı siyah ceketi aldı. Böylece iki örgüt neredeyse aynı giysiyi giydi. Esir tankçıların SS sanılıp vurulduğuna dair anlatımlar var. Bunun ne sıklıkta olduğu belgelenmiş değil. Üniforma kimin suçlu olduğunu da söylemez. Suçlara hem SS birlikleri hem ordu birlikleri katıldı.
+
+**Belgorod.** Bu fotoğraf sonradan renklendirilmedi. Franz Grasser onu Belgorod bölgesinde, büyük olasılıkla 1943 yazında, renkli filme çekti. Aydınlık gökyüzü önünde adamlar uzaktan görülür. Tankın içinde işe yarayan, dışarıda dezavantaj oldu. Mayıs 1941'de önce zırhlı keşif aracı mürettebatı saz yeşili bir tulum takımı aldı. Siyahın üzerine giyilirdi ve emir amacını söyler: kamuflaj giysisi. Sonra tankçılar da giydi. Kiri gizlemesi gereken üniformanın artık kendisi gizlenmeliydi.
+
+**Üç yer.** Baştaki adama dönelim. Bir, yaka: iki yanda da kurukafa var. Waffen-SS'te orada genellikle runlar ve rütbe dururdu, yalnızca Totenkopf tümeni yakada da kafatası taşıdı. İki, kartal: sağ göğüste. Waffen-SS'te sol kolda olurdu. Üç, yakanın çevresindeki renkli kenar: tankçıların çoğunda pembeydi, 1942'den itibaren kaldırıldı. Fotoğraf 1941 yaz sonundan ve ceket buna uyuyor. Üç bakış ve adam orduya ait. Bu savaşta ne yaptığını ceket söylemez. Yalnızca ne için yapıldığını söyler: her yağ damlasının iz bıraktığı, çelikten dar bir yer için.

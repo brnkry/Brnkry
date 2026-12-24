@@ -138,3 +138,10 @@ Her yeni video (Shorts veya uzun) başlamadan önce bu dosyayı oku.
 - Boran (v3): videonun sonunda kararma yok, video direkt biter. Klip sesleri seslendirmenin önüne geçmesin: düşük kazanç (0.38) ve sesle güçlü sidechain (eşik 0.05, oran 3). Kapakta görsel tam ekran istendi (baskı yerine).
 - Donma kontrolü: finish() gren eklediği için ffmpeg freezedetect donmayı kaçırır. Her sahne için "gereken süre (sahne + geçiş) <= klip süresi" hesabını yap; story'nin arka plan filmi de kesimden sonra 5 sn daha akmalı (Bismarck story 7. saniyede donmuştu).
 - Boran (Bismarck v4): tam ekran film denemesi tutmadı; geçişler "saçma" bulundu. Ana yöntem Egon Mayer v6'nın birebir aynısı (tek masa, gruplar kamera hareketiyle dağılarak gelir); ön plandaki baskılarda fotoğraf yerine film oynar (`chronik/bismarck/kod/bm2.py`). Hook: mavi tonlu film tam ekran, kelimeler sesle gelir; isimde konunun baskıları düşer (Bismarck'ta uçak fotoğrafı istenmedi).
+
+## Uzun filmler, izleyiciyi tutma ve ses (Panzer üniforması, Aralık 2026)
+- Ekranda başlık ve bölüm kartı yok (Boran: "sanırım yavaşlatıyor"). Bölüm geçişi görüntü ve hafif bir sesle anlaşılır.
+- İlk 45 saniyede kitap ya da uzun belge yok; vaat en başta verilir, kaynak tek cümlede geçilir. "Nasıl okunur" bölümleri uzun olabilir, orada izleyici kaçmıyor.
+- Yazı belge metninin üstüne bindirilmez; işaretli satır yeter. Siyah kumaş vurguda griye açılmaz.
+- Nişan ve yama tahminle çizilmez: ölçü basılı levhadan (TM-E 30-451, Tafel XX/XXI) ya da gerçek parçadan alınır (`panzeruniform/kod/kurgu/yama.py`).
+- Ses seviyeleri `panzeruniform/SES_SEVIYELERI.md` tablosuna göre ölçülerek ayarlanır, kulakla değil.

@@ -24,3 +24,6 @@ Kaynak: Boran'ın Studio ekran görüntüsü (9:28, ortalama 3:24, %36,1). Değe
 - Çıkar: "Im Februar 1940 wird die Regel noch enger ... feldgrau einzukleiden." (yaklaşık 14 sn)
 - Blatt 7 bölümü kâğıtla değil tankla açılır, sayfa kısa görünür.
 Boran onayı bekleniyor.
+
+## Durum
+Öneri onaylandı (Boran). Ek kural: ekranda başlık ve bölüm kartı yok, çünkü filmi yavaşlatıyor. Uygulama: `SENARYO_v5.md`, `kod/kurgu/`.
