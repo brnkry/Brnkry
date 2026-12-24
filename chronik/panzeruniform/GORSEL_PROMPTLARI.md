@@ -12,7 +12,6 @@
 | `04_Panzer_III_Landstrasse.jpg` | 1500x976 | Yazın, ceketsiz mürettebat | Büyüt + renklendir | 2 |
 | `06_Sturmgeschuetz_Landstrasse.jpg` | 1200x794 | Hücum topu (kurukafa yasağı bölümü) | Büyüt + renklendir | 2 |
 | `07_Tiger_Landstrasse.jpg` | 1500x984 | Geçiş planı | Büyüt + renklendir | 3 |
-| `09_Panzer_Horizont.jpg` | 1500x986 | Kapanış, geniş ufuk | Büyüt + renklendir | 3 |
 
 **Kurallar:** Yüz, duruş ve kadraj aynı kalır. Hiçbir şey eklenmez, silinmez, yeniden çizilmez. Semboller bulanıklaştırılmaz. Çıktı en az 3000 px. Adın sonuna `_renk` (renklendirilen) ya da `_hd` (yalnızca büyütülen) ekle.
 
@@ -63,12 +62,6 @@ Buradaki mürettebat siyah değil, feldgrau.
 Colorize and upscale this black and white 1940s photograph. Keep the composition, faces, poses, focus and film grain exactly as they are. Do not add, remove or redraw anything. Do not beautify or change faces. Do not invent insignia or text. Colors: tank in dark sand yellow with soft green and brown camouflage where tones suggest it, wet brown mud, leafless trees, cool grey-blue sky. Muted, natural 1940s color palette. No saturated or painted look. Output at least 3000 px on the long side.
 ```
 
-### 09_Panzer_Horizont
-
-```
-Colorize and upscale this black and white 1940s photograph. Keep the composition, faces, poses, focus and film grain exactly as they are. Do not add, remove or redraw anything. Do not beautify or change faces. Do not invent insignia or text. Colors: dark green and brown field, low warm evening light in the clouds, tank as a dark silhouette. Muted, natural 1940s color palette. No saturated or painted look. Output at least 3000 px on the long side.
-```
-Silüet silüet kalsın.
 
 `belge/` klasöründeki emir sayfalarına dokunma. Onları yapay zekâdan geçirirsek harfler değişir. Zaten yüksek çözünürlüklüler.
 
