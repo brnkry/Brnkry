@@ -45,7 +45,7 @@ Yeni oturum önce bu dosyayı, sonra `CLAUDE.md` ve `chronik/DERSLER.md` dosyala
 - Boran'ın kuralları: altyazı yok, whoosh az, aynı fotoğraf kendi üstüne bindirilmez, yabancı dildeki kitap satırının Almancası kâğıda yazılır.
 - v3: girişte ve sondaki asker fotoğrafında yaka videosu tarzı vurgu (`glanz.py`: siyah beyaz zemin, renkli ve parlayan parça), kitap sayfaları okunacak kadar uzun kalır. Sıradaki: Boran onaylayınca Facebook için 9:16 (üst alt siyah yok).
 - Kapak ve başlık: `stahlhelm/thumbnails/README.md` (2 kapak, sarı ve kırmızı sürüm; Quarterback yazı tipi, alt çizgi yok).
-- Boran istediğinde yükleme paketi (müze ve fotoğraf kaynakları açıklamaya girer).
+- Yükleme paketi hazır: `stahlhelm/metadata.md` (açıklama, etiket, topluluk gönderisi), görseller `stahlhelm/social/` (story yalnızca görsel).
 
 ## Diğer açık işler
 - Wainwright v2, Balck v2 düzeltmeleri, Bismarck CDM Short (eski görev listesinden).

@@ -1,9 +1,9 @@
-# Stahlhelm filmi kapakları: python3 kapak_helm.py KESIM_KLASORU YIKINTI_KLASORU Quarterback.otf CIKTI_KLASORU [1 2]   (AKZENT=rot: Woche kapaklarının kırmızısı)
+# Stahlhelm filmi kapakları: python3 kapak_helm.py KESIM_KLASORU YIKINTI_KLASORU Quarterback.otf CIKTI_KLASORU [1 2 | story | post]   (AKZENT=rot: Woche kapaklarının kırmızısı)
 # 1 = tek asker, soru ve ok   2 = İngiliz ve Alman miğferi yan yana
 import cv2, numpy as np, os, sys
 from PIL import Image, ImageDraw, ImageFont
 KD, YD, FN, OD = sys.argv[1:5]; NR = sys.argv[5:] or ['1', '2']
-W, H = 2560, 1440; X, Y = np.meshgrid(np.arange(W, dtype='f4'), np.arange(H, dtype='f4'))
+W, H = {'story': (2160, 3840), 'post': (2160, 2160)}.get(NR[0], (2560, 1440)); X, Y = np.meshgrid(np.arange(W, dtype='f4'), np.arange(H, dtype='f4'))
 blur = lambda a, s: cv2.GaussianBlur(a, (0, 0), s)
 def gur(sx, sy, seed, k=6, d=.55):
     r = np.random.default_rng(seed); o = np.zeros((H, W), 'f4')
@@ -31,9 +31,9 @@ HALO = np.float32(AKZ) * np.float32([.4, .80, 1.03]) if AKZ[1] > .5 else np.floa
 def schrift(c, t, x, y, hm, fg, sp=6):                                         # Woche 1 ve 2 gibi: düz yazı, ince koyu kenar, yumuşak gölge
     f = ImageFont.truetype(FN, 400); b = f.getbbox('H'); f = ImageFont.truetype(FN, int(400 * hm / (b[3] - b[1]))); bh = f.getbbox('H'); m = Image.new('L', (W, H)); d = ImageDraw.Draw(m)
     for z in t:
-        if z == 'Z':                                                           # Quarterback'in Z'si 2 gibi okunuyor: aynı kalınlıkta düz Z
-            e = d.textlength('E', f); l, w, s, k = x + e * .06, e * .86, hm * .235, hm * .07
-            d.polygon([(l + k, y), (l + w - k, y), (l + w, y + k), (l + w, y + s * 1.12), (l + s * 1.55, y + hm - s), (l + w - k, y + hm - s), (l + w, y + hm - s + k), (l + w, y + hm - k), (l + w - k, y + hm), (l + k, y + hm), (l, y + hm - k), (l, y + hm - s * 1.12), (l + w - s * 1.55, y + s), (l + k, y + s), (l, y + s - k), (l, y + k)], 255); x += e + sp
+        if z == 'Z':                                                           # Quarterback'in Z'si 2 gibi okunuyor: aynı kalınlık ve eğik uçlarla, köşeli Z
+            u = hm / 119; bz = f.getbbox('S'); l = x + bz[0]; w = bz[2] - bz[0]; v = 29 * u; o = 23 * u; q = 6 * u
+            d.polygon([(l + q, y), (l + w, y), (l + w, y + 36 * u), (l + v, y + hm - o), (l + w, y + hm - o), (l + w - q, y + hm), (l, y + hm), (l, y + hm - 36 * u), (l + w - v, y + o), (l, y + o)], 255); x += d.textlength('S', f) + sp
         else: d.text((x, y - bh[1]), z, 255, f); x += d.textlength(z, f) + sp
     m = np.asarray(m, 'f4') / 255; k = blur(cv2.dilate(m, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (11, 11))), 2); g = np.roll(k, (10, 6), (0, 1))
     c = c * (1 - .85 * blur(g, 26))[..., None]; c = c * (1 - .7 * blur(g, 7))[..., None]; c = c * (1 - .8 * k)[..., None]; return c * (1 - m[..., None]) + np.float32(fg) * m[..., None], x, y + hm
@@ -51,11 +51,12 @@ def lichtkante(c, pk):                                                         #
     return c * (1 - m[..., None]) + np.float32([.80, .97, 1.]) * m[..., None]
 def ende(c, ad):
     c = c + RN.normal(0, .010, (H, W, 1)); cv2.imwrite(f'{OD}/{ad}.jpg', (np.clip(c, 0, 1) * 255).astype('u1'), [1, 93])
+mitte = lambda s, hm: (W - schrift(np.zeros((H, W, 3), 'f4'), s, 0, 100, hm, WEISS)[1]) / 2
 vig = lambda c, v=.34: c * (1 - v * np.clip((X / W * 2 - 1) ** 2 + (Y / H * 2 - 1) ** 2 - .7, 0, 1.3))[..., None]
+K = [(277, 842), (290, 825), (350, 812), (450, 800), (560, 793), (660, 793), (740, 788), (800, 776), (850, 752), (920, 708), (980, 672), (1030, 650), (1100, 640), (1200, 637), (1300, 642), (1380, 650), (1440, 658), (1480, 672), (1502, 690)]
 if '1' in NR:
     c = grund('leipzig_ruinen_178.png', (1., .97, .94), hell=.80); c = c * (.55 + .75 * np.exp(-(((X - 1750) / 900) ** 2 + ((Y - 620) / 700) ** 2)))[..., None]
     sc, dx, dy = 1.04, 930, -75; c, _ = figur(c, '07.png', sc, dx, dy, 0, 1.42, .84, knack=.7); c = vig(c)
-    K = [(277, 842), (290, 825), (350, 812), (450, 800), (560, 793), (660, 793), (740, 788), (800, 776), (850, 752), (920, 708), (980, 672), (1030, 650), (1100, 640), (1200, 637), (1300, 642), (1380, 650), (1440, 658), (1480, 672), (1502, 690)]
     c = lichtkante(c, [(x * sc + dx, y * sc + dy) for x, y in K])
     c, _, y = schrift(c, 'WARUM', 84, 120, 180, WEISS); c, _, y = schrift(c, 'DIESE', 84, y + 62, 180, WEISS); c, _, y = schrift(c, 'FORM?', 84, y + 62, 228, AKZ)
     c = pfeil(c, (640, 1200), (1090, 1300), (1212, 872), 20, 38, 104); ende(c, 'Stahlhelm_1_Warum_diese_Form')
@@ -66,3 +67,18 @@ if '2' in NR:
     c = c * (1 - .93 * np.clip((Y - 1035) / 185, 0, 1) ** 1.3)[..., None]          # alt taraf yumuşakça kararır, omuz kesiği görünmez
     c, x, _ = schrift(c, 'WELCHER SCHÜTZT', 80, 1186, 128, WEISS); c, x, _ = schrift(c, 'BESSER?', x + 50, 1186, 128, AKZ)
     c = pfeil(c, (1424, 1055), (1412, 940), (1424, 762), 26, 32, 80); ende(c, 'Stahlhelm_2_Welcher_schuetzt_besser')
+if NR[0] in ('story', 'post'):                                                  # story 1080x1920 (kesikli çerçeve: link çıkartması), topluluk gönderisi 1080x1080
+    st = NR[0] == 'story'; sc, dx, dy = (1.25, -10, 1230) if st else (1.15, 340, 500); my = dy + 620 * sc
+    c = grund('leipzig_ruinen_178.png', (1., .97, .94), hell=.80); c = c * (.5 + .75 * np.exp(-(((X - W * .55) / 1000) ** 2 + ((Y - my) / 850) ** 2)))[..., None]
+    c, _ = figur(c, '07.png', sc, dx, dy, 0, 1.42, .84, knack=.7); c = vig(c); c = lichtkante(c, [(x * sc + dx, y * sc + dy) for x, y in K])
+    if st:
+        c = c * (1 - np.clip((Y - 2790) / 330, 0, 1) ** 1.1)[..., None]
+        c, _, _ = schrift(c, 'WARUM DIESE', mitte('WARUM DIESE', 200), 540, 200, WEISS); c, _, _ = schrift(c, 'FORM?', mitte('FORM?', 340), 830, 340, AKZ)
+        c = pfeil(c, (150, 2800), (150, 2600), (262, 2350), 22, 38, 100)
+        c, _, _ = schrift(c, 'HIER KLICKEN', mitte('HIER KLICKEN', 78), 3140, 78, WEISS); m = Image.new('L', (W, H)); d = ImageDraw.Draw(m); x0, y0, x1, y1 = 480, 3290, 1680, 3550
+        for a in range(x0, x1, 75): d.rectangle([a, y0, a + 42, y0 + 10], 255); d.rectangle([a, y1, a + 42, y1 + 10], 255)
+        for a in range(y0, y1, 65): d.rectangle([x0, a, x0 + 10, a + 36], 255); d.rectangle([x1, a, x1 + 10, a + 36], 255)
+        m = np.asarray(m, 'f4')[..., None] / 255; c = c * (1 - m) + np.float32(WEISS) * m
+    else:
+        c, _, y = schrift(c, 'WARUM DIESE', 90, 110, 170, WEISS); c, _, _ = schrift(c, 'FORM?', 90, y + 62, 250, AKZ); c = pfeil(c, (110, 1880), (500, 2040), (606, 1572), 22, 40, 108)
+    c = cv2.resize(np.clip(c, 0, 1).astype('f4'), (1080, H // 2), interpolation=cv2.INTER_AREA); cv2.imwrite(f"{OD}/{'Stahlhelm_Story_Bild' if st else 'YouTube_Post_Stahlhelm_DE'}.jpg", (c * 255).astype('u1'), [1, 93])
