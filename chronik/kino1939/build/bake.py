@@ -161,8 +161,11 @@ while k<len(LIN)-1:
             L2+=follow(LIN[a],LIN[b],nm); k=b; break
     else: L2+=rough(LIN[k],LIN[k+1],k); k+=1
 LIN=L2
+import pickle; pickle.dump(LIN,open(OUT+'/lin.pkl','wb'))
 W=Polygon(LIN+[(22.8,45),(10,45),(10,56),(23.5,56)]).buffer(0); west=fill([W],1024); wl=np.zeros((N,N),np.uint8)
 a=np.array(LIN); X,Y=fwd(a[:,0],a[:,1]); cv2.polylines(wl,[np.round(np.c_[X,Y]*N*16-8).astype(np.int32)],False,255,3,cv2.LINE_AA,4); wl=np.where(pl>127,wl,0).astype(np.uint8)
+from scipy.ndimage import distance_transform_edt
+wd=distance_transform_edt(cv2.resize(west,(nn,nn),interpolation=cv2.INTER_AREA)>127)*KM/nn; fS=fS+np.clip(wd/12.,0,40)      # die Sowjets halten an der Teilungslinie
 up=lambda f:cv2.resize(f,(1024,1024),interpolation=cv2.INTER_CUBIC)
 tf=np.dstack([up(fD),up(fS),cv2.resize(pl,(1024,1024),interpolation=cv2.INTER_AREA)/255.,gaussian_filter(west/255.,1)]).astype(np.float32); tf.tofile(OUT+'/t.bin')
 # ---- Relief, Normalen, Schatten
