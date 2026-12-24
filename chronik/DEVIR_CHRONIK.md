@@ -46,3 +46,6 @@ Yeni oturum önce bu dosyayı, sonra `CLAUDE.md` ve `chronik/DERSLER.md` dosyala
 - Kragen filmi 9:16: `kragen/kod/dik.py` (kodu dikeye çevirir) + `dik_ek.py` + `dik_kamera.json` (sahne başına kamera). Altyazı videoya gömülmez, İngilizce SRT ayrı verilir (`kragen/untertitel/captions.en_US.srt`). Ses 16:9 filmden aynen kopyalanır.
 - Hafta 1 9:16: `tagfuertag/kod/v2/dik_w1.py ZIEL` 16:9 kodundan dikey kod üretir (haritalar yüksek tuval, görüntü ve kartlar üstte, yer altta: OY kayması). Klipler yüklenen 720p filmden eşleştirildi (`dik_klips/`): 26 klip UFA 470/471/472 ve War in Europe'tan, 10 klip ve 6 fotoğraf filmin kendisinden.
 - Bellek: render sürerken yanında en fazla bir ağır iş çalıştır (15 GB, aksi halde parçalar ölüyor).
+
+## Sinematik harita filmi
+- `kino1939/`: "September 1939", 30 sn deneme (uzaydan Polonya'ya, cephe, bölünme). Tamamen kodla, ayrıntılar `kino1939/NOTLAR.md`. Geri bildirim bekleniyor.
