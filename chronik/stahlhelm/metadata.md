@@ -54,3 +54,16 @@ Türkçesi: Alman çelik miğferi neden kulakların ve ensenin bu kadar altına 
 
 ## Story
 Yalnızca görsel: `social/Stahlhelm_Story_Bild.jpg` (1080x1920). Link çıkartması kesikli çerçeveye konur.
+
+## Facebook 9:16 (Video, Text unter 400 Zeichen, Tags im eigenen Feld)
+Video: `Stahlhelm_9x16.mp4`. Untertitel: `untertitel/captions.de_DE.srt`, `en_US`, `es_LA`, `pt_BR`.
+```
+1918 lehnte die US-Armee einen Helm ab, der tief über Ohren und Nacken reichte. Er glich dem deutschen zu sehr. Was brachte diese Form wirklich?
+
+⚠️ Dieser Beitrag dient ausschließlich der historischen Bildung und Dokumentation. Er verfolgt keine ideologische, politische oder propagandistische Absicht.
+
+#ZweiterWeltkrieg #WW2 #ErsterWeltkrieg #Wehrmacht #Militärgeschichte #Doku #Stahlhelm
+```
+Tags: Zweiter Weltkrieg, Erster Weltkrieg, WW2, Wehrmacht, Stahlhelm, Militärgeschichte, Deutsche Geschichte, Dokumentation, Bundeswehr, Verdun
+
+Türkçesi: 1918'de ABD ordusu, kulakların ve ensenin epey altına inen bir miğferi reddetti. Alman miğferine fazla benziyordu. Bu biçim gerçekte ne işe yarıyordu?
