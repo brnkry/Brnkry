@@ -46,6 +46,8 @@ Yeni oturum önce bu dosyayı, sonra `CLAUDE.md` ve `chronik/DERSLER.md` dosyala
 - v3: girişte ve sondaki asker fotoğrafında yaka videosu tarzı vurgu (`glanz.py`: siyah beyaz zemin, renkli ve parlayan parça), kitap sayfaları okunacak kadar uzun kalır. Sıradaki: Boran onaylayınca Facebook için 9:16 (üst alt siyah yok).
 - Kapak ve başlık: `stahlhelm/thumbnails/README.md` (2 kapak, sarı ve kırmızı sürüm; Quarterback yazı tipi, alt çizgi yok).
 - Yükleme paketi hazır: `stahlhelm/metadata.md` (açıklama, etiket, topluluk gönderisi), görseller `stahlhelm/social/` (story yalnızca görsel).
+- 9:16 (Facebook): `kod/kurgu/dik.py` + `dik_kamera.py` (aynı sahne listesi ve ses, sahne başına dikey kadraj; siyah bant yok). Render: `KG=... KOD=dik.py CRF=22 MAXR=9M bash lauf.sh KLASÖR 0 11379 4`, sonra parçalar birleştirilir, ses 16:9 ana dosyadan kopyalanır.
+- Altyazı: `stahlhelm/untertitel/captions.{de_DE,en_US}.srt` (iki sürüme de uyar), üreten `kod/srt.py`.
 
 ## Diğer açık işler
 - Wainwright v2, Balck v2 düzeltmeleri, Bismarck CDM Short (eski görev listesinden).

@@ -89,7 +89,7 @@ for j, s in enumerate(S):
     elif j == 112: f = lambda u: Foto('rueckkehr.png', (u, .47, 1.62), (u, .47, 1.48), par=(30, 0), dz=.05, sat=.85); g = Stapel([f(.23), f(.755)], (-1, .4))
     elif ty is Film: g = FilmD(g.k, g.t0, g.hiz, z=g.z, br=g.br); g.cx, g.hoch = FILM[j], q.get('hoch', HOCH[g.k[0]])
     elif ty is Foto: foto(g, q.get('k0'), q.get('k1'), q.get('f'), q.get('B'), q.get('pad', False))
-    elif ty is Belge: belge(g); g.k0, g.k1 = q.get('k0', g.k0), q.get('k1', g.k1)
+    elif ty is Belge: belge(g); g.k0, g.k1 = q.get('k0', g.k0), q.get('k1', g.k1); g.k0, g.k1 = [(k[0] + q.get('du', 0), *k[1:]) for k in (g.k0, g.k1)]
     elif ty is Miger: miger(g, 930 if any(y[0] == 'K' for y in s[2]) else 830)
     elif ty is Ikili: [foto(f, fk=q.get('f', 2.), band=2) for f in g.L]; g = Stapel(g.L, g.gir)
     elif ty is Einschlag: g = EinschlagD()
