@@ -11,3 +11,10 @@
 ## Karar önerisi (onay bekliyor)
 - senaryo.txt (haber videosu) rafa. Yeni fikir: dağ, her durak bir lig, oyuncunun kendisi anlatılır. Önce dikey Shorts denemesi.
 - Riven kullanılmayacak (kullanıcı istemedi).
+
+# Uzun video araştırması (TR ve EN). Kullanıcı: "uzun video yapacağım, shorts değil, kanalıma bakma"
+- Gerçek hikâye, tek kişi ya da tek tuhaf olay: Gbay99 FBI 3,68 mn (36:56), Myth Faker 1,90 mn (30:56), He Finished 1,57 mn (30:01), kedi (Yuumi) 1,47 mn (16:57), Moch tuhaf strateji 1,47 mn (37:38, 5 ay)
+- "Hepsi tek videoda": Every Worlds 1,69 mn (28:30), lore 27 dakikada 966 bin, her lig 467 bin (17:45), buzdağı 437 bin (36:51) ve 520 bin (54:39)
+- TR buzdağı videoları (LoL değil): 332 bin, 330 bin, 293 bin, 276 bin, 289 bin. Aramada Türkçe LoL buzdağı çıkmadı.
+- Buzdağı garanti değil: aynı format 14 bin ve 1,9 binde kalmış örnekler var.
+## Öneri (onay bekliyor): LoL Buzdağı, 15-20 dk. Kamera suyun altına iner, her katman daha karanlık, konular buzun içinde.
