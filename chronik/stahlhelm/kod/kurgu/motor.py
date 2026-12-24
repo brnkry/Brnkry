@@ -202,7 +202,7 @@ class Licht:
         p = cl(t / D); e = ss(p) * .5 + p * .5; f = lerp(s.q0, s.q1, e); i = int(f); q = f - i; im = s.R(i) * (1 - q) + (s.R(i + 1) * q if q else 0)
         b = s.bg.kare(t, D); c = [lerp(a, b_, ss(p)) for a, b_ in zip(s.k0, s.k1)]; z = lerp(*s.bz, p) * (1 + (1 / c[2] - 1) * .55); dx = lerp(*s.bx, p) + (.5 - c[0]) * W * .5 * (1 / c[2])
         b = cv2.warpAffine(b, np.float32([[z, 0, W / 2 * (1 - z) + dx], [0, z, H * .42 * (1 - z)]]), (W, H), flags=1, borderMode=2); b = cv2.resize(cv2.GaussianBlur(cv2.resize(b, (W // 4, H // 4), interpolation=3), (0, 0), .75 + .75 * (1 / c[2] - 1)), (W, H)).astype('f4')
-        dun = np.clip(1.05 - np.abs(yy / H - .55) * 1.1, .25, 1)[..., None]; b = b * dun * np.array((.92, .82, .74), 'f4')
+        dun = np.clip(1.05 - np.abs(yy / H - .55) * 1.1, .25, 1)[..., None]; b = b * dun * np.array((.76, .69, .63), 'f4')
         k = W / (c[2] * im.shape[1]); M = np.float32([[k, 0, W / 2 - c[0] * im.shape[1] * k], [0, k, H / 2 - c[1] * im.shape[0] * k]]); g = cv2.warpAffine(im, M, (W, H), flags=2 if k > 1 else 1, borderMode=1); al = np.clip(g[..., 3:] / 255, 0, 1)
         sis = cv2.GaussianBlur(cv2.resize(b, (240, 135)), (0, 0), 12); sis = cv2.resize(sis, (W, H)); kz = 1 - .45 * cv2.resize(cv2.GaussianBlur(cv2.resize(al[..., 0] if al.ndim > 2 else al, (240, 135)), (0, 0), 7), (W, H))[..., None]; fg = np.clip(g[..., :3], 0, 255) * s.br; fg = np.where(fg > 165, 165 + 60 * (1 - np.exp(-(fg - 165) / 60)), fg); o = b * kz * (1 - al) + fg * al; o += sis * .08 * al; X = int(t * 46 / 4) % 480; d = np.roll(DUM, -X, 1); d = cv2.resize(d, (W, H)); o += (d * np.clip((yy / H - .30) * 1.5, 0, 1))[..., None] * np.array((46, 40, 35), 'f4'); return np.clip(o, 0, 255).astype('u1')
 class Einschlag:
