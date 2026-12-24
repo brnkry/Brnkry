@@ -30,18 +30,24 @@ def glut(c,m,halo,kern=None,k=1.,r=((60,3.2),(24,1.7),(8,1.))):
     """eigene Farbe des Teils leuchtet: weicher Schein, heller Kern"""
     for q,v in r: c=1-(1-c.clip(0,1))*(1-(blur(m,q)*v*k).clip(0,.85)[...,None]*halo)
     return c if kern is None else c*(1-m[...,None])+kern*m[...,None]
-HK=(25,33,24)
+HK=(25,33,24); TK=1.32
 if NR0=='1':
     sc,dx,dy=.735,1140,-195; c=lampe(zemin('bg_2_6.png',90,190,1.,4,1.35),1200,560,1300,800,.6,.6)
     p=lambda q,ox,oy:[((ox+x*.4667)*sc+dx,(oy+y*.4667)*sc+dy) for x,y in q]
     L=p([(515,195),(338,232),(300,380),(190,800),(215,835),(540,740),(572,700),(698,180),(680,160),(515,195)],200,1810); R=p([(270,390),(264,110),(300,86),(410,160),(600,218),(622,480),(640,790),(610,806),(290,690),(248,660),(270,390)],1270,1810)
-    k8=cv2.imread(f'{KD}/p08.png',-1); f8=k8[...,:3].astype('f4')/255; l8=f8.mean(2,keepdims=True); dk=np.clip((.42-l8)/.16,0,1)*np.clip((.22-(f8.max(2,keepdims=True)-f8.min(2,keepdims=True)))/.06,0,1); f8=f8*(1-.42*dk); a8=k8[...,3]*np.clip(np.arange(2048)/170,0,1)[None]; cv2.imwrite(f'{KD}/p08d_{VAR}.png',np.dstack([(f8*255).clip(0,255).astype('u1'),a8.astype('u1')])); c,_=figur(c,f'p08d_{VAR}.png',sc,dx,dy,0,.98,1.18,knack=.55,glanz=.22)
+    k8=cv2.imread(f'{KD}/p08.png',-1); f8=k8[...,:3].astype('f4')/255; l8=f8.mean(2,keepdims=True); dk=np.clip((.42-l8)/.16,0,1)*np.clip((.22-(f8.max(2,keepdims=True)-f8.min(2,keepdims=True)))/.06,0,1); f8=f8*(1-.42*dk)
+    for x0,y0,x1,y1 in ((345,1965,478,2085),(1405,1965,1558,2075)):     # unlesbaren hellen Fleck durch Tuch ersetzen
+        z=np.zeros(f8.shape[:2],'u1'); cv2.ellipse(z,((x0+x1)//2,(y0+y1)//2),((x1-x0)//2,(y1-y0)//2),0,0,360,255,-1); u=cv2.inpaint((f8*255).clip(0,255).astype('u1'),z,5,cv2.INPAINT_TELEA).astype('f4')/255; r=blur(np.random.default_rng(2).normal(0,1,f8.shape[:2]).astype('f4'),1.5)[...,None]*.012; z=cv2.GaussianBlur(z.astype('f4')/255,(0,0),4)[...,None]; f8=f8*(1-z)+(u+r)*z
+    f8=f8; a8=k8[...,3]*np.clip(np.arange(2048)/170,0,1)[None]; cv2.imwrite(f'{KD}/p08d_{VAR}.png',np.dstack([(f8*255).clip(0,255).astype('u1'),a8.astype('u1')])); c,_=figur(c,f'p08d_{VAR}.png',sc,dx,dy,0,.98,1.18,knack=.55,glanz=.22)
     kr=np.zeros((H,W),'f4'); cv2.circle(kr,(int(1140*sc+dx+HK[0]),int(478*sc+dy+HK[1])),HK[2],1,-1,16); kr=blur(kr,4)[...,None]; c=c*(1-kr)+blur(c,10)*kr
     m=blur(cv2.warpAffine(np.clip(cv2.imread(f'{KD}/rosa08.png',0).astype('f4')/255*2.2-.3,0,1),np.float32([[sc,0,dx],[0,sc,dy]]),(W,H),flags=cv2.INTER_AREA),1.2); c=glut(c,m,ROSA,ROSA*1.03,.5)
-    for q,win,sp in ((L,8,False),(R,-14,False)):
-        u=np.float64(q).mean(0); s,a=leg('schaedel.png',.235,win,u[0],u[1]); c=glut(c,a,SILBER,None,.55,((30,1.),(10,.8))); c=c*(1-.6*blur(np.roll(a,(4,3),(0,1)),4))[...,None]; s=np.clip(s*1.55+.06,0,1); c=c*(1-a[...,None])+s*a[...,None]
+    # Totenkoepfe genau dort und so geneigt, wie die echten auf den Kragenspiegeln sitzen (Fotokoordinaten)
+    for cx,cy,ex,ey in ((412,2030,(325,-88),(150,-565)),(1481,2028,(310,122),(-14,-590))):
+        k=cv2.imread(f'{KD}/schaedel.png',-1).astype('f4')/255; h,w=k.shape[:2]; ex,ey=np.float64(ex)/325,np.float64(ey)/585; t=np.radians(22); up=np.array([[np.cos(t),np.sin(t)],[-np.sin(t),np.cos(t)]])     # Schaedel aufrecht drehen
+        g=.186*sc*TK; A=np.stack([ex,-ey],1)@up*g; T=np.array([cx*sc+dx,cy*sc+dy])-A@np.array([w*.51,h*.47]); q=cv2.warpAffine(blur(k,.40/g),np.float32(np.c_[A,T]),(W,H),flags=cv2.INTER_LINEAR); s,a=q[...,:3],q[...,3]
+        l=s.mean(2,keepdims=True); l=np.clip((l-.10)*1.55,0,1)**.9; s=l*np.float32([.93,.94,.95]); c=c*(1-.75*blur(np.roll(a,(4,-3),(0,1)),3.5))[...,None]; c=c*(1-.35*blur(a,12))[...,None]; c=c*(1-a[...,None])+s*a[...,None]
     c=vig(c); c,_,y=schrift(c,'WARUM',84,190,190,WEISS); c,_,y=schrift(c,'SCHWARZ?',84,y+(62 if VAR!='kasten' else 84),190,AKZ)
-    c=pfeil(c,(560,1010),(900,1270),(1362,1175),20,38,100); ende(c,'Panzer_1_Warum_schwarz_'+VAR)
+    c=pfeil(c,(520,1030),(830,1275),(1222,1262),20,38,100); ende(c,'Panzer_1_Warum_schwarz_'+VAR)
 if NR0=='2':
     sc,dx,dy=1.17,215,-285; t=cv2.imread(f'{KD}/tuch.png').astype('f4')/255; t=cv2.warpAffine(t,np.float32([[sc,0,dx],[0,sc,dy]]),(W,H),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REFLECT)
     g=t.mean(2,keepdims=True); rosa=np.clip((t[...,2]-t[...,1]-.10)/.08,0,1); rosa=blur(rosa,3)[...,None]; c=(g*np.float32((1.03,1.,.97))*2.0)*(1-rosa)+np.clip(t*1.35,0,1)*rosa
