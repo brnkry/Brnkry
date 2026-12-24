@@ -4,7 +4,6 @@ import sys, json, re, os, subprocess
 from motor import *
 from sahneler import S
 HERE = os.path.dirname(os.path.abspath(__file__)); TXT = open(HERE + '/../../script_de.txt').read().strip(); WD = TXT.split()
-REHBER = os.environ.get('REHBER', '1') == '1'
 nz = lambda w: re.sub(r'[^\wäöüß.]', '', w.lower()).strip('.')
 NW = [nz(w) for w in WD]
 def bul(ph, a=0):
@@ -30,12 +29,13 @@ T, SON = zaman(); ST = [0.] + [max(0, T[k] - .10) for k in KI[1:]]
 for j, s in enumerate(S):
     if j and any(y[0] == 'K' for y in s[2]): ST[j] -= .55
 EN = ST[1:] + [SON]; NF = int(SON * FPS)
-SN = []; b = 0      # rehber altyazı satırları
-for i, w in enumerate(WD):
-    ln = len(' '.join(WD[b:i + 1]))
-    if w[-1] in '.!' or (w[-1] == ',' and ln > 34) or ln > 62 or i == len(WD) - 1: SN.append((T[b], T[min(i + 1, len(WD) - 1)] if i + 1 < len(WD) else SON, ' '.join(WD[b:i + 1]))); b = i + 1
 ICE = (169, 196, 230); KZ = (232, 130, 130); BEY = (240, 244, 250)
 _L = {}
+for j, s in enumerate(S):
+    if type(s[1]) is Foto:
+        s[1].D = EN[j] - ST[j]
+        if s[1].n.startswith('01_'): s[1].par, s[1].dz = (0, 0), 0.   # çerçeve fotoğrafı: derinlik bükmesi yok, temiz kamera
+    if s[3] == 'g': s[1].on = S[j - 1][1].k1; S[j - 1][1].par = s[1].par = (0, 0); S[j - 1][1].dz = s[1].dz = 0.
 def ic(j, ph, d=.35):
     """ifade -> sahne içi saniye"""
     if not ph: return d
@@ -44,7 +44,7 @@ def ust(im, j, t):
     s = S[j]; D = EN[j] - ST[j]; g = s[1]; cik = ss((D - t) / .25)
     ws = any(y[0] in 'WBE' for y in s[2])
     if ws: alt(im, 420, .62 * ss(t / .5))
-    if any(y[0] == 'L' for y in s[2]): im[:, 1100:] = (im[:, 1100:] * (1 - .72 * ss(t / .5) * np.clip(np.linspace(0, 2.2, W - 1100), 0, 1)[None, :, None])).astype('u1')
+    if any(y[0] == 'L' for y in s[2]): im[:, 1100:] = (im[:, 1100:] * (1 - .72 * (1 if any(y[0] == 'L' for y in S[j - 1][2]) else ss(t / .5)) * np.clip(np.linspace(0, 2.2, W - 1100), 0, 1)[None, :, None])).astype('u1')
     if any(y[0] == 'C' for y in s[2]): im[:150] = (im[:150] * (1 - .6 * ss(t / .5) * np.linspace(1, 0, 150)[:, None, None])).astype('u1')
     for y in s[2]:
         k = y[0]
@@ -64,7 +64,7 @@ def ust(im, j, t):
             r = 24 / max(1., math.hypot(dx, dy)); cv2.line(im, (int(px + dx * r * e), int(py + dy * r * e)), (int(ex), int(ey)), BEY[::-1], 2, 16); bas(im, tx, ex + (12 if dx >= 0 else -12), ey - 44, 42, 700, .08, BEY, 1, p - .4, 'l' if dx >= 0 else 'r')
         elif k == 'X':
             t0 = ic(j, None, .7); p = (t - t0) / .4; bas(im, y[2], 1440, 915, 46, 700, .16, BEY, 1, p, 'c')
-            if len(y[1]) and p > 0: e = eo(p); bas(im, y[1], 480, 905, 62, 700, .14, KZ, 1, p, 'c'); cv2.line(im, (190, 250), (int(190 + 580 * e), int(250 + 560 * e)), KZ[::-1], 5, 16)
+            if len(y[1]) and p > 0: e = eo(p); bas(im, y[1], 480, 905, 62, 700, .14, KZ, 1, p, 'c')
         elif k == 'Y':
             bas(im, y[1], 540, 900, 58, 700, .12, BEY, 1, (t - .4) / .5, 'c'); bas(im, y[2], 1390, 900, 58, 700, .12, BEY, 1, (t - max(.9, D * .35)) / .5, 'c')
         elif k == 'D':
@@ -73,39 +73,36 @@ def ust(im, j, t):
                 X, Y = x, int(H * m)
                 if p > -.6: e = eo(p + .6); cv2.line(im, (int(X - 330 * e), Y), (int(X + 330 * e), Y), c[::-1], 3, 16)
             bas(im, 'BRITISCH', 480, 905, 46, 700, .16, BEY, 1, (t - .4) / .5, 'c'); bas(im, 'DEUTSCH', 1440, 905, 46, 700, .16, BEY, 1, (t - .4) / .5, 'c'); bas(im, 'ÜBER 5 CM TIEFER', 960, int(H * .68), 76, 700, .05, BEY, 1, p, 'c')
-        elif k == 'P':
-            bas(im, 'ERFASSTE WUNDEN, FRANKREICH 1918', 960, 200, 34, 600, .16, (205, 215, 230), 1, (t - .3) / .6, 'c')
-            bas(im, 'SPLITTER UND SCHRAPNELL  ETWA 1/2', 300, 770, 50, 700, .05, ICE, 1, (t - g.t1) / .5); bas(im, 'GEWEHR UND MG  ETWA 1/3', 1660, 770, 50, 700, .05, KZ, 1, (t - g.t2) / .5, 'r')
+        elif k == 'S':
+            t0 = ic(j, y[4]); p = (t - t0) / .9; q = ss((D - t) / .4) if 0 else 1.; bas(im, y[1], 960, 372 + (1 - eo(p)) * 10, 32, 600, .28, (205, 222, 244), ss(p * 1.4), 9, 'c'); z = 150; bas(im, y[2], 960, 398 + (1 - eo(p)) * 22, z, 700, .06, BEY, ss(p * 1.2), 9, 'c'); e = eo((p - .25)); dik(im, 960 - 210 * e, 622, 420 * e, 2, ICE, .9 * cl(p * 2)); bas(im, y[3], 960, 636, 40, 600, .16, (222, 230, 242), ss((p - .4) * 1.4), 9, 'c')
         elif k == 'L':
             p = (t - max(.4, D * .42)) / .5
             for n in range(1, y[1] + 1):
-                u, v = [(q[2], q[3]) for q2 in S[-12:] for q in q2[2] if q[0] == 'L' and q[1] == n][0]; pp = 9 if n < y[1] else p; Y = 330 + (n - 1) * 130; dik(im, 1330, Y + 14, 5, 92 * eo(pp), ICE, cl(pp * 3)); bas(im, f'{n}  {u}', 1356, Y - 4, 32, 600, .18, ICE, 1, pp); bas(im, v, 1356, Y + 30, 56, 700, .05, BEY, 1, pp - .15)
+                u, v = [(q[2], q[3]) for q2 in S[-20:] for q in q2[2] if q[0] == 'L' and q[1] == n][0]; pp = 9 if n < y[1] else p; Y = 330 + (n - 1) * 130; dik(im, 1330, Y + 14, 5, 92 * eo(pp), ICE, cl(pp * 3)); bas(im, f'{n}  {u}', 1356, Y - 4, 32, 600, .18, ICE, 1, pp); bas(im, v, 1356, Y + 30, 56, 700, .05, BEY, 1, pp - .15)
         elif k == 'E':
             bas(im, 'ANGEHÖRIGER DER WEHRMACHT', 960, 800, 74, 700, .10, BEY, 1, (t - ic(j, 'ein Angehöriger')) / .8, 'c'); bas(im, 'MIT STAHLHELM', 960, 898, 46, 600, .24, BEY, 1, (t - ic(j, 'mit Stahlhelm')) / .8, 'c')
-_O = [None]
-def hiz(im, kx, ky):
-    s = cv2.resize(im, (W // 2, H // 2), interpolation=3); s = cv2.blur(s, (max(1, int(kx) | 1), max(1, int(ky) | 1))); return cv2.resize(s, (W, H))
+_r = np.random.default_rng(8); RK = sum(cv2.resize(_r.random((3 * 2 ** n, 5 * 2 ** n)).astype('f4'), (W, H), interpolation=2) / 1.7 ** n for n in range(6)); RK = (RK - RK.min()) / (RK.max() - RK.min())
 def ham(j, t): return S[j][1].kare(max(0, t), EN[j] - ST[j])
 def zoomla(im, z): return cv2.warpAffine(im, np.float32([[z, 0, W / 2 * (1 - z)], [0, z, H / 2 * (1 - z)]]), (W, H), flags=1, borderMode=2)
 def kare(i):
-    t = i / FPS; j = max(k for k in range(len(S)) if ST[k] <= t + 1e-6); tt = t - ST[j]; g = S[j][3]; im = ham(j, tt).copy(); DU = dict(c=0, f=.36, z=.40, w=.36, d=.60, b=.9)[g]
+    t = i / FPS; j = max(k for k in range(len(S)) if ST[k] <= t + 1e-6); tt = t - ST[j]; g = S[j][3]; im = ham(j, tt).copy(); DU = dict(c=0, g=0, f=.45, p=.90, s=1.05, l=.95, d=.75, b=1.1)[g]
     if j == 0: im = cv2.convertScaleAbs(im, alpha=.5 + .5 * ss(tt / .4))
     elif tt < DU:
         p = tt / DU
-        if g == 'f': im = cv2.convertScaleAbs(im, alpha=1 + 1.5 * (1 - p) ** 2, beta=60 * (1 - p) ** 2)
+        if g == 'f': im = cv2.convertScaleAbs(im, alpha=1 + .55 * (1 - p) ** 2, beta=22 * (1 - p) ** 2)
         else:
             pr = lambda: ham(j - 1, EN[j - 1] - ST[j - 1] + tt); e = ss(p)
             if g == 'd': im = cv2.addWeighted(pr(), 1 - e, im, e, 0)
-            elif g == 'z': im = zoomla(pr(), 1 + .45 * (p * 2) ** 2) if p < .5 else zoomla(im, 1 + .30 * (2 - 2 * p) ** 2); q = 1 - abs(2 * p - 1); im = hiz(im, 1 + 26 * q, 1 + 16 * q) if q > .12 else im
-            elif g == 'w':
-                o = int(W * (4 * p ** 3 if p < .5 else 1 - (2 - 2 * p) ** 3 / 2)); q = math.sin(math.pi * p); a = pr(); n = np.empty_like(im); n[:, :W - o] = a[:, o:]; n[:, W - o:] = im[:, :o]; im = hiz(n, 1 + 110 * q, 1) if q > .1 else n
+            elif g == 'p': im = cv2.addWeighted(zoomla(pr(), 1 + .10 * e), 1 - e, zoomla(im, 1.07 - .07 * eo(p)), e, 0)   # içine süzülme
+            elif g == 's':   # duman: eski görüntü sis gibi dağılır
+                m = np.clip((e * 1.5 - RK) / .42, 0, 1)[..., None]; k = 4 * m * (1 - m); im = np.clip(pr() * (1 - m) + im * m + k * np.array((34, 28, 24), 'f4') * (1 - p), 0, 255).astype('u1')
+            elif g == 'l':   # ışık süzülür, arkasından yeni görüntü gelir
+                x0 = lerp(-500, W + 500, e); q = xx + (yy - H / 2) * .35; m = np.clip((x0 - q) / 420 + .5, 0, 1)[..., None]; k = np.exp(-((q - x0) / 300) ** 2)[..., None]; im = np.clip(pr() * (1 - m) + im * m + k * np.array((92, 78, 66), 'f4') * math.sin(math.pi * p), 0, 255).astype('u1')
             elif g == 'b': im = cv2.convertScaleAbs(pr(), alpha=1 - p / .4) if p < .4 else cv2.convertScaleAbs(im, alpha=(p - .4) / .6)
     im = bitir(im, i)
-    if not (g == 'w' and tt < DU * .6): ust(im, j, tt)
-    if REHBER:
-        alt(im, 150, .55)
-        for a, b, x in [q for q in SN if q[0] <= t + .05][-1:]:
-            if t < b + .4: bas(im, x, 960, 1002, 30, 500, .02, (226, 232, 240), .95, 1, 'c')
+    son = EN[j] - ST[j] - tt; ls = lambda k: any(y[0] == 'L' for y in S[k][2])
+    if j + 1 < len(S) and S[j + 1][3] == 'g' and son < .4 and not (ls(j) and ls(j + 1)): tm = im.copy(); ust(im, j, tt); q = ss(son / .4); im = cv2.addWeighted(im, q, tm, 1 - q, 0)
+    else: ust(im, j, tt)
     if t > SON - 1.2: im = cv2.convertScaleAbs(im, alpha=cl((SON - t - .1) / 1.1))
     return im
 if __name__ == '__main__':

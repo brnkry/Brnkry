@@ -57,16 +57,20 @@ def yukle(n, mx=2600):
     return _I[n]
 class Foto:
     """k0,k1 = (u, v, yükseklik oranı); par = kamera kayması (piksel); f = netlik derinliği (None = hepsi net)"""
-    def __init__(s, n, k0, k1, par=(46, 10), dz=.05, f=None, sat=.62, isik=None, renk=True, br=1.):
+    def __init__(s, n, k0, k1, par=(46, 10), dz=.05, f=None, sat=.80, isik=None, renk=True, br=1.):
         s.__dict__.update(n=n, k0=k0, k1=k1, par=par, dz=dz, f=f, sat=sat, isik=isik, br=br); s.g = None
-    def cam(s, p): e = ss(p); return [lerp(a, b, e) for a, b in zip(s.k0, s.k1)]
+    on, D = None, 1.   # on: aynı fotoğraftaki önceki kameranın son yeri (kesme yerine tek çekimde süzülür)
+    def cam(s, p):
+        e = ss(p); c = [lerp(a, b, e) for a, b in zip(s.k0, s.k1)]
+        if s.on: q = cl(p * s.D / min(1.5, .75 * s.D)); q = q ** 3 * (q * (6 * q - 15) + 10); c = [lerp(s.on[0], c[0], q), lerp(s.on[1], c[1], q), math.exp(lerp(math.log(s.on[2]), math.log(c[2]), q))]
+        return c
     def yer(s, u, v, p): im, _ = yukle(s.n); h, w = im.shape[:2]; c = s.cam(p); sc = c[2] * h / H; return ((u - c[0]) * w / sc + W / 2, (v - c[1]) * h / sc + H / 2)
     def kare(s, t, D):
         p = cl(t / D); im, d = yukle(s.n)
         if s.g is None:
             s.g = soguk(im[..., :3], s.sat); s.b = cv2.GaussianBlur(cv2.resize(s.g, (240, 135)), (0, 0), 9)
             zz = min(s.k0[2], s.k1[2]); px = H / (zz * d.shape[0])   # ekran pikseli / derinlik pikseli
-            s.PF = min(1., 62 / (abs(s.par[0]) + W * .5 * s.dz)); atl = s.PF * (math.hypot(*s.par) + W * .5 * s.dz); s.dd = cv2.GaussianBlur(d, (0, 0), max(1., .62 * atl / px))   # kenar katlanmasın
+            s.PF = min(1., 62 / max(1e-3, abs(s.par[0]) + W * .5 * s.dz)); atl = s.PF * (math.hypot(*s.par) + W * .5 * s.dz); s.dd = cv2.GaussianBlur(d, (0, 0), max(1., .62 * atl / px))   # kenar katlanmasın
         d = s.dd
         h, w = s.g.shape[:2]; c = s.cam(p); sc = c[2] * h / H; q = (p - .5); gx, gy = np.meshgrid(np.linspace(0, W, 241), np.linspace(0, H, 136)); gx, gy = gx.astype('f4') - W / 2, gy.astype('f4') - H / 2
         X, Y = c[0] * w + gx * sc, c[1] * h + gy * sc; dx, dy = s.par[0] * q * s.PF, s.par[1] * q * s.PF; dzz = s.dz * s.PF; Z = np.full_like(X, .5); dh, dw = d.shape
@@ -124,20 +128,46 @@ class Film:
         im = s.ham(s.t0 + t * s.hiz); x, y, w, h = s.box; z = lerp(*s.z, cl(t / D)); w2, h2 = w / z, h / z; M = np.float32([[W / w2, 0, -(x + (w - w2) / 2) * W / w2], [0, H / h2, -(y + (h - h2) / 2) * H / h2]]); g = cv2.warpAffine(cv2.cvtColor(im, 6), M, (W, H), flags=cv2.INTER_CUBIC, borderMode=1)
         if s.lv is None: s.lv = np.percentile(g[::6, ::6], (1, 99.3))
         a, b = s.lv; b = max(b, a + 70); g = cv2.convertScaleAbs(g, alpha=222 * s.br / (b - a), beta=-a * 222 * s.br / (b - a) + 6); g = cv2.addWeighted(g, 1.35, cv2.GaussianBlur(g, (0, 0), 2.2), -.35, 0); return cv2.LUT(cv2.cvtColor(g, 8), GL)
-# --- belge: karanlık masada sayfa, mavi vurgular [(x0,y0,x1,y1,gecikme)]
+# --- belge: ahşap masada sayfa. vur = mavi fosfor [(x0,y0,x1,y1,sn)], tr = kâğıda işlenen Almanca çeviri [(metin,u,v,genişlik,sn)]
+_DK = [None]
 class Belge:
-    def __init__(s, n, k0, k1, aci=(-3, 2), egim=.22, vur=(), sat=.35): s.__dict__.update(n=n, k0=k0, k1=k1, aci=aci, egim=egim, vur=vur, sat=sat); s.g = None
+    def __init__(s, n, k0, k1, aci=(-3, 2), egim=.22, vur=(), sat=.10, tr=(), net=(), bula=True, br=1.02): s.__dict__.update(br=br, n=n, k0=k0, k1=k1, aci=aci, egim=egim, vur=vur, sat=sat, tr=tr, net=net, bula=bula and (len(vur) + len(tr) > 0)); s.g = None
+    def hazir(s):
+        im, _ = yukle(s.n); g = cv2.convertScaleAbs(soguk(im[..., :3], s.sat), alpha=s.br); h, w = g.shape[:2]; s.g = g
+        yy2, xx2 = np.mgrid[0:h, 0:w].astype('f4'); F = np.zeros((h, w), 'f4')
+        for x0, y0, x1, y1, *_ in list(s.vur) + [(*q, 0) for q in s.net]:
+            ex, ey = .016 * w, .006 * h; F = np.maximum(F, np.clip((xx2 - x0 * w) / ex + 1, 0, 1) * np.clip((x1 * w - xx2) / ex + 1, 0, 1) * np.clip((yy2 - y0 * h) / ey + 1, 0, 1) * np.clip((y1 * h - yy2) / ey + 1, 0, 1))
+        bl = cv2.resize(cv2.GaussianBlur(cv2.resize(g, None, fx=.25, fy=.25, interpolation=3), (0, 0), w / 4 / 150), (w, h)); F = F[..., None]; s.f = (g * F + bl * (1 - F)).astype('u1'); s.yz = []
+        for tx, u, v, wd, t0 in s.tr:
+            ls = tx.split('\n'); f = ImageFont.truetype(FT % 700, 200); mw = max(f.getlength(l) for l in ls); sz = int(200 * wd * w / mw); f = ImageFont.truetype(FT % 700, sz); H2 = int(len(ls) * sz * 1.12 + sz * 1.2); W2 = int(wd * w + sz * 1.4); m = Image.new('L', (W2, H2)); d = ImageDraw.Draw(m)
+            for j, l in enumerate(ls): d.text((W2 / 2, sz * .6 + (j + .5) * sz * 1.12), l, 255, f, 'mm')
+            a = np.array(m).astype('f4') / 255; x0, y0 = int(u * w - W2 / 2), int(v * h - H2 / 2); qx, qy = max(0, -x0), max(0, -y0); a = a[qy:h - y0, qx:w - x0]; x0, y0 = max(0, x0), max(0, y0)
+            gl = np.clip(cv2.resize(cv2.GaussianBlur(cv2.resize(a, None, fx=.25, fy=.25, interpolation=3), (0, 0), max(1.5, sz * .10)), a.shape[::-1]) * 2.4, 0, 1); a = cv2.GaussianBlur(a, (0, 0), .7) * (.90 + .10 * np.clip(rng.normal(0, 1, a.shape), -1, 1)).astype('f4'); s.yz.append((x0, y0, a, gl, len(ls), t0, sz))
     def kare(s, t, D):
         p = cl(t / D)
-        if s.g is None: im, _ = yukle(s.n); s.g = cv2.convertScaleAbs(soguk(im[..., :3], s.sat), alpha=.92)
-        g = s.g; h, w = g.shape[:2]; vs = [v for v in s.vur if t > v[4]]
-        if vs:
-            g = g.copy()
-            for x0, y0, x1, y1, a in vs: q = eo((t - a) / .7); X0, X1, Y0, Y1 = int(x0 * w), int((x0 + (x1 - x0) * q) * w), int(y0 * h), int(y1 * h); R = g[Y0:Y1, X0:X1]; R[:] = cv2.multiply(R, np.full_like(R, (255, 205, 150)), scale=1 / 255)
-        e = ss(p); u, v, z = [lerp(a, b, e) for a, b in zip(s.k0, s.k1)]; r = math.radians(lerp(*s.aci, e)); c, q = math.cos(r), math.sin(r); K = H / (z * h); P = []
-        for X, Y in ((0, 0), (w, 0), (w, h), (0, h)): a, b = (X - u * w) * K, (Y - v * h) * K; a, b = a * c - b * q, a * q + b * c; d = 1 - s.egim * b / H; P.append((W / 2 + a / d, H / 2 + b * (1 - s.egim * .4) / d))
-        M = cv2.getPerspectiveTransform(np.float32([(0, 0), (w, 0), (w, h), (0, h)]), np.float32(P)); o = np.clip(STU * .8, 0, 255).astype('u1'); m = cv2.warpPerspective(np.full((h, w), 255, 'u1'), M, (W, H)); sh = cv2.resize(cv2.GaussianBlur(cv2.resize(m, (W // 8, H // 8)), (0, 0), 5), (W, H)); o = (o * (1 - .8 * (sh / 255.)[..., None])).astype('u1')
-        f = cv2.warpPerspective(g, M, (W, H), flags=cv2.INTER_LINEAR if K > .8 else cv2.INTER_AREA); m = m[..., None] > 127; o = np.where(m, f, o); l = np.exp(-((xx - W * lerp(.35, .6, p)) / 900) ** 2 - ((yy - H * .45) / 640) ** 2); return (o * (.42 + .62 * l)[..., None]).clip(0, 255).astype('u1')
+        if s.g is None: s.hazir()
+        g = s.g; h, w = g.shape[:2]
+        if s.bula: tb = min([v[4] for v in s.vur] + [q[4] for q in s.tr]); k = ss((t - tb + .35) / .7); g = cv2.addWeighted(s.g, 1 - k, s.f, k, 0) if 0 < k < 1 else (s.f if k >= 1 else s.g)
+        g = g.copy()
+        for x0, y0, x1, y1, a in s.vur:
+            if t <= a: continue
+            q = ss((t - a) / max(.5, 1.5 * (x1 - x0))); X0, X1, Y0, Y1 = int(x0 * w), int((x0 + (x1 - x0) * q) * w), int(y0 * h), int(y1 * h); R = g[Y0:Y1, X0:X1]
+            if R.size: R[:] = cv2.multiply(R, np.full_like(R, (255, 203, 142)), scale=1 / 255)
+        for x0, y0, a, gl, nl, t0, sz in s.yz:
+            if t <= t0: continue
+            hh, ww = a.shape; q = np.arange(ww, dtype='f4')[None] / ww; ln = np.clip(((np.arange(hh, dtype='f4') - sz * .6) / (sz * 1.12)).astype('i4'), 0, nl - 1)[:, None]; m = np.clip(((t - t0 - ln * .28) / .75 * 1.2 - q) / .2, 0, 1).astype('f4'); R = g[y0:y0 + hh, x0:x0 + ww].astype('f4'); G = (gl * m * .80)[..., None]; R += (np.array((226, 220, 212), 'f4') - R) * G; A = (a * m * .96)[..., None]; R += (np.array((98, 40, 14), 'f4') - R) * A; g[y0:y0 + hh, x0:x0 + ww] = np.clip(R, 0, 255)
+        e = ss(p) * .65 + p * .35; u, v, z = [lerp(a, b, e) for a, b in zip(s.k0, s.k1)]; r = math.radians(lerp(*s.aci, e)); c, q = math.cos(r), math.sin(r); K = H / (z * h)
+        def P(pts):
+            o = []
+            for X, Y in pts: a, b = (X - u * w) * K, (Y - v * h) * K; a, b = a * c - b * q, a * q + b * c; d = 1 - s.egim * b / H; o.append((W / 2 + a / d, H / 2 + b * (1 - s.egim * .4) / d))
+            return np.float32(o)
+        if _DK[0] is None: k = cv2.imread(KG + '/../../v3d/a/desk.png'); k = cv2.resize(k, (2048, 2048), interpolation=3); k = cv2.LUT(cv2.cvtColor(cv2.cvtColor(k, 6), 8), GL); k = np.hstack([k, k[:, ::-1]]); _DK[0] = cv2.convertScaleAbs(np.vstack([k, k[::-1]]), alpha=.80)
+        dk = _DK[0]; S2 = 4096; mx = 1.7 * h; M0 = cv2.getPerspectiveTransform(np.float32([(0, 0), (S2, 0), (S2, S2), (0, S2)]), P([(w / 2 - mx, h / 2 - mx), (w / 2 + mx, h / 2 - mx), (w / 2 + mx, h / 2 + mx), (w / 2 - mx, h / 2 + mx)])); o = cv2.warpPerspective(dk, M0, (W, H), flags=1, borderMode=2)
+        Q = P([(0, 0), (w, 0), (w, h), (0, h)]); M = cv2.getPerspectiveTransform(np.float32([(0, 0), (w, 0), (w, h), (0, h)]), Q); m = cv2.warpPerspective(np.full((h, w), 255, 'u1'), M, (W, H), flags=1)
+        off = np.float32([[1, 0, 26], [0, 1, 34]]); sh = cv2.warpAffine(cv2.resize(cv2.GaussianBlur(cv2.resize(m, (W // 8, H // 8)), (0, 0), 6), (W, H)), off, (W, H), borderMode=1); o = (o * (1 - .82 * (sh / 255.)[..., None])).astype('u1')
+        for n in (10, 7, 4):   # alttaki sayfalar: kalınlık
+            m2 = cv2.warpAffine(m, np.float32([[1, 0, n * .55], [0, 1, n]]), (W, H)); o[m2 > 127] = (118, 114, 110) if n == 7 else (84, 80, 77)
+        f = cv2.warpPerspective(g, M, (W, H), flags=cv2.INTER_LINEAR if K > .8 else cv2.INTER_AREA); al = (m / 255.)[..., None]; o = o * (1 - al) + f * al; l = np.exp(-((xx - W * lerp(.40, .58, p)) / 980) ** 2 - ((yy - H * .47) / 700) ** 2); return (o * (.30 + .74 * l)[..., None]).clip(0, 255).astype('u1')
 # --- ışık deneyi dizisi (Blender kareleri)
 class Dizi:
     def __init__(s, a, b, k0=(.5, .5, 1.), k1=(.5, .5, 1.)): s.__dict__.update(a=a, b=b, k0=k0, k1=k1)
@@ -155,13 +185,39 @@ class Ikili:
             g = f.kare(t, D); c = int((W - w) / 2); x = int(j * w); q = g[:, c:c + int(w) + 1]; q = q[:, :W - x]; yo = int((1 - a) * 90) * (1 if j % 2 else -1); q = np.roll(q, yo, 0) if yo else q; o[:, x:x + q.shape[1]] = (q * a).astype('u1')
         for j in range(1, n): cv2.line(o, (int(j * w), 0), (int(j * w), H), (30, 24, 18), 6)
         return o
-class Punkte:
-    """100 figür: her nokta 1 yara"""
-    def __init__(s, bg, t1, t2): s.bg, s.t1, s.t2 = bg, t1, t2
+_r = np.random.default_rng(11); DUM = np.zeros((270, 480), 'f4')   # sürüklenen ince duman
+for _k in range(5): _n = _r.random((3 * 2 ** _k, 5 * 2 ** _k)).astype('f4'); DUM += cv2.resize(np.hstack([_n, _n, _n]), (1440, 270), interpolation=2)[:, 480:960] / 1.6 ** _k
+DUM = np.clip((DUM - np.percentile(DUM, 35)) / (DUM.max() - np.percentile(DUM, 35)), 0, 1) ** 1.2
+class Licht:
+    """üç baş önde (saydam render, ışık açısı q0->q1), arkada gerçek savaş filmi"""
+    def __init__(s, q0, q1, k0=(.5, .5, 1.), k1=(.5, .5, 1.), bg=None, bz=(1.12, 1.24), bx=(-20, 20), br=1.): s.__dict__.update(q0=q0, q1=q1, k0=k0, k1=k1, bg=bg, bz=bz, bx=bx, br=br); s.c = {}
+    def yer(s, u, v, p): c = [lerp(a, b, ss(p)) for a, b in zip(s.k0, s.k1)]; return ((u - c[0]) / c[2] * W + W / 2, (v - c[1]) / c[2] * H + H / 2)
+    def R(s, j):
+        j = max(0, min(47, j))
+        if j not in s.c:
+            if len(s.c) > 3: s.c.pop(next(iter(s.c)))
+            s.c[j] = cv2.imread(f'{KG}/../blend/bew2/{j:03d}.png', -1).astype('f4')
+        return s.c[j]
     def kare(s, t, D):
-        o = cv2.GaussianBlur(cv2.convertScaleAbs(s.bg.kare(t, D), alpha=.30), (0, 0), 5)
-        for i in range(100):
-            c, r = i % 20, i // 20; x, y = 300 + c * 70, 330 + r * 84; a = ss((t - i * .008) / .4); q1 = ss((t - s.t1 - i * .012) / .3) if i < 51 else 0; q2 = ss((t - s.t2 - (i - 51) * .016) / .3) if 51 <= i < 85 else 0
-            col = np.array((96, 88, 80.)); col = lerp(col, np.array((250, 214, 168.)), q1); col = lerp(col, np.array((150, 128, 236.)), q2); R = 17 + 4 * math.sin(math.pi * cl(q1 + q2)); lay = tuple(float(v * a) for v in col)
-            cv2.ellipse(o, (x, y), (int(R * 1.15), int(R)), 0, 180, 360, lay, -1, 16); cv2.ellipse(o, (x, y), (int(R * 1.55), int(R * .34)), 0, 0, 360, lay, -1, 16)
-        return o
+        p = cl(t / D); e = ss(p) * .5 + p * .5; f = lerp(s.q0, s.q1, e); i = int(f); q = f - i; im = s.R(i) * (1 - q) + (s.R(i + 1) * q if q else 0)
+        b = s.bg.kare(t, D); c = [lerp(a, b_, ss(p)) for a, b_ in zip(s.k0, s.k1)]; z = lerp(*s.bz, p) * (1 + (1 / c[2] - 1) * .55); dx = lerp(*s.bx, p) + (.5 - c[0]) * W * .5 * (1 / c[2])
+        b = cv2.warpAffine(b, np.float32([[z, 0, W / 2 * (1 - z) + dx], [0, z, H * .42 * (1 - z)]]), (W, H), flags=1, borderMode=2); b = cv2.resize(cv2.GaussianBlur(cv2.resize(b, (W // 4, H // 4), interpolation=3), (0, 0), .75 + .75 * (1 / c[2] - 1)), (W, H)).astype('f4')
+        dun = np.clip(1.05 - np.abs(yy / H - .55) * 1.1, .25, 1)[..., None]; b = b * dun * np.array((.92, .82, .74), 'f4')
+        k = W / (c[2] * im.shape[1]); M = np.float32([[k, 0, W / 2 - c[0] * im.shape[1] * k], [0, k, H / 2 - c[1] * im.shape[0] * k]]); g = cv2.warpAffine(im, M, (W, H), flags=2 if k > 1 else 1, borderMode=1); al = np.clip(g[..., 3:] / 255, 0, 1)
+        sis = cv2.GaussianBlur(cv2.resize(b, (240, 135)), (0, 0), 12); sis = cv2.resize(sis, (W, H)); kz = 1 - .45 * cv2.resize(cv2.GaussianBlur(cv2.resize(al[..., 0] if al.ndim > 2 else al, (240, 135)), (0, 0), 7), (W, H))[..., None]; fg = np.clip(g[..., :3], 0, 255) * s.br; fg = np.where(fg > 165, 165 + 60 * (1 - np.exp(-(fg - 165) / 60)), fg); o = b * kz * (1 - al) + fg * al; o += sis * .08 * al; X = int(t * 46 / 4) % 480; d = np.roll(DUM, -X, 1); d = cv2.resize(d, (W, H)); o += (d * np.clip((yy / H - .30) * 1.5, 0, 1))[..., None] * np.array((46, 40, 35), 'f4'); return np.clip(o, 0, 255).astype('u1')
+class Einschlag:
+    """aynı kameradan üç geçiş: sağlam çelik, göçük, kıvılcım. Işık, kıvılcım ve göçük aynı noktada (PX, PY)."""
+    PX, PY = .55657, .61636
+    def __init__(s, th=.55, k0=(.52, .50, .98), k1=(.555, .575, .66), br=1.25): s.th, s.k0, s.k1, s.br = th, k0, k1, br; s.I = None
+    def kare(s, t, D):
+        if s.I is None: s.I = [cv2.imread(f'{KG}/../blend/hd/ein{j}.png').astype('f4') for j in range(3)]; s.F = np.clip(s.I[2] - s.I[1], 0, 255); r = np.sqrt((xx - s.PX * W) ** 2 + (yy - s.PY * H) ** 2); m = np.clip((24 - r) / 8, 0, 1)[..., None]
+        if s.F.max() > 0: s.I = [q if j == 0 else q * (1 - m) + cv2.GaussianBlur(q, (0, 0), 7) * .42 * m for j, q in enumerate(s.I)]
+        a = t - s.th; o = s.I[0] if a < 0 else s.I[1]; o = o * s.br
+        if 0 <= a < 1.1:
+            z = .30 + .85 * eo(a / .5); M = np.float32([[z, 0, s.PX * W * (1 - z)], [0, z, s.PY * H * (1 - z) + 70 * a * a]]); F = cv2.warpAffine(s.F, M, (W, H), flags=1); o = o + F * 1.6 * math.exp(-a * 5.2)
+            r = np.exp(-((xx - s.PX * W) ** 2 + (yy - s.PY * H) ** 2) / (2 * (150 + 500 * a) ** 2))[..., None]; o = o + r * np.array((150, 200, 255), 'f4') * 1.15 * math.exp(-a * 11)
+        if -.16 < a < 0:   # gelen parça: ince çizgi, ucu çarpma noktasında biter
+            q = 1 + a / .16; d = np.array((.62, -.46)); P1 = np.array((s.PX * W, s.PY * H)); e = P1 + d * 1500 * (1 - q); f = e + d * 260; L = np.zeros((H, W, 3), 'u1'); cv2.line(L, tuple(int(v) for v in f), tuple(int(v) for v in e), (215, 225, 235), 5, 16); o = o + cv2.GaussianBlur(L, (0, 0), 2.2) * 1.3
+        e = ss(cl(t / D)); c = [lerp(x, y, e) for x, y in zip(s.k0, s.k1)]; sx = sy = 0
+        if a > 0: k = 13 * math.exp(-a * 7); sx, sy = k * math.sin(a * 71), k * math.cos(a * 59)
+        k = 1 / c[2]; return cv2.warpAffine(np.clip(o, 0, 255).astype('u1'), np.float32([[k, 0, W / 2 - c[0] * W * k + sx], [0, k, H / 2 - c[1] * H * k + sy]]), (W, H), flags=2, borderMode=1)
