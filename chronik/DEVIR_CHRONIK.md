@@ -39,6 +39,12 @@ Yeni oturum önce bu dosyayı, sonra `CLAUDE.md` ve `chronik/DERSLER.md` dosyala
 - Yükleme paketi hazır: `metadata.md`, `untertitel/` (DE + EN SRT, `srt.py`, metin `zeilen.txt`), `social/` (topluluk görseli, story görseli; story videosu `story.mjs` ile üretilir, mp4 depoya girmez).
 - Kalan: Boran'ın yüklemesi.
 
+## Stahlhelm filmi (CDM, 16:9, 7:35)
+- Klasör `chronik/stahlhelm/`: senaryo `script_de.txt`, Türkçesiyle `SENARYO_v3.md`. Ses Jon (Catalyst) `musik/stimme_jon_v2.mp3`, müzik `musik/stahlhelm_musik.mp3` (sessiz girişi kesilir).
+- Kurgu kodu `kod/kurgu/`: `sahneler.py` (çekim listesi), `motor.py` (görüntü türleri), `kurgu.py` (geçişler, yazılar), `ton.py` (ses miksi), `lauf.sh` (parça parça render). Üç başlı ışık testi ve vuruş: `kod/licht_einschlag.py` (Blender).
+- Boran'ın kuralları: altyazı yok, whoosh az, aynı fotoğraf kendi üstüne bindirilmez, yabancı dildeki kitap satırının Almancası kâğıda yazılır.
+- Kalan: v2 için Boran'ın geri bildirimi, istediğinde yükleme paketi (müze ve fotoğraf kaynakları açıklamaya girer).
+
 ## Diğer açık işler
 - Wainwright v2, Balck v2 düzeltmeleri, Bismarck CDM Short (eski görev listesinden).
 
