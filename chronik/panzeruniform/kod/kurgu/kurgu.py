@@ -19,6 +19,12 @@ def ic(j, ph, d=.35):
     """ifade -> sahne içi saniye"""
     if not ph: return d
     e = KI[j + 1] if j + 1 < len(KI) else len(WD); k = bul(ph, KI[j]); assert k < e + 1, (S[j][0], ph); return max(.1, T[k] - ST[j] - .08)
+def sinir(v):
+    """kamera fotoğrafın dışına taşmasın (kenarda koyu şerit olmaz)"""
+    h, w = yukle(v.n)[0].shape[:2]; at = min(1., 62 / max(1e-3, abs(v.par[0]) + W * .5 * v.dz)) * (abs(v.par[0]) + W * .5 * v.dz) / 2 + 6; ay = abs(v.par[1]) / 2 + H * .25 * v.dz + 6
+    def g(k): u, y, z = k; z = min(z, .995 / (1 + 2 * ay / H), .995 * w / h * H / (W + 2 * at)); a = z * h / H * (W / 2 + at) / w; b = z * (.5 + ay / H); return min(max(u, a), 1 - a), min(max(y, b), 1 - b), z
+    v.k0, v.k1 = g(v.k0), g(v.k1)
+SINIR = [j for j, s in enumerate(S) for v in [s[1].bg if type(s[1]) is Stapel else s[1]] if type(v) is Foto for a in [(v.k0, v.k1)] if sinir(v) or max(abs(x - y) for p, q in zip(a, (v.k0, v.k1)) for x, y in zip(p, q)) > .002]
 OP = lambda j: S[j][1] if type(S[j][1]) is Foto and S[j][1].n == 'p08.jpg' else None
 for j, s in enumerate(S):
     v = s[1]

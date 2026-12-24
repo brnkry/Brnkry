@@ -5,7 +5,7 @@ import motor as mo
 V3 = KG + '/../../v3d/a/clip/'
 class Kareler:
     """hazır kare dizisi (NARA / Siege filminden, 25 fps)"""
-    def __init__(s, k, hiz=1., a=0, z=(1., 1.06)): s.__dict__.update(k=k, hiz=hiz, a=a, z=z); s.lv = None; s.n = len(os.listdir(V3 + k)) if os.path.isdir(V3 + k) else 1
+    def __init__(s, k, hiz=1., a=0, z=(1., 1.06), e=None): s.__dict__.update(k=k, hiz=hiz, a=a, z=z); s.lv = None; s.n = e or (len(os.listdir(V3 + k)) if os.path.isdir(V3 + k) else 1)
     def kare(s, t, D):
         f = min(s.n - 1.001, s.a + t * 25 * min(s.hiz, (s.n - 1 - s.a) / 25 / (D + .1))); i = int(f); q = f - i; R = lambda i: cv2.imread(f'{V3}{s.k}/{i:03d}.jpg', 0); g = R(i); g = cv2.addWeighted(g, 1 - q, R(min(s.n - 1, i + 1)), q, 0) if q > .02 else g; z = lerp(*s.z, cl(t / D)); g = cv2.warpAffine(g, np.float32([[z, 0, W / 2 * (1 - z)], [0, z, H / 2 * (1 - z)]]), (W, H), flags=2)
         if s.lv is None: s.lv = np.percentile(g[::6, ::6], (1, 99.3))
