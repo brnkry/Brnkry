@@ -1,9 +1,9 @@
-# Stahlhelm filmi kapakları: python3 kapak_helm.py KESIM_KLASORU YIKINTI_KLASORU Quarterback.otf CIKTI_KLASORU [1 2 | story | post]   (AKZENT=rot: Woche kapaklarının kırmızısı)
+# Stahlhelm filmi kapakları: python3 kapak_helm.py KESIM_KLASORU YIKINTI_KLASORU Quarterback.otf CIKTI_KLASORU [1 2 | story | post | dik]   (AKZENT=rot: Woche kapaklarının kırmızısı)
 # 1 = tek asker, soru ve ok   2 = İngiliz ve Alman miğferi yan yana
 import cv2, numpy as np, os, sys
 from PIL import Image, ImageDraw, ImageFont
 KD, YD, FN, OD = sys.argv[1:5]; NR = sys.argv[5:] or ['1', '2']
-W, H = {'story': (2160, 3840), 'post': (2160, 2160)}.get(NR[0], (2560, 1440)); X, Y = np.meshgrid(np.arange(W, dtype='f4'), np.arange(H, dtype='f4'))
+W, H = {'story': (2160, 3840), 'dik': (2160, 3840), 'post': (2160, 2160)}.get(NR[0], (2560, 1440)); X, Y = np.meshgrid(np.arange(W, dtype='f4'), np.arange(H, dtype='f4'))
 blur = lambda a, s: cv2.GaussianBlur(a, (0, 0), s)
 def gur(sx, sy, seed, k=6, d=.55):
     r = np.random.default_rng(seed); o = np.zeros((H, W), 'f4')
@@ -82,3 +82,10 @@ if NR[0] in ('story', 'post'):                                                  
     else:
         c, _, y = schrift(c, 'WARUM DIESE', 90, 110, 170, WEISS); c, _, _ = schrift(c, 'FORM?', 90, y + 62, 250, AKZ); c = pfeil(c, (110, 1880), (500, 2040), (606, 1572), 22, 40, 108)
     c = cv2.resize(np.clip(c, 0, 1).astype('f4'), (1080, H // 2), interpolation=cv2.INTER_AREA); cv2.imwrite(f"{OD}/{'Stahlhelm_Story_Bild' if st else 'YouTube_Post_Stahlhelm_DE'}.jpg", (c * 255).astype('u1'), [1, 93])
+if NR[0] == 'dik':                                                              # Facebook 9:16 kapağı: yazı ve yüz 4:5 kırpmada da (y 570..3270) görünür
+    sc, dx, dy = 1.62, -355, 1240; my = dy + 620 * sc
+    c = grund('leipzig_ruinen_178.png', (1., .97, .94), hell=.80); c = c * (.5 + .75 * np.exp(-(((X - W * .55) / 1100) ** 2 + ((Y - my) / 1000) ** 2)))[..., None]
+    c, _ = figur(c, '07.png', sc, dx, dy, 0, 1.42, .84, knack=.7); c = vig(c); c = lichtkante(c, [(x * sc + dx, y * sc + dy) for x, y in K])
+    c, _, y = schrift(c, 'WARUM DIESE', mitte('WARUM DIESE', 204), 636, 204, WEISS); c, _, _ = schrift(c, 'FORM?', mitte('FORM?', 380), y + 76, 380, AKZ)
+    c = pfeil(c, (170, 3230), (110, 2960), (225, 2720), 26, 46, 120)
+    c = cv2.resize(np.clip(c, 0, 1).astype('f4'), (1080, 1920), interpolation=cv2.INTER_AREA); cv2.imwrite(f'{OD}/Stahlhelm_Facebook_9x16.jpg', (c * 255).astype('u1'), [1, 94])

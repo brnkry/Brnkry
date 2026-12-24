@@ -56,7 +56,7 @@ Türkçesi: Alman çelik miğferi neden kulakların ve ensenin bu kadar altına 
 Yalnızca görsel: `social/Stahlhelm_Story_Bild.jpg` (1080x1920). Link çıkartması kesikli çerçeveye konur.
 
 ## Facebook 9:16 (Video, Text unter 400 Zeichen, Tags im eigenen Feld)
-Video: `Stahlhelm_9x16.mp4`. Untertitel: `untertitel/captions.de_DE.srt`, `en_US`, `es_LA`, `pt_BR`.
+Video: `Stahlhelm_9x16.mp4`. Titelbild: `thumbnails/Stahlhelm_Facebook_9x16.jpg`. Untertitel: `untertitel/captions.de_DE.srt`, `en_US`, `es_LA`, `pt_BR`.
 ```
 1918 lehnte die US-Armee einen Helm ab, der tief über Ohren und Nacken reichte. Er glich dem deutschen zu sehr. Was brachte diese Form wirklich?
 
