@@ -34,8 +34,8 @@ def schaedel(cx,cy,g,dreh=0,h=H,w=W,seed=0,knochen=True):
         for x0,y0,x1,y1 in ((60,258,340,372),(340,258,60,372)):
             cv2.line(a,(x0,y0),(x1,y1),255,26,16)
             for x,y in ((x0,y0),(x1,y1)): s=1 if x>200 else -1; t=1 if y>300 else -1; cv2.circle(a,(x+6*s,y-13),19,255,-1,16); cv2.circle(a,(x+2*s,y+15),19,255,-1,16)
-        cv2.ellipse(d,(200,190),(128,150),0,0,360,255,-1,16)
     k=np.zeros((n,n),'u1'); cv2.ellipse(k,(200,150),(112,106),0,0,360,255,-1,16); f(k,[(118,200),(282,200),(262,262),(252,318),(148,318),(138,262)])
+    if knochen: d=cv2.dilate(k,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(23,23)))
     a=np.where(d>0,0,a); a=np.maximum(a,k); d=np.where(k>0,0,d)
     cv2.ellipse(d,(152,184),(34,31),-12,0,360,255,-1,16); cv2.ellipse(d,(248,184),(34,31),12,0,360,255,-1,16); f(d,[(200,212),(218,246),(182,246)])
     for x in (166,183,200,217,234): cv2.line(d,(x,272),(x,312),255,6,16)

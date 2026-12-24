@@ -1,8 +1,16 @@
-from figur import *
-# 1: Das Oel macht das Wort schwarz
-o=licht(grund(hx('6E7A66'),hx('4E5949'),62,.9,11),1000,620,1500,(1,1,.99),.45,.30)
-f,m=mann(0,270,2048,1330,1440,seed=1); schaedel_an(f,0,270,1330/2048,0,0,gr=200); F=np.zeros((H,W,3),'f4'); M=np.zeros((H,W),'f4'); F[45:,1230:]=f[:1395]; M[45:,1230:]=m[:1395]
-stelle(o,F,M,17,13); o=vignette(o,.35)
-wort('WARUM',100,130,330,KNOCHEN,o,breite=1130,seed=1)
-t=o.copy(); w=wort('SCHWARZ?',85,560,400,hx('08080A'),t,breite=1360,seed=2,sp=.06,dreh=1.2); d=oel(o,w,7,9,520,xb=(60,1020)); g=np.maximum(w,d); ueber(o,KNOCHEN,schein(g,17,.22,4)); nass(o,g)
+from film import *
+# 1: Wort aus Oel, Pfeil auf die leuchtenden Kragenspiegel
+o=licht(stoff(hx('59644F'),11),1050,560,1350,(1,1,.99),.55,.55)
+b=1330; k=b/2048; X,Y=1230,45; f,m,ms=mann_film(0,270,2048,b,1440)
+F=np.zeros((H,W,3),'f4'); M=np.zeros((H,W),'f4'); G=M.copy(); F[Y:,X:]=f[:H-Y]; M[Y:,X:]=m[:H-Y]
+# Kragenspiegel: Schaedel und rosa Paspel des Kragens
+S=np.zeros((H,W),'f4'); DD=S.copy()
+for px,py,r in ((410,2025,-6),(1482,2025,5)): a,d=schaedel(px*k+X,(py-270)*k+Y,225*k,r); S=np.maximum(S,a); DD=np.maximum(DD,d)
+P=S*0; P[Y:,X:]=np.clip(ms['pink'][:H-Y]*2.2-.3,0,1); P[:900]=0
+ueber(o,np.zeros(3,'f4'),np.clip(cv2.GaussianBlur(M,(0,0),40)*.8,0,.7)); F*=.92; ueber(o,F,M)
+ueber(o,hx('0A0A0C'),schein(np.maximum(S,DD),9,.02)); ueber(o,KNOCHEN,S); ueber(o,hx('0A0A0C'),DD); ueber(o,hx('FF9DB6'),P)
+leuchten(o,S,EIS,.55,(6,22,70)); leuchten(o,P,np.float32([1,.52,.66]),.8,(5,16,46)); ueber(o,hx('0A0A0C'),DD*.8); kr=np.zeros((H,W),'f4'); cv2.circle(kr,(1995,209),19,1,-1,16); ueber(o,cv2.GaussianBlur(o,(0,0),9),cv2.GaussianBlur(kr,(0,0),4)); o=vignette(o,.4)
+text(o,'WARUM',110,120,330,KNOCHEN,breite=1090)
+w=text(o,'SCHWARZ?',110,560,400,None,breite=1250,fett=9,schatten=False); d=oel(o,w,5,9,400,xb=(100,760)); g=np.maximum(w,d); r=np.clip((1-cv2.distanceTransform((g<.5).astype('u1'),cv2.DIST_L2,5)/9)*4+.5,0,1); leuchten(o,r,EIS,.42,(10,34,90)); ueber(o,hx('FBF6E8'),r); nass(o,g)
+pfeil(o,[(880,1075),(990,1270),(1262,1215)],26,kopf=78)
 speichern(o,K+'A.jpg')
