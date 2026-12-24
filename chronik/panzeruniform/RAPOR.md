@@ -34,3 +34,20 @@
 - **El kitabı sayfaları:** 1945 baskısı, siyah üniforma levhası (Plate II) ve yağ cümlesi fosforlu kalemle.
 - **Ana görsel deney:** iki kumaş, feldgrau ve siyah, aynı yağ damlası. Stahlhelm'deki ışık deneyinin karşılığı.
 - **3D ya da çizim:** ceketin açılıp gizli düğmelerin görünmesi; 1921 rozeti; Mackensen fotoğrafı (LOC).
+
+## Ek: Alman birincil kaynakları (v2)
+
+Asıl emirler: [Allgemeine Heeresmitteilungen, archive.org](https://archive.org/details/heft-07). Sayfa görüntüleri `gorsel/belge/`.
+
+| Emir | Ne diyor |
+|---|---|
+| 1934 Blatt 7, S. 23, Nr. 85 (imza 12.11.1934, yayın 17.11.1934) | Siyah takımın getirilişi, parça listesi, kişi başı yaklaşık 60 RM. Siyahın nedeni ve kurukafa YOK |
+| 1935 Blatt 16, S. 91, Nr. 315 | Piyade ve bir istihkâm taburu siyah sipariş etmiş; yalnızca zırhlı araçlı birliklere ait |
+| 1940 Blatt 4, S. 67, Nr. 166 | Siyah yalnızca zırhlı araçtaki askerlere, ötekiler feldgrau |
+| 1940 Blatt 8, S. 175, Nr. 429 | Siyah Feldmütze eklendi; Schutzmütze araç içinde kaldı |
+| 1941 Ausgabe 12, S. 242, Nr. 473 | Keşif aracı mürettebatına kamış yeşili takım, "Tarnbekleidung über dem schwarzen Feldanzug" |
+| 1943 Ausgabe 4, S. 82, Nr. 134 | Hücum topu birliklerinde kurukafa yasak |
+
+Kitap: E. E. Christophe, "Wir stoßen mit Panzern zum Meer", Berlin 1940, S. 188 (propaganda, mesafeyle alıntılanır).
+
+Açık noktalar: Yağ ve kir gerekçesini açıkça yazan bir Alman emri bulunamadı; açık ifade ABD el kitabı TM-E 30-451'de. 02 ve 01 numaralı fotoğrafların 1943 yazı tarihlemesi yer ve araç tipinden çıkarımdır, arşiv kaydında tarih görünmüyor; metinde "wahrscheinlich" denir. Carius anlatımı ve forum kaynaklı adlar v2'den çıkarıldı.
