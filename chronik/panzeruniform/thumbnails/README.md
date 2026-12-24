@@ -1,9 +1,11 @@
-# Schwarze Panzeruniform: Thumbnail-Entwürfe (1920x1080)
+# Schwarze Panzeruniform: Thumbnails (Stil der Stahlhelm-Kapaks)
 
-1. `Panzer_1_Oel_Warum_schwarz.jpg`: Öl macht das Wort schwarz. Foto 08 (Bundesarchiv, Bild 101I-210-0124-08A, CC BY-SA 3.0, bearbeitet)
-2. `Panzer_2_Totenkopf.jpg`: Kragenspiegel mit gezeichnetem Totenkopf, davor der Panzer aus Foto 09
-3. `Panzer_3_Nur_im_Panzer.jpg`: Besatzung in Schwarz, Foto 03
+Quarterback yazı tipi (depoda yok, "Personal Use"), kırık beyaz + CDM sarısı, sarı ok, parlayan kenar, bulanık siyah beyaz zemin.
 
-Schrift wie im Video: Saira Condensed Bold; Leuchteffekt wie im Video (`film.py`).
+1. `Panzer_1_Warum_schwarz.jpg`: Bundesarchiv, Bild 101I-210-0124-08A, CC BY-SA 3.0, bearbeitet. Zemin: NARA 428-NPC-10661
+2. `Panzer_2_Totenkopf.jpg`: Boran'ın ürettiği metal kurukafa (rekonstrüksiyon, müze fotoğrafı değil)
+3. `Panzer_3_Nur_im_Panzer.jpg`: Foto 03 (`../gorsel/KAYNAKLAR.tsv`). Zemin: NARA 428-NPC-10661
 
-Bildnachweise zu 03 und 09: `../gorsel/KAYNAKLAR.tsv`. Code: `../kod/kapak/` (`stil.py`, `figur.py`, `film.py`, `a.py`, `b.py`, `c.py`).
+1'de yakadaki kurukafalar 2'deki metal kurukafayla netleştirildi; kasketteki gamalı haç bulanık.
+Kod: `../kod/kapak/kes.py`, `kapak_panzer.py` (araçlar `stahlhelm/kod/kapak/kapak_helm.py`).
+Çizim dokulu ve Saira yazılı ilk iki tur Boran tarafından beğenilmedi.
