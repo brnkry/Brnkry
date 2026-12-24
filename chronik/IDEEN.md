@@ -31,3 +31,11 @@ Kişi + olay odaklı, kahramanlaştırmadan anlatılacak.
 - Stalingrad 65, Hiroshima 45, U-Boot 20, Kursk 14, Tiger Panzer 11, Me 262 8, Wunderwaffe 5, Berlin 1945 3.5, D-Day 3.2, Barbarossa 1.3, Ardennen 0.8, Gustloff 0.5, Dresden 0.3, Volkssturm 0.1. (Önceki ölçüm: Bismarck, Rommel'in 1,4 katı.)
 - Google aramasında D-Day (18.7), Kursk (22.5), Berlin 1945 (13.8) YouTube'dakinden daha yüksek.
 - Öneri sırası: 1) Die Jagd auf die Bismarck (malzeme hazır), 2) Stalingrad (en yüksek ilgi, ana proje), 3) Kursk/Prochorowka efsanesi, 4) U-Boot-Krieg.
+
+## "Warum?" araştırması (24 Aralık 2026, YouTube açık arama ve kanal sayfaları, izlenmeler o günkü)
+- Biçim tutuyor: Kriegs Chronik (DE) Stahlhelm 531 bin / 9 gün, Kragen 200 bin / 2 hafta; Eine Frage der Zeit (DE) Pickelhaube 266 bin / 4 gün, Balkenkreuz 103 bin / 1 gün; DaveHistory (EN) Kragen 368 bin / 3 hafta. Aynı kanalların medyanı 10 ila 18 bin: çoğu video tutmuyor.
+- Almancası dolmuş: Stahlhelm, Kragen, Pickelhaube, Balkenkreuz, Karabiner 98k, Kanister, Kettenkrad, Stielhandgranate (yeni).
+- Almancada boş (aramada özgün Almanca video çıkmadı, yalnızca DaveHistory'nin çevirisi): 1) siyah Panzer üniforması + Totenkopf (EN 78 bin / 1 ay, Totenkopf 81 bin / 6 ay, pembe Waffenfarbe 225 bin / 2 yıl), 2) generallerin kırmızı yakası (EN 97 bin / 11 gün).
+- Üçüncü aday: Feldgendarmerie Ringkragen, "Kettenhunde" (EN 41 bin / 6 ay; eski gorget videosu 5,6 milyon / 3 yıl).
+- Zayıf: Erkennungsmarke, Knobelbecher, Feldgrau, Koppelschloss, Gasmaske.
+- Siyah üniforma için yazmadan doğrulanacak: 12 mi 17 Kasım 1934 mü, siyahın resmi gerekçesi (yağ lekesi), Totenkopf'un Husaren kökeni, SS ile karıştırılma vakaları.
