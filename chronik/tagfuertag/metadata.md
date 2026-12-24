@@ -109,6 +109,17 @@ Was wusstet ihr davon noch nicht? Schreibt es in die Kommentare! 👇
 #ZweiterWeltkrieg #WW2 #Geschichte #Dokumentation #Polenfeldzug #Kriegsbeginn #1939 #Westerplatte
 ```
 
+### Facebook 9:16 (Text unter 400 Zeichen, Tags im eigenen Feld)
+Cover: `thumbnails/Woche1_9x16_Schlagbaum_Junge.jpg` (`make_thumb_w1_916.py`). Untertitel: `TagFuerTag_Woche1.de_DE.srt`, `en_US`, `es_LA`, `pt_BR`.
+```
+Mit einer Lüge fing alles an: der erste Tag, die ersten Schüsse, die ersten sieben Tage des Zweiten Weltkriegs. Was geschah wirklich im September 1939?
+
+⚠️ Dieser Beitrag dient ausschließlich der historischen Bildung und Dokumentation. Er verfolgt keine ideologische, politische oder propagandistische Absicht.
+
+#ZweiterWeltkrieg #WW2 #DeutscheGeschichte #Geschichte #Doku #Polenfeldzug
+```
+Tags: Zweiter Weltkrieg, WW2, 2. Weltkrieg, Deutsche Geschichte, Geschichte, Dokumentation, Militärgeschichte, Wehrmacht, Polenfeldzug, Blitzkrieg
+
 ### Facebook Englisch
 ```
 The world on the brink. 23 August 1939: a pact in Moscow divides Eastern Europe. Nine days later, Germany invades Poland.
