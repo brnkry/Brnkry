@@ -5,14 +5,14 @@ Dosyalar `gorsel/` içinde. Öncelik sırasıyla:
 | Sıra | Dosya | İş |
 |---|---|---|
 | 1 | `01_Rahmenfoto_Schmid` | Büyüt + renklendir. **En önemlisi**, video bununla açılıp kapanıyor |
-| 2 | `Clip_01_Helmproduktion_1941.mp4` | Yalnızca büyüt (1080p). Siyah beyaz kalsın |
+| 2 | ~~`Clip_01_Helmproduktion_1941.mp4`~~ | **Gerek kalmadı**, daha temiz 1080p kopya bulundu |
 | 3 | `05_Otto_Dix` | Büyüt + renklendir |
 | 4 | `02_Profil_Graben` | Büyüt + renklendir |
 | 5 | `03_Gefreiter_Duenen` | Büyüt + renklendir |
 | 6 | `04_Frontal_Ukraine` | Büyüt + renklendir |
 | 7 | `07_Farbfoto_ohne_Adler` | Zaten orijinal renkli. Yalnızca büyüt, tozu temizle |
 | 8 | `06_Dean_Modell_5` | Yalnızca büyüt, renklendirme yok |
-| 9 | `Clip_02_M1916_Nahaufnahme.mp4` | Yalnızca büyüt (1080p). Olmasa da olur |
+| 9 | `Clip_02_M1916_Nahaufnahme.mp4` | **Gerek yok**, logo kadraj dışında bırakıldı |
 
 ## Genel kurallar
 - Kompozisyon, yüz, duruş ve kadraj değişmeyecek. Hiçbir şey eklenmeyecek.
@@ -79,3 +79,52 @@ Upscale and restore this original 1940s colour photograph. Remove only dust and 
 - Grenada 1983: Kevlar "Fritz" miğferli Amerikan askerleri.
 - Bundeswehr 1950'ler ve 60'lar: Amerikan tipi miğferli askerler.
 - Yoksa bu iki yerde 3D miğfer dönüşü ve elimizdeki 2004/2005 Bundeswehr fotoğrafları kullanılır, video eksik kalmaz.
+
+# İkinci paket (08-16)
+
+Öncelik: 12, 13, 14, 15 (açılışta ve karşılaştırmada tam ekran), sonra 10, 08, 09, 11, 16.
+
+## 12, 13, 14, 15 Dean portreleri (dördü için aynı prompt, yalnızca miğfer satırı değişir)
+
+```
+Colorize and upscale this 1918 studio profile photograph printed in a book. Remove the halftone print dots only. Keep the face, profile, helmet shape, every rivet, vent, brim edge and the black background exactly as they are. Do not add, remove or redraw anything.
+Colors: [HELMET LINE] Uniform collar olive drab wool. Chin strap brown leather. Natural skin tone.
+Muted, natural colour palette of early colour photography. No saturated or painted look.
+```
+- 12: `helmet matt olive drab with rough sand-textured paint.`
+- 13: `helmet matt olive drab with rough sand-textured paint.`
+- 14: `helmet matt grey-blue (French horizon blue).`
+- 15: `helmet matt field grey (muted grey-green) steel.`
+
+Not: Dördünün rengi birbirine uymalı, çünkü yan yana duruyorlar. Üniforma, fotoğraf Amerika'da çekildiği için Amerikan üniforması.
+
+## 08_Kopfverletzter_1916 ve 09_Kriegslazarett_1916
+
+```
+Colorize this First World War hospital photograph. Keep the composition, faces, the bandage or wound and every object exactly as they are. Do not add, remove or redraw anything. Do not add blood.
+Colors: hospital clothing pale blue-grey and white, blankets off-white, curtain dark grey-green, wood and floor brown, walls pale cream, daylight soft and neutral. Natural skin tones.
+Muted, natural colour palette. No saturated or painted look.
+```
+
+## 10_August_Bier
+
+```
+Colorize this black and white studio portrait. Keep the face, expression, lighting and black background exactly as they are. Do not add, remove or redraw anything.
+Colors: hair and moustache grey-white, suit black, shirt and collar white, natural skin tone.
+Muted, natural palette. No saturated or painted look.
+```
+Not: gerçek ve tanınan bir kişi. Yüzü değişirse o çıktıyı kullanma.
+
+## 11_Soldatenfriedhof_1916
+
+```
+Colorize and upscale this 1916 postcard photograph of a military cemetery. Keep the crosses, the trees, the hills and the standing soldier exactly as they are. Do not add, remove or redraw anything.
+Colors: birch wood crosses pale, earth dark brown, small trees dark muted green, winter grass straw brown, sky pale grey.
+Muted, natural palette. No saturated or painted look.
+```
+
+## 16_Dean_Stahlkappe
+
+```
+Upscale this 1915 photograph printed in a book. Remove the halftone print dots and the yellow paper tint, keep it neutral black and white. Keep the shape of the steel caps exactly as they are. Do not add, remove or redraw anything.
+```

@@ -10,10 +10,10 @@ Kural: tam 3D yalnızca miğferlerde. Diğer her yerde gerçek film ya da derinl
 | B | Battle of the Somme, 3. makara (NARA) | 1080p | archive.org `111-m-59-r3` |
 | C | Battle of the Ancre, 2. makara (NARA) | 1080p | `ancre2`, NARA 111-M-60 |
 | D | Battle of the Ancre, 3. makara (NARA) | 1080p | archive.org `111-m-60-r1_HD_2Mbps` |
-| E | Deutsche Wochenschau 543, 29.01.1941 | 720x544 temiz kopya | archive.org `ws543`; 1080p kopyada (`youtube-WCj2iuaLruo`) köşede yabancı kanal adı var, kullanılmıyor |
+| E | Deutsche Wochenschau 543, 29.01.1941 | 1080p, 1416x796 kadraj (kanal adı kadraj dışında) | archive.org `youtube-WCj2iuaLruo` |
 | F | Der Infanterie Nahkampf, 1918 (Bundesarchiv) | 640x480, logolu | filmportal.de |
 
-1080p dosyalar eski filmin 1080p taramasıdır, 4:3 kareye oturur. E ve F küçük olduğu için Boran'ın büyütme listesinde.
+1080p dosyalar eski filmin 1080p taramasıdır, 4:3 kareye oturur. Kurgu motoru: `kod/kurgu/` (124 sahne, her sahne senaryodaki bir ifadeye bağlı). Seslendirme gelince `kod/kurgu/zaman.json` (kelime zamanları) yazılır, kurgu sese kendiliğinden oturur: `REHBER=0 bash lauf.sh AUSGABE`, ses `python3 ton.py AUS.wav SES.mp3`.
 
 ## Sahneler
 
