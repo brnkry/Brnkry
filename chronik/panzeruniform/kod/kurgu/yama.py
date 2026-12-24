@@ -10,10 +10,16 @@ def rozet(n=1150):
     """metal rozet: görseldeki metal baş, kemikler gerçek "Danziger" rozetindeki gibi kısa ve başın arkasında, mat çinko tonu"""
     k = cv2.imread(KG + '/../kap/kd/schaedel.png', -1).astype('f4'); P = lambda q: B(pol(790, 800, q), 1.)
     kopf = P([(448, 47), (560, 62), (640, 115), (688, 190), (699, 260), (682, 340), (642, 400), (612, 440), (560, 446), (500, 436), (458, 440), (447, 493), (390, 480), (330, 455), (272, 408), (281, 390), (300, 360), (291, 325), (262, 305), (235, 285), (232, 255), (255, 243), (262, 215), (285, 150), (340, 88), (400, 55)])
-    TE = [([(70, 160), (230, 160), (228, 252), (246, 330), (266, 392), (236, 392), (172, 312), (70, 312)], (88, -6)), ([(35, 355), (130, 355), (210, 400), (274, 408), (330, 455), (320, 470), (180, 470), (110, 500), (35, 495)], (95, -25)), ([(748, 410), (670, 410), (613, 446), (560, 452), (470, 455), (465, 500), (560, 502), (640, 520), (690, 552), (748, 520)], (-29, -73)), ([(350, 478), (448, 494), (548, 582), (622, 590), (618, 662), (560, 708), (486, 712), (478, 640), (400, 560)], (14, -77))]
-    z = n / 690; M = cv2.getRotationMatrix2D((470, 270), 26, z); M[:, 2] += np.float32((n * .50 - 470, n * .435 - 270)); W2 = lambda q, d=(0, 0): cv2.warpAffine(q, M + np.float32([[0, 0, d[0] * z], [0, 0, d[1] * z]]), (n, n), flags=cv2.INTER_CUBIC); C = np.zeros((n, n, 3), 'f4'); A = np.zeros((n, n), 'f4')
-    for q, d in TE: m = W2(P(q) * k[..., 3] / 255, d).clip(0, 1); C = C * (1 - m[..., None]) + W2(k[..., :3], d) * m[..., None]; A = np.maximum(A, m)
-    m = W2(kopf * k[..., 3] / 255).clip(0, 1); sh = B(np.roll(m, (int(6 * z), int(4 * z)), (0, 1)), 9 * z); C = C * (1 - .80 * sh)[..., None]; C = C * (1 - m[..., None]) + W2(k[..., :3]) * m[..., None]; A = np.maximum(A, m)
+    z = n / 690; T = np.arange(n, dtype='f4') / z; X, Y = np.meshgrid(T, T); al = k[..., 3] / 255; cx, cy = 345., 300.
+    # baş: 24 derece doğrultulur, yandan görünen sağ şakak daraltılır, tepe çenenin üstüne ortalanır
+    t = np.radians(24); x = X - cx; y = Y - cy; x = x + .10 * np.clip(-y, -60, 230) * .55 + np.where(x > 95, (x - 95) * .32, 0); mx = 440 + x * np.cos(t) - y * np.sin(t); my = 268 + x * np.sin(t) + y * np.cos(t); hm = lambda q: cv2.remap(np.float32(q), np.float32(mx), np.float32(my), cv2.INTER_CUBIC)
+    m = (hm(kopf * al)).clip(0, 1); HC = hm(k[..., :3])
+    # kemikler: aynı kemiğin dört aynası, ağız hizasında çaprazlanır
+    bm = P([(398, 492), (440, 508), (548, 584), (622, 590), (618, 662), (560, 708), (486, 712), (480, 640), (392, 516)]) * al; w0 = np.radians(48); C = np.zeros((n, n, 3), 'f4'); A = np.zeros((n, n), 'f4'); kx, ky = cx - 6, cy + 132; W0 = np.radians(27)
+    for sx, sy in ((-1, -1), (1, -1), (-1, 1), (1, 1)):
+        u = (X - kx) * sx; v = (Y - ky) * sy; r = u * np.cos(W0) + v * np.sin(W0) - 44; q = -u * np.sin(W0) + v * np.cos(W0); bx = 395 + r * np.cos(w0) - q * np.sin(w0); by = 488 + r * np.sin(w0) + q * np.cos(w0); f = lambda d: cv2.remap(np.float32(d), np.float32(bx), np.float32(by), cv2.INTER_CUBIC); g = f(bm).clip(0, 1); sh = B(np.roll(g, (int(5 * z), int(3 * z)), (0, 1)), 6 * z)
+        c = f(k[..., :3]) * (.80 if sy < 0 else .94); C = C * (1 - .6 * sh)[..., None]; C = C * (1 - g[..., None]) + c * g[..., None]; A = np.maximum(A, g)
+    sh = B(np.roll(m, (int(6 * z), int(4 * z)), (0, 1)), 9 * z); C = C * (1 - .80 * sh)[..., None]; C = C * (1 - m[..., None]) + HC * m[..., None]; A = np.maximum(A, m)
     l = C.mean(2) / 255; l = np.clip((l - .04) * 1.12, 0, 1) ** .92; l = l - .22 * np.clip(l - .62, 0, 1); pat = 1 + .055 * gur(n, n, 34, 5) + .04 * gur(n, n, 9, 6) + .025 * gur(n, n, 2, 8); l = np.clip(l * pat, 0, 1); l += .9 * (l - B(l, 2.2)) * .5
     Z = B(l, 5) * .35 + .65 * np.clip(cv2.distanceTransform((A > .5).astype('u1'), 2, 5) / (n * .17), 0, 1) ** .5; return np.dstack([(l * 232)[..., None] * np.float32((.99, 1., .985)), A * 255]).astype('f4'), np.clip(Z, 0, 1)
 def tuch(h, w, sd=0):
