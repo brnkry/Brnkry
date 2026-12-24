@@ -179,7 +179,7 @@ def einschlag():
     for _ in range(240):
         d = (Nn * abs(random.gauss(.35, .35)) + Vector((random.gauss(.15, .6), random.gauss(-.1, .6), random.gauss(-.25, .55)))).normalized()
         if d.dot(Nn) < .03: continue
-        r = random.random() ** 2.4 * 1.7; ln = random.uniform(.03, .16) * (.4 + r); w = random.uniform(.0006, .0020)
+        r = random.random() ** 2.2 * 1.0; ln = random.uniform(.03, .16) * (.4 + r); w = random.uniform(.0005, .0013)
         a = P + d * (r + .02); b = P + d * (r + ln) + Vector((0, 0, -.05 * r)); q = d.cross(Vector((.4, -1, .2))).normalized() * w; k = len(V)
         V += [a - q * .2, a + q * .2, b + q, b - q]; F.append((k, k + 1, k + 2, k + 3))
     mesh('Funken', V, F, False).data.materials.append(gl.m)
@@ -199,7 +199,7 @@ def einschlag():
 def linie():
     welt((.008, .011, .016), 1.); buehne((.012, .014, .018))
     A, _ = schaller(stahl()); B, _ = m1916(lack(abrieb=.45))
-    A.location = (-2.05, .1, -.35); B.location = (2.0, .1, -.35)
+    A.location = (-2.05, .1, -.455); B.location = (2.0, .1, -.465)
     A.rotation_euler = (0, 0, math.radians(180 + 12)); B.rotation_euler = (0, 0, math.radians(180 + 12))
     sm = matt('Sockel', (.022, .025, .030), .45, .05)
     for x in (-1.85, 1.9):
