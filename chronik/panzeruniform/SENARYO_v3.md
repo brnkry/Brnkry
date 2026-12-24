@@ -5,9 +5,9 @@ Bölüm adları seslendirilmez. Köşeli parantez = görüntü. Kaynaklar: `RAPO
 ## 1. Hook
 **[İlk karede 08 portresi tam ekran, HD ve renkli. "Totenkopf" derken fotoğraf siyah beyaza döner, iki kurukafa renkli kalıp parlar. "nicht zur SS" derken kısa sessizlik. Sonra kamera sağ göğüsteki kartala ve yakadaki pembe kenara kayar]**
 
-**DE:** Dieser Mann trägt eine schwarze Uniform und am Kragen zwei Totenköpfe, und trotzdem gehört er nicht zur SS. Die Verfügung, mit der diese Uniform 1934 eingeführt wurde, war geheim, und den Grund für das Schwarz nannte sie nicht. Elf Jahre später sollen Soldaten in genau dieser Jacke erschossen worden sein, weil man sie verwechselte. Am Ende dieses Videos erkennt ihr den Unterschied selbst, an drei Stellen auf diesem Foto.
+**DE:** Dieser Mann trägt eine schwarze Uniform und am Kragen zwei Totenköpfe, und trotzdem gehört er nicht zur SS. Die Verfügung, mit der diese Uniform 1934 eingeführt wurde, war geheim, und den Grund für das Schwarz nannte sie nicht. Im Krieg sollen gefangene Soldaten in solchen Jacken erschossen worden sein, weil man sie für SS-Männer hielt. Am Ende dieses Videos erkennt ihr den Unterschied selbst, an drei Stellen auf diesem Foto.
 
-**TR:** Bu adam siyah bir üniforma ve yakasında iki kurukafa taşıyor, ama yine de SS'ten değil. Bu üniformayı 1934'te getiren emir gizliydi ve siyahın nedenini söylemiyordu. On bir yıl sonra tam da bu ceketi giyen askerlerin, karıştırıldıkları için vurulduğu anlatılır. Bu videonun sonunda farkı kendiniz göreceksiniz, bu fotoğraftaki üç noktadan.
+**TR:** Bu adam siyah bir üniforma ve yakasında iki kurukafa taşıyor, ama yine de SS'ten değil. Bu üniformayı 1934'te getiren emir gizliydi ve siyahın nedenini söylemiyordu. Savaşta bu ceketi giyen esir askerlerin, SS sanıldıkları için vurulduğu anlatılır. Bu videonun sonunda farkı kendiniz göreceksiniz, bu fotoğraftaki üç noktadan.
 
 ## 2. Blatt 7
 **[Karanlık oda, lamba, mühür. 17 Kasım 1934 sayfası; "Nur für den Dienstgebrauch", sonra 85. madde fosforlu kalemle]**
