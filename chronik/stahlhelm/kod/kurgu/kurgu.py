@@ -89,7 +89,7 @@ def ham(j, t): return S[j][1].kare(max(0, t), EN[j] - ST[j])
 def zoomla(im, z): return cv2.warpAffine(im, np.float32([[z, 0, W / 2 * (1 - z)], [0, z, H / 2 * (1 - z)]]), (W, H), flags=1, borderMode=2)
 def kare(i):
     t = i / FPS; j = max(k for k in range(len(S)) if ST[k] <= t + 1e-6); tt = t - ST[j]; g = S[j][3]; im = ham(j, tt).copy(); DU = dict(c=0, f=.36, z=.40, w=.36, d=.60, b=.9)[g]
-    if j == 0: im = cv2.convertScaleAbs(im, alpha=.25 + .75 * ss(tt / .5))
+    if j == 0: im = cv2.convertScaleAbs(im, alpha=.5 + .5 * ss(tt / .4))
     elif tt < DU:
         p = tt / DU
         if g == 'f': im = cv2.convertScaleAbs(im, alpha=1 + 1.5 * (1 - p) ** 2, beta=60 * (1 - p) ** 2)
@@ -117,7 +117,7 @@ if __name__ == '__main__':
         for x in sys.argv[3:]: j, f = (x.split('@') + ['.8'])[:2]; j = int(j); cv2.imwrite(f'{sys.argv[2]}/{j:03d}.jpg', cv2.resize(kare(int((ST[j] + (EN[j] - ST[j]) * float(f)) * FPS)), (960, 540), interpolation=3), [1, 88])
     elif m == 'teil':
         k, n, out = int(sys.argv[2]), int(sys.argv[3]), sys.argv[4]; cv2.setNumThreads(1); a, b = NF * k // n, NF * (k + 1) // n
-        P = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-threads', '1', '-preset', 'veryfast', '-crf', '20', '-pix_fmt', 'yuv420p', out], stdin=subprocess.PIPE)
+        P = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-threads', '1', '-preset', 'veryfast', '-crf', '23', '-maxrate', '12M', '-bufsize', '20M', '-pix_fmt', 'yuv420p', out], stdin=subprocess.PIPE)
         for i in range(a, b):
             P.stdin.write(kare(i).tobytes())
             if (i - a) % 100 == 0: open(out + '.log', 'w').write(f'{i-a}/{b-a}')

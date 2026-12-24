@@ -63,10 +63,14 @@ class Foto:
     def yer(s, u, v, p): im, _ = yukle(s.n); h, w = im.shape[:2]; c = s.cam(p); sc = c[2] * h / H; return ((u - c[0]) * w / sc + W / 2, (v - c[1]) * h / sc + H / 2)
     def kare(s, t, D):
         p = cl(t / D); im, d = yukle(s.n)
-        if s.g is None: s.g = soguk(im[..., :3], s.sat); s.b = cv2.GaussianBlur(cv2.resize(s.g, (240, 135)), (0, 0), 9)
+        if s.g is None:
+            s.g = soguk(im[..., :3], s.sat); s.b = cv2.GaussianBlur(cv2.resize(s.g, (240, 135)), (0, 0), 9)
+            zz = min(s.k0[2], s.k1[2]); px = H / (zz * d.shape[0])   # ekran pikseli / derinlik pikseli
+            s.PF = min(1., 62 / (abs(s.par[0]) + W * .5 * s.dz)); atl = s.PF * (math.hypot(*s.par) + W * .5 * s.dz); s.dd = cv2.GaussianBlur(d, (0, 0), max(1., .62 * atl / px))   # kenar katlanmasın
+        d = s.dd
         h, w = s.g.shape[:2]; c = s.cam(p); sc = c[2] * h / H; q = (p - .5); gx, gy = np.meshgrid(np.linspace(0, W, 241), np.linspace(0, H, 136)); gx, gy = gx.astype('f4') - W / 2, gy.astype('f4') - H / 2
-        X, Y = c[0] * w + gx * sc, c[1] * h + gy * sc; dx, dy = s.par[0] * q, s.par[1] * q; Z = np.full_like(X, .5); dh, dw = d.shape
-        for _ in range(4): Xs, Ys = X - (dx + gx * s.dz * q) * sc * (Z - .5) * 2, Y - (dy + gy * s.dz * q) * sc * (Z - .5) * 2; Z = cv2.remap(d, (Xs * dw / w).astype('f4'), (Ys * dh / h).astype('f4'), 1, borderMode=cv2.BORDER_REPLICATE)
+        X, Y = c[0] * w + gx * sc, c[1] * h + gy * sc; dx, dy = s.par[0] * q * s.PF, s.par[1] * q * s.PF; dzz = s.dz * s.PF; Z = np.full_like(X, .5); dh, dw = d.shape
+        for _ in range(4): Xs, Ys = X - (dx + gx * dzz * q) * sc * (Z - .5) * 2, Y - (dy + gy * dzz * q) * sc * (Z - .5) * 2; Z = cv2.remap(d, (Xs * dw / w).astype('f4'), (Ys * dh / h).astype('f4'), 1, borderMode=cv2.BORDER_REPLICATE)
         up = lambda m: cv2.resize(m.astype('f4'), (W + 16, H + 16))[8:-8, 8:-8]; mx, my = up(Xs), up(Ys); o = cv2.remap(s.g, mx, my, cv2.INTER_LINEAR if sc > 1 else cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
         if s.f is not None:
             fo = s.f(p) if callable(s.f) else s.f; a = cv2.resize(np.clip((np.abs(Z - fo) - .10) * 3.2, 0, 1).astype('f4'), (W, H))[..., None]; bl = cv2.resize(cv2.GaussianBlur(cv2.resize(o, (W // 4, H // 4), interpolation=3), (0, 0), 3.2), (W, H)); o = (o * (1 - a) + bl * a).astype('u1')
@@ -89,7 +93,7 @@ class Miger:
                 im, d = yukle(n, 1700); g = im[..., :3].astype('f4')
                 if n in s.ton: g = cv2.cvtColor(im[..., :3], 6)[..., None] * np.array(s.ton[n], 'f4')
                 g = cv2.LUT(cv2.addWeighted(np.clip(g, 0, 255).astype('u1'), s.sat if n not in s.ton else 1, cv2.cvtColor(cv2.cvtColor(np.clip(g, 0, 255).astype('u1'), 6), 8), 1 - (s.sat if n not in s.ton else 1), 0), GL)
-                D2 = cv2.resize(d, (im.shape[1], im.shape[0]), interpolation=3); D2 = cv2.GaussianBlur(D2, (0, 0), im.shape[1] / 55); sx = cv2.Sobel(D2, 5, 1, 0, ksize=5); sy = cv2.Sobel(D2, 5, 0, 1, ksize=5); q = np.percentile(np.abs(sx), 92) + 1e-6
+                D2 = cv2.resize(d, (im.shape[1], im.shape[0]), interpolation=3); D2 = cv2.GaussianBlur(D2, (0, 0), im.shape[1] / 26); sx = cv2.Sobel(D2, 5, 1, 0, ksize=5); sy = cv2.Sobel(D2, 5, 0, 1, ksize=5); q = np.percentile(np.abs(sx), 92) + 1e-6
                 s.R.append((np.dstack([g, im[..., 3]]), D2, np.clip(sx / q, -1.6, 1.6), np.clip(sy / q, -1.6, 1.6)))
         li = lerp(*s.isik, ss(p)); dn = lerp(*s.don, p)
         for j, ((n, x, y, w), (g, dd, nx, ny)) in enumerate(zip(s.L, s.R)):
@@ -98,7 +102,7 @@ class Miger:
             h0, w0 = g.shape[:2]; sc = w0 / (w * k); ww, hh = int(w * k), int(w * k * h0 / w0); cx, cy = (x - W / 2) * k + W / 2 + (1 - a) * 70, (y - H / 2) * k + H / 2; x0, y0 = cx - ww / 2, cy - hh / 2
             X0, Y0, X1, Y1 = max(0, int(x0) - 40), max(0, int(y0) - 40), min(W, int(x0) + ww + 40), min(H, int(y0) + hh + 40)
             if X1 <= X0 or Y1 <= Y0: continue
-            mx, my = (xx[Y0:Y1, X0:X1] - x0) * sc, (yy[Y0:Y1, X0:X1] - y0) * sc; z = cv2.remap(dd, mx, my, 1); mx = mx - dn * sc * (z - .45); c = cv2.remap(g, mx, my, cv2.INTER_LINEAR if sc > 1 else 2, borderMode=cv2.BORDER_CONSTANT, borderValue=0).astype('f4')
+            mx, my = (xx[Y0:Y1, X0:X1] - x0) * sc, (yy[Y0:Y1, X0:X1] - y0) * sc; z = cv2.remap(dd, mx, my, 1); mx = mx - .8 * dn * sc * (z - .45); c = cv2.remap(g, mx, my, cv2.INTER_LINEAR if sc > 1 else 2, borderMode=cv2.BORDER_CONSTANT, borderValue=0).astype('f4')
             A = cv2.remap(nx, mx, my, 1); B = cv2.remap(ny, mx, my, 1); lg = np.clip(.62 - .42 * A * li + .20 * B, .10, 1.7); sp = np.clip(-A * li * .8 + B * .5 - .75, 0, 1) ** 2 * 46
             al = c[..., 3:] / 255 * a; sh = cv2.GaussianBlur(al[..., 0], (0, 0), 26)[..., None]; R = o[Y0:Y1, X0:X1]; R *= 1 - .55 * sh; R += (np.clip(c[..., :3] * lg[..., None] * s.br + sp[..., None] * (1.1, 1., .9), 0, 255) - R) * al
         return np.clip(o, 0, 255).astype('u1')

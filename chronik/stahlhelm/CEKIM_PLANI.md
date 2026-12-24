@@ -32,3 +32,5 @@ Kural: tam 3D yalnızca miğferlerde. Diğer her yerde gerçek film ya da derinl
 
 ## Render
 Tam 3D süresi yaklaşık 90 saniyede tutulur (4, 5, 6, 8, 9). Onaydan sonra yapılacak ek model: M35, M40 ve M42 kenar ve delik ayrıntıları, alın plakası, Kevlar miğfer.
+
+Durum: ilk kurgu (v1, 7:36, sessiz) teslim edildi. v1'de bazı fotoğraflarda sahne başında/sonunda miğfer kenarı çift görünüyor; `motor.py` içinde düzeltme yazıldı, henüz kontrol ve render edilmedi (`pruef.py` ile bak). Sıradaki render seslendirme ve renkli fotoğraflar gelince.
