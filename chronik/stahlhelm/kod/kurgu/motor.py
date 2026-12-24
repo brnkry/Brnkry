@@ -59,6 +59,7 @@ class Foto:
     """k0,k1 = (u, v, yükseklik oranı); par = kamera kayması (piksel); f = netlik derinliği (None = hepsi net)"""
     def __init__(s, n, k0, k1, par=(46, 10), dz=.05, f=None, sat=.80, isik=None, renk=True, br=1.):
         s.__dict__.update(n=n, k0=k0, k1=k1, par=par, dz=dz, f=f, sat=sat, isik=isik, br=br); s.g = None
+    hl = None   # vurgu: hl(t) -> ([(parça, güç, süre)], karartma)
     on, D = None, 1.   # on: aynı fotoğraftaki önceki kameranın son yeri (kesme yerine tek çekimde süzülür)
     def cam(s, p):
         e = ss(p); c = [lerp(a, b, e) for a, b in zip(s.k0, s.k1)]
@@ -80,6 +81,10 @@ class Foto:
             fo = s.f(p) if callable(s.f) else s.f; a = cv2.resize(np.clip((np.abs(Z - fo) - .10) * 3.2, 0, 1).astype('f4'), (W, H))[..., None]; bl = cv2.resize(cv2.GaussianBlur(cv2.resize(o, (W // 4, H // 4), interpolation=3), (0, 0), 3.2), (W, H)); o = (o * (1 - a) + bl * a).astype('u1')
         if Xs.min() < 0 or Ys.min() < 0 or Xs.max() > w or Ys.max() > h:
             fe = 46 * sc; a = np.clip(np.minimum(np.minimum(mx, w - mx), np.minimum(my, h - my)) / fe, 0, 1)[..., None]; z = 1.15 + .1 * p; b = cv2.resize(s.b, (int(W * z), int(H * z)), interpolation=cv2.INTER_CUBIC); y0, x0 = (b.shape[0] - H) // 2, (b.shape[1] - W) // 2; o = (o * a + b[y0:y0 + H, x0:x0 + W] * .30 * (1 - a)).astype('u1')
+        if s.hl is not None:
+            import glanz
+            li, ko = s.hl(t)
+            if ko > .003: o = glanz.uygula(o, im[..., :3], mx, my, (c[0] * w - W / 2 * sc, c[1] * h - H / 2 * sc, sc), li, ko)
         if s.isik:   # gezen ışık
             lx = lerp(s.isik[0], s.isik[1], p) * W; g = .52 + .62 * np.exp(-((xx - lx) / 620) ** 2 - ((yy - H * .42) / 760) ** 2); o = np.clip(o * g[..., None], 0, 255).astype('u1')
         return o if s.br == 1 else cv2.convertScaleAbs(o, alpha=s.br)

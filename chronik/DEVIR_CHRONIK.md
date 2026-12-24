@@ -43,7 +43,8 @@ Yeni oturum önce bu dosyayı, sonra `CLAUDE.md` ve `chronik/DERSLER.md` dosyala
 - Klasör `chronik/stahlhelm/`: senaryo `script_de.txt`, Türkçesiyle `SENARYO_v3.md`. Ses Jon (Catalyst) `musik/stimme_jon_v2.mp3`, müzik `musik/stahlhelm_musik.mp3` (sessiz girişi kesilir).
 - Kurgu kodu `kod/kurgu/`: `sahneler.py` (çekim listesi), `motor.py` (görüntü türleri), `kurgu.py` (geçişler, yazılar), `ton.py` (ses miksi), `lauf.sh` (parça parça render). Üç başlı ışık testi ve vuruş: `kod/licht_einschlag.py` (Blender).
 - Boran'ın kuralları: altyazı yok, whoosh az, aynı fotoğraf kendi üstüne bindirilmez, yabancı dildeki kitap satırının Almancası kâğıda yazılır.
-- Kalan: v2 için Boran'ın geri bildirimi, istediğinde yükleme paketi (müze ve fotoğraf kaynakları açıklamaya girer).
+- v3: girişte ve sondaki asker fotoğrafında yaka videosu tarzı vurgu (`glanz.py`: siyah beyaz zemin, renkli ve parlayan parça), kitap sayfaları okunacak kadar uzun kalır. Sıradaki: Boran onaylayınca Facebook için 9:16 (üst alt siyah yok).
+- Boran istediğinde yükleme paketi (müze ve fotoğraf kaynakları açıklamaya girer).
 
 ## Diğer açık işler
 - Wainwright v2, Balck v2 düzeltmeleri, Bismarck CDM Short (eski görev listesinden).

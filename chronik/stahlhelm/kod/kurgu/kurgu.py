@@ -40,6 +40,32 @@ def ic(j, ph, d=.35):
     """ifade -> sahne içi saniye"""
     if not ph: return d
     e = KI[j + 1] if j + 1 < len(KI) else len(WD); k = bul(ph, KI[j]); assert k < e + 1, (S[j][0], ph); return max(.1, T[k] - ST[j] - .08)
+# vurgular: sahne -> [(parça, ifade)] ; aynı fotoğrafta zincir halinde yumuşak geçer
+VUR = {'Diese Form, die tief': [('helm', 'über Ohren')], 'trägt auch der Mann': [('helm', 0)], 'Sein Helm verrät': [('adler', 'zu welchem Teil')], 'und in welchen Jahren': [('loch', 'und in'), ('kante', 'Jahren er')],
+       'und innen am Nackenschirm': [('name', 'sogar ein')], 'Am Ende dieses Videos': [('loch', 'könnt ihr'), ('kante', 'diesen Helm'), ('adler', 'selbst lesen')],
+       'Und nun der Helm': [('helm', 'Helm vom')], 'Am Luftloch sitzt': [('loch', 'Luftloch sitzt')], 'Die Kante ist glatt': [('kante', 'Kante ist')], 'An der Seite sitzt': [('adler', 'der Adler')], 'Ob der Ring am': [('loch', 'Ring am')],
+       'Im Knopfloch trägt': [('band1', 'zwei Bänder'), ('band2', 'zwei Bänder')], 'Das obere gehört': [('band1', 'obere gehört')], 'das untere zu': [('band2', 'untere zu')], 'die erst im Mai': [('band2', 0)],
+       'Früher kann das': [('helm', 'Bild also')], 'Und innen am Nackenschirm': [('name', 'heller Schrift')], 'Der Titel des Bildes': [('helm', 'Bildes im')], 'Dort ist er nur': []}
+ORT = [j for j, s in enumerate(S) if s[0] in VUR]
+def _ol():
+    """her parça için zaman aralıkları (mutlak saniye); 0 = önceki sahneden sürer"""
+    R = []
+    for j in ORT:
+        for n, ph in VUR[S[j][0]]:
+            a = ST[j] + ic(j, ph) if ph else ST[j]; b = EN[j]
+            if ph == 0 and R and R[-1][0] == n: R[-1][2] = b
+            else: R.append([n, a, b])
+    return R
+OL = _ol()
+def vurgu(j):
+    zi = [q for q in ORT if abs(q - j) < 30]; ilk = min(a for n, a, b in OL if a >= ST[zi[0]] - .01); bit = ST[ORT[-1]] + .4 if j > 60 else 1e9
+    def f(t):
+        T0 = ST[j] + t; ko = ss((T0 - ilk) / .55) * (1 - ss((T0 - bit) / 2.6)); li = []
+        for n, a, b in OL:
+            if a < T0 < b + .55: li.append((n, ss((T0 - a) / .35) * (1 - ss((T0 - b) / .5)), T0 - a))
+        return li, ko
+    return f
+for j in ORT: S[j][1].hl = vurgu(j)
 def ust(im, j, t):
     s = S[j]; D = EN[j] - ST[j]; g = s[1]; cik = ss((D - t) / .25)
     ws = any(y[0] in 'WBES' for y in s[2])
