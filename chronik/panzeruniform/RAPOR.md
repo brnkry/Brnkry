@@ -53,3 +53,5 @@ Kitap: E. E. Christophe, "Wir stoßen mit Panzern zum Meer", Berlin 1940, S. 188
 Açık noktalar: Yağ ve kir gerekçesini açıkça yazan bir Alman emri bulunamadı; açık ifade ABD el kitabı TM-E 30-451'de. 02 ve 01 numaralı fotoğrafların 1943 yazı tarihlemesi yer ve araç tipinden çıkarımdır, arşiv kaydında tarih görünmüyor; metinde "wahrscheinlich" denir. Carius anlatımı ve forum kaynaklı adlar v2'den çıkarıldı.
 
 Neumark filmindeki adam: yaka parçaları açık renkli, kurukafa seçilmiyor; açık omuz apoletleri, sağ göğüste kartal. Birliği ve rütbesi görüntüden kesinleşmiyor, metinde iddia edilmez. Daha iyi tarama: CriticalPast 65675037234 (1080p, lisans 175 USD), YouTube 7jNU9zTTVoQ.
+
+v3: Neumark filmi videodan tamamen çıkarıldı (kalite yetersiz). Giriş ve final 08 portresi üzerinden.

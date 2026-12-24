@@ -4,7 +4,7 @@
 
 | Dosya | Boy | Ne işe yarar | Ne yapılacak | Öncelik |
 |---|---|---|---|---|
-| `08_Offizier_Portraet_1941.jpg` | 537x800 | Finalde okunan portre | Büyüt + renklendir | 1 |
+| `08_Offizier_Portraet_1941.jpg` | 537x800 | ANA GÖRSEL: hook ve final | Büyüt + renklendir | 1 |
 | `03_Panzer_IV_Besatzung.jpg` | 792x1200 | Siyah üniformalı mürettebat, yakın | Büyüt + renklendir | 1 |
 | `05_Uebung_Rauch_schwarze_Uniform.jpg` | 1500x981 | Feldgrau ile siyah aynı karede | Büyüt + renklendir | 1 |
 | `01_Belgorod_556_original_farbe.jpg` | 1600x1073 | ORİJİNAL renkli film | Yalnızca büyüt + solmayı düzelt | 1 |
@@ -155,7 +155,7 @@ Hareket (görselden videoya, 1080p, 5 saniye):
 Hands close the last button, the black disappears under the green.
 ```
 
-### R10_Strasse_Abend (Açılış ve kapanış)
+### R10_Strasse_Abend (Bölüm 7, karıştırılma anlatımı)
 ```
 An empty country road in the hills of Bohemia in early May, evening light, young green on the trees, dust hanging in the air above the road as if a column has just passed, no people.
 ```
@@ -170,23 +170,6 @@ Dust settles slowly, very slow push-in along the road.
 
 | Film | Dosya boyu | Kullanım |
 |---|---|---|
-| [ADC-4360](https://archive.org/details/ADC-4360b), Neumark, Mayıs 1945 | 1280x720, görüntü yumuşak | Film oynar, yakın plan D bölümündeki HD kareden yapılır |
 | [Film Bulletin 48](https://archive.org/details/FB-48), Polonya 1939 | 1280x720 | Tank kolları, kısa tam ekran planlar |
 
 Siyah üniformanın yakından göründüğü, hakları açık, gerçek Full HD film bulamadım. YouTube kopyası 1080p Wochenschau dosyaları var, ama hakları belirsiz ve büyük olasılıkla sonradan büyütülmüş. Bu yüzden tam ekran planlar A'daki fotoğraflardan ve B'deki sahnelerden, 1080p olarak yapılır.
-
-## D. Neumark karesi: filmden fotoğrafa geçiş
-
-Dosya: `10_Neumark_Standbild_1945.png` (öncelik 1). Çıktı adı: `10_Neumark_Standbild_1945_hd.png`.
-
-```
-Restore and upscale this single frame from a 1945 black and white newsreel to a sharp 4K photograph. Keep it black and white. Keep the framing, perspective, proportions and the position of every person exactly identical, so the result can be laid precisely over the original film frame. Remove video noise and blur, recover natural cloth texture, field and road. The man in front wears a black wool tank crew jacket and trousers, a black peaked field cap, plain light-colored collar patches on both sides (no skulls), light shoulder boards, an eagle on his right chest with a badge below it, a belt and a white armband on his left arm. Keep all of these exactly where they are and do not make up additional insignia or text. Do not change, beautify or invent facial features: leave the face as soft as in the source. Natural film grain, no painted or plastic look.
-```
-
-Kadraj kayarsa geçiş tutmaz: çıktı girdiyle aynı en boy oranında olmalı, kırpılmamalı. İkinci bir renkli sürüm istersen bitmiş `_hd` dosyasını şununla renklendir:
-
-```
-Colorize this restored photograph. Change only the color, nothing else. Deep black wool uniform, white armband, olive drab American uniforms and helmets, brown-green spring field, pale dirt road, overcast sky. Muted, natural 1940s color palette.
-```
-
-**Geçiş:** Film oynar, kare bu anda donar, kamera adama yaklaşırken görüntü aynı kadrajdaki HD fotoğrafa erir. Ceket, kartal, kol bandı sırayla ince çizgiyle gösterilir. Sonra film kaldığı yerden devam eder.
