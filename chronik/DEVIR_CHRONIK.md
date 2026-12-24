@@ -60,5 +60,5 @@ Yeni oturum önce bu dosyayı, sonra `CLAUDE.md` ve `chronik/DERSLER.md` dosyala
 ## Sinematik harita filmi
 - `kino1939/`: "September 1939", 30 sn deneme (uzaydan Polonya'ya, cephe, bölünme). Tamamen kodla, ayrıntılar `kino1939/NOTLAR.md`. Geri bildirim bekleniyor.
 
-## Siyah Panzer üniforması (hazırlıkta)
-Klasör: `chronik/panzeruniform/`. Senaryo v4 (`SENARYO_v4.md`, Alman emirlerine dayalı), görsel paketi ve promptlar hazır. Sahne listesi `SAHNE_LISTESI.md`. Sırada: Boran 1 öncelikli görselleri işler, ses için onay sorulur (kredi onaysız harcanmaz).
+## Siyah Panzer üniforması (film v1 teslim edildi, Boran'ın notu bekleniyor)
+Klasör: `chronik/panzeruniform/`. Senaryo `SENARYO_v5.md`, 5:31, 1920x1080, 96 sahne, başlık kartı yok. Kod `kod/kurgu/` (ses.py, gorsel.py, yama.py, sahneler.py, lauf.sh, ton.py, srt.py), ses ölçüleri `SES_SEVIYELERI.md`, altyazılar `untertitel/`. Sırada: Boran'ın düzeltmeleri, sonra `metadata.md` yükleme paketi. Onaylı küçük resimlerde eski kurukafa var; istenirse yenisiyle değiştirilir. Portre CC BY-SA: açıklamada kaynak yazılacak; 11 ve 12 numaralı fotoğrafların hakları kontrol edilecek.
