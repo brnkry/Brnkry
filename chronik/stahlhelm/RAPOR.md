@@ -55,6 +55,21 @@ Dean = Bashford Dean, *Helmets and Body Armor in Modern Warfare*, 1920 ([archive
 | 8 | Bundeswehr Gefechtshelm 1992, aramid | de.wikipedia |
 | 8 | "a problem about which the General Staff gives no data" | Dean s. 309 dipnot |
 
-### Seslendirmeden önce ikinci kaynakla kesinleştirilecekler
+### İkinci kaynakla doğrulananlar (senaryo v2)
 
-Şu an yalnızca Vikipedi'ye (dolaylı olarak Baer'e) dayananlar: 4. bölümdeki tarihler ve 30.000 adet, M1935'te Schwerd'in katkısı, 1956 ve 1992 kararları. Bunlar yayımlanmış kitaba dayanıyor ama kitabı kendim görmedim.
+| Bilgi | Kaynak |
+|---|---|
+| İlk 30.000 miğfer 30.01.1916'da Thale'den Verdun önündeki birliklere; toplam yaklaşık 7,5 milyon | [Hüttenmuseum Thale](https://st.museum-digital.de/index.php?t=objekt&oges=42768) |
+| Schwerd topçu yüzbaşısı; 20.11.1915 deneme; 23.11.1915 Savaş Bakanlığı tavsiyesi | [vestes-bellica](https://www.vestes-bellica.com/de/schwerpunkte/erster-weltkrieg/das-deutsche-reichsheer-im-weltkrieg-uniformierung-und-ausruestung-kopfbedeckungen-stahlhelm-i) |
+| 1935 yazı, daha küçük ve hafif, Schwerd'in miğferinden türetildi, yaklaşık 25 milyon, mutfak süzgeci | [DHM/LeMO](https://www.dhm.de/lemo/kapitel/zweiter-weltkrieg/kriegsverlauf/stahlhelm-1935) |
+| 1918 kulak oyuklu model, daha iyi işitme için | [Australian War Memorial](https://awm.gov.au/collection/C286315) |
+| Delik halkası, basılmış delik, ham kenar | [Warfare History Network](https://warfarehistorynetwork.com/article/collecting-german-helmets-of-world-war-ii/), DHM (1940 ve 1942 değişiklikleri) |
+| Sağda ülke renkleri, solda kanatları kapalı kartal, renklerin kalkması | Handbook on German Army Identification, 1943 ([archive.org](https://archive.org/details/handbookongerman02unit)) |
+| Doğu Madalyası 26.05.1942'de ihdas edildi | [DHM/LeMO](https://www.dhm.de/lemo/bestand/objekt/20061560) |
+| Bundeswehr'in Wehrmacht görünümünden ayrılma isteği, Amerikan tipi miğfer | [Deutsches Panzermuseum](https://daspanzermuseum.de/en/objekt-of-the-month-05-2024/) |
+
+DHM metni kartalı sağa, kalkanı sola yazıyor. 1943 el kitabı ve elimizdeki fotoğraflar tersini gösteriyor, senaryo bunlara uyuyor.
+
+**Tek kaynakta kalan:** Bundeswehr'in 1992 yılı (Vikipedi). **Bizim okumamız:** 01'deki "Schmid" ismi ve madalya kurdelesi fotoğraftan okundu; isim bu yüzden "vermutlich" ile veriliyor.
+
+**Metinden çıkarılanlar:** M1935'te Schwerd'in katkısı ve 15.08.1915 mektubu (yalnızca Vikipedi), basınç dalgası deneyi (tempo).

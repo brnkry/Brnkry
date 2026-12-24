@@ -1,0 +1,71 @@
+# Der Helm, den die Amerikaner nicht wollten: senaryo v2 (Boran'ın onayını bekliyor)
+
+Kragen videosunun mantığı: başta bir adamın fotoğrafı, sonda seyirci miğferi kendisi okuyor. Bölüm adları seslendirilmez. Seslendirme metni: `script_de.txt`. Görüntüler: `CEKIM_PLANI.md`. Kaynaklar: `RAPOR.md`.
+
+## Başlık önerileri
+
+| Almanca | Türkçe |
+|---|---|
+| Was der Stahlhelm über einen Soldaten verriet | Çelik miğfer bir asker hakkında neyi ele veriyordu |
+| Warum der deutsche Stahlhelm den Nacken bedeckte | Alman çelik miğferi enseyi neden örtüyordu |
+| Der Helm, den die Amerikaner nicht wollten | Amerikalıların istemediği miğfer |
+
+## 1. Giriş
+
+**DE:** Im Jahr 1918 lehnte die amerikanische Armee einen Stahlhelm ab, der mehr vom Kopf ihrer Soldaten bedeckt hätte als der, den sie trugen, weil er dem Helm des Gegners zu ähnlich sah. Diese Form, die tief über Ohren und Nacken reicht, trägt auch der Mann auf diesem Foto. Sein Helm verrät, zu welchem Teil der Wehrmacht er gehörte und in welchen Jahren er ungefähr hergestellt wurde, und innen am Nackenschirm steht sogar ein Name. Am Ende dieses Videos lest ihr diesen Helm selbst.
+
+**TR:** 1918'de Amerikan ordusu, askerlerinin başını o sırada taktıkları miğferden daha geniş örtecek bir çelik miğferi reddetti, çünkü düşmanın miğferine fazla benziyordu. Kulakların ve ensenin üstüne kadar inen bu şekli, bu fotoğraftaki adam da taşıyor. Miğferi, Wehrmacht'ın hangi koluna ait olduğunu ve aşağı yukarı hangi yıllarda üretildiğini ele veriyor, içeride ense siperliğinde bir isim bile yazıyor. Bu videonun sonunda bu miğferi kendiniz okuyacaksınız.
+
+## 2. Yukarıdan gelen tehlike
+
+**DE:** Als der Erste Weltkrieg begann, trugen die deutschen Soldaten die Pickelhaube aus Leder und die Franzosen ein Käppi aus Stoff. Keine dieser Kopfbedeckungen konnte einen Splitter aufhalten. Schon im Herbst gruben sich die Armeen im Westen ein, und der Graben schützte den Körper gut gegen Gewehrfeuer von vorn. Gegen die Artillerie schützte er nur halb, denn Schrapnellgeschosse platzten in der Luft und schleuderten ihre Kugeln nach unten. Am weitesten oben war im Graben immer der Kopf. Eine französische Statistik aus dem letzten Kriegsjahr führte etwa die Hälfte der erfassten Wunden auf Granatsplitter und Schrapnellkugeln zurück und nur etwa ein Drittel auf Gewehre und Maschinengewehre. Viele Splitter waren klein und verhältnismäßig langsam. Schon ein dünnes Stahlblech konnte sie aufhalten.
+
+**TR:** Birinci Dünya Savaşı başladığında Alman askerleri deriden Pickelhaube, Fransızlar kumaştan kepi giyiyordu. Bu başlıkların hiçbiri bir mermi parçasını durduramazdı. Daha sonbaharda ordular batıda toprağa gömüldü ve siper, bedeni önden gelen tüfek ateşine karşı iyi koruyordu. Topçuya karşı ise ancak yarım koruyordu, çünkü şarapnel mermileri havada patlayıp bilyelerini aşağı savuruyordu. Siperde en yukarıda olan her zaman baştı. Savaşın son yılından bir Fransız istatistiği, kaydedilen yaraların yaklaşık yarısını mermi parçalarına ve şarapnel bilyelerine, yalnızca üçte birini tüfek ve makineli tüfeklere bağlıyordu. Parçaların çoğu küçük ve görece yavaştı. İnce bir çelik sac bile onları durdurabilirdi.
+
+## 3. Yemek kabı
+
+**DE:** Den Anfang machte Frankreich. Bashford Dean, ein amerikanischer Rüstungsforscher, erzählt in seinem Buch von einem Verwundeten, der dem General Louis Adrian sagte, er habe Glück gehabt, denn unter seiner Mütze habe eine Essschale aus Metall gesteckt. Adrian ließ daraufhin Stahlkappen fertigen, und 1915 bekamen die Soldaten den Helm, der seinen Namen trägt. Die Briten folgten mit einem flachen Helm, der aussah wie ein umgedrehter Teller. Bald meldeten Kritiker in Frankreich etwas Seltsames. Seit es den Helm gab, lagen mehr Männer mit Kopfwunden in den Lazaretten als vorher. Die Befürworter hatten dafür eine einfache Erklärung. Früher waren diese Männer nicht ins Lazarett gekommen, sondern auf den Friedhof.
+
+**TR:** İlk adımı Fransa attı. Amerikalı zırh araştırmacısı Bashford Dean kitabında bir yaralıdan söz eder; yaralı, General Louis Adrian'a şanslı olduğunu, çünkü kepinin altında metal bir yemek kabı bulunduğunu söylemişti. Adrian bunun üzerine çelik takkeler yaptırdı ve 1915'te askerler onun adını taşıyan miğferi aldı. İngilizler, ters çevrilmiş tabağa benzeyen düz bir miğferle izledi. Kısa süre sonra Fransa'da eleştirenler tuhaf bir şey bildirdi. Miğfer geldiğinden beri hastanelerde eskisinden çok baş yaralısı yatıyordu. Savunanların basit bir açıklaması vardı. Bu adamlar eskiden hastaneye değil, mezarlığa gidiyordu.
+
+## 4. Doktor ve mühendis
+
+**DE:** Auf deutscher Seite kannte der Chirurg August Bier die Kopfwunden aus den Lazaretten, und er kannte einen Mann, der etwas von Stahl verstand. Friedrich Schwerd war Professor in Hannover und diente als Hauptmann der Artillerie. Er schlug einen Helm vor, der sich aus einem einzigen Stück Stahl pressen ließ, mit einem Schirm für die Augen und einem Schutz für Ohren und Nacken. Ende November empfahl das Kriegsministerium die Einführung. Schon am 30. Januar 1916 schickte das Eisenhüttenwerk Thale im Harz die ersten 30.000 Stück an die Truppen vor Verdun. Bis zum Ende des Krieges wurden es rund siebeneinhalb Millionen. Einen davon trug der Maler Otto Dix, der später wie kaum ein anderer zeigte, was dieser Krieg aus Menschen machte.
+
+**TR:** Alman tarafında cerrah August Bier baş yaralarını hastanelerden biliyordu ve çelikten anlayan bir adam tanıyordu. Friedrich Schwerd, Hannover'de profesördü ve topçu yüzbaşısı olarak görev yapıyordu. Tek parça çelikten basılabilen, gözler için siperliği, kulaklar ve ense için koruması olan bir miğfer önerdi. Kasım sonunda Savaş Bakanlığı kabul edilmesini tavsiye etti. Daha 30 Ocak 1916'da Harz'daki Thale demir fabrikası ilk 30.000 adedi Verdun önündeki birliklere gönderdi. Savaşın sonuna kadar yaklaşık yedi buçuk milyon oldu. Birini ressam Otto Dix taktı; bu savaşın insanları ne hale getirdiğini sonradan onun kadar gösteren pek az kişi oldu.
+
+## 5. Işık deneyi (ana 3D sahne)
+
+**DE:** Was der Nackenschirm bewirkt, lässt sich mit Licht zeigen. Drei gleiche Köpfe, drei Helme, und das Licht kommt von dort, von wo die Splitter kamen. Wo der Kopf hell ist, liegt er offen. Wo er im Schatten liegt, steht Stahl davor. Fällt das Licht senkrecht, sind sich die drei Helme ähnlich. Wandert es zur Seite und nach hinten, erreicht es beim französischen und beim britischen Helm den Nacken. Beim deutschen reicht der Schatten am tiefsten, auch wenn er nicht den ganzen Hals bedeckt. Dean hat die Helme gemessen. Der deutsche reichte an Nacken, Schläfen und Ohren mehr als fünf Zentimeter tiefer als der britische.
+
+**TR:** Ense siperliğinin ne işe yaradığı ışıkla gösterilebilir. Üç aynı baş, üç miğfer ve ışık, parçaların geldiği yerden geliyor. Başın aydınlık yeri açıktadır. Gölgede kalan yerin önünde çelik vardır. Işık dik düşünce üç miğfer birbirine benzer. Yana ve arkaya kayınca Fransız ve İngiliz miğferinde enseye ulaşır. Alman miğferinde gölge en aşağıya iner, boynun tamamını örtmese de. Dean miğferleri ölçtü. Alman miğferi ensede, şakaklarda ve kulaklarda İngiliz miğferinden beş santimetreden fazla aşağı iniyordu.
+
+## 6. Bedeli ve Dean'in miğferi
+
+**DE:** Der Schutz hatte seinen Preis. Der deutsche Helm war gut 200 Gramm schwerer als der britische. Die tiefen Seiten störten das Gehör, weshalb 1918 eine Ausführung mit Ausschnitten an den Ohren erschien. Eine Gewehrkugel aus der Nähe hielt er in der Regel nicht auf. Dafür saßen an beiden Seiten große Zapfen, an denen sich eine zusätzliche Stirnplatte befestigen ließ. Sie wog zwei bis drei Kilogramm und wurde selten benutzt. Trotzdem nahm Dean, Kurator am Metropolitan Museum in New York, diese Bauweise ernst. Sein Modell Nummer 5 reichte ähnlich tief über Ohren und Nacken. Die Armee lehnte es ab, weil es sich zu wenig vom deutschen Helm unterschied. Dean schrieb später, es hätte ohne Frage vielen Soldaten das Leben gerettet.
+
+**TR:** Korumanın bir bedeli vardı. Alman miğferi İngiliz miğferinden 200 gramdan biraz fazla ağırdı. Derin yanlar işitmeyi bozuyordu, bu yüzden 1918'de kulak kısmı oyulmuş bir model çıktı. Yakından gelen tüfek mermisini genellikle durduramıyordu. Bunun için iki yanda, ek bir alın plakasının takılabildiği büyük çıkıntılar vardı. Plaka iki üç kilo geliyordu ve seyrek kullanıldı. Buna rağmen New York'taki Metropolitan Müzesi'nin küratörü Dean bu yapıyı ciddiye aldı. 5 numaralı modeli kulakların ve ensenin üstüne benzer biçimde iniyordu. Ordu onu, Alman miğferinden yeterince ayrılmadığı için reddetti. Dean sonradan, onun hiç şüphesiz birçok askerin hayatını kurtaracağını yazdı.
+
+## 7. Wehrmacht'ın miğferi: fabrikada
+
+**DE:** Im Sommer 1935 bekam die Wehrmacht einen neuen Helm. Die Grundform war noch immer die von Schwerd, doch er war kleiner und leichter, und die großen Zapfen fehlten. Rund 25 Millionen Stück wurden bis Kriegsende hergestellt. Mit ihnen auf dem Kopf überfielen deutsche Soldaten halb Europa. Die Wochenschau zeigte im Januar 1941, wie ein solcher Helm entstand. Eine runde Stahlscheibe wurde in mehreren Schritten gepresst, der Rand beschnitten und nach innen umgelegt, dann kam der Helm in den Ofen und in die Lackiererei, und eine Arbeiterin setzte mit der Hand das Abzeichen auf. Zum Schluss wurde auf ein Prüfstück geschossen, und ein Finger tastete nach der Delle.
+
+**TR:** 1935 yazında Wehrmacht yeni bir miğfer aldı. Temel şekil hâlâ Schwerd'inkiydi, ama daha küçük ve hafifti, büyük çıkıntılar da yoktu. Savaşın sonuna kadar yaklaşık 25 milyon adet üretildi. Alman askerleri başlarında bunlarla Avrupa'nın yarısına saldırdı. Haftalık haber filmi Ocak 1941'de böyle bir miğferin nasıl yapıldığını gösterdi. Yuvarlak bir çelik levha birkaç adımda basılıyor, kenarı kesilip içe kıvrılıyor, sonra miğfer fırına ve boyahaneye gidiyor, bir kadın işçi armayı elle yerleştiriyordu. En sonda bir deneme parçasına ateş ediliyor ve bir parmak göçüğü arıyordu.
+
+## 8. Miğfer nasıl okunur
+
+**DE:** Genau diese Arbeitsschritte machen den Helm heute lesbar, und es genügen drei Stellen. Der erste Blick gilt dem Luftloch. Ragt dort ein großer Zapfen heraus, stammt der Helm aus dem Ersten Weltkrieg. Bei der Ausführung von 1935 war ein kleiner Metallring eingesetzt, ab 1940 wurde der Rand des Lochs einfach mitgeprägt. Der zweite Blick gilt der Kante. Ist sie glatt nach innen umgelegt, wurde der Helm vor der letzten großen Vereinfachung gefertigt. Ab 1942 sparte man diesen Schritt, und der Stahl endete in einem rohen, leicht nach außen stehenden Rand. Der dritte Blick gilt der Seite. Das amerikanische Handbuch von 1943 erklärte den eigenen Soldaten, dass rechts ein Schild in den Landesfarben saß und links das Hoheitszeichen. Beim Heer hatte der Adler angelegte Flügel, bei der Luftwaffe flog er. Zuerst verschwand das bunte Schild, später auch der Adler, und am Ende des Krieges war der Helm meist nur noch grau.
+
+**TR:** Miğferi bugün okunur kılan tam da bu iş adımlarıdır ve üç yere bakmak yeter. İlk bakış havalandırma deliğine. Orada büyük bir çıkıntı varsa miğfer Birinci Dünya Savaşı'ndandır. 1935 modelinde küçük bir metal halka takılıydı, 1940'tan itibaren deliğin kenarı doğrudan sacla birlikte basıldı. İkinci bakış kenara. Kenar içe doğru düzgünce kıvrılmışsa miğfer son büyük basitleştirmeden önce yapılmıştır. 1942'den itibaren bu adımdan tasarruf edildi ve çelik ham, hafifçe dışa açılan bir kenarla bitti. Üçüncü bakış yana. 1943 tarihli Amerikan el kitabı kendi askerlerine sağda ülke renklerinde bir kalkan, solda ulusal amblem bulunduğunu anlatıyordu. Kara kuvvetlerinde kartalın kanatları kapalıydı, hava kuvvetlerinde kartal uçuyordu. Önce renkli kalkan kayboldu, sonra kartal da, savaşın sonunda miğfer çoğunlukla yalnızca griydi.
+
+## 9. Şeklin dönüşü
+
+**DE:** Nach dem Krieg wurden aus manchen Helmen Küchensiebe. Die Bundeswehr wollte sich im Aussehen von der Wehrmacht absetzen und führte einen Helm nach amerikanischem Muster ein. Dann suchte die amerikanische Armee in den siebziger Jahren einen neuen Helm aus Kevlar, und sein Schutz reichte wieder über Ohren und Nacken. Manche Soldaten nannten ihn Fritz. 1992 bekam auch die Bundeswehr einen Helm aus solchem Material, der dem amerikanischen ähnelte. Die Form, die Dean nicht hatte durchsetzen können, war auf einem Umweg nach Deutschland zurückgekehrt.
+
+**TR:** Savaştan sonra bazı miğferler mutfak süzgecine dönüştü. Bundeswehr görünüşte Wehrmacht'tan ayrılmak istedi ve Amerikan örneğine göre bir miğfer aldı. Sonra yetmişli yıllarda Amerikan ordusu Kevlar'dan yeni bir miğfer aradı ve koruma yine kulakların ve ensenin üstüne indi. Bazı askerler ona "Fritz" dedi. 1992'de Bundeswehr de böyle bir malzemeden, Amerikan miğferine benzeyen bir miğfer aldı. Dean'in kabul ettiremediği şekil, dolaylı bir yoldan Almanya'ya geri dönmüştü.
+
+## 10. Kapanış: miğferi siz okuyun
+
+**DE:** Und nun der Helm vom Anfang. Am Luftloch sitzt kein Zapfen, er stammt also nicht aus dem Ersten Weltkrieg. Die Kante ist glatt umgelegt, die letzte Vereinfachung hat er nicht mehr mitgemacht. An der Seite sitzt der Adler mit angelegten Flügeln, der Mann gehörte zum Heer. Ob der Ring am Luftloch eingesetzt oder geprägt ist, lässt das Foto nicht sicher erkennen, und so bleiben die Ausführungen von 1935 und 1940. Im Knopfloch trägt er das Band einer Medaille für den Winter an der Ostfront, die erst im Mai 1942 gestiftet wurde. Früher kann das Bild also nicht entstanden sein. Und innen am Nackenschirm steht in heller Schrift ein Name, vermutlich Schmid oder Schmidt. Der Titel des Bildes im Archiv nennt ihn nicht. Dort heißt er nur ein Angehöriger der Wehrmacht mit Stahlhelm.
+
+**TR:** Ve şimdi baştaki miğfer. Havalandırma deliğinde çıkıntı yok, demek ki Birinci Dünya Savaşı'ndan değil. Kenar düzgünce kıvrılmış, son basitleştirmeyi görmemiş. Yanda kanatları kapalı kartal var, adam kara kuvvetlerindendi. Delikteki halka takılmış mı yoksa basılmış mı, fotoğraftan kesin anlaşılmıyor, geriye 1935 ve 1940 modelleri kalıyor. İliğinde, Doğu Cephesi'ndeki kış için verilen ve ancak Mayıs 1942'de ihdas edilen bir madalyanın kurdelesi var. Yani fotoğraf daha önce çekilmiş olamaz. İçeride, ense siperliğinde açık renkle bir isim yazıyor, muhtemelen Schmid ya da Schmidt. Arşivdeki fotoğraf başlığı bu ismi vermiyor. Orada o, yalnızca çelik miğferli bir Wehrmacht mensubu.
