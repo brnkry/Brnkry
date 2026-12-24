@@ -1,7 +1,7 @@
 """Stahlhelm kurgu motoru: film, derinlikli foto, miğfer kesmesi, belge, ışık dizisi + yazılar. 1920x1080, 25 fps."""
 import cv2, numpy as np, os, math
 from PIL import Image, ImageDraw, ImageFont
-W, H, FPS = 1920, 1080, 25
+W, H, FPS = (1080, 1920, 25) if os.environ.get('DIK') else (1920, 1080, 25)   # DIK=1: 9:16 (dik.py)
 KG = os.environ.get('KG', '/tmp/claude-0/s/732440802147/scratchpad/ana/kg'); FT = '/tmp/claude-0/s/732440802147/scratchpad/v3d/fonts/saira-condensed-latin-%d-normal.woff'
 cl = lambda x, a=0., b=1.: a if x < a else b if x > b else x
 ss = lambda x: (lambda t: t * t * (3 - 2 * t))(cl(x))

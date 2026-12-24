@@ -131,17 +131,19 @@ def kare(i):
     else: ust(im, j, tt)
     if t > SON - 1.2: im = cv2.convertScaleAbs(im, alpha=cl((SON - t - .1) / 1.1))
     return im
-if __name__ == '__main__':
+def haupt():
     m = sys.argv[1]
     if m == 'zeit':
         print(f'{SON:.1f} sn, {NF} kare, {len(S)} sahne, ort {SON/len(S):.1f}')
         for j, s in enumerate(S): print(f'{j:3d} {ST[j]:6.1f} {EN[j]-ST[j]:4.1f} {type(s[1]).__name__:7s} {s[0]}')
     elif m == 'bild':
-        for x in sys.argv[3:]: j, f = (x.split('@') + ['.8'])[:2]; j = int(j); cv2.imwrite(f'{sys.argv[2]}/{j:03d}.jpg', cv2.resize(kare(int((ST[j] + (EN[j] - ST[j]) * float(f)) * FPS)), (960, 540), interpolation=3), [1, 88])
+        for x in sys.argv[3:]: j, f = (x.split('@') + ['.8'])[:2]; j = int(j); cv2.imwrite(f'{sys.argv[2]}/{j:03d}.jpg', cv2.resize(kare(int((ST[j] + (EN[j] - ST[j]) * float(f)) * FPS)), (W // 2, H // 2), interpolation=3), [1, 88])
     elif m == 'teil':
         k, n, out = int(sys.argv[2]), int(sys.argv[3]), sys.argv[4]; cv2.setNumThreads(1); a, b = (NF * k // n, NF * (k + 1) // n) if len(sys.argv) < 7 else (int(sys.argv[5]), min(NF, int(sys.argv[6])))
-        P = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-threads', '1', '-preset', 'veryfast', '-crf', '21', '-maxrate', '12M', '-bufsize', '20M', '-pix_fmt', 'yuv420p', out], stdin=subprocess.PIPE)
+        P = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-threads', '1', '-preset', 'veryfast', '-crf', os.environ.get('CRF', '21'), '-maxrate', os.environ.get('MAXR', '12M'), '-bufsize', '20M', '-pix_fmt', 'yuv420p', out], stdin=subprocess.PIPE)
         for i in range(a, b):
             P.stdin.write(kare(i).tobytes())
             if (i - a) % 100 == 0: open(out + '.log', 'w').write(f'{i-a}/{b-a}')
         P.stdin.close(); P.wait(); open(out + '.log', 'w').write('fertig')
+
+if __name__ == '__main__': haupt()
