@@ -67,3 +67,35 @@ Video: `Stahlhelm_9x16.mp4`. Titelbild: `thumbnails/Stahlhelm_Facebook_9x16.jpg`
 Tags: Zweiter Weltkrieg, Erster Weltkrieg, WW2, Wehrmacht, Stahlhelm, Militärgeschichte, Deutsche Geschichte, Dokumentation, Bundeswehr, Verdun
 
 Türkçesi: 1918'de ABD ordusu, kulakların ve ensenin epey altına inen bir miğferi reddetti. Alman miğferine fazla benziyordu. Bu biçim gerçekte ne işe yarıyordu?
+
+## Englische Übersetzung (YouTube Studio > Untertitel/Sprachen > Englisch)
+Titel A: `Why German Helmets REALLY Had This Shape` · Titel B: `German vs British Steel Helmet: Which Protected Better?`
+Thumbnails: `thumbnails/Helmet_1_Why_This_Shape_EN.jpg`, `thumbnails/Helmet_2_Which_Protects_Better_EN.jpg` (nur mit zusätzlicher Tonspur zuweisbar)
+```
+Why did the German steel helmet reach so low over the ears and neck? In 1918 the American army rejected a helmet with similar protection because it looked too much like the enemy's. This documentary explains why soldiers in the First World War needed steel helmets at all, compares the German, British and French helmets in a light test, and shows three spots that help you identify a Wehrmacht helmet. At the end, you read the helmet in an old photo yourself.
+
+🎧 Audio: German · Subtitles: English, German
+
+Chapters:
+0:00 The helmet the Americans rejected
+0:32 In the trenches: danger from above
+1:19 A food bowl and the first steel helmet
+2:03 A surgeon and an engineer
+2:52 Light test: three helmets compared
+3:30 The price of protection
+4:18 The Wehrmacht helmet: inside the factory
+5:01 Three looks: how to read a German helmet
+6:04 How the shape came back
+6:38 Reading the helmet from the beginning
+
+Is there an old photo with a steel helmet in your family? Tell us in the comments what you can see at the vent hole, the rim and the side! 👇
+
+Sources (selection): Bashford Dean, Helmets and Body Armor in Modern Warfare, 1920 · Handbook on German Army Identification, Washington 1943 · Deutsche Wochenschau No. 543, January 1941
+Images and film: Deutsche Fotothek / SLUB Dresden · National Archives (NARA) · Bundesarchiv · Jagiellonian Library Kraków · Wellcome Collection (CC BY 4.0) · Armémuseum Stockholm (CC BY 4.0) · Airborne Museum Hartenstein (CC BY-SA 4.0) · Muzeul Național de Istorie a României (CC BY-SA 4.0) · Museum Rotterdam (CC0). Some images edited. The light test is an illustration, not a ballistic test. The thumbnail is a montage of historical photographs.
+
+📸 Note: The original historical images were restored, enhanced and partly colorized by us.
+
+⚠️ This video is intended solely for historical education and documentation. It has no ideological, political or propagandistic purpose.
+
+#WW2 #WorldWar2 #WW1 #Wehrmacht #Stahlhelm
+```
