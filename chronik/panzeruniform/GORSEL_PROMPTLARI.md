@@ -118,7 +118,7 @@ Gerçek filmi olmayan anlar için. Hepsi 16:9, en az 1920x1080, tercihen 4K. Yü
 Photorealistic cinematic film still, 35mm film, shallow depth of field, single motivated light source, deep shadows, muted desaturated colors, fine film grain, 16:9. No faces visible, no text, no logos, no swastikas, no modern objects.
 ```
 
-### R1_Oel_Vergleich (Videonun ana görüntüsü, bölüm 3)
+### R1_Oel_Vergleich (Videonun ana görüntüsü, bölüm 2)
 ```
 Extreme macro, two pieces of 1930s wool cloth lying side by side, left field-grey (grey-green), right deep black, the same drop of dark engine oil has just landed on each: on the grey cloth it spreads as a clearly visible dark stain, on the black cloth it is almost invisible, low raking side light showing the wool fibers.
 ```
@@ -127,7 +127,7 @@ Hareket (görselden videoya, 1080p, 5 saniye):
 Slow push-in. The oil soaks slowly into both cloths. Nothing else moves.
 ```
 
-### R2_Haende_Laufrolle (Bölüm 3)
+### R2_Haende_Laufrolle (Bölüm 2)
 ```
 Close-up of a mechanic's grease-covered hands working on the steel road wheel of a 1930s tank, black wool sleeves, dirt and grease on the metal, cold morning light from the side.
 ```
@@ -154,7 +154,7 @@ Hareket (görselden videoya, 1080p, 5 saniye):
 Slow tilt down along the front of the jacket while the hand closes the flap.
 ```
 
-### R5_Schreibtisch (Bölüm 2; kâğıda gerçek emri ben yerleştiririm)
+### R5_Schreibtisch (Bölüm 3; kâğıda gerçek emri ben yerleştiririm)
 ```
 A dark 1930s government office at night, a heavy wooden desk seen from slightly above, one completely blank sheet of old paper lying flat and centered under a brass desk lamp, ink stamp and fountain pen beside it.
 ```

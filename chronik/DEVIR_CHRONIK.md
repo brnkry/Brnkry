@@ -61,4 +61,4 @@ Yeni oturum önce bu dosyayı, sonra `CLAUDE.md` ve `chronik/DERSLER.md` dosyala
 - `kino1939/`: "September 1939", 30 sn deneme (uzaydan Polonya'ya, cephe, bölünme). Tamamen kodla, ayrıntılar `kino1939/NOTLAR.md`. Geri bildirim bekleniyor.
 
 ## Siyah Panzer üniforması (hazırlıkta)
-Klasör: `chronik/panzeruniform/`. Senaryo v4 (`SENARYO_v4.md`, Alman emirlerine dayalı), görsel paketi ve promptlar hazır. Sırada: Boran senaryoyu onaylar, 01, 02, 03, 05, 08 görsellerini işler; sonra ses için onay sorulur (kredi onaysız harcanmaz).
+Klasör: `chronik/panzeruniform/`. Senaryo v4 (`SENARYO_v4.md`, Alman emirlerine dayalı), görsel paketi ve promptlar hazır. Sahne listesi `SAHNE_LISTESI.md`. Sırada: Boran 1 öncelikli görselleri işler, ses için onay sorulur (kredi onaysız harcanmaz).
