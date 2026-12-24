@@ -1,4 +1,4 @@
-# Warum deutsche Panzersoldaten Schwarz trugen: senaryo v3 (sinematik, Alman belgelerine dayalı)
+# Warum deutsche Panzersoldaten Schwarz trugen: senaryo v4 (sinematik, Alman belgelerine dayalı)
 
 Bölüm adları seslendirilmez. Köşeli parantez = görüntü. Kaynaklar: `RAPOR.md`.
 
@@ -9,26 +9,26 @@ Bölüm adları seslendirilmez. Köşeli parantez = görüntü. Kaynaklar: `RAPO
 
 **TR:** Bu adam siyah bir üniforma ve yakasında iki kurukafa taşıyor, ama yine de SS'ten değil. Bu üniformayı 1934'te getiren emir gizliydi ve siyahın nedenini söylemiyordu. Savaşta bu ceketi giyen esir askerlerin, SS sanıldıkları için vurulduğu anlatılır. Bu videonun sonunda farkı kendiniz göreceksiniz, bu fotoğraftaki üç noktadan.
 
-## 2. Blatt 7
+## 2. Öl
+**[Ana görsel deney: feldgrau ve siyah kumaş yan yana, aynı yağ damlası. Sonra yağlı eller, motor. 03 ve 04 numaralı fotoğraflar]**
+
+**DE:** Die Antwort liegt in einem Tropfen Öl. Auf feldgrauem Tuch bleibt er als dunkler Fleck zu sehen. Auf Schwarz verschwindet er fast. Und ein Panzer ist voller Öl. Fett sitzt an den Laufrollen, Kraftstoff an den Händen, Ruß am Verschluss der Kanone. 1940 erscheint in Berlin ein Propagandabuch über die Panzertruppe im Frankreichfeldzug. Zwischen vielen großen Worten steht darin ein nüchterner Satz: Die schwarzen Uniformen werden gereinigt. Es ist oft bitter nötig. Den Grund für die Farbe hält 1945 ein Handbuch der Gegenseite fest. Der Stoff sei schwarz gefärbt, um Schmutz und Fettflecken zu verbergen. Die Briten hatten schon 1924 genauso gedacht und ihrem Panzerkorps eine schwarze Baskenmütze gegeben.
+
+**TR:** Cevap bir damla yağda. Feldgrau kumaşta koyu bir leke olarak kalır. Siyahta neredeyse kaybolur. Ve bir tank yağ doludur. Yol tekerleklerinde gres, ellerde yakıt, topun kamasında is vardır. 1940'ta Berlin'de, Fransa seferindeki tank birlikleri hakkında bir propaganda kitabı çıkar. Bir sürü büyük sözün arasında sade bir cümle vardır: Siyah üniformalar temizleniyor. Çoğu zaman buna çok ihtiyaç var. Rengin nedenini 1945'te karşı tarafın bir el kitabı yazar: Kumaş, kiri ve yağ lekelerini gizlemek için siyaha boyanmıştır. İngilizler 1924'te aynı şeyi düşünmüş ve tank birliklerine siyah bere vermişti.
+
+## 3. Blatt 7
 **[Karanlık oda, lamba, mühür. 17 Kasım 1934 sayfası; "Nur für den Dienstgebrauch", sonra 85. madde fosforlu kalemle]**
 
 **DE:** Berlin, 17. November 1934. Das Reichswehrministerium verschickt die Allgemeinen Heeresmitteilungen, Blatt 7. Oben steht: Nur für den Dienstgebrauch. Auf Seite 23, unter der Nummer 85, wird eine neue Bekleidung eingeführt. Sie ist für Besatzungen bestimmt, deren Fahrzeuge es offiziell kaum geben darf, denn der Versailler Vertrag verbietet Deutschland Panzer. Das Blatt spricht von Nachbildungen. Die Liste ist kurz. Eine Schutzmütze aus schwarzem Stoff mit einer Einlage aus Schwammgummi. Eine Feldjacke. Eine Feldhose aus schwarzem Tuch. Ein dunkelgraues Hemd. Ein schwarzer Schlips, zu tragen außerhalb des Fahrzeugs. Kosten für einen Mann: etwa 60 Reichsmark. Warum der Stoff schwarz ist, steht dort mit keinem Wort.
 
 **TR:** Berlin, 17 Kasım 1934. Reichswehr Bakanlığı, Allgemeine Heeresmitteilungen'in (kara ordusu genel duyuruları) 7. sayısını gönderir. Üstünde şu yazar: Yalnızca hizmete özel. 23. sayfada, 85 numarayla yeni bir giysi getirilir. Araçlarının resmen neredeyse var olmaması gereken mürettebat içindir, çünkü Versay Antlaşması Almanya'ya tankı yasaklar. Sayfa "taklitler"den söz eder. Liste kısadır. İçinde sünger kauçuk bulunan siyah kumaştan bir koruyucu başlık. Bir ceket. Siyah kumaştan bir pantolon. Koyu gri bir gömlek. Araç dışında takılacak siyah bir kravat. Kişi başı maliyet: yaklaşık 60 Reichsmark. Kumaşın neden siyah olduğu orada tek kelimeyle bile yazmaz.
 
-## 3. Öl
-**[Ana görsel deney: feldgrau ve siyah kumaş yan yana, aynı yağ damlası. Sonra yağlı eller, motor. 03 ve 04 numaralı fotoğraflar]**
-
-**DE:** Die Antwort gibt der Arbeitsplatz. Ein Panzer verliert Öl. Fett sitzt an den Laufrollen, Kraftstoff an den Händen, Ruß am Verschluss der Kanone. Ein Tropfen auf feldgrauem Tuch bleibt als dunkler Fleck zu sehen. Derselbe Tropfen auf Schwarz verschwindet fast. 1940 erscheint in Berlin ein Propagandabuch über die Panzertruppe im Frankreichfeldzug. Zwischen vielen großen Worten steht darin ein nüchterner Satz: Die schwarzen Uniformen werden gereinigt. Es ist oft bitter nötig. Den Grund für die Farbe hält 1945 ein Handbuch der Gegenseite fest. Der Stoff sei schwarz gefärbt, um Schmutz und Fettflecken zu verbergen. Die Briten hatten schon 1924 genauso gedacht und ihrem Panzerkorps eine schwarze Baskenmütze gegeben.
-
-**TR:** Cevabı iş yeri verir. Tank yağ kaçırır. Yol tekerleklerinde gres, ellerde yakıt, topun kamasında is vardır. Feldgrau kumaşa düşen bir damla koyu bir leke olarak kalır. Aynı damla siyahta neredeyse kaybolur. 1940'ta Berlin'de, Fransa seferindeki tank birlikleri hakkında bir propaganda kitabı çıkar. Bir sürü büyük sözün arasında sade bir cümle vardır: Siyah üniformalar temizleniyor. Çoğu zaman buna çok ihtiyaç var. Rengin nedenini 1945'te karşı tarafın bir el kitabı yazar: Kumaş, kiri ve yağ lekelerini gizlemek için siyaha boyanmıştır. İngilizler 1924'te aynı şeyi düşünmüş ve tank birliklerine siyah bere vermişti.
-
 ## 4. Enge
 **[Tankın içi, dar, tek ışık; ceketin kapanışı, gizli düğmeler; kulaklık]**
 
-**DE:** Im Inneren ist kaum Platz. Fünf Männer sitzen später in einem mittleren Panzer, dicht an Hebeln, Kanten und Munition. Darum ist die Jacke kurz und liegt eng an. Außen hat sie keine Taschen. Die unteren Knöpfe verschwinden unter dem Stoff, damit nichts hängen bleibt. Die Vorderseite liegt doppelt übereinander und hält den Wind ab. Die gepolsterte Mütze soll den Kopf schützen, doch zu den Kopfhörern des Funkgeräts passt sie schlecht. Im März 1940 führt das Heer zusätzlich eine flache schwarze Feldmütze ein. Auf fast allen späteren Bildern sieht man sie.
+**DE:** Auch der Schnitt kommt vom Arbeitsplatz. Im Inneren ist kaum Platz. Fünf Männer sitzen später in einem mittleren Panzer, dicht an Hebeln, Kanten und Munition. Darum ist die Jacke kurz und liegt eng an. Außen hat sie keine Taschen. Die unteren Knöpfe verschwinden unter dem Stoff, damit nichts hängen bleibt. Die Vorderseite liegt doppelt übereinander und hält den Wind ab. Die gepolsterte Mütze soll den Kopf schützen, doch zu den Kopfhörern des Funkgeräts passt sie schlecht. Im März 1940 führt das Heer zusätzlich eine flache schwarze Feldmütze ein. Auf fast allen späteren Bildern sieht man sie.
 
-**TR:** İçeride neredeyse hiç yer yok. Sonraki orta tanklarda beş adam, kolların, kenarların ve mühimmatın dibinde oturur. Ceket bu yüzden kısadır ve bedene oturur. Dışında cep yoktur. Alt düğmeler kumaşın altında kaybolur, hiçbir şey takılmasın diye. Önü çift kat kapanır ve rüzgârı keser. Dolgulu başlık kafayı korusun diyedir, ama telsiz kulaklığıyla iyi gitmez. Kara ordusu Mart 1940'ta buna ek olarak düz, siyah bir kep getirir. Sonraki fotoğrafların hemen hepsinde o görülür.
+**TR:** Kesim de iş yerinden gelir. İçeride neredeyse hiç yer yok. Sonraki orta tanklarda beş adam, kolların, kenarların ve mühimmatın dibinde oturur. Ceket bu yüzden kısadır ve bedene oturur. Dışında cep yoktur. Alt düğmeler kumaşın altında kaybolur, hiçbir şey takılmasın diye. Önü çift kat kapanır ve rüzgârı keser. Dolgulu başlık kafayı korusun diyedir, ama telsiz kulaklığıyla iyi gitmez. Kara ordusu Mart 1940'ta buna ek olarak düz, siyah bir kep getirir. Sonraki fotoğrafların hemen hepsinde o görülür.
 
 ## 5. Begehrt
 **[4 Temmuz 1935 tarihli 315 numara, fosforlu kalem; sonra 1940 maddesi; 05 numaralı fotoğraf]**

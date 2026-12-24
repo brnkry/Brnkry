@@ -12,6 +12,14 @@
 | `04_Panzer_III_Landstrasse.jpg` | 1500x976 | Yazın, ceketsiz mürettebat | Büyüt + renklendir | 2 |
 | `06_Sturmgeschuetz_Landstrasse.jpg` | 1200x794 | Hücum topu (kurukafa yasağı bölümü) | Büyüt + renklendir | 2 |
 | `07_Tiger_Landstrasse.jpg` | 1500x984 | Geçiş planı | Büyüt + renklendir | 3 |
+| `09_Neubaufahrzeug_Norwegen_1940.jpg` | 1200x845 | 1930'ların prototip tankı (Blatt 7) | Büyüt + renklendir | 2 |
+| `10_Mackensen_Husarenuniform.jpg` | 2400 px | Siyah süvari üniforması (kurukafa) | Renklendir | 1 |
+| `11_A7V_Elfriede_Paris.jpg` | 2290 px | İlk Alman tank tipi A7V | Aydınlat + renklendir | 2 |
+| `12_Beutepanzer_1918.jpg` | 3200 px | 1918 Alman tankçıları | Renklendir | 1 |
+| `13_Koenigstiger_1944.jpg` | 2690 px | Ardenler, kule üstünde mürettebat (karıştırılma) | Renklendir | 1 |
+| `14_Uebung_Absprung.jpg` | 1500x981 | Siyahlı asker dumandan çıkıyor | Büyüt + renklendir | 2 |
+| `15_Panzer_Staubwolke.jpg` | 1200x793 | Siyah silüetler uzaktan seçiliyor (kamuflaj) | Büyüt + renklendir | 2 |
+| `16_Knoetel_Leibhusar_1899.jpg` | 1200x1600 | Flamada kurukafa olan süvari çizimi | DOKUNMA, ben canlandırırım | - |
 
 **Kurallar:** Yüz, duruş ve kadraj aynı kalır. Hiçbir şey eklenmez, silinmez, yeniden çizilmez. Semboller bulanıklaştırılmaz. Çıktı en az 3000 px. Adın sonuna `_renk` (renklendirilen) ya da `_hd` (yalnızca büyütülen) ekle.
 
@@ -62,6 +70,42 @@ Buradaki mürettebat siyah değil, feldgrau.
 Colorize and upscale this black and white 1940s photograph. Keep the composition, faces, poses, focus and film grain exactly as they are. Do not add, remove or redraw anything. Do not beautify or change faces. Do not invent insignia or text. Colors: tank in dark sand yellow with soft green and brown camouflage where tones suggest it, wet brown mud, leafless trees, cool grey-blue sky. Muted, natural 1940s color palette. No saturated or painted look. Output at least 3000 px on the long side.
 ```
 
+
+### 09_Neubaufahrzeug_Norwegen_1940
+```
+Colorize and upscale this black and white photograph. Keep the composition, faces, poses, focus and film grain exactly as they are. Do not add, remove or redraw anything. Do not beautify or change faces. Do not invent insignia or text. Colors: tank in matte dark grey steel, pale dry road, light canvas on the ground, cold spring light, pale blue sky. Muted, natural period color palette. No saturated or painted look. Output at least 3000 px on the long side.
+```
+
+### 10_Mackensen_Husarenuniform
+```
+Colorize and upscale this black and white photograph. Keep the composition, faces, poses, focus and film grain exactly as they are. Do not add, remove or redraw anything. Do not beautify or change faces. Do not invent insignia or text. Colors: deep black hussar tunic with white and silver cords, black cap with white piping, white moustache, natural skin, warm grey studio background. Muted, natural period color palette. No saturated or painted look. Output at least 3000 px on the long side.
+```
+Şapkadaki işaret bulanık. Yapay zekâ oraya kurukafa çizerse o sonucu kullanma. Alttaki numara kalsın, ben kırparım.
+
+### 11_A7V_Elfriede_Paris
+```
+Colorize and upscale this black and white photograph. Keep the composition, faces, poses, focus and film grain exactly as they are. Do not add, remove or redraw anything. Do not beautify or change faces. Do not invent insignia or text. Colors: camouflaged tank in ochre, green and red-brown patches, French soldiers in horizon blue, civilians in dark coats, wet grey cobblestones, overcast winter sky. First brighten the underexposed image gently. Muted, natural period color palette. No saturated or painted look. Output at least 3000 px on the long side.
+```
+
+### 12_Beutepanzer_1918
+```
+Colorize and upscale this black and white photograph. Keep the composition, faces, poses, focus and film grain exactly as they are. Do not add, remove or redraw anything. Do not beautify or change faces. Do not invent insignia or text. Colors: muddy grey-brown tank with black and white iron crosses, soldiers in field-grey wool with worn brown leather, green-brown grass, pale sky. Muted, natural period color palette. No saturated or painted look. Output at least 3000 px on the long side.
+```
+
+### 13_Koenigstiger_1944
+```
+Colorize and upscale this black and white photograph. Keep the composition, faces, poses, focus and film grain exactly as they are. Remove the small red ink marks and paper scratches. Do not add, remove or redraw anything else. Do not beautify or change faces. Do not invent insignia or text. Colors: tank in dark yellow, olive green and red-brown camouflage, American soldiers in olive drab, brown wet mud, patches of snow, cold grey sky. Muted, natural period color palette. No saturated or painted look. Output at least 3000 px on the long side.
+```
+
+### 14_Uebung_Absprung
+```
+Colorize and upscale this black and white photograph. Keep the composition, faces, poses, focus and film grain exactly as they are. Do not add, remove or redraw anything. Do not beautify or change faces. Do not invent insignia or text. Colors: the man on the tank in black uniform, the man on the left in field-grey, tank dark grey, white and grey smoke, bare brown trees, early spring light. Muted, natural period color palette. No saturated or painted look. Output at least 3000 px on the long side.
+```
+
+### 15_Panzer_Staubwolke
+```
+Colorize and upscale this black and white photograph. Keep the composition, faces, poses, focus and film grain exactly as they are. Do not add, remove or redraw anything. Do not beautify or change faces. Do not invent insignia or text. Colors: crew as black figures against a very pale sky, tank dark sand yellow, thick beige dust, dry green-brown shrubs, white cottages. Muted, natural period color palette. No saturated or painted look. Output at least 3000 px on the long side.
+```
 
 `belge/` klasöründeki emir sayfalarına dokunma. Onları yapay zekâdan geçirirsek harfler değişir. Zaten yüksek çözünürlüklüler.
 
@@ -164,12 +208,100 @@ Hareket (görselden videoya, 1080p, 5 saniye):
 Dust settles slowly, very slow push-in along the road.
 ```
 
+### R11_Uniformteile_Draufsicht (Bölüm 3; parçalar anlatım sırasıyla 3D olarak belirir)
+```
+Top-down view of five separate clothing items laid out with wide gaps on a dark neutral surface: a padded black wool beret-like tank cap, a short black double-breasted wool jacket with wide lapels and no outer pockets, black wool trousers, a dark grey shirt with collar, a black tie. Even soft light, sharp detail, nothing touching anything else.
+```
+Hareket:
+```
+Yok: ben tek tek ayırıp 3D hareket veririm.
+```
+
+### R12_Motor_Oel (Bölüm 2)
+```
+Close-up of an open 1930s petrol tank engine, dark oil running slowly along a steel pipe and dripping, warm lamp light, black grease in every corner.
+```
+Hareket:
+```
+One drop swells and falls in slow motion, camera still.
+```
+
+### R13_Uniform_Buersten (Bölüm 2, 1940 kitabından cümle)
+```
+Close-up of hands brushing dried mud from a black wool jacket hanging on a wooden fence in a French village, summer 1940, evening light, dust flying off the cloth.
+```
+Hareket:
+```
+The brush moves twice, dust drifts into the light.
+```
+
+### R14_Schwarze_Baskenmuetze_1924 (Bölüm 2, İngilizler)
+```
+A simple black wool beret of the 1920s without any badge lying on a wooden table beside leather gloves and an oil can, grey daylight from a workshop window.
+```
+Hareket:
+```
+Slow push-in, dust in the light.
+```
+
+### R15_Bestellung_1935 (Bölüm 5, ret)
+```
+A 1935 German army office desk, a hand presses a wooden rubber stamp onto a blank form, next to it a small folded sample of black cloth and a sample of field-grey cloth, side light.
+```
+Hareket:
+```
+The stamp comes down, stays for a moment and lifts.
+```
+
+### R16_Werkstatt_Feldgrau (Bölüm 5, atölye)
+```
+Tank workshop at night, two mechanics in field-grey uniforms seen from behind working on a track, in front of them the silhouette of a man in black standing in the turret, one lamp, light smoke.
+```
+Hareket:
+```
+Smoke drifts, the mechanics work, slow push-in.
+```
+
+### R17_Zwei_Jacken (Bölüm 7)
+```
+Two almost identical short black double-breasted wool jackets without any insignia on two plain wooden stands side by side, dark studio, one narrow light from above.
+```
+Hareket:
+```
+The light moves slowly from the left jacket to the right one.
+```
+
+### R18_Turm_Silhouette (Bölüm 8)
+```
+Seen from far away across a wide steppe, a tiny man in black standing in the turret of a tank against a very bright sky, heat haze, dry grass in the foreground.
+```
+Hareket:
+```
+Heat shimmer and grass moving in the wind, very slow zoom in.
+```
+
 **Kontrol:** R4'te dışarıda cep görünürse, R7'de pembe neon olursa, R6'da başlık ince modern bereye benzerse o sonucu kullanma.
 
-## C. Gerçek filmler (dürüst durum)
+## C. Gerçek filmler
 
-| Film | Dosya boyu | Kullanım |
+| Parça | Ne var | Bölüm |
 |---|---|---|
-| [Film Bulletin 48](https://archive.org/details/FB-48), Polonya 1939 | 1280x720 | Tank kolları, kısa tam ekran planlar |
+| F1 | Sekiz tekerlekli zırhlı keşif aracı, köyden geçen tank | 8 (1941 emri tam bu mürettebat için) |
+| F2 | Piyade taşıyan Panzer III | 5 |
+| F3 | Kuleden bakış ve **gerçek tank içi, sürücü** | 4 |
+| F4 | Açık kapaklı taret, yakın | 4 |
+| F5 | Bozkırda tank birliği | 1 ile 2 arası, 8 |
+| F6 | Yaklaşan tanklar | 7, 8 |
+| F7 | Mola, kapak ve kupola yakın | 2 |
 
-Siyah üniformanın yakından göründüğü, hakları açık, gerçek Full HD film bulamadım. YouTube kopyası 1080p Wochenschau dosyaları var, ama hakları belirsiz ve büyük olasılıkla sonradan büyütülmüş. Bu yüzden tam ekran planlar A'daki fotoğraflardan ve B'deki sahnelerden, 1080p olarak yapılır.
+Kaynak: National Archives, 428-NPC-10661, hak durumu "Unrestricted". Orijinal tarama 720x480. Dosyaları 1080 yüksekliğe getirdim, ama bu gerçek Full HD değildir. Topaz gibi bir programın varsa `Panzerfilm_Auswahl.mp4` dosyasını oradan geçir: 1080p, "original detail" yüksek, keskinlik düşük, yüz düzeltme kapalı. Yoksa olduğu gibi kullanılır.
+Ek: [Film Bulletin 48](https://archive.org/details/FB-48), Polonya 1939, 1280x720.
+
+## D. Benim hazırlayacağım 3D ve grafikler (senden bir şey gerekmiyor)
+
+- 08 portresi: derinlikli kamera, siyah beyaz zeminde parlayan kurukafa, kartal ve pembe kenar.
+- R1: iki kumaş, damla yavaş çekimde; kamera kumaşın üzerinden geçer.
+- R11: beş parça havada tek tek belirir, sonunda "60 Reichsmark".
+- Emir sayfaları: masadan kalkar, 3D döner, fosforlu kalem cümleyi izler.
+- Ceket üzerinde Heer ile Waffen-SS farkı: iki yaka ve kartalın yeri, resmi el kitabı levhalarından.
+- 1921 rozeti: sade çizim. Yapay zekâya yaptırma, ayrıntıları uydurur.

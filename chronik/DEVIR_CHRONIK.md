@@ -40,7 +40,7 @@ Yeni oturum önce bu dosyayı, sonra `CLAUDE.md` ve `chronik/DERSLER.md` dosyala
 - Kalan: Boran'ın yüklemesi.
 
 ## Stahlhelm filmi (CDM, 16:9, 7:35)
-- Klasör `chronik/stahlhelm/`: senaryo `script_de.txt`, Türkçesiyle `SENARYO_v3.md`. Ses Jon (Catalyst) `musik/stimme_jon_v2.mp3`, müzik `musik/stahlhelm_musik.mp3` (sessiz girişi kesilir).
+- Klasör `chronik/stahlhelm/`: senaryo `script_de.txt`, Türkçesiyle `SENARYO_v4.md`. Ses Jon (Catalyst) `musik/stimme_jon_v2.mp3`, müzik `musik/stahlhelm_musik.mp3` (sessiz girişi kesilir).
 - Kurgu kodu `kod/kurgu/`: `sahneler.py` (çekim listesi), `motor.py` (görüntü türleri), `kurgu.py` (geçişler, yazılar), `ton.py` (ses miksi), `lauf.sh` (parça parça render). Üç başlı ışık testi ve vuruş: `kod/licht_einschlag.py` (Blender).
 - Boran'ın kuralları: altyazı yok, whoosh az, aynı fotoğraf kendi üstüne bindirilmez, yabancı dildeki kitap satırının Almancası kâğıda yazılır.
 - v3: girişte ve sondaki asker fotoğrafında yaka videosu tarzı vurgu (`glanz.py`: siyah beyaz zemin, renkli ve parlayan parça), kitap sayfaları okunacak kadar uzun kalır. Sıradaki: Boran onaylayınca Facebook için 9:16 (üst alt siyah yok).
@@ -61,4 +61,4 @@ Yeni oturum önce bu dosyayı, sonra `CLAUDE.md` ve `chronik/DERSLER.md` dosyala
 - `kino1939/`: "September 1939", 30 sn deneme (uzaydan Polonya'ya, cephe, bölünme). Tamamen kodla, ayrıntılar `kino1939/NOTLAR.md`. Geri bildirim bekleniyor.
 
 ## Siyah Panzer üniforması (hazırlıkta)
-Klasör: `chronik/panzeruniform/`. Senaryo v3 (`SENARYO_v3.md`, Alman emirlerine dayalı), görsel paketi ve promptlar hazır. Sırada: Boran senaryoyu onaylar, 01, 02, 03, 05, 08 görsellerini işler; sonra ses için onay sorulur (kredi onaysız harcanmaz).
+Klasör: `chronik/panzeruniform/`. Senaryo v4 (`SENARYO_v4.md`, Alman emirlerine dayalı), görsel paketi ve promptlar hazır. Sırada: Boran senaryoyu onaylar, 01, 02, 03, 05, 08 görsellerini işler; sonra ses için onay sorulur (kredi onaysız harcanmaz).
