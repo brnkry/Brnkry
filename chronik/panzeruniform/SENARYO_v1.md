@@ -34,9 +34,9 @@ Bölüm adları seslendirilmez. Kaynaklar ve açık noktalar: `RAPOR.md`.
 
 ## 6. Pembe
 
-**DE:** Wer näher herangeht, sieht um den Totenkopf eine dünne farbige Kante. Bei den meisten Panzersoldaten war sie rosa. Das war keine Laune, denn jede Truppengattung hatte ihre Farbe. Die Infanterie trug Weiß, die Artillerie Rot, und das Rosa kam von den Kraftfahrtruppen, aus denen die Panzertruppe hervorgegangen war. Aufklärer konnten Goldgelb tragen, Pioniere Schwarz und Weiß. Bis 1942 lief die Kante auch um den ganzen Kragen, danach ließ man sie dort weg. Auch bei der Bundeswehr ist Rosa die Farbe der Panzertruppe, und zu ihrer Uniform gehört ein schwarzes Barett.
+**DE:** Wer näher herangeht, sieht um den Totenkopf eine dünne farbige Kante. Bei den meisten Panzersoldaten war sie rosa. Das war keine Laune, denn jede Truppengattung hatte ihre Farbe. Die Infanterie trug Weiß, die Artillerie Rot. Warum die Panzertruppe Rosa bekam, ist nicht eindeutig geklärt. Die Bundeswehr nennt als eine Möglichkeit die Mischung aus beiden, Weiß und Rot. Aufklärer konnten Goldgelb tragen, Pioniere Schwarz und Weiß. Bis 1942 lief die Kante auch um den ganzen Kragen, danach ließ man sie dort weg. Auch bei der Bundeswehr ist Rosa die Farbe der Panzertruppe, und zu ihrer Uniform gehört ein schwarzes Barett.
 
-**TR:** Yaklaşınca kurukafanın çevresinde ince, renkli bir kenar görülür. Çoğu tankçıda pembeydi. Bu bir heves değildi, çünkü her sınıfın kendi rengi vardı. Piyade beyaz, topçu kırmızı taşırdı; pembe ise tank birliklerinin doğduğu motorlu birliklerden geliyordu. Keşifçiler altın sarısı, istihkâmcılar siyah beyaz taşıyabiliyordu. 1942'ye kadar bu kenar bütün yakayı da dolanırdı, sonra oradan kaldırıldı. Bundeswehr'de de tank sınıfının rengi pembedir ve üniformalarında siyah bere vardır.
+**TR:** Yaklaşınca kurukafanın çevresinde ince, renkli bir kenar görülür. Çoğu tankçıda pembeydi. Bu bir heves değildi, çünkü her sınıfın kendi rengi vardı. Piyade beyaz, topçu kırmızı taşırdı. Tank sınıfının neden pembe aldığı kesin olarak bilinmiyor. Bundeswehr bir olasılık olarak ikisinin, beyazla kırmızının karışımını gösterir. Keşifçiler altın sarısı, istihkâmcılar siyah beyaz taşıyabiliyordu. 1942'ye kadar bu kenar bütün yakayı da dolanırdı, sonra oradan kaldırıldı. Bundeswehr'de de tank sınıfının rengi pembedir ve üniformalarında siyah bere vardır.
 
 ## 7. Siyahın sınırı
 

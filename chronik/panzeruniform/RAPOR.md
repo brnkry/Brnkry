@@ -18,6 +18,7 @@
 | 11. Panzer Tümeni kalanları Neumark/Všeruby'de 90. Piyade Tümeni'ne teslim, 4.5.1945 | en.wikipedia, 90thdivisionassoc.org | İyi (film kaydı 5.5 diyor: "Anfang Mai") |
 
 ## Kullanmadıklarımız
+- "Pembe motorlu birliklerden geldi": panzernet öyle diyor, [bundeswehr.de](https://www.bundeswehr.de/de/organisation/heer/truppengattungen/panzertruppen) kökenin kesin olmadığını yazıyor (olasılık: beyaz + kırmızı). Senaryo resmi kaynağa uyar.
 - "Kesimi Guderian kayak giysisinden aldı": yalnızca "soll" diye aktarılıyor.
 - "Kurukafa kesin olarak süvarilerden": kanıt yok.
 - "Tankçılar SS sanılıp sık sık vuruldu": sıklık belgesiz, yalnızca "Berichte" olarak veriyoruz.
@@ -26,7 +27,6 @@
 ## Seslendirmeden önce bakılacak
 1. Carius sahnesinin kitaptaki tam sözleri (arama alıntısı gördüm, kitabı okuyamadım).
 2. Schlicht/Angolia alıntısının kitapta doğrulanması; olmazsa isimler çıkar, "manche Fachautoren" kalır.
-3. Bundeswehr rengi ve beresi için resmi sayfa.
 
 ## Görüntü
 - **Açılış ve kapanış:** ABD ordusu filmi, archive.org `ADC-4360b` (0:22-0:35, siyah üniformalı adam, sağ göğüste kartal) ve `ADC-4360d` (teslim, tanklar). Public Domain Mark. Yalnızca 640x360; daha iyi tarama aranacak.
