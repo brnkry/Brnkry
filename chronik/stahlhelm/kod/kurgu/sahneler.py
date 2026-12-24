@@ -61,7 +61,7 @@ S = [
 ('der später wie kaum', V('A', 994.6, .5, dy=60), [], 'd'),
 # 5 Lichttest
 ('Was der Nackenschirm', Licht(0, 7, (.5, .37, .45), (.5, .40, .55), bg=V('A', 988.4, .45, z=(1., 1.), dy=-20)), [('K', 4, 'DER LICHTTEST')], 'b'),
-('Drei gleiche Köpfe', Licht(7, 16, (.5, .485, .95), (.5, .5, 1.), bg=V('A', 912.4, .55, z=(1., 1.), dy=-20)), [('T', 'FRANKREICH', .15, .17, 30, -70, None), ('T', 'GROSSBRITANNIEN', .485, .19, -30, -70, None), ('T', 'DEUTSCHLAND', .835, .17, -30, -70, None)], 'd'),
+('Drei gleiche Köpfe', Licht(7, 16, (.5, .485, .95), (.5, .5, 1.), bg=V('A', 912.4, .55, z=(1., 1.), dy=-20)), [('T', 'FRANKREICH', .15, .17, 30, -70, None), ('T', 'GROSSBRITANNIEN', .485, .19, 30, -70, None), ('T', 'DEUTSCHLAND', .805, .178, 30, -70, None)], 'd'),
 ('Wo der Kopf hell ist', Licht(28, 33, (.20, .40, .62), (.17, .42, .50), bg=V('A', 924.3, .6, z=(1., 1.), dy=-20)), [('W', 'HELL = OFFEN', None)], 'd'),
 ('Wo er im Schatten', Licht(38, 44, (.80, .40, .58), (.82, .42, .46), bg=V('A', 933., .6, z=(1., 1.), dy=-20)), [('W', 'SCHATTEN = STAHL', None)], 'd'),
 ('Fällt das Licht senkrecht', Licht(18, 26, (.5, .48, .96), (.5, .5, 1.), bg=V('A', 960., .6, z=(1., 1.), dy=-20)), [], 'd'),
