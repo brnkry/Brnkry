@@ -26,8 +26,9 @@ S = [
 ('Gegen die Artillerie', V('A', 924.3, .75, z=(1.0, 1.1), dy=70), [], 'f'),
 ('denn Schrapnellgeschosse', V('A', 1519.7, .75, z=(1.05, 1.25), dy=60), [('W', 'VON OBEN', None)], 'c'),
 ('Am weitesten oben', V('C', 205.6, .8, z=(1.0, 1.16)), [('W', 'DER KOPF', 'der Kopf')], 'c'),
-('Eine französische Statistik', V('A', 1526., .7, z=(1.0, 1.10), dy=20, br=.62), [('S', 'FRANZÖSISCHE STATISTIK, 1918', 'ETWA DIE HÄLFTE', 'DER WUNDEN: SPLITTER UND SCHRAPNELL', 'die Hälfte')], 'd'),
-('und nur etwa ein Drittel', V('C', 226.2, .75, z=(1.0, 1.10), br=.62), [('S', 'FRANZÖSISCHE STATISTIK, 1918', 'ETWA EIN DRITTEL', 'DER WUNDEN: GEWEHR UND MASCHINENGEWEHR', 'ein Drittel')], 'd'),
+('Eine französische Statistik', V('A', 919.0, .75, z=(1.0, 1.10), dy=20), [], 'd'),
+('etwa die Hälfte', V('A', 948.25, .58, z=(1.0, 1.10), dy=0, br=.9), [('S', 'FRANZÖSISCHE STATISTIK, 1918', 'ETWA DIE HÄLFTE', 'DER WUNDEN: SPLITTER UND SCHRAPNELL', None)], 'c'),
+('und nur etwa ein Drittel', V('C', 231.0, .85, z=(1.0, 1.08), br=.9), [('S', 'FRANZÖSISCHE STATISTIK, 1918', 'ETWA EIN DRITTEL', 'DER WUNDEN: GEWEHR UND MASCHINENGEWEHR', 'ein Drittel')], 'd'),
 ('Viele Splitter waren', F('f131.jpg', (.45, .45, .75), (.55, .45, .5), par=(70, 20), sat=.25, br=.85), [('C', 'GRANATSPLITTER, ARMÉMUSEUM STOCKHOLM')], 'c'),
 ('Schon ein dünnes', Einschlag(), [], 'c'),
 # 3 Essschale

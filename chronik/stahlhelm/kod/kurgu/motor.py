@@ -210,8 +210,10 @@ class Einschlag:
     PX, PY = .55657, .61636
     def __init__(s, th=.55, k0=(.52, .50, .98), k1=(.555, .575, .66), br=1.25): s.th, s.k0, s.k1, s.br = th, k0, k1, br; s.I = None
     def kare(s, t, D):
-        if s.I is None: s.I = [cv2.imread(f'{KG}/../blend/hd/ein{j}.png').astype('f4') for j in range(3)]; s.F = np.clip(s.I[2] - s.I[1], 0, 255); r = np.sqrt((xx - s.PX * W) ** 2 + (yy - s.PY * H) ** 2); m = np.clip((24 - r) / 8, 0, 1)[..., None]
-        if s.F.max() > 0: s.I = [q if j == 0 else q * (1 - m) + cv2.GaussianBlur(q, (0, 0), 7) * .42 * m for j, q in enumerate(s.I)]
+        if s.I is None:
+            s.I = [cv2.imread(f'{KG}/../blend/hd/ein{j}.png').astype('f4') for j in range(3)]; s.F = np.clip(s.I[2] - s.I[1], 0, 255)
+            m = np.clip((46 - np.sqrt((xx - s.PX * W) ** 2 + (yy - s.PY * H) ** 2)) / 16, 0, 1)[..., None]   # saplanan kırıntının parlak yansıması söner
+            s.I = [s.I[0]] + [q * (1 - m) + cv2.GaussianBlur(q, (0, 0), 15) * .50 * m for q in s.I[1:]]
         a = t - s.th; o = s.I[0] if a < 0 else s.I[1]; o = o * s.br
         if 0 <= a < 1.1:
             z = .30 + .85 * eo(a / .5); M = np.float32([[z, 0, s.PX * W * (1 - z)], [0, z, s.PY * H * (1 - z) + 70 * a * a]]); F = cv2.warpAffine(s.F, M, (W, H), flags=1); o = o + F * 1.6 * math.exp(-a * 5.2)

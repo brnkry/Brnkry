@@ -42,8 +42,8 @@ def ic(j, ph, d=.35):
     e = KI[j + 1] if j + 1 < len(KI) else len(WD); k = bul(ph, KI[j]); assert k < e + 1, (S[j][0], ph); return max(.1, T[k] - ST[j] - .08)
 def ust(im, j, t):
     s = S[j]; D = EN[j] - ST[j]; g = s[1]; cik = ss((D - t) / .25)
-    ws = any(y[0] in 'WBE' for y in s[2])
-    if ws: alt(im, 420, .62 * ss(t / .5))
+    ws = any(y[0] in 'WBES' for y in s[2])
+    if ws: alt(im, 520 if any(y[0] == 'S' for y in s[2]) else 420, .72 if any(y[0] == 'S' for y in s[2]) else .62 * ss(t / .5))
     if any(y[0] == 'L' for y in s[2]): im[:, 1100:] = (im[:, 1100:] * (1 - .72 * (1 if any(y[0] == 'L' for y in S[j - 1][2]) else ss(t / .5)) * np.clip(np.linspace(0, 2.2, W - 1100), 0, 1)[None, :, None])).astype('u1')
     if any(y[0] == 'C' for y in s[2]): im[:150] = (im[:150] * (1 - .6 * ss(t / .5) * np.linspace(1, 0, 150)[:, None, None])).astype('u1')
     for y in s[2]:
@@ -74,7 +74,7 @@ def ust(im, j, t):
                 if p > -.6: e = eo(p + .6); cv2.line(im, (int(X - 330 * e), Y), (int(X + 330 * e), Y), c[::-1], 3, 16)
             bas(im, 'BRITISCH', 480, 905, 46, 700, .16, BEY, 1, (t - .4) / .5, 'c'); bas(im, 'DEUTSCH', 1440, 905, 46, 700, .16, BEY, 1, (t - .4) / .5, 'c'); bas(im, 'ÜBER 5 CM TIEFER', 960, int(H * .68), 76, 700, .05, BEY, 1, p, 'c')
         elif k == 'S':
-            t0 = ic(j, y[4]); p = (t - t0) / .9; q = ss((D - t) / .4) if 0 else 1.; bas(im, y[1], 960, 372 + (1 - eo(p)) * 10, 32, 600, .28, (205, 222, 244), ss(p * 1.4), 9, 'c'); z = 150; bas(im, y[2], 960, 398 + (1 - eo(p)) * 22, z, 700, .06, BEY, ss(p * 1.2), 9, 'c'); e = eo((p - .25)); dik(im, 960 - 210 * e, 622, 420 * e, 2, ICE, .9 * cl(p * 2)); bas(im, y[3], 960, 636, 40, 600, .16, (222, 230, 242), ss((p - .4) * 1.4), 9, 'c')
+            t0 = ic(j, y[4]); p = (t - t0) / .9; q = ss((D - t) / .4) if 0 else 1.; bas(im, y[1], 960, 672 + (1 - eo(p)) * 10, 32, 600, .28, (205, 222, 244), ss(p * 1.4), 9, 'c'); z = 150; bas(im, y[2], 960, 698 + (1 - eo(p)) * 22, z, 700, .06, BEY, ss(p * 1.2), 9, 'c'); e = eo((p - .25)); dik(im, 960 - 210 * e, 922, 420 * e, 2, ICE, .9 * cl(p * 2)); bas(im, y[3], 960, 936, 40, 600, .16, (222, 230, 242), ss((p - .4) * 1.4), 9, 'c')
         elif k == 'L':
             p = (t - max(.4, D * .42)) / .5
             for n in range(1, y[1] + 1):
@@ -113,8 +113,8 @@ if __name__ == '__main__':
     elif m == 'bild':
         for x in sys.argv[3:]: j, f = (x.split('@') + ['.8'])[:2]; j = int(j); cv2.imwrite(f'{sys.argv[2]}/{j:03d}.jpg', cv2.resize(kare(int((ST[j] + (EN[j] - ST[j]) * float(f)) * FPS)), (960, 540), interpolation=3), [1, 88])
     elif m == 'teil':
-        k, n, out = int(sys.argv[2]), int(sys.argv[3]), sys.argv[4]; cv2.setNumThreads(1); a, b = NF * k // n, NF * (k + 1) // n
-        P = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-threads', '1', '-preset', 'veryfast', '-crf', '23', '-maxrate', '12M', '-bufsize', '20M', '-pix_fmt', 'yuv420p', out], stdin=subprocess.PIPE)
+        k, n, out = int(sys.argv[2]), int(sys.argv[3]), sys.argv[4]; cv2.setNumThreads(1); a, b = (NF * k // n, NF * (k + 1) // n) if len(sys.argv) < 7 else (int(sys.argv[5]), min(NF, int(sys.argv[6])))
+        P = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-threads', '1', '-preset', 'veryfast', '-crf', '21', '-maxrate', '12M', '-bufsize', '20M', '-pix_fmt', 'yuv420p', out], stdin=subprocess.PIPE)
         for i in range(a, b):
             P.stdin.write(kare(i).tobytes())
             if (i - a) % 100 == 0: open(out + '.log', 'w').write(f'{i-a}/{b-a}')

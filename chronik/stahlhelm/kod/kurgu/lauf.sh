@@ -1,4 +1,3 @@
 #!/bin/bash
-# bütün filmi 4 çekirdekte üretir: lauf.sh AUSGABEKLASÖRÜ
-cd "$(dirname "$0")"; O=$1; for k in 0 1 2 3; do OMP_NUM_THREADS=1 python3 kurgu.py teil $k 4 $O/t$k.mp4 & done; wait
-for k in 0 1 2 3; do echo "file $O/t$k.mp4"; done > $O/l.txt; ffmpeg -y -loglevel error -f concat -safe 0 -i $O/l.txt -c copy $O/bild.mp4 && echo FERTIG
+# lauf.sh KLASÖR KARE0 KARE1 [ÇEKİRDEK]: aralığı 400 karelik parçalar halinde üretir (hazır parçaları atlar)
+cd "$(dirname "$0")"; export O=$1; seq $2 400 $(($3-1)) | while read a; do b=$((a+400)); [ $b -gt $3 ] && b=$3; echo $a $b; done | xargs -P ${4:-4} -L1 bash -c 'f=$O/p$(printf %05d $0); [ -f $f.ok ] || { OMP_NUM_THREADS=1 python3 kurgu.py teil 0 1 $f.mp4 $0 $1 && touch $f.ok; }'; echo FERTIG

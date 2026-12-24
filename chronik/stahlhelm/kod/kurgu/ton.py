@@ -15,14 +15,15 @@ def hall(y, d=2.6, w=.45):   # oda kuyruğu
 # --- müzik: iki kısım, geçiş 5. bölümün (Lichttest) başında; yavaş seviye dengeleme
 M = load(sys.argv[3]); kap = [ST[j] for j, s in enumerate(S) if any(y[0] == 'K' for y in s[2])]
 def seviye(x):
-    e = np.sqrt(np.convolve((x ** 2).mean(1)[::480], np.ones(900) / 900, 'same') + 1e-9); g = np.clip((np.percentile(e, 60) / e) ** .62, .55, 3.2); return x * np.interp(np.arange(len(x)), np.arange(len(g)) * 480, g)[:, None]
-a1 = seviye(M[int(29 * sr):int(178.5 * sr)]); a2 = seviye(M[int(191.6 * sr):]); m = np.zeros((N, 2), 'f4'); a1 /= rms(a1); a2 /= rms(a2)
+    e = np.sqrt(np.convolve((x ** 2).mean(1)[::480], np.ones(900) / 900, 'same') + 1e-9); g = np.clip((np.percentile(e, 60) / e) ** .62, .55, 6.5); return x * np.interp(np.arange(len(x)), np.arange(len(g)) * 480, g)[:, None]
+BAS = 63.9   # müzik ilk saniyeden duyulur: eserin sessiz girişi atlanır
+a1 = seviye(M[int(BAS * sr):int(178.5 * sr)]); a2 = seviye(M[int(191.6 * sr):]); m = np.zeros((N, 2), 'f4'); a1 /= rms(a1); a2 /= rms(a2)
 def yumusak(x, a, b): k = int(a * sr); x[:k] *= np.sin(np.linspace(0, np.pi / 2, k))[:, None]; k = int(b * sr); x[-k:] *= np.cos(np.linspace(0, np.pi / 2, k))[:, None]; return x
-t2 = kap[3] - 1.0; g = t2 + 5 - len(a1) / sr; b1 = seviye(M[int(380 * sr):int((380 + g + 5) * sr)]); b1 /= rms(b1)
+t2 = kap[3] - 1.0; g = t2 + 5 - len(a1) / sr; b1 = seviye(M[int(32 * sr):int((32 + g + 5) * sr)]); b1 /= rms(b1)
 print('köprü %.1f sn, son %.1f' % (g, t2 + len(a2) / sr))
-put(m, yumusak(a1[:int((t2 + 5) * sr)], .8, 6), 0) if g <= 0 else (put(m, yumusak(a1.copy(), .8, 5), 0), put(m, yumusak(b1, 5, 5), t2 - g))
-a2 = a2[:max(1, int((SON - t2) * sr))]; put(m, yumusak(a2, 4.5, 5), t2)
-if t2 + len(a2) / sr < SON - 1: e = yumusak(M[int(330 * sr):int((330 + SON - t2 - len(a2) / sr + 5) * sr)] / rms(M), 5, 4); put(m, e, SON - len(e) / sr)
+put(m, yumusak(a1[:int((t2 + 5) * sr)], .03, 6), 0) if g <= 0 else (put(m, yumusak(a1.copy(), .03, 5), 0), put(m, yumusak(b1, 5, 5), t2 - g))
+a2 = a2[:max(1, int((432 - t2) * sr))]; put(m, yumusak(a2, 4.5, 5), t2)
+if t2 + len(a2) / sr < SON - 1: e = yumusak(seviye(M[int(127.9 * sr):int((127.9 + SON - t2 - len(a2) / sr + 5) * sr)]), 5, 4); e /= rms(e); put(m, e, SON - len(e) / sr)
 # --- efektler: hepsi sentez ya da arşivden, sakin
 def nabiz(d=3.2, f0=46): t = np.arange(int(d * sr)) / sr; y = np.sin(2 * np.pi * f0 * t) * np.minimum(t / .10, 1) * np.exp(-t * 1.7); return hall(np.repeat(y[:, None], 2, 1), 3., .35)
 def nefes(d=1.6, a=160, b=900): n = int(d * sr); y = fl(rng.normal(0, 1, (n, 2)), a, b) * (np.sin(np.linspace(0, np.pi, n)) ** 2.6)[:, None]; return norm(y)
@@ -44,7 +45,7 @@ for j, s in enumerate(S):
     if g in 'sl': put(fx, nefes(1.9, 140, 620), q - .35, .035)
 v = load(sys.argv[2], 1); lo = sosfiltfilt(butter(2, 72, 'high', fs=sr, output='sos'), v[:, 0]); v = (lo / rms(lo[np.abs(lo) > .01]) * .125).astype('f4'); a = np.zeros((N, 2), 'f4'); put(a, np.repeat(v[:, None], 2, 1), 0)
 e = np.abs(a[:, 0][::480]); w = np.exp(-np.linspace(-2, 2, 90) ** 2); e = np.convolve(np.clip(np.convolve(e, np.ones(30) / 30, 'same') / .02, 0, 1), w / w.sum(), 'same'); e = np.interp(np.arange(N), np.arange(len(e)) * 480, e)[:, None]
-mu = m / rms(m) * .062; o = mu * (1 - .60 * e) + fx * (1 - .25 * e) + a; k = int(1.6 * sr); o[-k:] *= np.linspace(1, 0, k)[:, None]
+mu = m / rms(m) * .062; mu *= (1 + .7 * np.exp(-np.maximum(np.arange(N) / sr - 1.2, 0) / 1.5))[:, None]; w8 = 8 * sr; print('müzik seviyesi 8 sn aralıklarla (dB):', [round(float(20 * np.log10(rms(mu[i:i + w8]) + 1e-9))) for i in range(0, N, w8)]); o = mu * (1 - .60 * e) + fx * (1 - .25 * e) + a; k = int(1.6 * sr); o[-k:] *= np.linspace(1, 0, k)[:, None]
 db = lambda x: 20 * np.log10(rms(x) + 1e-9); sp = e[:, 0] > .9; print('ses %.1f dB, altında müzik %.1f dB, boşlukta müzik %.1f dB' % (db(a[sp]), db((mu * (1 - .6 * e))[sp]), db((mu * (1 - .6 * e))[~sp])))
 raw = sys.argv[1] + '.raw.wav'; subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'f32le', '-ar', str(sr), '-ac', '2', '-i', '-', '-c:a', 'pcm_f32le', raw], input=o.astype('f4').tobytes())
 subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', raw, '-af', 'loudnorm=I=-14.5:TP=-1.5:LRA=11,aresample=48000', sys.argv[1]]); subprocess.run(['rm', '-f', raw]); print('ok', len(o) / sr)
