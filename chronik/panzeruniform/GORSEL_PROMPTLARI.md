@@ -21,6 +21,8 @@
 | `15_Panzer_Staubwolke.jpg` | 1200x793 | Siyah silüetler uzaktan seçiliyor (kamuflaj) | Büyüt + renklendir | 2 |
 | `16_Knoetel_Leibhusar_1899.jpg` | 1200x1600 | Flamada kurukafa olan süvari çizimi | DOKUNMA, ben canlandırırım | - |
 
+**08 HAZIR:** yapay zekâ servisi bu fotoğrafı engelledi, yerelde büyütülüp renklendirildi: `gorsel/renkli/08_Offizier_Portraet_1941_renk.jpg` (2048x3192). Başka servise verme.
+
 **Kurallar:** Yüz, duruş ve kadraj aynı kalır. Hiçbir şey eklenmez, silinmez, yeniden çizilmez. Semboller bulanıklaştırılmaz. Çıktı en az 3000 px. Adın sonuna `_renk` (renklendirilen) ya da `_hd` (yalnızca büyütülen) ekle.
 
 ### 01 ve 02: orijinal renkli, renklendirme YOK
