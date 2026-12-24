@@ -17,9 +17,8 @@ class Stapel(Ikili):
     def kare(s, t, D):
         o = np.zeros((H, W, 3), 'u1'); n = len(s.L); hh = H / n
         for j, f in enumerate(s.L):
-            a = ss((t - s.gir[j]) / .5)
-            if a <= 0: continue
-            g = f.kare(t, D); c = int((H - hh) / 2); y = int(j * hh); q = g[c:c + int(hh) + 1]; q = q[:H - y]; xo = int((1 - a) * 90) * (1 if j % 2 else -1); q = np.roll(q, xo, 1) if xo else q; o[y:y + q.shape[0]] = (q * a).astype('u1')
+            a = ss((t - s.gir[j]) / .5)   # sırası gelmeyen yarı siyah kalmaz: koyu ön görüntü
+            g = f.kare(t, D); c = int((H - hh) / 2); y = int(j * hh); q = g[c:c + int(hh) + 1]; q = q[:H - y]; o[y:y + q.shape[0]] = (q * (.24 + .76 * a)).astype('u1')
         for j in range(1, n): cv2.line(o, (0, int(j * hh)), (W, int(j * hh)), (30, 24, 18), 6)
         return o
 class EinschlagD(Einschlag):
