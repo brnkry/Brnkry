@@ -44,7 +44,7 @@ Yeni oturum önce bu dosyayı, sonra `CLAUDE.md` ve `chronik/DERSLER.md` dosyala
 - Kurgu kodu `kod/kurgu/`: `sahneler.py` (çekim listesi), `motor.py` (görüntü türleri), `kurgu.py` (geçişler, yazılar), `ton.py` (ses miksi), `lauf.sh` (parça parça render). Üç başlı ışık testi ve vuruş: `kod/licht_einschlag.py` (Blender).
 - Boran'ın kuralları: altyazı yok, whoosh az, aynı fotoğraf kendi üstüne bindirilmez, yabancı dildeki kitap satırının Almancası kâğıda yazılır.
 - v3: girişte ve sondaki asker fotoğrafında yaka videosu tarzı vurgu (`glanz.py`: siyah beyaz zemin, renkli ve parlayan parça), kitap sayfaları okunacak kadar uzun kalır. Sıradaki: Boran onaylayınca Facebook için 9:16 (üst alt siyah yok).
-- Kapak ve başlık: `stahlhelm/thumbnails/README.md` (3 seçenek, Boran seçecek).
+- Kapak ve başlık: `stahlhelm/thumbnails/README.md` (2 seçenek, yeşil ve turkuaz stil).
 - Boran istediğinde yükleme paketi (müze ve fotoğraf kaynakları açıklamaya girer).
 
 ## Diğer açık işler

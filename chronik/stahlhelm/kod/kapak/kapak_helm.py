@@ -1,8 +1,8 @@
-# Stahlhelm filmi kapakları: python3 kapak_helm.py KESIM_KLASORU YIKINTI_KLASORU anton.woff CIKTI_KLASORU [1 2 3]
-# 1 = tek asker, soru ve ok   2 = İngiliz ve Alman miğferi yan yana   3 = reddedilen Amerikan miğferi (Dean, Model 5)
+# Stahlhelm filmi kapakları: python3 kapak_helm.py KESIM_KLASORU YIKINTI_KLASORU barlow900italic.woff CIKTI_KLASORU [1 2]
+# 1 = tek asker, soru ve ok   2 = İngiliz ve Alman miğferi yan yana
 import cv2, numpy as np, sys
 from PIL import Image, ImageDraw, ImageFont
-KD, YD, FN, OD = sys.argv[1:5]; NR = sys.argv[5:] or ['1', '2', '3']
+KD, YD, FN, OD = sys.argv[1:5]; NR = sys.argv[5:] or ['1', '2']
 W, H = 2560, 1440; X, Y = np.meshgrid(np.arange(W, dtype='f4'), np.arange(H, dtype='f4'))
 blur = lambda a, s: cv2.GaussianBlur(a, (0, 0), s)
 def gur(sx, sy, seed, k=6, d=.55):
@@ -26,55 +26,40 @@ def figur(c, ad, sc, dx, dy, weich=0., hell=1.15, satt=1.12, maske=None, glanz=.
     P = P * hell; P = np.where(P > .62, .62 + .36 * np.tanh((P - .62) / .36), P); g = P.mean(2, keepdims=True); P = np.clip(g + (P - g) * satt, 0, 1); P = P * (.80 + .27 * P)
     rim = np.clip((1 - blur(a, 16)) * 2.0 - .3, 0, 1) * a; P = 1 - (1 - P) * (1 - rim[..., None] * glanz * np.float32([1., .90, .78]))      # soğuk kenar ışığı
     c = c * (1 - .55 * blur(np.roll(a, 14, 0), 40))[..., None]; return c * (1 - a[..., None]) + P * a[..., None], a
-def rand(w, r, amp):
-    o = np.zeros(int(w), 'f4')
-    for i, f in enumerate((7, 16, 40, 110, 300)): o += np.interp(np.arange(int(w)), np.linspace(0, w, f), r.normal(0, 1, f)) * .62 ** i
-    return o * amp * .55
-def yirtik(x, y, w, h, seed, amp=11):
-    r = np.random.default_rng(seed); q = np.zeros((H, W), 'f4'); u, l, so, sa = rand(w, r, amp), rand(w, r, amp), rand(h, r, amp), rand(h, r, amp); n, m = np.arange(0, int(w), 3), np.arange(0, int(h), 3)
-    p = np.concatenate([np.stack([x + n, y + u[n]], 1), np.stack([x + w + sa[m], y + m], 1), np.stack([x + n, y + h + l[n]], 1)[::-1], np.stack([x + so[m], y + m], 1)[::-1]]); cv2.fillPoly(q, [np.int32(p * 8)], 1, cv2.LINE_AA, 3); return q
-PAPIER, ROT, SCHWARZ, WEISS = (.70, .80, .85), (.035, .03, .62), (.055, .05, .06), (.92, .96, .98)
-def serit(c, t, x, y, hm, bg, fg, seed, wi=-2.6, mitte=None, py=30, px=46):
-    f = ImageFont.truetype(FN, 400); b = f.getbbox('H'); f = ImageFont.truetype(FN, int(400 * hm / (b[3] - b[1]))); b, bh = f.getbbox(t), f.getbbox('H'); w, h = b[2] - b[0] + 2 * px, bh[3] - bh[1] + 2 * py
-    if mitte is not None: x = mitte - w / 2
-    R = cv2.getRotationMatrix2D((x + w / 2, y + h / 2), -wi, 1); don = lambda q: cv2.warpAffine(q, R, (W, H), flags=cv2.INTER_LINEAR)
-    g, kn = don(yirtik(x, y, w, h, seed)), don(yirtik(x - 5, y - 5, w + 11, h + 11, seed + 50, 13)); m = Image.new('L', (W, H)); ImageDraw.Draw(m).text((x + px - b[0], y + py - bh[1]), t, 255, f); m = don(np.asarray(m, 'f4') / 255)
-    for s, v, k in ((20, .8, (22, 12)), (4, .5, (6, 4))): c = c * (1 - v * blur(np.roll(kn, k, (0, 1)), s))[..., None]
-    kg = (np.float32([.74, .82, .86]) * (.90 + .14 * LIF)[..., None]).clip(0, 1); c = c * (1 - kn[..., None]) + kg * kn[..., None]
-    c = c * (1 - g[..., None]) + (np.float32(bg) * (.82 + .28 * LEK + .14 * (DOKU - .5) + .05 * LIF)[..., None]).clip(0, 1) * g[..., None]
-    q = (m * (.8 + .2 * np.clip((DOKU - .27) * 9, 0, 1)))[..., None]; return c * (1 - q) + np.float32(fg) * q, (x, y, w, h)
-def pfeil(c, p0, p1, p2, g0=22, g1=44, kopf=132):                               # kırmızı fırça oku, siyah kenar, beyaz dış çizgi
-    p0, p1, p2 = map(np.float64, (p0, p1, p2)); yn = (p2 - p1) / np.linalg.norm(p2 - p1); e2 = p2 - yn * kopf * 1.05; t = np.linspace(0, 1, 160)[:, None]; e = (1 - t) ** 2 * p0 + 2 * t * (1 - t) * p1 + t ** 2 * e2
-    tg = np.gradient(e, axis=0); tg /= np.linalg.norm(tg, axis=1)[:, None]; n = np.stack([-tg[:, 1], tg[:, 0]], 1); g = g0 + (g1 - g0) * t; g_ = g + np.interp(np.arange(160), np.linspace(0, 160, 30), np.random.default_rng(3).normal(0, 1.5, 30))[:, None]
-    dk = np.array([-yn[1], yn[0]]); u = e[-1]; ok = np.zeros((H, W), 'f4')
-    for p in (np.concatenate([e + n * g_, (e - n * g)[::-1]]), np.array([p2, u + dk * kopf - yn * 40, u + dk * 30, u - dk * 30, u - dk * kopf - yn * 40])): cv2.fillPoly(ok, [np.int32(p * 8)], 1, cv2.LINE_AA, 3)
-    el = lambda r: cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (r, r)); ws, kn = cv2.dilate(ok, el(27)), None
-    c = c * (1 - .75 * blur(np.roll(ws, (16, 8), (0, 1)), 16))[..., None]; c = c * (1 - ws[..., None]) + .96 * ws[..., None]
-    f = np.float32([.05, .04, .86]) * (.80 + .30 * LEK + .15 * (DOKU - .5))[..., None]; return c * (1 - ok[..., None]) + f.clip(0, 1) * ok[..., None]
-def stempel(c, t, cx, cy, hm, wi, seed=4):                                     # kırmızı lastik damga
-    f = ImageFont.truetype(FN, 400); b = f.getbbox('H'); f = ImageFont.truetype(FN, int(400 * hm / (b[3] - b[1]))); m = Image.new('L', (W, H)); d = ImageDraw.Draw(m); w = d.textlength(t, f) + (len(t) - 1) * 14; bh = f.getbbox('H'); x = cx - w / 2
-    for z in t: d.text((x, cy - (bh[1] + bh[3]) / 2), z, 255, f); x += d.textlength(z, f) + 14
-    a, h = w / 2 + 62, hm / 2 + 54; d.rounded_rectangle((cx - a, cy - h, cx + a, cy + h), 26, outline=255, width=24); m = cv2.warpAffine(np.asarray(m, 'f4') / 255, cv2.getRotationMatrix2D((cx, cy), -wi, 1), (W, H))
-    v = .80 + .2 * np.clip((gur(34, 34, seed, 4) - .30) * 9, 0, 1); v *= np.clip((gur(420, 300, 12) - .12) * 6, .55, 1); hof = cv2.dilate(m, np.ones((9, 9))); c = c * (1 - .55 * blur(hof, 9))[..., None]
-    q = (m * v)[..., None]; return c * (1 - q) + np.float32([.06, .05, .84]) * q
+TUERKIS, WEISS, DUNKEL = (.80, .93, .16), (.98, .985, .98), (.085, .075, .03)
+def schrift(c, t, x, y, hm, fg):                                               # eğik, temiz yazı; koyu kalınlık ve yumuşak gölge
+    f = ImageFont.truetype(FN, 400); b = f.getbbox('H'); f = ImageFont.truetype(FN, int(400 * hm / (b[3] - b[1]))); b, bh = f.getbbox(t), f.getbbox('H'); m = Image.new('L', (W, H)); ImageDraw.Draw(m).text((x - b[0], y - bh[1]), t, 255, f); m = np.asarray(m, 'f4') / 255
+    k = m.copy()
+    for i in range(1, 15): k = np.maximum(k, np.roll(m, (i, i), (0, 1)))
+    k = cv2.dilate(k, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (13, 13))); c = c * (1 - .75 * blur(np.roll(k, (12, 8), (0, 1)), 22))[..., None]; c = c * (1 - k[..., None]) + np.float32(DUNKEL) * k[..., None]
+    return c * (1 - m[..., None]) + np.float32(fg) * m[..., None], x + b[2] - b[0], y + hm
+def poly(p):
+    q = np.zeros((H, W), 'f4'); cv2.fillPoly(q, [np.int32(np.float64(p) * 8)], 1, cv2.LINE_AA, 3); return q
+def pfeil(c, p0, p1, p2, g0=20, g1=40, kopf=130):                              # düz turkuaz ok, koyu dış çizgi
+    p0, p1, p2 = map(np.float64, (p0, p1, p2)); yn = (p2 - p1) / np.linalg.norm(p2 - p1); e2 = p2 - yn * kopf * 1.1; t = np.linspace(0, 1, 160)[:, None]; e = (1 - t) ** 2 * p0 + 2 * t * (1 - t) * p1 + t ** 2 * e2
+    tg = np.gradient(e, axis=0); tg /= np.linalg.norm(tg, axis=1)[:, None]; n = np.stack([-tg[:, 1], tg[:, 0]], 1); g = g0 + (g1 - g0) * t; dk = np.array([-yn[1], yn[0]])
+    ok = np.maximum(poly(np.concatenate([e + n * g, (e - n * g)[::-1]])), poly([p2, e2 + dk * kopf - yn * 26, e2 - yn * 10, e2 - dk * kopf - yn * 26])); k = cv2.dilate(ok, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (31, 31)))
+    c = c * (1 - .7 * blur(np.roll(k, (14, 8), (0, 1)), 16))[..., None]; c = c * (1 - k[..., None]) + np.float32(DUNKEL) * k[..., None]; return c * (1 - ok[..., None]) + np.float32(TUERKIS) * ok[..., None]
+def lichtkante(c, pk):                                                         # filmdeki gibi parlayan miğfer kenarı
+    pk = np.float64(pk); s = np.r_[0, np.cumsum(np.hypot(*np.diff(pk, axis=0).T))]; u = np.linspace(0, s[-1], 500); e = np.stack([np.interp(u, s, pk[:, i]) for i in (0, 1)], 1); e = np.stack([np.convolve(np.pad(e[:, i], 14, 'edge'), np.ones(29) / 29, 'valid') for i in (0, 1)], 1)
+    m = np.zeros((H, W), 'f4'); cv2.polylines(m, [np.int32(e * 8)], False, 1, 9, cv2.LINE_AA, 3); m = blur(m, .8)
+    for s_, v in ((60, 5.), (24, 2.4), (8, 1.1)): c = 1 - (1 - c.clip(0, 1)) * (1 - (blur(m, s_) * v).clip(0, .8)[..., None] * np.float32(TUERKIS))
+    return c * (1 - m[..., None]) + np.float32([.97, 1., .90]) * m[..., None]
 def ende(c, ad):
     c = c + RN.normal(0, .010, (H, W, 1)); cv2.imwrite(f'{OD}/{ad}.jpg', (np.clip(c, 0, 1) * 255).astype('u1'), [1, 93])
 vig = lambda c, v=.34: c * (1 - v * np.clip((X / W * 2 - 1) ** 2 + (Y / H * 2 - 1) ** 2 - .7, 0, 1.3))[..., None]
 if '1' in NR:
-    c = grund('leipzig_ruinen_178.png', (.98, .90, .82)); c, _ = figur(c, '07.png', 1.04, 930, -75, 0, 1.42, .84, knack=.7); c = vig(c)
-    c, a = serit(c, 'WARUM DIESE', 70, 95, 190, PAPIER, SCHWARZ, 3); c, b = serit(c, 'FORM?', 95, a[1] + a[3] - 16, 320, ROT, WEISS, 14)
-    c = pfeil(c, (520, 850), (600, 1200), (1215, 885)); ende(c, 'Stahlhelm_1_Warum_diese_Form')
+    c = grund('leipzig_ruinen_178.png', (.66, .80, .58), hell=.92); c = c * (.55 + .75 * np.exp(-(((X - 1750) / 900) ** 2 + ((Y - 620) / 700) ** 2)))[..., None]
+    sc, dx, dy = 1.04, 930, -75; c, _ = figur(c, '07.png', sc, dx, dy, 0, 1.42, .84, knack=.7); c = vig(c)
+    K = [(277, 842), (290, 825), (350, 812), (450, 800), (560, 793), (660, 793), (740, 788), (800, 776), (850, 752), (920, 708), (980, 672), (1030, 650), (1100, 640), (1200, 637), (1300, 642), (1380, 650), (1440, 658), (1480, 672), (1502, 690)]
+    c = lichtkante(c, [(x * sc + dx, y * sc + dy) for x, y in K])
+    c, _, y = schrift(c, 'WARUM', 80, 110, 235, WEISS); c, _, y = schrift(c, 'DIESE', 80, y + 48, 235, WEISS); c, _, y = schrift(c, 'FORM?', 80, y + 52, 300, TUERKIS)
+    c = pfeil(c, (640, 1235), (1090, 1330), (1212, 872), 20, 38, 104); ende(c, 'Stahlhelm_1_Warum_diese_Form')
 if '2' in NR:
-    r = np.random.default_rng(9); tx = np.interp(np.arange(H), np.linspace(0, H, 60), np.cumsum(r.normal(0, 7, 60))) + 1262 + rand(H, r, 16) - np.arange(H) * .03; tx -= tx.mean() - 1262
-    lm = np.clip(tx[:, None] - X, 0, 1).astype('f4'); rm = 1 - lm
-    A = grund('san_pietro_rauchsaeule.png', (.80, .92, 1.0), hell=1.0); B = grund('leipzig_ruinen_178.png', (1.05, .92, .80), True)
-    A, _ = figur(A, '13m.png', .63, -30, 40, 1.5, 1.2, .95, knack=.6); B, _ = figur(B, '15m.png', .63, 1262, 22, 1.5, 1.2, .95, knack=.6)
-    c = A * lm[..., None] + B * rm[..., None]; c = vig(c); d = np.abs(X - tx[:, None]); pb = np.clip(17 + rand(H, r, 9)[:, None] - d, 0, 1).astype('f4')
-    c = c * (1 - .7 * blur(np.roll(pb, 8, 1), 14))[..., None]; c = c * (1 - pb[..., None]) + (np.float32([.86, .92, .95]) * (.92 + .1 * LIF)[..., None]).clip(0, 1) * pb[..., None]
-    c = c * (1 - .97 * np.clip((Y - 1090) / 205, 0, 1) ** 1.4)[..., None]                    # unten ins Dunkel, Schulterkante verschwindet
-    c, a = serit(c, 'WELCHER SCHÜTZT', 0, 1046, 112, PAPIER, SCHWARZ, 3, -1.6, 1240, 22); c, b = serit(c, 'BESSER?', 0, a[1] + a[3] - 12, 172, ROT, WEISS, 14, -1.6, 1240, 24)
-    ende(c, 'Stahlhelm_2_Welcher_schuetzt_besser')
-if '3' in NR:
-    c = grund('leipzig_ruinen_178.png', (1.0, .92, .84), True, .8); c, _ = figur(c, '06m.png', 1.62, 800, -235, 0, 1.15, 1., knack=.8); c = vig(c)
-    c, a = serit(c, 'DIESER HELM WAR', 60, 110, 134, PAPIER, SCHWARZ, 3, py=26); c, b = serit(c, 'ZU DEUTSCH', 60, a[1] + a[3] - 14, 215, ROT, WEISS, 14)
-    c = stempel(c, 'ABGELEHNT', 1700, 1215, 180, -7); ende(c, 'Stahlhelm_3_Zu_deutsch')
+    xs = lambda y: 1320 - (y - 560) * .10; lm = np.clip(xs(Y) - X, 0, 1); A = grund('san_pietro_rauchsaeule.png', (.95, .84, .70), hell=1.05); B = grund('leipzig_ruinen_178.png', (.66, .84, .60), True)
+    A, _ = figur(A, '13k.png', .63, -50, 40, 1.5, 1.2, .95, knack=.6); B, _ = figur(B, '15k.png', .63, 1300, 22, 1.5, 1.2, .95, knack=.6); c = vig(A * lm[..., None] + B * (1 - lm)[..., None])
+    d = np.abs(X - xs(Y)); c = c * (1 - .6 * np.exp(-(d / 34) ** 2))[..., None]; q = np.clip(9 - d, 0, 1)[..., None]; c = c * (1 - q) + np.float32(WEISS) * q
+    b = poly([(-20, 1150), (W + 20, 1112), (W + 20, H + 20), (-20, H + 20)]); c = c * (1 - .6 * blur(b, 26))[..., None]; c = c * (1 - b[..., None]) + np.float32([.17, .17, .075]) * b[..., None]
+    l = poly([(-20, 1140), (W + 20, 1102), (W + 20, 1114), (-20, 1152)]); c = c * (1 - l[..., None]) + np.float32(TUERKIS) * l[..., None]
+    c, x, _ = schrift(c, 'WELCHER SCHÜTZT', 70, 1212, 152, WEISS); c, x, _ = schrift(c, 'BESSER?', x + 54, 1212, 152, TUERKIS); print('x', x)
+    c = pfeil(c, (1424, 1075), (1412, 950), (1424, 762), 26, 32, 80); ende(c, 'Stahlhelm_2_Welcher_schuetzt_besser')
