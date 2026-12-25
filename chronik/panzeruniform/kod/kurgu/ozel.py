@@ -34,7 +34,7 @@ def _hazir():
     rng = np.random.default_rng(4); n = sum(cv2.resize(rng.normal(0, 1, (9 * 2 ** i, 16 * 2 ** i)).astype('f4'), (w, h), interpolation=2) / 1.8 ** i for i in range(6)); n /= np.abs(n).max(); d = np.minimum(*[np.sqrt(((X - u) / .155) ** 2 + ((Y - v) / .25) ** 2) for u, v in (CL, CR)]); _O['v'] = (im, cl_.clip(0, 255), d + n * .34, X, Y)
 class Oel:
     """aynı damla iki kumaşta: düşer, yayılır; siyahta parlaklık söner. fall: çarpma .95 sn"""
-    TH = .95
+    TH = .95; yol = pq = None
     def __init__(s, art, k0, k1): s.art, s.k0, s.k1, s.v = art, k0, k1, 0.
     def kare(s, t, D):
         if not _O: _hazir()
@@ -50,5 +50,7 @@ class Oel:
             for u, v in (CL, CR):
                 y = lerp(-.16, v, p); w0, h0 = .016, .050 + .030 * p; q = np.sqrt(((X - u) / (w0 * (1 - .35 * np.clip((y - Y) / h0, 0, 1)))) ** 2 + ((Y - y) / h0) ** 2); m = np.clip((1.05 - q) / .22, 0, 1)[..., None]; sh = np.exp(-(((X - u - .05 * (1 - p)) / (.02 + .05 * (1 - p))) ** 2 + ((Y - v) / (.03 + .06 * (1 - p))) ** 2))[..., None]; o *= 1 - .55 * p * sh
                 kc = np.float32((14, 26, 44)) * (.7 + .8 * np.clip((X - u) / w0, -1, 1)[..., None]); pr = np.exp(-(((X - u + w0 * .35) / (w0 * .22)) ** 2 + ((Y - y + h0 * .15) / (h0 * .35)) ** 2))[..., None] * 210; o = o * (1 - m) + (kc + pr) * m
-        p = cl(t / D); e = ss(p) * .6 + p * .4; k0 = [lerp(x, y, e) for x, y in zip(s.k0, s.k1)]; k = 1 / k0[2]; tx, ty = W / 2 - k0[0] * W * k, H / 2 - k0[1] * H * k; tx, ty = min(0, max(W - W * k, tx)), min(0, max(H - H * k, ty)); o = cv2.warpAffine(np.clip(o, 0, 255).astype('u1'), np.float32([[k, 0, tx], [0, k, ty]]), (W, H), flags=2, borderMode=1)
+        p = cl(t / D); e = ss(p) * .6 + p * .4; k0 = [lerp(x, y, e) for x, y in zip(s.k0, s.k1)]
+        if s.yol: k0 = s.yol(t); p = s.pq(t) + .5
+        k = 1 / k0[2]; tx, ty = W / 2 - k0[0] * W * k, H / 2 - k0[1] * H * k; tx, ty = min(0, max(W - W * k, tx)), min(0, max(H - H * k, ty)); o = cv2.warpAffine(np.clip(o, 0, 255).astype('u1'), np.float32([[k, 0, tx], [0, k, ty]]), (W, H), flags=2, borderMode=1)
         lx = lerp(.35, .60, p) * W; l = .74 + .42 * np.exp(-((mo.xx - lx) / 760) ** 2 - ((mo.yy - H * .48) / 620) ** 2); return np.clip(soguk(o, .75) * l[..., None], 0, 255).astype('u1')

@@ -7,21 +7,10 @@ def gur(h, w, s, sd=0): r = np.random.default_rng(sd + 40); return cv2.resize(r.
 def norm(z, k): z = np.float32(z); x, y = cv2.Sobel(z, 5, 1, 0, ksize=3) / 8 * k, cv2.Sobel(z, 5, 0, 1, ksize=3) / 8 * k; q = 1 / np.sqrt(1 + x * x + y * y); return -x * q, -y * q, q
 smax = lambda a, b, k=.05: np.maximum(a, b) + np.maximum(k - np.abs(a - b), 0) ** 2 / (4 * k)
 def rozet(n=1150):
-    """metal rozet: görseldeki metal baş, kemikler gerçek "Danziger" rozetindeki gibi kısa ve başın arkasında, mat çinko tonu"""
-    k = cv2.imread(KG + '/../kap/kd/schaedel.png', -1).astype('f4'); P = lambda q: B(pol(790, 800, q), 1.)
-    kopf = P([(448, 47), (560, 62), (640, 115), (688, 190), (699, 260), (682, 340), (642, 400), (612, 440), (560, 446), (500, 436), (458, 440), (447, 493), (390, 480), (330, 455), (272, 408), (281, 390), (300, 360), (291, 325), (262, 305), (235, 285), (232, 255), (255, 243), (262, 215), (285, 150), (340, 88), (400, 55)])
-    z = n / 690; T = np.arange(n, dtype='f4') / z; X, Y = np.meshgrid(T, T); al = k[..., 3] / 255; cx, cy = 345., 300.
-    # baş: 24 derece doğrultulur, yandan görünen sağ şakak daraltılır, tepe çenenin üstüne ortalanır
-    t = np.radians(24); x = X - cx; y = Y - cy; x = x + .10 * np.clip(-y, -60, 230) * .55 + np.where(x > 95, (x - 95) * .32, 0); mx = 440 + x * np.cos(t) - y * np.sin(t); my = 268 + x * np.sin(t) + y * np.cos(t); hm = lambda q: cv2.remap(np.float32(q), np.float32(mx), np.float32(my), cv2.INTER_CUBIC)
-    m = (hm(kopf * al)).clip(0, 1); HC = hm(k[..., :3])
-    # kemikler: aynı kemiğin dört aynası, ağız hizasında çaprazlanır
-    bm = P([(398, 492), (440, 508), (548, 584), (622, 590), (618, 662), (560, 708), (486, 712), (480, 640), (392, 516)]) * al; w0 = np.radians(48); C = np.zeros((n, n, 3), 'f4'); A = np.zeros((n, n), 'f4'); kx, ky = cx - 6, cy + 132; W0 = np.radians(27)
-    for sx, sy in ((-1, -1), (1, -1), (-1, 1), (1, 1)):
-        u = (X - kx) * sx; v = (Y - ky) * sy; r = u * np.cos(W0) + v * np.sin(W0) - 44; q = -u * np.sin(W0) + v * np.cos(W0); bx = 395 + r * np.cos(w0) - q * np.sin(w0); by = 488 + r * np.sin(w0) + q * np.cos(w0); f = lambda d: cv2.remap(np.float32(d), np.float32(bx), np.float32(by), cv2.INTER_CUBIC); g = f(bm).clip(0, 1); sh = B(np.roll(g, (int(5 * z), int(3 * z)), (0, 1)), 6 * z)
-        c = f(k[..., :3]) * (.80 if sy < 0 else .94); C = C * (1 - .6 * sh)[..., None]; C = C * (1 - g[..., None]) + c * g[..., None]; A = np.maximum(A, g)
-    sh = B(np.roll(m, (int(6 * z), int(4 * z)), (0, 1)), 9 * z); C = C * (1 - .80 * sh)[..., None]; C = C * (1 - m[..., None]) + HC * m[..., None]; A = np.maximum(A, m)
-    l = C.mean(2) / 255; l = np.clip((l - .04) * 1.12, 0, 1) ** .92; l = l - .22 * np.clip(l - .62, 0, 1); pat = 1 + .055 * gur(n, n, 34, 5) + .04 * gur(n, n, 9, 6) + .025 * gur(n, n, 2, 8); l = np.clip(l * pat, 0, 1); l += .9 * (l - B(l, 2.2)) * .5
-    Z = B(l, 5) * .35 + .65 * np.clip(cv2.distanceTransform((A > .5).astype('u1'), 2, 5) / (n * .17), 0, 1) ** .5; return np.dstack([(l * 232)[..., None] * np.float32((.99, 1., .985)), A * 255]).astype('f4'), np.clip(Z, 0, 1)
+    """gerçek "Danziger" rozeti: Boran'ın fotoğrafından büyütülmüş, kumaştan ayrılmış (dosya depoda yok, KG/../ciz)"""
+    k = cv2.imread(KG + '/../ciz/rozet_l.png', -1).astype('f4'); a = k[..., 3]; y, x = np.nonzero(a > 128); q = 1070 / (x.max() - x.min()); M = np.float32([[q, 0, n / 2 - q * (x.min() + x.max()) / 2], [0, q, n / 2 - q * (y.min() + y.max()) / 2]])
+    k[..., :3] *= (a / 255)[..., None]; k = cv2.warpAffine(k, M, (n, n), flags=cv2.INTER_AREA); a = k[..., 3:] / 255; c = k[..., :3] / np.maximum(a, .02); l = c.mean(2) / 255
+    Z = B(l, 6) * .30 + .70 * np.clip(cv2.distanceTransform((a[..., 0] > .5).astype('u1'), 2, 5) / (n * .17), 0, 1) ** .5; return np.dstack([c.clip(0, 250), a * 255]).astype('f4'), np.clip(Z, 0, 1)
 def tuch(h, w, sd=0):
     """siyah yün keçe: lif lif"""
     r = np.random.default_rng(sd); z = gur(h, w, 2.2, sd) * .5 + gur(h, w, 5, sd + 1) * .7 + gur(h, w, 60, sd + 2) * .35; f = np.zeros((h, w), 'u1')
@@ -53,7 +42,7 @@ def main():
     na = np.zeros((h, w), 'u1'); cs, _ = cv2.findContours((d > 76).astype('u1'), 0, 1); c = cs[0][:, 0]; s = np.r_[0, np.cumsum(np.hypot(*np.diff(c, axis=0).T))]
     for a in np.arange(0, s[-1] - 30, 38): cv2.line(na, *[tuple(int(np.interp(a + o, s, c[:, i])) for i in (0, 1)) for o in (0, 24)], 255, 4, 16)
     q = B(na.astype('f4') / 255, 1.); t = t * (1 - .5 * B(np.roll(q, 3, 0), 4))[..., None]; t = t * (1 - q[..., None] * .8) + q[..., None] * .8 * np.float32((74, 74, 72))
-    g = 570 / 1150; r = cv2.resize(b, None, fx=g, fy=g, interpolation=3); rz = cv2.resize(bz, r.shape[1::-1]); n = r.shape[0]; x0, y0 = 680 - n // 2, 740 - n // 2; A = np.zeros((h, w), 'f4'); A[y0:y0 + n, x0:x0 + n] = r[..., 3] / 255; Q = np.zeros((h, w, 3), 'f4'); Q[y0:y0 + n, x0:x0 + n] = r[..., :3]; t = t * (1 - .8 * B(np.roll(A, (16, 13), (0, 1)), 12))[..., None]; t = t * (1 - A[..., None]) + Q * A[..., None]; Z = np.full((h, w), .35, 'f4') * np.clip(d / 40, 0, 1); Z[y0:y0 + n, x0:x0 + n] += rz * .6; yaz('c_heer', t, m, Z)
+    g = 450 / 1150; r = cv2.resize(b, None, fx=g, fy=g, interpolation=3); rz = cv2.resize(bz, r.shape[1::-1]); n = r.shape[0]; x0, y0 = 684 - n // 2, 745 - n // 2; A = np.zeros((h, w), 'f4'); A[y0:y0 + n, x0:x0 + n] = r[..., 3] / 255; Q = np.zeros((h, w, 3), 'f4'); Q[y0:y0 + n, x0:x0 + n] = r[..., :3]; t = t * (1 - .8 * B(np.roll(A, (16, 13), (0, 1)), 12))[..., None]; t = t * (1 - A[..., None]) + Q * A[..., None]; Z = np.full((h, w), .35, 'f4') * np.clip(d / 40, 0, 1); Z[y0:y0 + n, x0:x0 + n] += rz * .6; yaz('c_heer', t, m, Z)
     # SS: siyah yün, kenarsız er yaması (levha oranı 314 x 210)
     h, w = 960, 1500; PL = [(60, 80), (1160, 80), (1440, 880), (340, 880)]; PR = [(w - x, y) for x, y in PL]
     def basis(P, sd): m = form(h, w, P, 13); return rand(tuch(h, w, sd), m), m

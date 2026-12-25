@@ -33,6 +33,12 @@ for j in R:
     for w in range(a0, b0): Z.append([T[w], round(max(0, t[w] * sr - i0 + pos) / sr, 3)]); NT.append(T[w])
     out.append(g); pos += len(g); x = int(EX.get(j, 0) * sr); out.append(np.zeros(x, 'f4')); pos += x; prev = j
 o = np.concatenate(out); k = np.nonzero(np.abs(o) > .004)[0][-1]; o = o[:k + int(.4 * sr)]
+# kesimden kalan iki yabancı hece çıkar, uzun boşluk 1 saniyeye iner (saniye, son saatte: başı, sonu, sonraki kelimenin gerçek yeri)
+SIL = [(26.33, 27.02, 27.30), (105.72, 106.30, 106.55), (None, 243.16, 243.36)]; r_ = np.sqrt(np.convolve(o ** 2, np.ones(960) / 960, 'same'))
+for a, b, yer in SIL[::-1]:
+    if a is None: i = int((b + .1) * sr); q = np.nonzero(r_[:i] > .01)[0][-1] / sr; a = b - (yer - q - .70)
+    i, j = int(a * sr), int(b * sr); f = 480; L = o[:i].copy(); M = o[j:].copy(); L[-f:] *= np.linspace(1, 0, f); M[:f] *= np.linspace(0, 1, f); o = np.concatenate([L, M]); k = min(range(len(Z)), key=lambda n: abs(Z[n][1] - yer) + (0 if Z[n][0] in ('Die', 'Auch', 'Dieses') else 9)); Z[k][1] = yer
+    for z in Z[k:]: z[1] = round(z[1] - (b - a), 3)
 subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'f32le', '-ar', str(sr), '-ac', '1', '-i', '-', KG + '/stimme.wav'], input=o.tobytes())
 json.dump(Z, open(os.path.dirname(os.path.abspath(__file__)) + '/zaman.json', 'w'), ensure_ascii=False); open(D + 'script_de.txt', 'w').write(' '.join(NT) + '\n')
 assert all(q[1] >= p[1] - .001 for p, q in zip(Z, Z[1:])), [(p, q) for p, q in zip(Z, Z[1:]) if q[1] < p[1]]

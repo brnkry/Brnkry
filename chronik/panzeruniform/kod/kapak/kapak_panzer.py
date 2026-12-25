@@ -42,16 +42,15 @@ if NR0=='1':
     kr=np.zeros((H,W),'f4'); cv2.circle(kr,(int(1140*sc+dx+HK[0]),int(478*sc+dy+HK[1])),HK[2],1,-1,16); kr=blur(kr,4)[...,None]; c=c*(1-kr)+blur(c,10)*kr
     m=blur(cv2.warpAffine(np.clip(cv2.imread(f'{KD}/rosa08.png',0).astype('f4')/255*2.2-.3,0,1),np.float32([[sc,0,dx],[0,sc,dy]]),(W,H),flags=cv2.INTER_AREA),1.2); c=glut(c,m,ROSA,ROSA*1.03,.5)
     # Totenkoepfe genau dort und so geneigt, wie die echten auf den Kragenspiegeln sitzen (Fotokoordinaten)
-    for cx,cy,ex,ey in ((412,2030,(325,-88),(150,-565)),(1481,2028,(310,122),(-14,-590))):
-        k=cv2.imread(f'{KD}/schaedel.png',-1).astype('f4')/255; h,w=k.shape[:2]; ex,ey=np.float64(ex)/325,np.float64(ey)/585; t=np.radians(22); up=np.array([[np.cos(t),np.sin(t)],[-np.sin(t),np.cos(t)]])     # Schaedel aufrecht drehen
-        g=.186*sc*TK; A=np.stack([ex,-ey],1)@up*g; T=np.array([cx*sc+dx,cy*sc+dy])-A@np.array([w*.51,h*.47]); q=cv2.warpAffine(blur(k,.40/g),np.float32(np.c_[A,T]),(W,H),flags=cv2.INTER_LINEAR); s,a=q[...,:3],q[...,3]
-        l=s.mean(2,keepdims=True); l=np.clip((l-.10)*1.55,0,1)**.9; s=l*np.float32([.93,.94,.95]); c=c*(1-.75*blur(np.roll(a,(4,-3),(0,1)),3.5))[...,None]; c=c*(1-.35*blur(a,12))[...,None]; c=c*(1-a[...,None])+s*a[...,None]
+    for cx,cy,wi in ((406,2036,6.),(1476,2014,0.)):     # echtes Abzeichen, gleich gross, genau in der Mitte der Paspellinien (wie im Film)
+        k=cv2.imread(f'{KD}/kopf_echt.png',-1).astype('f4')/255; h,w=k.shape[:2]; g=108/1070*sc; k[...,:3]*=k[...,3:]; T=cv2.getRotationMatrix2D((w/2,h/2),-wi,g); T[:,2]+=(cx*sc+dx-w/2,cy*sc+dy-h/2); q=cv2.warpAffine(blur(k,.40/g),np.float32(T),(W,H),flags=cv2.INTER_LINEAR); a=q[...,3]; s=q[...,:3]/np.maximum(a,.02)[...,None]
+        l=np.clip((s.mean(2,keepdims=True)-.05)*1.3,0,1)**.85; s=l*np.float32([.93,.94,.95]); c=c*(1-.75*blur(np.roll(a,(4,3),(0,1)),3.5))[...,None]; c=c*(1-.35*blur(a,12))[...,None]; c=c*(1-a[...,None])+s*a[...,None]
     c=vig(c); c,_,y=schrift(c,'WARUM',84,190,190,WEISS); c,_,y=schrift(c,'SCHWARZ?',84,y+(62 if VAR!='kasten' else 84),190,AKZ)
     c=pfeil(c,(520,1030),(830,1275),(1222,1262),20,38,100); ende(c,'Panzer_1_Warum_schwarz_'+VAR)
 if NR0=='2':
-    sc,dx,dy=1.17,215,-285; t=cv2.imread(f'{KD}/tuch.png').astype('f4')/255; t=cv2.warpAffine(t,np.float32([[sc,0,dx],[0,sc,dy]]),(W,H),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REFLECT)
+    sc,dx,dy=1.17,215,-285; t=cv2.imread(f'{KD}/tuch_echt.jpg').astype('f4')/255; t=cv2.warpAffine(t,np.float32([[sc,0,dx],[0,sc,dy]]),(W,H),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REFLECT)
     g=t.mean(2,keepdims=True); rosa=np.clip((t[...,2]-t[...,1]-.10)/.08,0,1); rosa=blur(rosa,3)[...,None]; c=(g*np.float32((1.03,1.,.97))*2.0)*(1-rosa)+np.clip(t*1.35,0,1)*rosa
-    k=cv2.imread(f'{KD}/schaedel.png',-1); full=np.zeros((1512,2688),'f4'); full[410:410+k.shape[0],930:930+k.shape[1]]=k[...,3]/255; a=cv2.warpAffine(full,np.float32([[sc,0,dx],[0,sc,dy]]),(W,H))
+    k=cv2.imread(f'{KD}/kopf_echt.png',-1).astype('f4')/255; n=700; T=cv2.getRotationMatrix2D((575,575),-6,n/1150); T[:,2]+=(1362-575,775-575); a=cv2.warpAffine(blur(k[...,3],.8),np.float32([[sc*T[0,0],sc*T[0,1],sc*T[0,2]+dx],[sc*T[1,0],sc*T[1,1],sc*T[1,2]+dy]]),(W,H),flags=cv2.INTER_AREA)
     b=zemin('bg_5_2.png',0,250,1.,5,.9); u=np.clip((X-(1330-(Y-700)*.42))/60,0,1)
     m=blur(cv2.warpAffine(np.uint8(rosa[...,0]>.45),np.float32([[1,0,0],[0,1,0]]),(W,H)).astype('f4'),2); g3=g; n,lb,st,_=cv2.connectedComponentsWithStats((m>.3).astype('u1')); m=m*np.isin(cv2.dilate(lb.astype('u2'),np.ones((9,9))),[i for i in range(1,n) if st[i,4]>9000])
     c=c*np.clip((X-60)/520,.12,1)[...,None]

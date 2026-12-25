@@ -13,29 +13,56 @@ def bul(ph, a=0):
 KI = []; a = 0
 for s in S: a = bul(s[0], a); KI.append(a); a += 1
 SES = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', KG + '/stimme.wav'], capture_output=True, text=True).stdout); SON = SES + 2.4
-ST = [0.] + [max(0, T[k] - .12) for k in KI[1:]]; EN = ST[1:] + [SON]; NF = int(SON * FPS)
+# geçiş süreleri; sahne, sözünden biraz önce başlar ki yeni görüntü söz söylendiğinde yerinde olsun
+DUR = dict(c=0, g=0, f=.80, p=.90, s=1.25, l=1.05, d=.90, b=1.20, w=.60, k=.95, q=.85); TAIL = 1.4
+ST = [0.] + [max(0, T[k] - .12 - .38 * DUR[S[j + 1][3]]) for j, k in enumerate(KI[1:])]; EN = ST[1:] + [SON]; NF = int(SON * FPS)
 ICE = (169, 196, 230); BEY = (240, 244, 250)
 def ic(j, ph, d=.35):
     """ifade -> sahne içi saniye"""
     if not ph: return d
     e = KI[j + 1] if j + 1 < len(KI) else len(WD); k = bul(ph, KI[j]); assert k < e + 1, (S[j][0], ph); return max(.1, T[k] - ST[j] - .08)
-def sinir(v):
+from scipy.interpolate import PchipInterpolator
+from scipy.ndimage import gaussian_filter1d
+class Yol:
+    """kesintisiz kamera: duraklar tek yumuşak eğriye bağlanır; sahne sınırında ne yer ne hız sıçrar"""
+    def __init__(s, P, a, b, sinir=None, sg=.40):
+        X, Q = [], []
+        for t, k in P:
+            if not X or t > X[-1] + .15: X.append(t); Q.append(k)
+        t = np.arange(a - 2, b + 2, .01); Q = np.array(Q, 'f8'); Q[:, 2] = np.log(Q[:, 2]); u = PchipInterpolator(X, Q)(np.clip(t, X[0], X[-1])) if len(P) > 2 else Q[0] + (Q[-1] - Q[0]) * ((np.clip(t, a, b) - a) / (b - a))[:, None]
+        if len(P) > 2: u = gaussian_filter1d(u, sg * 100, axis=0, mode='nearest')
+        u[:, 2] = np.exp(u[:, 2]); s.t0 = a - 2; s.u = np.array([sinir(k) for k in u]) if sinir else u
+        if sinir: s.u = gaussian_filter1d(s.u, 25, axis=0, mode='nearest')
+    def __call__(s, T): x = min(max(0., (T - s.t0) * 100), len(s.u) - 1.001); i = int(x); return s.u[i] + (s.u[i + 1] - s.u[i]) * (x - i)
+def sinirla(v):
     """kamera fotoğrafın dışına taşmasın (kenarda koyu şerit olmaz)"""
     h, w = yukle(v.n)[0].shape[:2]; at = min(1., 62 / max(1e-3, abs(v.par[0]) + W * .5 * v.dz)) * (abs(v.par[0]) + W * .5 * v.dz) / 2 + 6; ay = abs(v.par[1]) / 2 + H * .25 * v.dz + 6
-    def g(k): u, y, z = k; z = min(z, .995 / (1 + 2 * ay / H), .995 * w / h * H / (W + 2 * at)); a = z * h / H * (W / 2 + at) / w; b = z * (.5 + ay / H); return min(max(u, a), 1 - a), min(max(y, b), 1 - b), z
-    v.k0, v.k1 = g(v.k0), g(v.k1)
-SINIR = [j for j, s in enumerate(S) for v in [s[1].bg if type(s[1]) is Stapel else s[1]] if type(v) is Foto for a in [(v.k0, v.k1)] if sinir(v) or max(abs(x - y) for p, q in zip(a, (v.k0, v.k1)) for x, y in zip(p, q)) > .002]
+    def g(k): u, y, z = k[:3]; z = min(z, .995 / (1 + 2 * ay / H), .995 * w / h * H / (W + 2 * at)); a = z * h / H * (W / 2 + at) / w; b = z * (.5 + ay / H); return min(max(u, a), 1 - a), min(max(y, b), 1 - b), z
+    return g
+def gorunen(j): v = S[j][1]; return v.bg if type(v) is Stapel else v
+GR_ = []
+for j, s in enumerate(S):
+    if type(gorunen(j)) in (Foto, Belge, Oel): GR_[-1].append(j) if s[3] == 'g' else GR_.append([j])
+for G_ in GR_:
+    vs = [gorunen(j) for j in G_]; assert all(v.__dict__.get('n') == vs[0].__dict__.get('n') for v in vs); a, b = ST[G_[0]], EN[G_[-1]] + TAIL; P = []
+    for j, v in zip(G_, vs):
+        k0, k1 = ([*v.k0, v.aci[0]], [*v.k1, v.aci[1]]) if type(v) is Belge else (v.k0, v.k1); D = EN[j] - ST[j]; P += [(ST[j], k0)] if j == G_[0] else []; P.append((EN[j] + (TAIL if j == G_[-1] else 0), k1))
+    f = vs[0]
+    for v in vs:
+        if type(v) is Foto: v.par, v.dz = f.par, f.dz; v.zmin = min(k[1][2] for k in P)
+    y = Yol(P, a, b, sinirla(f) if type(f) is Foto else None)
+    for j, v in zip(G_, vs): v.yol = (lambda q: lambda t: y(t + q))(ST[j]) if 0 else (lambda t, q=ST[j], y=y: y(t + q)); v.pq = (lambda t, q=ST[j], a=a, b=b: min(1., max(0., (t + q - a) / (b - a))) - .5)
 OP = lambda j: S[j][1] if type(S[j][1]) is Foto and S[j][1].n == 'p08.jpg' else None
 for j, s in enumerate(S):
     v = s[1]
     if type(v) is Foto:
         v.D = EN[j] - ST[j]
-        if s[3] == 'g': v.on = S[j - 1][1].k1
     if type(v) is Belge: v.vur = [(*q[:4], ic(j, q[4]) if isinstance(q[4], str) else q[4]) for q in v.vur]
+    if type(v) is Belge and s[3] == 'g': v.vur = [(*q[:4], q[4] - (ST[j] - ST[j - 1])) for q in S[j - 1][1].vur] + v.vur
     if type(v) is Stapel: v.t0 = ic(j, v.ph); v.bg.D = EN[j] - ST[j]
     if type(v) is Miger and v.gir: v.gir = [ic(j, g) if isinstance(g, str) else g for g in v.gir]
     if type(v) is Oel and v.art in ('feld', 'schwarz'): v.v = ST[j] - ST[[i for i, q in enumerate(S) if type(q[1]) is Oel][0]]
-    if getattr(v, 'rel', 0): v.hl = (lambda v: lambda t: ([('RELIEF', v.n, cl(t / v.D), yukle(v.n)[0].shape[:2])], 1.))(v)
+    if getattr(v, 'rel', 0): v.hl = (lambda v: lambda t: ([('RELIEF', v.n, v.pq(t) + .5, yukle(v.n)[0].shape[:2])], 1.))(v)
 # --- parlayan parçalar: [ad, başlangıç, bitiş]; 0 = önceki sahneden sürer, -1 = sahne başından
 OL = []; KO = {}
 for j, s in enumerate(S):
@@ -52,7 +79,7 @@ def vurgu(j):
     def f(t):
         T0 = ST[j] + t; li = []
         for n, a, b in OL:
-            if a < T0 < b + (.5 if bag(b) else 0) and any(ST[k] <= T0 + .6 and EN[k] >= a - 1.1 for k in (j,)): li.append((n, ss((T0 - a) / .4) * (1 - ss((T0 - b) / .5)), T0 - a))
+            if a < T0 < b + (.5 if bag(b) else 9) and any(ST[k] <= T0 + .6 and EN[k] >= a - 1.1 for k in (j,)): li.append((n, ss((T0 - a) / .4) * (1 - (ss((T0 - b) / .5) if bag(b) else 0)), T0 - a))
         return li, lerp(o, h, ss((T0 - ilk) / .6))
     return f
 for j in KO: S[j][1].hl = vurgu(j)
@@ -75,25 +102,34 @@ def ust(im, j, t):
         elif k == 'Y':
             for x, tx, m in ((540, y[1], .25), (1390, y[2], max(.5, g.gir[1] + .15))): bas(im, tx, x, 850, 60, 700, .12, BEY, 1, (t - m) / .5, 'c')
 _r = np.random.default_rng(8); RK = sum(cv2.resize(_r.random((3 * 2 ** n, 5 * 2 ** n)).astype('f4'), (W, H), interpolation=2) / 1.7 ** n for n in range(6)); RK = (RK - RK.min()) / (RK.max() - RK.min())
-def ham(j, t): return S[j][1].kare(max(0, t), EN[j] - ST[j])
-def zoomla(im, z): return cv2.warpAffine(im, np.float32([[z, 0, W / 2 * (1 - z)], [0, z, H / 2 * (1 - z)]]), (W, H), flags=1, borderMode=2)
+def ham(j, t): v = S[j][1]; D = EN[j] - ST[j]; return v.kare(max(0, t), D if type(v) in (Foto, Belge) else D + TAIL)
+def zoomla(im, z, dx=0, dy=0): return cv2.warpAffine(im, np.float32([[z, 0, W / 2 * (1 - z) + dx], [0, z, H / 2 * (1 - z) + dy]]), (W, H), flags=1, borderMode=2)
+def dalgin(im, r):   # netlik kaybı, parlak yerler açılır
+    if r < .6: return im
+    k = 4 if r > 5 else 2; q = cv2.resize(im, (W // k, H // k), interpolation=3).astype('f4') / 255; q = cv2.GaussianBlur(q ** 1.8, (0, 0), r / k); return (cv2.resize(q, (W, H)) ** (1 / 1.8) * 255).clip(0, 255).astype('u1')
+def karis(a, b, m): return np.clip(a * (1 - m) + b * m, 0, 255)
 def kare(i):
-    t = i / FPS; j = max(k for k in range(len(S)) if ST[k] <= t + 1e-6); tt = t - ST[j]; g = S[j][3]; im = ham(j, tt).copy(); DU = dict(c=0, g=0, o=0, f=.40, p=.80, s=1.05, l=.95, d=.60, b=.70)[g]
+    t = i / FPS; j = max(k for k in range(len(S)) if ST[k] <= t + 1e-6); tt = t - ST[j]; g = S[j][3]; im = ham(j, tt).copy(); DU = DUR[g]
     if j and tt < DU:
-        p = tt / DU
-        if g == 'f': im = cv2.convertScaleAbs(im, alpha=1 + .55 * (1 - p) ** 2, beta=22 * (1 - p) ** 2)
-        else:
-            pr = lambda: ham(j - 1, EN[j - 1] - ST[j - 1] + tt); e = ss(p)
-            if g == 'd': im = cv2.addWeighted(pr(), 1 - e, im, e, 0)
-            elif g == 'p': im = cv2.addWeighted(zoomla(pr(), 1 + .10 * e), 1 - e, zoomla(im, 1.07 - .07 * eo(p)), e, 0)   # içine süzülme
-            elif g == 's':   # duman: eski görüntü sis gibi dağılır
-                m = np.clip((e * 1.5 - RK) / .42, 0, 1)[..., None]; k = 4 * m * (1 - m); im = np.clip(pr() * (1 - m) + im * m + k * np.array((34, 28, 24), 'f4') * (1 - p), 0, 255).astype('u1')
-            elif g == 'l':   # ışık süzülür, arkasından yeni görüntü gelir
-                x0 = lerp(-500, W + 500, e); q = xx + (yy - H / 2) * .35; m = np.clip((x0 - q) / 420 + .5, 0, 1)[..., None]; k = np.exp(-((q - x0) / 300) ** 2)[..., None]; im = np.clip(pr() * (1 - m) + im * m + k * np.array((92, 78, 66), 'f4') * math.sin(math.pi * p), 0, 255).astype('u1')
-            elif g == 'b': im = cv2.addWeighted(zoomla(pr(), 1 + .16 * e), 1 - e, zoomla(im, 1.10 - .10 * eo(p)), e, 0)   # bölüm: hızlanan iç içe geçiş, siyah ara yok
+        p = tt / DU; e = ss(p); on = ham(j - 1, EN[j - 1] - ST[j - 1] + tt); yon = 1 if j % 2 else -1
+        if g == 'd': im = cv2.addWeighted(zoomla(on, 1 + .04 * e), 1 - e, zoomla(im, 1.04 - .04 * eo(p)), e, 0)
+        elif g in 'pb':   # içine süzülme: iki görüntü aynı yöne büyür
+            q = .13 if g == 'p' else .20; r = 9 if g == 'b' else 4; im = cv2.addWeighted(dalgin(zoomla(on, 1 + q * e), r * e), 1 - e, dalgin(zoomla(im, 1 + q * .7 * (1 - eo(p))), r * (1 - e)), e, 0)
+        elif g == 'q':   # netlik kayar: eski bulanıklaşır, yenisi bulanıktan netleşir
+            q = ss((p - .22) / .56); im = cv2.addWeighted(dalgin(zoomla(on, 1 + .03 * e), 26 * ss(p / .6)), 1 - q, dalgin(zoomla(im, 1.05 - .05 * eo(p)), 26 * (1 - ss((p - .35) / .65))), q, 0)
+        elif g == 's':   # duman: eski görüntü sis gibi dağılır
+            m = np.clip((e * 1.55 - RK) / .55, 0, 1)[..., None]; m = m * m * (3 - 2 * m); k = 4 * m * (1 - m); im = np.clip(zoomla(on, 1 + .05 * e) * (1 - m) + zoomla(im, 1.06 - .06 * eo(p)) * m + k * np.array((34, 28, 24), 'f4') * (1 - p), 0, 255).astype('u1')
+        elif g == 'l':   # ışık süzülür, arkasından yeni görüntü gelir
+            x0 = lerp(-700, W + 700, e); q = xx + (yy - H / 2) * .35; m = np.clip((x0 - q) / 760 + .5, 0, 1)[..., None]; m = m * m * (3 - 2 * m); k = np.exp(-((q - x0) / 340) ** 2)[..., None]; im = np.clip(on * (1 - m) + zoomla(im, 1.05 - .05 * eo(p)) * m + k * np.array((92, 78, 66), 'f4') * math.sin(math.pi * p), 0, 255).astype('u1')
+        elif g == 'k':   # objektifin önünden geçen karanlık: kesme gölgenin içinde kaybolur
+            x0 = lerp(-1050, W + 1050, p * .5 + e * .5); q = (xx if yon > 0 else W - xx) + (yy - H / 2) * .22; m = np.clip((x0 - q) / 260 + .5, 0, 1)[..., None]; k = 1 - np.clip((700 - np.abs(q - x0)) / 420, 0, 1); k = (k * k * (3 - 2 * k))[..., None]; d = 34 * yon * p; im = np.clip((zoomla(on, 1.03, d) * (1 - m) + zoomla(im, 1.04 - .04 * eo(p), -34 * yon * (1 - eo(p))) * m) * (.03 + .97 * k), 0, 255).astype('u1')
+        elif g == 'w':   # hızlı kamera kayması: iki görüntü aynı hareketin iki ucu
+            q = p * p * p * (p * (6 * p - 15) + 10); v = 30 * p * p * (1 - p) ** 2 / 1.875; s = W * .62; n = int(230 * v) | 1; A = zoomla(on, 1.02, -yon * s * q); B_ = zoomla(im, 1.02 - .02 * eo(p), yon * s * (1 - q)); m = ss((p - .34) / .32); im = cv2.addWeighted(A, 1 - m, B_, m, 0); im = cv2.blur(cv2.blur(im, (n, 1)), (max(1, n // 2) | 1, 1)) if n > 2 else im
+        elif g == 'f':   # işaret tabancası ateşlenir: ışık namludan açılır, söndüğünde yeni görüntü
+            a = ss(p / .28) * (1 - ss((p - .30) / .70)); r = np.hypot(xx - .50 * W, yy - .40 * H); R_ = 120 + 1700 * ss(p / .34); G_ = np.exp(-(r / R_) ** 2)[..., None]; m = ss((p - .20) / .22); im = np.clip(karis(on.astype('f4'), zoomla(im, 1.05 - .05 * eo(p)).astype('f4'), m) + (G_ * .85 + .25) * a * np.array((255, 246, 236), 'f4'), 0, 255).astype('u1')
     im = bitir(im, i)
-    son = EN[j] - ST[j] - tt; 
-    if j + 1 < len(S) and S[j + 1][3] == 'g' and son < .4: tm = im.copy(); ust(im, j, tt); q = ss(son / .4); im = cv2.addWeighted(im, q, tm, 1 - q, 0)
+    son = EN[j] - ST[j] - tt
+    if j + 1 < len(S) and son < .32: tm = im.copy(); ust(im, j, tt); q = ss(son / .32); im = cv2.addWeighted(im, q, tm, 1 - q, 0)
     else: ust(im, j, tt)
     return im
 def haupt():

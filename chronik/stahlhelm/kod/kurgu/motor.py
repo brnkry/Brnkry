@@ -60,20 +60,21 @@ class Foto:
     def __init__(s, n, k0, k1, par=(46, 10), dz=.05, f=None, sat=.80, isik=None, renk=True, br=1.):
         s.__dict__.update(n=n, k0=k0, k1=k1, par=par, dz=dz, f=f, sat=sat, isik=isik, br=br); s.g = None
     hl = None   # vurgu: hl(t) -> ([(parça, güç, süre)], karartma)
+    yol, pq, zmin = None, None, None   # yol(t): sahneler boyunca kesintisiz kamera; pq(t): derinlik kaymasının yeri (-.5 .. .5)
     on, D = None, 1.   # on: aynı fotoğraftaki önceki kameranın son yeri (kesme yerine tek çekimde süzülür)
     def cam(s, p):
         e = ss(p); c = [lerp(a, b, e) for a, b in zip(s.k0, s.k1)]
         if s.on: q = cl(p * s.D / min(1.5, .75 * s.D)); q = q ** 3 * (q * (6 * q - 15) + 10); c = [lerp(s.on[0], c[0], q), lerp(s.on[1], c[1], q), math.exp(lerp(math.log(s.on[2]), math.log(c[2]), q))]
         return c
-    def yer(s, u, v, p): im, _ = yukle(s.n); h, w = im.shape[:2]; c = s.cam(p); sc = c[2] * h / H; return ((u - c[0]) * w / sc + W / 2, (v - c[1]) * h / sc + H / 2)
+    def yer(s, u, v, p): im, _ = yukle(s.n); h, w = im.shape[:2]; c = s.yol(p * s.D) if s.yol else s.cam(p); sc = c[2] * h / H; return ((u - c[0]) * w / sc + W / 2, (v - c[1]) * h / sc + H / 2)
     def kare(s, t, D):
         p = cl(t / D); im, d = yukle(s.n)
         if s.g is None:
             s.g = soguk(im[..., :3], s.sat); s.b = cv2.GaussianBlur(cv2.resize(s.g, (240, 135)), (0, 0), 9)
-            zz = min(s.k0[2], s.k1[2]); px = H / (zz * d.shape[0])   # ekran pikseli / derinlik pikseli
+            zz = s.zmin or min(s.k0[2], s.k1[2]); px = H / (zz * d.shape[0])   # ekran pikseli / derinlik pikseli
             s.PF = min(1., 62 / max(1e-3, abs(s.par[0]) + W * .5 * s.dz)); atl = s.PF * (math.hypot(*s.par) + W * .5 * s.dz); s.dd = cv2.GaussianBlur(d, (0, 0), max(1., .62 * atl / px))   # kenar katlanmasın
         d = s.dd
-        h, w = s.g.shape[:2]; c = s.cam(p); sc = c[2] * h / H; q = (p - .5); gx, gy = np.meshgrid(np.linspace(0, W, 241), np.linspace(0, H, 136)); gx, gy = gx.astype('f4') - W / 2, gy.astype('f4') - H / 2
+        h, w = s.g.shape[:2]; c = s.yol(t) if s.yol else s.cam(p); sc = c[2] * h / H; q = s.pq(t) if s.pq else (p - .5); gx, gy = np.meshgrid(np.linspace(0, W, 241), np.linspace(0, H, 136)); gx, gy = gx.astype('f4') - W / 2, gy.astype('f4') - H / 2
         X, Y = c[0] * w + gx * sc, c[1] * h + gy * sc; dx, dy = s.par[0] * q * s.PF, s.par[1] * q * s.PF; dzz = s.dz * s.PF; Z = np.full_like(X, .5); dh, dw = d.shape
         for _ in range(4): Xs, Ys = X - (dx + gx * dzz * q) * sc * (Z - .5) * 2, Y - (dy + gy * dzz * q) * sc * (Z - .5) * 2; Z = cv2.remap(d, (Xs * dw / w).astype('f4'), (Ys * dh / h).astype('f4'), 1, borderMode=cv2.BORDER_REPLICATE)
         up = lambda m: cv2.resize(m.astype('f4'), (W + 16, H + 16))[8:-8, 8:-8]; mx, my = up(Xs), up(Ys); o = cv2.remap(s.g, mx, my, cv2.INTER_LINEAR if sc > 1 else cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
@@ -119,7 +120,7 @@ class Miger:
 SRC = {'A': 'yt_TfVoyq6dRz4.mp4', 'C': 'ancre2.mp4', 'D': '111-m-60-r1_HD_2Mbps.mp4', 'E': 'youtube-WCj2iuaLruo.webm', 'F': '../teslim/Clip_02_M1916_Nahaufnahme.mp4', **{f'N{i}': f'nk{i}.mp4' for i in range(6)}}
 BOX = {'A': (150, 90, 975, 548), 'C': (256, 130, 1430, 804), 'D': (256, 130, 1430, 804), 'E': (252, 235, 1416, 796), 'F': (22, 125, 596, 335), 'N': (20, 125, 600, 337)}
 class Film:
-    def __init__(s, k, t0, hiz=1., box=None, z=(1.0, 1.06), dy=0, br=1.): s.__dict__.update(k=k, t0=t0, hiz=hiz, box=box or BOX[k[0]], z=z, br=br, cap=None, i=-1, lv=None); s.box = (s.box[0], s.box[1] + dy, *s.box[2:])
+    def __init__(s, k, t0, hiz=1., box=None, z=(1.0, 1.06), dy=0, br=1., son=1e9): s.__dict__.update(enson=son, k=k, t0=t0, hiz=hiz, box=box or BOX[k[0]], z=z, br=br, cap=None, i=-1, lv=None); s.box = (s.box[0], s.box[1] + dy, *s.box[2:])
     def ham(s, ts):
         if s.cap is None: s.cap = cv2.VideoCapture(KG + '/../film/' + SRC[s.k]); s.fps = s.cap.get(5)
         n = max(0, int(ts * s.fps + .02))
@@ -130,12 +131,13 @@ class Film:
             if s.i == n: _, s.son = s.cap.retrieve()
         return s.son
     def kare(s, t, D):
-        im = s.ham(s.t0 + t * s.hiz); x, y, w, h = s.box; z = lerp(*s.z, cl(t / D)); w2, h2 = w / z, h / z; M = np.float32([[W / w2, 0, -(x + (w - w2) / 2) * W / w2], [0, H / h2, -(y + (h - h2) / 2) * H / h2]]); g = cv2.warpAffine(cv2.cvtColor(im, 6), M, (W, H), flags=cv2.INTER_CUBIC, borderMode=1)
+        im = s.ham(min(s.enson, s.t0 + t * s.hiz)); x, y, w, h = s.box; z = lerp(*s.z, cl(t / D)); w2, h2 = w / z, h / z; M = np.float32([[W / w2, 0, -(x + (w - w2) / 2) * W / w2], [0, H / h2, -(y + (h - h2) / 2) * H / h2]]); g = cv2.warpAffine(cv2.cvtColor(im, 6), M, (W, H), flags=cv2.INTER_CUBIC, borderMode=1)
         if s.lv is None: s.lv = np.percentile(g[::6, ::6], (1, 99.3))
         a, b = s.lv; b = max(b, a + 70); g = cv2.convertScaleAbs(g, alpha=222 * s.br / (b - a), beta=-a * 222 * s.br / (b - a) + 6); g = cv2.addWeighted(g, 1.35, cv2.GaussianBlur(g, (0, 0), 2.2), -.35, 0); return cv2.LUT(cv2.cvtColor(g, 8), GL)
 # --- belge: ahşap masada sayfa. vur = mavi fosfor [(x0,y0,x1,y1,sn)], tr = kâğıda işlenen Almanca çeviri [(metin,u,v,genişlik,sn)]
 _DK = [None]
 class Belge:
+    yol, pq = None, None
     def __init__(s, n, k0, k1, aci=(-3, 2), egim=.22, vur=(), sat=.10, tr=(), net=(), bula=True, br=1.02): s.__dict__.update(br=br, n=n, k0=k0, k1=k1, aci=aci, egim=egim, vur=vur, sat=sat, tr=tr, net=net, bula=bula and (len(vur) + len(tr) > 0)); s.g = None
     def hazir(s):
         im, _ = yukle(s.n); g = cv2.convertScaleAbs(soguk(im[..., :3], s.sat), alpha=s.br); h, w = g.shape[:2]; s.g = g
@@ -161,7 +163,9 @@ class Belge:
         for x0, y0, a, gl, nl, t0, sz in s.yz:
             if t <= t0: continue
             hh, ww = a.shape; q = np.arange(ww, dtype='f4')[None] / ww; ln = np.clip(((np.arange(hh, dtype='f4') - sz * .6) / (sz * 1.12)).astype('i4'), 0, nl - 1)[:, None]; m = np.clip(((t - t0 - ln * .28) / .75 * 1.2 - q) / .2, 0, 1).astype('f4'); R = g[y0:y0 + hh, x0:x0 + ww].astype('f4'); G = (gl * m * .80)[..., None]; R += (np.array((226, 220, 212), 'f4') - R) * G; A = (a * m * .96)[..., None]; R += (np.array((98, 40, 14), 'f4') - R) * A; g[y0:y0 + hh, x0:x0 + ww] = np.clip(R, 0, 255)
-        e = ss(p) * .65 + p * .35; u, v, z = [lerp(a, b, e) for a, b in zip(s.k0, s.k1)]; r = math.radians(lerp(*s.aci, e)); c, q = math.cos(r), math.sin(r); K = H / (z * h)
+        e = ss(p) * .65 + p * .35; u, v, z = [lerp(a, b, e) for a, b in zip(s.k0, s.k1)]; r = lerp(*s.aci, e)
+        if s.yol: u, v, z, r = s.yol(t); p = s.pq(t) + .5
+        r = math.radians(r); c, q = math.cos(r), math.sin(r); K = H / (z * h)
         def P(pts):
             o = []
             for X, Y in pts: a, b = (X - u * w) * K, (Y - v * h) * K; a, b = a * c - b * q, a * q + b * c; d = 1 - s.egim * b / H; o.append((W / 2 + a / d, H / 2 + b * (1 - s.egim * .4) / d))
