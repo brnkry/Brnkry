@@ -150,3 +150,4 @@ Her yeni video (Shorts veya uzun) başlamadan önce bu dosyayı oku.
 - Boran düz geçiş istemiyor: duman, ışık, netlik kayması, içine süzülme gibi film geçişleri, art arda aynısı gelmeden. AI gibi duran masa görseli yerine gerçek belge.
 - Kaldırılan cümlelerden kalan hece kırıntıları seste aranır; cümleler arası boşluk en çok 1 saniye.
 - Nişanı elle çizme: gerçek fotoğrafı büyüt, kes, çizgilerin tam ortasına iki yakada eşit boyda koy.
+- Ekran yazısı sahnenin son kelimesine bağlanınca okunmadan kayboluyor (Panzer v2, 23. sn). Render'dan önce her yazının okunur süresi ölçülür, en az yaklaşık 1,5 sn olmalı.

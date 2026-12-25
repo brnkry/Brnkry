@@ -60,9 +60,10 @@ Yeni oturum önce bu dosyayı, sonra `CLAUDE.md` ve `chronik/DERSLER.md` dosyala
 ## Sinematik harita filmi
 - `kino1939/`: "September 1939", 30 sn deneme (uzaydan Polonya'ya, cephe, bölünme). Tamamen kodla, ayrıntılar `kino1939/NOTLAR.md`. Geri bildirim bekleniyor.
 
-## Siyah Panzer üniforması (film v2, Boran'ın görmesi bekleniyor)
+## Siyah Panzer üniforması (film v3, Boran'ın görmesi bekleniyor)
 Klasör: `chronik/panzeruniform/`. Senaryo `SENARYO_v5.md`, 5:29, 1920x1080, 95 sahne, başlık kartı yok. Kod `kod/kurgu/` (ses.py, gorsel.py, yama.py, sahneler.py, lauf.sh, ton.py, srt.py), ses ölçüleri `SES_SEVIYELERI.md`, altyazılar `untertitel/`.
 - v2: kurukafa Boran'ın gönderdiği gerçek "Danziger" rozet fotoğrafından (elle çizim reddedildi). Fotoğrafın kaynağı ve hakkı belli değil: rozet kesiti ve yeni kapaklar DEPOYA KONMAZ (depo herkese açık), yüklemeden önce kaynağı sorulacak.
 - Aynı fotoğrafta süren sahneler (`'g'`) `kurgu.py` içindeki `Yol` ile tek kesintisiz kamera; geçişler `DUR` tablosunda (duman, ışık, netlik, gölge, hızlı kayma, silah parlaması).
+- v3: yakadaki iki kurukafa gerçek çiftteki gibi (aynı kalıp, ayna gibi zıt eğik: bizde sol yaka `rozet_r`, sağ yaka `rozet_l`; Boran onayladı). Yazılar `plan()` ile sahneden bağımsız, her biri yaklaşık 1,5 sn okunur; "GEHEIM" kaldırıldı.
 - `F6_zeitlupe.mp4`: F6 klibinin ilk 4,5 saniyesi ffmpeg minterpolate ile 90 kareye çıkarıldı.
 - Sırada: Boran'ın onayı, sonra `metadata.md` yükleme paketi. Portre CC BY-SA: açıklamada kaynak yazılacak; 11 ve 12 numaralı fotoğrafların hakları kontrol edilecek.
