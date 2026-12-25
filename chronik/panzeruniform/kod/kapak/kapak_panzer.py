@@ -36,15 +36,20 @@ if NR0=='1':
     p=lambda q,ox,oy:[((ox+x*.4667)*sc+dx,(oy+y*.4667)*sc+dy) for x,y in q]
     L=p([(515,195),(338,232),(300,380),(190,800),(215,835),(540,740),(572,700),(698,180),(680,160),(515,195)],200,1810); R=p([(270,390),(264,110),(300,86),(410,160),(600,218),(622,480),(640,790),(610,806),(290,690),(248,660),(270,390)],1270,1810)
     k8=cv2.imread(f'{KD}/p08.png',-1); f8=k8[...,:3].astype('f4')/255; l8=f8.mean(2,keepdims=True); dk=np.clip((.42-l8)/.16,0,1)*np.clip((.22-(f8.max(2,keepdims=True)-f8.min(2,keepdims=True)))/.06,0,1); f8=f8*(1-.42*dk)
-    for x0,y0,x1,y1 in ((345,1965,478,2085),(1405,1965,1558,2075)):     # unlesbaren hellen Fleck durch Tuch ersetzen
+    for x0,y0,x1,y1 in ((345,1965,478,2085),(1412,1968,1546,2078)):     # unlesbaren hellen Fleck durch Tuch ersetzen
         z=np.zeros(f8.shape[:2],'u1'); cv2.ellipse(z,((x0+x1)//2,(y0+y1)//2),((x1-x0)//2,(y1-y0)//2),0,0,360,255,-1); u=cv2.inpaint((f8*255).clip(0,255).astype('u1'),z,5,cv2.INPAINT_TELEA).astype('f4')/255; r=blur(np.random.default_rng(2).normal(0,1,f8.shape[:2]).astype('f4'),1.5)[...,None]*.012; z=cv2.GaussianBlur(z.astype('f4')/255,(0,0),4)[...,None]; f8=f8*(1-z)+(u+r)*z
     f8=f8; a8=k8[...,3]*np.clip(np.arange(2048)/170,0,1)[None]; cv2.imwrite(f'{KD}/p08d_{VAR}.png',np.dstack([(f8*255).clip(0,255).astype('u1'),a8.astype('u1')])); c,_=figur(c,f'p08d_{VAR}.png',sc,dx,dy,0,.98,1.18,knack=.55,glanz=.22)
     kr=np.zeros((H,W),'f4'); cv2.circle(kr,(int(1140*sc+dx+HK[0]),int(478*sc+dy+HK[1])),HK[2],1,-1,16); kr=blur(kr,4)[...,None]; c=c*(1-kr)+blur(c,10)*kr
-    m=blur(cv2.warpAffine(np.clip(cv2.imread(f'{KD}/rosa08.png',0).astype('f4')/255*2.2-.3,0,1),np.float32([[sc,0,dx],[0,sc,dy]]),(W,H),flags=cv2.INTER_AREA),1.2); c=glut(c,m,ROSA,ROSA*1.03,.5)
+    ro=cv2.imread(f'{KD}/rosa08.png',0); ro[1955:2090,1412:1538]=0
+    m=blur(cv2.warpAffine(np.clip(ro.astype('f4')/255*2.2-.3,0,1),np.float32([[sc,0,dx],[0,sc,dy]]),(W,H),flags=cv2.INTER_AREA),1.2); c=glut(c,m,ROSA,ROSA*1.03,.5)
     # Totenkoepfe genau dort und so geneigt, wie die echten auf den Kragenspiegeln sitzen (Fotokoordinaten)
+    SAGK=1.26
     for yan,cx,cy in (('r',410,2036),('l',1483,2014)):     # echtes Paar: spiegelbildlich geneigt, gleich gross, Mitte der Paspellinien (wie im Film)
         k=cv2.imread(f'{KD}/rozet_{yan}.png',-1).astype('f4')/255; k[...,:3]*=k[...,3:]; y_,x_=np.nonzero(k[...,3]>.5); o_=(x_.min(),y_.min()); u_=(x_.max(),y_.max()); qx,qy=108*sc/(u_[0]-o_[0]),97*sc/(u_[1]-o_[1]); q=cv2.warpAffine(blur(k,.40/qx),np.float32([[qx,0,cx*sc+dx-qx*(o_[0]+u_[0])/2],[0,qy,cy*sc+dy-qy*(o_[1]+u_[1])/2]]),(W,H),flags=cv2.INTER_LINEAR); a=q[...,3]; s=q[...,:3]/np.maximum(a,.02)[...,None]
-        l=np.clip((s.mean(2,keepdims=True)-.05)*1.3,0,1)**.85; s=l*np.float32([.93,.94,.95]); c=c*(1-.75*blur(np.roll(a,(4,3),(0,1)),3.5))[...,None]; c=c*(1-.35*blur(a,12))[...,None]; c=c*(1-a[...,None])+s*a[...,None]
+        l=np.clip((s.mean(2,keepdims=True)-.05)*1.3,0,1)**.85; m_=a>.9; PQ=np.linspace(0,100,41); lq=np.percentile(l[m_],PQ)
+        if yan=='r': HQ=lq
+        else: l=np.interp(l,lq+np.arange(41)*1e-6,HQ*SAGK).astype('f4')   # rechter Schädel glänzt genau wie der linke; SAGK gleicht die Vignette aus
+        s=l*np.float32([.93,.94,.95]); c=c*(1-.75*blur(np.roll(a,(4,3),(0,1)),3.5))[...,None]; c=c*(1-.35*blur(a,12))[...,None]; c=c*(1-a[...,None])+s*a[...,None]
     c=vig(c); c,_,y=schrift(c,'WARUM',84,190,190,WEISS); c,_,y=schrift(c,'SCHWARZ?',84,y+(62 if VAR!='kasten' else 84),190,AKZ)
     c=pfeil(c,(520,1030),(830,1275),(1222,1262),20,38,100); ende(c,'Panzer_1_Warum_schwarz_'+VAR)
 if NR0=='2':
