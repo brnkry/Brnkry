@@ -153,3 +153,8 @@ Her yeni video (Shorts veya uzun) başlamadan önce bu dosyayı oku.
 - Ekran yazısı sahnenin son kelimesine bağlanınca okunmadan kayboluyor (Panzer v2, 23. sn). Render'dan önce her yazının okunur süresi ölçülür, en az yaklaşık 1,5 sn olmalı.
 - Dublajda ses hızlandırma: ffmpeg `rubberband` sesi robotikleştirir, kullanılmaz. `atempo` (WSOLA) kullanılır; her cümle Almanca cümlenin tam saniyesinde başlar, kayma kabul edilmez (Boran, Panzer filmi).
 - Başlıkta, açıklamada, etiketlerde ve gönderilerde "SS" geçmez; başlık kısa olur (yaklaşık 55 işaret).
+
+## İzleyici tutma: Kragen ve Stahlhelm istatistiklerinden (25 Aralık 2026)
+- Kayıp ilk 1:20'de oluyor, sonrası neredeyse düz. Kragen'de düşüş girişin uzun cümlelerinde ve 0:48 ile 1:36 arasındaki iki kitap (yayınevi, yazar, yer) bölümünde. Kural: ilk 30 saniyede cevabın ilk parçası verilir; kaynak, yayınevi, yazar bilgisi en erken 2. dakikadan sonra gelir.
+- Görüntülemelerin çoğu ana sayfadan, büyük kısmı küçük resim tıklaması olmadan geliyor (muhtemelen ana sayfada kendiliğinden, sessiz oynatma). İlk 3 saniye sessizken de anlaşılmalı: yüz, parlayan parça, en çok üç kelimelik bir yazı.
+- (Tahmin, henüz sınanmadı) Uzunluk hedefi 5 ila 7 dakika. Önerilen videolardan gelen izleyici en uzun izleyen; video sonunda bir sonraki "Warum" videosu gösterilir.
