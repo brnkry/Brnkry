@@ -1,7 +1,7 @@
 """Dublaj sesi: python3 dublaj.py DIL. KG/dub/DIL.mp3 + kelime zamanları + kod/ses/DIL.txt (altyazı satırları, Almancayla aynı sayıda) -> KG/dub/DIL_stimme.wav + SRT.
-Her cümle Almanca karşılığının başladığı saniyede başlar; sığmayan cümle önce iç nefesinden, sonra en çok %MAX hızlandırmayla kısalır; kalan taşma sonraki boşluğa kayar."""
+Her cümle Almanca karşılığının başladığı saniyede başlar; sığmayan cümlenin önce iç durakları kısalır, sonra atempo (WSOLA) ile hızlanır; kayma yok (rubberband robotik yapıyor, kullanılmaz)."""
 import json, re, subprocess, difflib, os, sys, numpy as np, unicodedata
-l = sys.argv[1]; KG = os.environ['KG']; K = KG + '/dub/'; D = os.path.dirname(os.path.abspath(__file__)) + '/../../'; U = D + 'untertitel/'; sr = 48000; MAX = 1.14; LUFT = .22
+l = sys.argv[1]; KG = os.environ['KG']; K = KG + '/dub/'; D = os.path.dirname(os.path.abspath(__file__)) + '/../../'; U = D + 'untertitel/'; sr = 48000; LUFT = .22
 Z = json.load(open(D + 'kod/kurgu/zaman.json')); DE = [x.split('|')[0].split() for x in open(U + 'zeilen.txt') if x.strip()]; L = [x.split() for x in open(D + 'kod/ses/' + l + '.txt') if x.strip()]; assert len(DE) == len(L)
 k = 0; DS = []
 for x in DE: DS.append(Z[k][1]); k += len(x)
@@ -24,34 +24,36 @@ for i, x in enumerate(L):
     if i == 0 or L[i - 1][-1][-1] in '.!?': st.append((i, k))
     k += len(x)
 S = [(i, w, (st[q + 1][1] if q + 1 < len(st) else len(T)), DS[i], DS[st[q + 1][0]] if q + 1 < len(st) else ENDE) for q, (i, w) in enumerate(st)]
+# yer açmak için atlanan ara cümleler (görüntü bir önceki cümleyle dolar)
+WEG = (); ab = [q for q, x in enumerate(S) if ' '.join(T[x[1]:x[2]]).startswith(WEG)] if WEG else []; assert len(ab) == len(WEG); AZ = {S[q][0] for q in ab}
+S = [x for q, x in enumerate(S) if q not in ab]; S = [(*x[:4], S[q + 1][3] if q + 1 < len(S) else ENDE) for q, x in enumerate(S)]
 def kes(w):
     if w == 0: return 0
     if w >= len(T): return len(A)
     i, j = int(max(te[w - 1] - .12, ta[w] - .9) * sr), int((ta[w] + .10) * sr); return i + int(np.argmin(e[i:j]))
-def hiz(x, r): return np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-f', 'f32le', '-ar', str(sr), '-ac', '1', '-i', '-', '-af', f'rubberband=tempo={r:.4f}:formant=preserved:pitchq=quality:transients=smooth', '-f', 'f32le', '-'], input=x.astype('f4').tobytes(), capture_output=True).stdout, 'f4').copy()
+def hiz(x, r): return np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-f', 'f32le', '-ar', str(sr), '-ac', '1', '-i', '-', '-af', f'atempo={r:.4f}', '-f', 'f32le', '-'], input=x.astype('f4').tobytes(), capture_output=True).stdout, 'f4').copy()   # WSOLA: dalganın kendisini kısaltır, robotik değil
 def kisalt(g, hedef):   # cümle içi duraklar en çok .38 sn'ye iner
     r = np.sqrt(np.convolve(g ** 2, np.ones(960) / 960, 'same')) < SES; cut = []; i = 0
     while i < len(r):
         if r[i]:
             j = i
             while j < len(r) and r[j]: j += 1
-            if j - i > .32 * sr and i > 0 and j < len(r): cut.append((i, j))
+            if j - i > .24 * sr and i > 0 and j < len(r): cut.append((i, j))
             i = j
         else: i += 1
     cut.sort(key=lambda c: c[0] - c[1]); weg = []; fazla = len(g) - hedef
     for a, b in cut:
         if fazla <= 0: break
-        d = min(b - a - int(.32 * sr), int(fazla)); m = (a + b) // 2; weg.append((m - d // 2, m - d // 2 + d)); fazla -= d
+        d = min(b - a - int(.24 * sr), int(fazla)); m = (a + b) // 2; weg.append((m - d // 2, m - d // 2 + d)); fazla -= d
     for a, b in sorted(weg)[::-1]: f = 240; p, q = g[:a].copy(), g[b:].copy(); p[-f:] *= np.linspace(1, 0, f); q[:f] *= np.linspace(0, 1, f); g = np.concatenate([p, q])
     return g, sorted(weg)
 G = []
 for i, a, b, ziel, naechst in S:
-    i0, i1 = kes(a), kes(b); g = A[i0:i1].copy(); r_ = np.nonzero(e[i0:i1] > SES)[0]; v, h = max(0, r_[0] - int(.04 * sr)), min(len(g), r_[-1] + int(.10 * sr)); g = g[v:h]; g, weg = kisalt(g, (naechst - ziel - .35) * sr); G.append([g, weg, i0 + v])
-# yerleşim (dışbükey eniyileme): başlangıç sapması küçük, hızlanma komşulara eşit yayılır, cümle arası en az .2, rahatı .5 sn
-import cvxpy as cp
-N = len(S); LG = np.array([len(g[0]) / sr for g in G]); zi = np.array([x[3] for x in S]); s, x = cp.Variable(N), cp.Variable(N); gap = cp.hstack([s[1:], np.array([ENDE])]) - s - cp.multiply(LG, x)
-z = cp.Problem(cp.Minimize(cp.sum(cp.multiply(LG, 260 * cp.square(1 - x))) + 90 * cp.sum_squares(cp.diff(x)) + 5 * cp.sum_squares(s - zi) + 40 * cp.sum_squares(cp.pos(.50 - gap))), [x <= 1, x >= 1 / MAX, s >= zi - .30, s >= .1, s <= zi + .85, gap >= .20]); z.solve(solver=cp.CLARABEL); assert z.status == 'optimal', z.status
-class z: x = np.r_[s.value, x.value]
+    i0, i1 = kes(a), kes(b); g = A[i0:i1].copy(); r_ = np.nonzero(e[i0:i1] > SES)[0]; v, h = max(0, r_[0] - int(.04 * sr)), min(len(g), r_[-1] + int(.10 * sr)); g = g[v:h]; g, weg = kisalt(g, (naechst - ziel - LUFT) * sr); G.append([g, weg, i0 + v])
+# yerleşim: her cümle tam Almanca başlangıcında
+N = len(S); LG = np.array([len(g[0]) / sr for g in G]); zi = np.array([x[3] for x in S]); LUFT = .16; platz = np.r_[zi[1:], ENDE] - zi - LUFT
+rq = np.maximum(1, LG / platz); nb = np.maximum(np.r_[rq[1:], 1], np.r_[1, rq[:-1]]); rq = np.maximum(rq, 1 + .45 * (nb - 1))   # komşu cümleler hız farkını yumuşatır
+class z: x = np.r_[zi, 1 / rq]
 o = np.zeros(int(328.76 * sr), 'f4'); zt = [0.] * len(T); rap = []
 for q, (i, a, b, ziel, naechst) in enumerate(S):
     g, weg, i0 = G[q]; start = z.x[q]; r = 1 / z.x[N + q]
@@ -62,7 +64,7 @@ for q, (i, a, b, ziel, naechst) in enumerate(S):
     rap.append((ziel, start - ziel, r, (z.x[q + 1] if q + 1 < N else ENDE) - cur, ' '.join(T[a:b])[:60]))
 cur += LUFT * .8
 for x in rap:
-    if abs(x[1]) > .3 or x[2] > 1.10 or x[3] > 1.6 or x[3] < .2: print('  %6.1f geç %.2f hız %.2f boşluk %.2f  %s' % x)
+    if abs(x[1]) > .3 or x[2] > 1.15 or x[3] > 1.6 or x[3] < .2: print('  %6.1f geç %.2f hız %.2f boşluk %.2f  %s' % x)
 print(l, 'blok', len(rap), '| hızlanan', sum(x[2] > 1.005 for x in rap), 'en çok %.2f' % max(x[2] for x in rap), '| en geç %.2f sn' % max(x[1] for x in rap), '| ara %.2f ile' % min(x[3] for x in rap), ' %.2f' % max(x[3] for x in rap), '| son %.2f' % (cur - LUFT * .8), '| ham %.1f sn' % (len(A) / sr))
 subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'f32le', '-ar', str(sr), '-ac', '1', '-i', '-', K + l + '_stimme.wav'], input=o.tobytes())
 f = lambda t: '%02d:%02d:%02d,%03d' % (t // 3600, t % 3600 // 60, t % 60, round(t % 1 * 1000) % 1000)
@@ -71,6 +73,7 @@ def um(s):
     w = s.split(); i = min(range(1, len(w)), key=lambda i: abs(len(' '.join(w[:i])) - len(' '.join(w[i:])))); return ' '.join(w[:i]) + '\n' + ' '.join(w[i:])
 k = 0; B = []
 for x in L: B.append(zt[k]); k += len(x)
+B, L = map(list, zip(*[(b, x) for i, (b, x) in enumerate(zip(B, L)) if i not in AZ]))
 E = [min(b - .04, a + max(1.4, len(' '.join(x)) * .085)) for a, b, x in zip(B, B[1:] + [328.6], L)]
 name = {'en': 'en_US', 'es': 'es_LA', 'pt': 'pt_BR'}[l]; open(U + f'dublaj.{name}.srt', 'w').write('\n'.join(f'{i + 1}\n{f(a)} --> {f(b)}\n{um(" ".join(x))}\n' for i, (a, b, x) in enumerate(zip(B, E, L))))
 print(l, 'SRT en kısa %.2f' % min(b - a for a, b in zip(B, E)), 'en çok işaret/sn %.1f' % max(len(' '.join(x)) / (b - a) for a, b, x in zip(B, E, L)))

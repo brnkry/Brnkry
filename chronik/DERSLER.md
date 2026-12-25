@@ -151,3 +151,5 @@ Her yeni video (Shorts veya uzun) başlamadan önce bu dosyayı oku.
 - Kaldırılan cümlelerden kalan hece kırıntıları seste aranır; cümleler arası boşluk en çok 1 saniye.
 - Nişanı elle çizme: gerçek fotoğrafı büyüt, kes, çizgilerin tam ortasına iki yakada eşit boyda koy.
 - Ekran yazısı sahnenin son kelimesine bağlanınca okunmadan kayboluyor (Panzer v2, 23. sn). Render'dan önce her yazının okunur süresi ölçülür, en az yaklaşık 1,5 sn olmalı.
+- Dublajda ses hızlandırma: ffmpeg `rubberband` sesi robotikleştirir, kullanılmaz. `atempo` (WSOLA) kullanılır; her cümle Almanca cümlenin tam saniyesinde başlar, kayma kabul edilmez (Boran, Panzer filmi).
+- Başlıkta, açıklamada, etiketlerde ve gönderilerde "SS" geçmez; başlık kısa olur (yaklaşık 55 işaret).

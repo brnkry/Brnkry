@@ -15,6 +15,7 @@ def leg(ad,sc,win,cx,cy,spiegel=False):
     k=cv2.imread(f'{KD}/{ad}',-1).astype('f4')/255; k=k[:,::-1] if spiegel else k; h,w=k.shape[:2]; M=cv2.getRotationMatrix2D((w/2,h/2),win,sc); M[0,2]+=cx-w/2; M[1,2]+=cy-h/2; s=blur(k,max(.01,.42/sc)) if sc<1 else k; q=cv2.warpAffine(s,M,(W,H),flags=cv2.INTER_AREA); return q[...,:3],q[...,3]
 ROSA=np.float32([168,156,207])/255     # Paspel, im Foto gemessen: RGB 207,156,168
 AKZ={'weiss':WEISS,'kasten':(.06,.05,.05),'rosa':ROSA}[VAR]; PF=WEISS if VAR!='rosa' else ROSA
+_mitte=mitte; mitte=lambda s,hm: int(_mitte(s,hm))
 _schrift=schrift
 def schrift(c,t,x,y,hm,fg,sp=6):
     """'kasten': zweites Wort schwarz auf hellem Balken"""
@@ -31,8 +32,12 @@ def glut(c,m,halo,kern=None,k=1.,r=((60,3.2),(24,1.7),(8,1.))):
     for q,v in r: c=1-(1-c.clip(0,1))*(1-(blur(m,q)*v*k).clip(0,.85)[...,None]*halo)
     return c if kern is None else c*(1-m[...,None])+kern*m[...,None]
 HK=(25,33,24); TK=1.32
+FORM=os.environ.get('FORM','')     # story | dik (1080x1920) | post (1080x1080): dieselbe Montage wie Vorschaubild 1
+if FORM: W,H={'story':(2160,3840),'dik':(2160,3840),'post':(2160,2160)}[FORM]; X,Y=np.meshgrid(np.arange(W,dtype='f4'),np.arange(H,dtype='f4'))
 if NR0=='1':
-    sc,dx,dy=.735,1140,-195; c=lampe(zemin('bg_2_6.png',90,190,1.,4,1.35),1200,560,1300,800,.6,.6)
+    sc,dx,dy=.735,1140,-195
+    if FORM: sc,dx,dy={'story':(.84,240,830),'dik':(.96,60,790),'post':(.74,640,420)}[FORM]; c=lampe(zemin('bg_2_6.png',300,0,H/W*1.05,4,1.35),W*.55,dy+1500*sc,1300,1300,.6,.6)
+    else: c=lampe(zemin('bg_2_6.png',90,190,1.,4,1.35),1200,560,1300,800,.6,.6)
     p=lambda q,ox,oy:[((ox+x*.4667)*sc+dx,(oy+y*.4667)*sc+dy) for x,y in q]
     L=p([(515,195),(338,232),(300,380),(190,800),(215,835),(540,740),(572,700),(698,180),(680,160),(515,195)],200,1810); R=p([(270,390),(264,110),(300,86),(410,160),(600,218),(622,480),(640,790),(610,806),(290,690),(248,660),(270,390)],1270,1810)
     k8=cv2.imread(f'{KD}/p08.png',-1); f8=k8[...,:3].astype('f4')/255; l8=f8.mean(2,keepdims=True); dk=np.clip((.42-l8)/.16,0,1)*np.clip((.22-(f8.max(2,keepdims=True)-f8.min(2,keepdims=True)))/.06,0,1); f8=f8*(1-.42*dk)
@@ -50,6 +55,19 @@ if NR0=='1':
         if yan=='r': HQ=lq
         else: l=np.interp(l,lq+np.arange(41)*1e-6,HQ*SAGK).astype('f4')   # rechter Schädel glänzt genau wie der linke; SAGK gleicht die Vignette aus
         s=l*np.float32([.93,.94,.95]); c=c*(1-.75*blur(np.roll(a,(4,3),(0,1)),3.5))[...,None]; c=c*(1-.35*blur(a,12))[...,None]; c=c*(1-a[...,None])+s*a[...,None]
+    if FORM:
+        if FORM=='dik': kr=np.zeros((H,W),'f4'); cv2.circle(kr,(int(218*sc+dx),int(2908*sc+dy)),19,1,-1,16); kr=blur(kr,3)[...,None]; c=c*(1-kr)+blur(c,9)*kr     # Brustadler: nur das Hakenkreuz
+        c=vig(c)
+        if FORM=='post': c,_,y=schrift(c,'WARUM',90,130,190,WEISS); c,_,y=schrift(c,'SCHWARZ?',90,y+84,190,AKZ); c=pfeil(c,(170,1240),(230,1660),(410*sc+dx-150,2050*sc+dy),22,40,108)
+        else:
+            y0,h1,h2={'story':(480,190,250),'dik':(600,190,250)}[FORM]; c=c*(1-np.clip((Y-2850)/280,0,1)**1.1)[...,None] if FORM=='story' else c
+            c,_,y=schrift(c,'WARUM',mitte('WARUM',h1),y0,h1,WEISS); c,_,y=schrift(c,'SCHWARZ?',mitte('SCHWARZ?',h2),y+96,h2,AKZ); c=pfeil(c,(130,1960),(110,2300),(410*sc+dx-170,2030*sc+dy),22,40,108)
+        if FORM=='story':
+            c,_,_=schrift(c,'HIER KLICKEN',mitte('HIER KLICKEN',78),3140,78,WEISS); m=np.zeros((H,W),'f4'); x0,y0,x1,y1=480,3290,1680,3550
+            for a in range(x0,x1,75): m[y0:y0+10,a:a+42]=1; m[y1:y1+10,a:a+42]=1
+            for a in range(y0,y1,65): m[a:a+36,x0:x0+10]=1; m[a:a+36,x1:x1+10]=1
+            c=c*(1-m[...,None])+np.float32(WEISS)*m[...,None]
+        c=cv2.resize((c+RN.normal(0,.010,(H,W,1))).clip(0,1).astype('f4'),(1080,H//2),interpolation=cv2.INTER_AREA); cv2.imwrite(f"{OD}/{dict(story='Panzeruniform_Story_Bild',dik='Panzeruniform_Facebook_9x16',post='YouTube_Post_Panzer_DE')[FORM]}.jpg",(c*255).astype('u1'),[1,94]); sys.exit()
     c=vig(c); c,_,y=schrift(c,'WARUM',84,190,190,WEISS); c,_,y=schrift(c,'SCHWARZ?',84,y+(62 if VAR!='kasten' else 84),190,AKZ)
     c=pfeil(c,(520,1030),(830,1275),(1222,1262),20,38,100); ende(c,'Panzer_1_Warum_schwarz_'+VAR)
 if NR0=='2':
