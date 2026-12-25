@@ -72,4 +72,4 @@ Klasör: `chronik/panzeruniform/`. Senaryo `SENARYO_v5.md`, 5:29, 1920x1080, 95 
 - Film v3 onaylı, kapak 1 ana kapak. Paket: `panzeruniform/metadata.md`. Kurukafa fotoğrafının kaynağı ve LOC 1s49855 / 3c36088 hak notu açık.
 - Dublaj EN, ES (Latin Amerika), PT (Brezilya): `metadata_dublaj.md`, altyazılar `untertitel/dublaj.*.srt`, metin `kod/ses/{en,es,pt}.txt`, ham ses `musik/stimme_jon_{en,es,pt}.mp3` (Jon, eleven_v4, birer üretim, toplam 7.358 kredi).
 - Yöntem: `kod/ses/wl.py` (kelime zamanı) → `kod/ses/dublaj.py DIL` (cümleler Almanca cümlenin saniyesine oturur, atempo ile, kayma yok; rubberband robotik yapıyor, YASAK) → `STIMME=... kod/kurgu/ton.py` (müzik, ortam, efekt içinde, 5:29, -14 LUFS). Çeviri satırları Almanca satırdan uzun yazılmaz.
-- 9:16 sürüm: `kod/kurgu/dik.py`.
+- 9:16 sürüm teslim edildi (25.12.2026): `KG=... KOD=dik.py CRF=22 MAXR=9M bash kod/kurgu/lauf.sh KLASÖR 0 8219 4`, 20 dk. Facebook kapağı, story, topluluk görseli: `FORM=dik|story|post kod/kapak/kapak_panzer.py`. Sırada: Boran v2 dublajları dinleyecek (robotiklik kaldı mı).
