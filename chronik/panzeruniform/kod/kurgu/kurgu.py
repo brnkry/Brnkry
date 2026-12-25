@@ -85,17 +85,48 @@ def vurgu(j):
         return li, lerp(o, h, ss((T0 - ilk) / .6))
     return f
 for j in KO: S[j][1].hl = vurgu(j)
+# --- yazılar sahneden bağımsız: her biri okunacak kadar durur (belirme .45 + okuma + sönme .32)
+def plan():
+    O = []
+    for j, s in enumerate(S):
+        for y in s[2]:
+            k = y[0]
+            if k not in ('W', 'W3', 'N', 'C', 'L'): continue
+            tx = y[2] if k == 'N' else y[1]; a = ST[j] + (ic(j, y[2]) if k in ('W', 'W3') else .15 if k == 'N' else .3); O.append(dict(j=j, k=k, y=y, a=a, b=EN[j], n=.77 + max(1.5, .06 * len(tx) + .7)))
+    for i, o in enumerate(O):   # aynı fotoğraf sürüyorsa köşe notu da sürer
+        while o['k'] == 'C' and o['j'] + 1 < len(S) and abs(EN[o['j']] - o['b']) < .01 and S[o['j'] + 1][3] == 'g' and not any(q[0] == 'C' for q in S[o['j'] + 1][2]): o['j'] += 1; o['b'] = EN[o['j']]
+    L = [o for o in O if o['k'] == 'L']
+    for o in L: o['b'] = L[-1]['b'] + .5; o['r'] = L.index(o)
+    X = 110
+    for o in L: o['x'] = X; X += mo.yazi(o['y'][1], 64, 700, .05, BEY)[0].shape[1] + 62
+    for yer in (('W', 'N'), ('W3',), ('C',)):
+        G = [o for o in O if o['k'] in yer]
+        for i, o in enumerate(G):
+            if o['b'] - o['a'] < o['n']:   # önce geçişin içine uzar, yetmezse biraz erken gelir
+                sinir = min([EN[o['j']] + .9, SON] + [q['a'] - .05 for q in G[i + 1:i + 2]] + [q['a'] - .05 for q in L[:1] if q['a'] > o['a']]); o['b'] = max(o['b'], min(o['a'] + o['n'], sinir))
+                o['a'] = min(o['a'], max(o['b'] - o['n'], ST[o['j']] + .3, G[i - 1]['b'] + .05 if i else 0))
+    return O
+YZ = plan()
+def yazilar(im, T0):
+    A = [o for o in YZ if o['a'] - .3 <= T0 < o['b']]
+    if not A: return im
+    so = lambda o: ss((o['b'] - T0) / .32); g = max([ss((T0 - o['a'] + .25) / .5) * so(o) for o in A if o['k'] != 'C'] + [0]); c = max([ss((T0 - o['a'] + .25) / .5) * so(o) for o in A if o['k'] == 'C'] + [0]); alt(im, 420, .62 * g)
+    if c > 0: im[:150] = (im[:150] * (1 - .6 * c * np.linspace(1, 0, 150)[:, None, None])).astype('u1')
+    for o in A:
+        t = T0 - o['a']; y = o['y']; k = o['k']
+        if t <= 0: continue
+        q = so(o); tm = im if q >= 1 else im.copy(); p = t / .55
+        if k in ('W', 'W3'): X = 110 if k == 'W' else min(1090, 1778 - mo.yazi(y[1], 112 if len(y[1]) < 20 else 84, 700, .05, BEY)[0].shape[1]); dik(tm, X, 806, 7, 118 * eo(p), ICE, cl(p * 3)); bas(tm, y[1], X + 32, 768 + (1 - eo(p)) * 18, 112 if len(y[1]) < 20 else 84, 700, .05, BEY, 1, p)
+        elif k == 'N': bas(tm, f'{y[1]}', 118, 742, 150, 700, .02, ICE, 1, p); bas(tm, y[2], 218, 768, 112, 700, .05, BEY, 1, p - .2)
+        elif k == 'L': son_ = max(r['r'] for r in A if r['k'] == 'L' and r['a'] < T0) == o['r']; X = o['x']; dik(tm, X, 899, 6, 52 * eo(p), ICE, cl(p * 3)); bas(tm, y[1], X + 24, 884, 64, 700, .05, BEY, 1 if son_ else .66, p)
+        else: bas(tm, y[1], 1810, 52, 28, 600, .12, (226, 232, 242), .92, t / .6, 'r')
+        if q < 1: im[:] = cv2.addWeighted(tm, q, im, 1 - q, 0)
+    return im
 def ust(im, j, t):
     s = S[j]; D = EN[j] - ST[j]; g = s[1]
-    if any(y[0] in ('W', 'N') for y in s[2]): alt(im, 420, .62 * ss(t / .5))
-    if any(y[0] == 'C' for y in s[2]): im[:150] = (im[:150] * (1 - .6 * ss(t / .5) * np.linspace(1, 0, 150)[:, None, None])).astype('u1')
     for y in s[2]:
         k = y[0]
-        if k in ('W', 'W3'):
-            t0 = ic(j, y[2]); p = (t - t0) / .55; X = 110 if k == 'W' else 1090; dik(im, X, 806, 7, 118 * eo(p), ICE, cl(p * 3)); bas(im, y[1], X + 32, 768 + (1 - eo(p)) * 18, 112 if len(y[1]) < 20 else 84, 700, .05, BEY, 1, p)
-        elif k == 'N':
-            p = (t - .15) / .5; bas(im, f'{y[1]}', 118, 742, 150, 700, .02, ICE, 1, p); w = 100; bas(im, y[2], 118 + w, 768, 112, 700, .05, BEY, 1, p - .2)
-        elif k == 'C': bas(im, y[1], 1810, 52, 28, 600, .12, (226, 232, 242), .92, (t - .3) / .6, 'r')
+        if 0: pass
         elif k == 'T':
             _, tx, u, v, dx, dy, ph = y; t0 = ic(j, ph, .45); p = (t - t0) / .5
             if p <= 0: continue
@@ -133,7 +164,7 @@ def kare(i):
     son = EN[j] - ST[j] - tt
     if j + 1 < len(S) and son < .32: tm = im.copy(); ust(im, j, tt); q = ss(son / .32); im = cv2.addWeighted(im, q, tm, 1 - q, 0)
     else: ust(im, j, tt)
-    return im
+    return yazilar(im, t)
 def haupt():
     m = sys.argv[1]
     if m == 'zeit':

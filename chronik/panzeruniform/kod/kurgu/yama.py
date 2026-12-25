@@ -6,10 +6,10 @@ def pol(h, w, P): m = np.zeros((h, w), 'u1'); cv2.fillPoly(m, [np.round(np.float
 def gur(h, w, s, sd=0): r = np.random.default_rng(sd + 40); return cv2.resize(r.normal(0, 1, (max(2, int(h / s)), max(2, int(w / s)))).astype('f4'), (w, h), interpolation=2)
 def norm(z, k): z = np.float32(z); x, y = cv2.Sobel(z, 5, 1, 0, ksize=3) / 8 * k, cv2.Sobel(z, 5, 0, 1, ksize=3) / 8 * k; q = 1 / np.sqrt(1 + x * x + y * y); return -x * q, -y * q, q
 smax = lambda a, b, k=.05: np.maximum(a, b) + np.maximum(k - np.abs(a - b), 0) ** 2 / (4 * k)
-def rozet(n=1150):
+def rozet(n=1150, yan='l', don=0.):
     """gerçek "Danziger" rozeti: Boran'ın fotoğrafından büyütülmüş, kumaştan ayrılmış (dosya depoda yok, KG/../ciz)"""
-    k = cv2.imread(KG + '/../ciz/rozet_l.png', -1).astype('f4'); a = k[..., 3]; y, x = np.nonzero(a > 128); q = 1070 / (x.max() - x.min()); M = np.float32([[q, 0, n / 2 - q * (x.min() + x.max()) / 2], [0, q, n / 2 - q * (y.min() + y.max()) / 2]])
-    k[..., :3] *= (a / 255)[..., None]; k = cv2.warpAffine(k, M, (n, n), flags=cv2.INTER_AREA); a = k[..., 3:] / 255; c = k[..., :3] / np.maximum(a, .02); l = c.mean(2) / 255
+    k = cv2.imread(KG + '/../ciz/rozet_%s.png' % yan, -1).astype('f4'); R = cv2.getRotationMatrix2D((880, 880), -don, .9); k = np.dstack([k[..., :3] * (k[..., 3:] / 255), k[..., 3]]); k = cv2.warpAffine(k, R, (1760, 1760), flags=1); a = k[..., 3]; y, x = np.nonzero(a > 128); q = 1070 / (x.max() - x.min()); M = np.float32([[q, 0, n / 2 - q * (x.min() + x.max()) / 2], [0, q, n / 2 - q * (y.min() + y.max()) / 2]])
+    k = cv2.warpAffine(k, M, (n, n), flags=cv2.INTER_AREA); a = k[..., 3:] / 255; c = k[..., :3] / np.maximum(a, .02); l = c.mean(2) / 255
     Z = B(l, 6) * .30 + .70 * np.clip(cv2.distanceTransform((a[..., 0] > .5).astype('u1'), 2, 5) / (n * .17), 0, 1) ** .5; return np.dstack([c.clip(0, 250), a * 255]).astype('f4'), np.clip(Z, 0, 1)
 def tuch(h, w, sd=0):
     """siyah yün keçe: lif lif"""
@@ -34,7 +34,7 @@ def stick(t, teile, hoch=1.):
 def yaz(n, t, m, z): cv2.imwrite(I + n + '.png', np.dstack([t.clip(0, 255), np.clip(m, 0, 1) * 255]).astype('u1')); cv2.imwrite(I + n + '_d.png', (z.clip(0, 1) * 255).astype('u1'))
 def ell(h, w, c, r, a=0): m = np.zeros((h, w), 'u1'); cv2.ellipse(m, (tuple(map(float, c)), (2. * r[0], 2. * r[1]), float(a)), 255, -1, 16); return m.astype('f4') / 255
 def main():
-    b, bz = rozet(); cv2.imwrite(I + 'b_kopf.png', b.clip(0, 255).astype('u1')); cv2.imwrite(I + 'b_kopf_d.png', (bz * 255).astype('u1'))
+    b, bz = rozet(don=-9.); cv2.imwrite(I + 'b_kopf.png', b.clip(0, 255).astype('u1')); cv2.imwrite(I + 'b_kopf_d.png', (bz * 255).astype('u1'))
     k = cv2.copyMakeBorder(b, 60, 60, 60, 60, 0); zk = cv2.copyMakeBorder(bz, 60, 60, 60, 60, 0); cv2.imwrite(I + 'c_kopf.png', k.clip(0, 255).astype('u1')); cv2.imwrite(I + 'c_kopf_d.png', (zk * 255).astype('u1'))
     # Heer: dik paralelkenar, pembe biye, dikiş, metal rozet
     h, w = 1500, 1360; P = np.float32([(60, 70), (740, 70), (1300, 1430), (620, 1430)]); m = form(h, w, P, 26); d = cv2.distanceTransform((m > .5).astype('u1'), 2, 5); inn = np.clip((d - 46) / 3, 0, 1); t = tuch(h, w, 1) * (.55 + .45 * np.clip((d - 46) / 26, 0, 1))[..., None]
@@ -42,6 +42,7 @@ def main():
     na = np.zeros((h, w), 'u1'); cs, _ = cv2.findContours((d > 76).astype('u1'), 0, 1); c = cs[0][:, 0]; s = np.r_[0, np.cumsum(np.hypot(*np.diff(c, axis=0).T))]
     for a in np.arange(0, s[-1] - 30, 38): cv2.line(na, *[tuple(int(np.interp(a + o, s, c[:, i])) for i in (0, 1)) for o in (0, 24)], 255, 4, 16)
     q = B(na.astype('f4') / 255, 1.); t = t * (1 - .5 * B(np.roll(q, 3, 0), 4))[..., None]; t = t * (1 - q[..., None] * .8) + q[..., None] * .8 * np.float32((74, 74, 72))
+    b, bz = rozet(yan='r', don=6.)   # sol yaka yaması yatık çizilir, kurukafa içinde dik durur (orijinal parçadaki gibi)
     g = 450 / 1150; r = cv2.resize(b, None, fx=g, fy=g, interpolation=3); rz = cv2.resize(bz, r.shape[1::-1]); n = r.shape[0]; x0, y0 = 684 - n // 2, 745 - n // 2; A = np.zeros((h, w), 'f4'); A[y0:y0 + n, x0:x0 + n] = r[..., 3] / 255; Q = np.zeros((h, w, 3), 'f4'); Q[y0:y0 + n, x0:x0 + n] = r[..., :3]; t = t * (1 - .8 * B(np.roll(A, (16, 13), (0, 1)), 12))[..., None]; t = t * (1 - A[..., None]) + Q * A[..., None]; Z = np.full((h, w), .35, 'f4') * np.clip(d / 40, 0, 1); Z[y0:y0 + n, x0:x0 + n] += rz * .6; yaz('c_heer', t, m, Z)
     # SS: siyah yün, kenarsız er yaması (levha oranı 314 x 210)
     h, w = 960, 1500; PL = [(60, 80), (1160, 80), (1440, 880), (340, 880)]; PR = [(w - x, y) for x, y in PL]
