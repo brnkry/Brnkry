@@ -39,3 +39,12 @@ Kişi + olay odaklı, kahramanlaştırmadan anlatılacak.
 - Üçüncü aday: Feldgendarmerie Ringkragen, "Kettenhunde" (EN 41 bin / 6 ay; eski gorget videosu 5,6 milyon / 3 yıl).
 - Zayıf: Erkennungsmarke, Knobelbecher, Feldgrau, Koppelschloss, Gasmaske.
 - Siyah üniforma için yazmadan doğrulanacak: 12 mi 17 Kasım 1934 mü, siyahın resmi gerekçesi (yağ lekesi), Totenkopf'un Husaren kökeni, SS ile karıştırılma vakaları.
+
+## Sıradaki konu araştırması (25 Aralık 2026, YouTube açık arama ve kanal sayfaları)
+- "Warum / Wofür" biçimi hâlâ büyüyor: Balkenkreuz (Eine Frage der Zeit) bir günde 103 binden 246 bine, Pickelhaube 266 binden 316 bine; Kriegs Chronik Stahlhelm 549 bin / 10 gün. Aynı kanalda biçim dışı videolar çoğunlukla 20 binin altında; Stielhandgranate 9,6 bin / 1 gün (zayıf).
+- Aday 1: Subayların yüzündeki yara izleri (Schmiss, Mensur). EN Johnny Johnson 10,2 milyon / 3 yıl (4:03), Almanca en iyisi 28 bin / 1 yıl. Doğrulanacak: savaş yarası mı düello mu, oran, yasaklar; SS'li yüzler kullanılmaz.
+- Aday 2: Feldgendarmerie Ringkragen. EN 5,6 milyon / 3 yıl, 245 bin, 151 bin (4 yıl); Almanca özgün güçlü video yok.
+- Aday 3: Generallerin kırmızı yakası + pantolon şeridi. DaveHistory 97 bin / 12 gün; Almanca özgün video çıkmadı.
+- Aday 4: Bf 109 pervane spirali + sarı burun. Premier History 763 bin ve 973 bin / 3 yıl, DaveHistory 184 bin ve 143 bin / 6 ay; Almanca özgün en çok birkaç bin.
+- Aday 5 (ölçülmemiş, risk): U-Boot komutanının beyaz kepi. Hiçbir dilde video çıkmadı.
+- Zayıf: Zimmerit, Reithosen, Edelweiß, Ostmedaille, Stuka kanadı.
