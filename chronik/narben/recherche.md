@@ -34,3 +34,11 @@ Kaç subayda Schmiss olduğu. "Dörtte biri" iddiası kaynaksız, kullanılmaz.
 
 ## Eksik
 İzi net görünen, hakkı temiz, SS olmayan üniformalı bir subay fotoğrafı bulunamadı. Gerçek yüzlere yara eklenmez, var olan iz yalnızca parlatılır.
+
+## Ek: Skorzeny ve Röhm (yeni araştırma)
+- Otto Skorzeny: 1908 Viyana; Technische Hochschule Wien; 1927 Burschenschaft Markomannia; yaralar Mensur'dan. Yara sayısı kaynaklarda çelişkili (10 ile 14), bu yüzden sayı vermiyoruz. Müttefikler "Scarface" dedi. Kaynak: https://de.wikipedia.org/wiki/Otto_Skorzeny
+- Gran Sasso, 12 Eylül 1943: planlama ve uygulama ağırlıkla paraşütçüler (Student'in birlikleri); propaganda Skorzeny'yi öne çıkardı. Aynı kaynak.
+- Ernst Röhm: 24 Eylül 1914, Spada yakınında yüzünden vuruldu, burun kemiği plastik cerrahiyle kısmen yenilendi. Schmiss DEĞİL. Kaynak: https://de.wikipedia.org/wiki/Ernst_R%C3%B6hm
+- Theodor Herzl, Viyana Albia birliğinde, düello sargısıyla fotoğraf: Commons "Herzl (Albia).jpg", kaynak Central Zionist Archives, Einst und Jetzt 45 (2000), s. 124.
+- Commons "Menzur-otto-skorzeny.jpg": yükleyen "kendi eserim" diyor, 277x400; dosya açılamadı, kaynağı şüpheli, kullanılmaz.
+- Stil A'nın kaynağı: Heidelberger Studentenleben, 1886, levha IX, imza Fellner, kamu malı.
