@@ -145,3 +145,8 @@ Her yeni video (Shorts veya uzun) başlamadan önce bu dosyayı oku.
 - Yazı belge metninin üstüne bindirilmez; işaretli satır yeter. Siyah kumaş vurguda griye açılmaz.
 - Nişan ve yama tahminle çizilmez: ölçü basılı levhadan (TM-E 30-451, Tafel XX/XXI) ya da gerçek parçadan alınır (`panzeruniform/kod/kurgu/yama.py`).
 - Ses seviyeleri `panzeruniform/SES_SEVIYELERI.md` tablosuna göre ölçülerek ayarlanır, kulakla değil.
+- Teslimden önce yalnız donuk ve siyah kare değil, tek karelik SIÇRAMA da ölçülür (komşu karelere göre fark tepesi) ve her geçiş panoda gözle görülür. Aynı fotoğrafta süren sahnede kamera, derinlik kayması, parlaklık ve vurgu kesintisiz olmalı.
+- Arşiv klibinin kendi iç kesmesi ölçülür; klip geçişin sonuna kadar o kesmeye varmamalı (`son=` sınırı). 25 karenin altına düşen ağır çekim ara karelerle doldurulur.
+- Boran düz geçiş istemiyor: duman, ışık, netlik kayması, içine süzülme gibi film geçişleri, art arda aynısı gelmeden. AI gibi duran masa görseli yerine gerçek belge.
+- Kaldırılan cümlelerden kalan hece kırıntıları seste aranır; cümleler arası boşluk en çok 1 saniye.
+- Nişanı elle çizme: gerçek fotoğrafı büyüt, kes, çizgilerin tam ortasına iki yakada eşit boyda koy.
