@@ -3,15 +3,15 @@
 **Süre:** yaklaşık 6 dakika. **Görünüm:** soğuk mavi gri, siyah, buz beyazı. Sarı ve turuncu yok, başlık kartı yok, az yazı.
 **Temel fikir:** Her şey tek bir çizgiye bağlanır. Kılıcın çizdiği ince ışık çizgisi, yüzdeki yaraya dönüşür. Bu çizgi videoda dört kez geri gelir (Skorzeny, Schulenburg, Röhm, Debus) ve bölümleri birbirine bağlar.
 
-## Düello anlatımı: üç stil (deneme videosunda sırayla)
+## Düello anlatımı (Boran'ın kararı: A çok iyi, B ve C yok)
 
 | Stil | Ne görülür | Nerede kullanılır |
 |---|---|---|
-| A Çizim | 1820'lerden gerçek bir düello çizimi, karanlıkta ışık çizgisiyle kendi kendine çizilir | Schmiss ve Mensur açıklaması, tarih bölümü |
-| B Gölgeler | Karanlık salonda karşı karşıya iki siluet, yerde sabit mesafe çizgisi, kılıçlar çarpışır | "Geri çekilmek yok" cümleleri |
-| C Yüz | Gözlük ve boyun sargısı sırayla parlar, yanak açık kalır, çizgi yaraya dönüşür, gerçek filme kesilir | "Neden sol yanak" cevabı |
+| Canlı çizim | 1820'lerden gerçek düello çizimi kendi kendine çizilir, sonra düellocular hareket eder, kılıçlar çarpışır | Schmiss ve Mensur açıklaması, "geri çekilmek yok" |
+| 3D fotoğraf | Gerçek fotoğraf derinlik katmanlarına ayrılır, kamera içine girer; ışık huzmeleri, toz, yüzde gezen ışık | Bütün gerçek görseller |
 
-**Önerim: üçünü birleştirmek.** A ile başla, B'de mesafeyi göster, C ile cevabı ver, sonra gerçek yüze kes. Toplam yaklaşık 40 saniye, script değişmez.
+Geçiş: son kılıç darbesinin ışığında çizimden 1925 fotoğrafına kesilir. Orada iki gerçek düellocu karşı karşıya durur.
+Aşağıdaki planda "ÇİZİM B" ve "ÇİZİM C" yerine: 1925 salonunun 3D çekimi (08), Closs'un 1890 tablosu, 05 ve 10 portreleri.
 
 ## Sahne planı
 

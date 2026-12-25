@@ -16,12 +16,14 @@ Yüzü değişen, yarası büyüyen ya da kaybolan sonucu kullanma. Yaralar oldu
 | 05 Verbundene Studenten 1906 | [Commons](https://commons.wikimedia.org/wiki/File:Jewish_Students_After_Fencing_Exercise,_Heidelberg,_Germany_1906.JPG) | 640x440 | Renk ve büyütme, öncelikli | Fotoğrafçı bilinmiyor |
 | 06 Bruns | [Commons](https://commons.wikimedia.org/wiki/File:Ludwig-bruns.png) | 569x738 | Renk ve büyütme | Kamu malı işaretli |
 | 07 Albia Wien, en sağda Theodor Herzl | [Commons](https://commons.wikimedia.org/wiki/File:Herzl_(Albia).jpg) | 1453x1870 | Renk | Kamu malı işaretli |
-| 08 Mensur 1925 | [Commons](https://commons.wikimedia.org/wiki/File:Mensur_Hirschgasse_1925.jpg) | 4341x3221 | Renk, öncelikli | GFDL, kaynak yazılır |
+| 08 Mensur 1925 | [Commons](https://commons.wikimedia.org/wiki/File:Mensur_Hirschgasse_1925.jpg) | 4341x3221 | Renk, EN ÖNCELİKLİ (3D salon sahnesi) | GFDL, kaynak yazılır |
 | 09 Skorzeny 1943 | [Commons](https://commons.wikimedia.org/wiki/File:Lt._Col._Otto_Skorzeny,_September_1943.jpg) | 864x1152 | Renk, öncelikli (kapak adayı) | Kamu malı işaretli |
 | 10 Skorzeny portre | [Commons](https://commons.wikimedia.org/wiki/File:Otto_Skorzeny_portait.jpg) | 2500x3499 | Renk, öncelikli (kapak adayı) | Kamu malı işaretli |
 | 11 Skorzeny Kasım 1945 | [Commons](https://commons.wikimedia.org/wiki/File:Otto_Skorzeny.jpg) | 965x1200 | Renk | Kamu malı işaretli |
 | 12 Röhm 1933 | [Commons](https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_102-15282A,_Ernst_R%C3%B6hm.jpg) | 567x800 | Renk ve büyütme | Bundesarchiv, CC BY-SA 3.0, kaynak yazılır |
 | 13 Röhm ve Hitler 1933 | [Commons](https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_146-1982-159-21A,_N%C3%BCrnberg,_Reichsparteitag,_Hitler_und_R%C3%B6hm.jpg) | 857x1421 | Siyah beyaz kalsın | Bundesarchiv, CC BY-SA 3.0, kaynak yazılır |
+
+17 Closs tablosu 1890: [Commons](https://commons.wikimedia.org/wiki/File:GA_Clo%C3%9F_-_Mensur_im_Walde_bei_T%C3%BCbingen_(1890).jpg), renkli, olduğu gibi kalır.
 
 14 Schulenburg, 15 Debus ve 16 Dorpat zaten renkli, onlara dokunma.
 
