@@ -14,7 +14,7 @@ def put(d, s, t, g=1.):
     if j > i: d[i:j] += s[:j - i] * g
 def hall(y, d=2.6, w=.45): n = int(d * sr); h = fl(rng.normal(0, 1, (n, 2)), 120, 3800) * np.exp(-np.arange(n) / sr * 5.2 / d)[:, None]; h /= np.sqrt((h ** 2).sum(0)); y = np.vstack([y, np.zeros((n, 2))]); L = 2 ** int(np.ceil(np.log2(len(y) + n))); return norm(y + w * np.fft.irfft(np.fft.rfft(y, L, 0) * np.fft.rfft(h, L, 0), L, 0)[:len(y)])
 # --- ses
-v = load(KG + '/stimme.wav', 1)[:, 0]; v = sosfiltfilt(butter(2, 72, 'high', fs=sr, output='sos'), v); a = np.zeros((N, 2), 'f4'); put(a, st(v.astype('f4')), 0); a *= db(-15 - lufs(a))
+v = load(__import__('os').environ.get('STIMME', KG + '/stimme.wav'), 1)[:, 0]; v = sosfiltfilt(butter(2, 72, 'high', fs=sr, output='sos'), v); a = np.zeros((N, 2), 'f4'); put(a, st(v.astype('f4')), 0); a *= db(-15 - lufs(a))
 H = 480; e = np.sqrt(np.convolve((a[:, 0] ** 2), np.ones(H) / H, 'same')[::H]); akt = e > db(-42); akt = binary_closing(np.pad(akt, 200), np.ones(85))[200:-200]   # .85 sn'den kısa nefesler konuşma sayılır
 # müzik: konuşmadan .3 sn önce iner, konuşma bitince yavaşça (~1,2 sn) yükselir
 z = akt.astype('f8'); y = np.zeros_like(z); q = 0.

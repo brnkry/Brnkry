@@ -67,3 +67,9 @@ Klasör: `chronik/panzeruniform/`. Senaryo `SENARYO_v5.md`, 5:29, 1920x1080, 95 
 - v3: yakadaki iki kurukafa gerçek çiftteki gibi (aynı kalıp, ayna gibi zıt eğik: bizde sol yaka `rozet_r`, sağ yaka `rozet_l`; Boran onayladı). Yazılar `plan()` ile sahneden bağımsız, her biri yaklaşık 1,5 sn okunur; "GEHEIM" kaldırıldı.
 - `F6_zeitlupe.mp4`: F6 klibinin ilk 4,5 saniyesi ffmpeg minterpolate ile 90 kareye çıkarıldı.
 - Sırada: Boran'ın onayı, sonra `metadata.md` yükleme paketi. Portre CC BY-SA: açıklamada kaynak yazılacak; 11 ve 12 numaralı fotoğrafların hakları kontrol edilecek.
+
+## Panzer filmi: yükleme paketi ve dublajlar
+- Film v3 onaylı, kapak 1 ana kapak. Paket: `panzeruniform/metadata.md`. Kurukafa fotoğrafının kaynağı ve LOC 1s49855 / 3c36088 hak notu açık.
+- Dublaj EN, ES (Latin Amerika), PT (Brezilya): `metadata_dublaj.md`, altyazılar `untertitel/dublaj.*.srt`, metin `kod/ses/{en,es,pt}.txt`, ham ses `musik/stimme_jon_{en,es,pt}.mp3` (Jon, eleven_v4, birer üretim, toplam 7.358 kredi).
+- Yöntem: `kod/ses/wl.py` (kelime zamanı) → `kod/ses/dublaj.py DIL` (cümleler Almanca cümlenin saniyesine oturur, hızlanma en çok %9) → `STIMME=... kod/kurgu/ton.py` (müzik, ortam, efekt içinde, 5:29, -14 LUFS). Çeviri satırları Almanca satırdan uzun yazılmaz.
+- 9:16 sürüm: `kod/kurgu/dik.py`.
