@@ -80,5 +80,8 @@ if NR0=='2':
     c=lampe(c,1760,640,820,640,.45,.8); c=vig(c*(1-.55*np.clip((1400-X)/700,0,1))[...,None])
     kord=np.clip((g3*1.9)[...,0],0,1)[...,None]; c=glut(c,m,ROSA,None,.26); c=c*(1-m[...,None])+(ROSA*(.62+.50*kord).clip(0,1.06)).clip(0,1)*m[...,None]
     c=glut(c,a,SILBER,None,.45,((26,1.2),(9,1.))); s=np.clip(t*1.30,0,1); s=s+(s-blur(s,3))*.5; s=s*.45+s.mean(2,keepdims=True)*np.float32([1.03,1.,.97])*.55; c=c*(1-a[...,None])+s*a[...,None]; e=umriss(a,5); c=c*(1-e[...,None])+np.float32([1.,.99,.97])*e[...,None]
-    c,_,y=schrift(c,'WARUM',84,240,205,WEISS); c,_,y=schrift(c,'TOTENKOPF?',84,y+(62 if VAR!='kasten' else 84),156 if VAR!='kasten' else 146,AKZ,sp=2)
-    c=pfeil(c,(770,800),(960,985),(1296,868),20,38,100); ende(c,'Panzer_2_Totenkopf_'+VAR)
+    SP=os.environ.get('SPRACHE','de')
+    if SP=='de': c,_,y=schrift(c,'WARUM',84,240,205,WEISS); c,_,y=schrift(c,'TOTENKOPF?',84,y+(62 if VAR!='kasten' else 84),156 if VAR!='kasten' else 146,AKZ,sp=2)
+    else:
+        t1,h1,t2,h2={'en':('WHY A',195,'SKULL?',178),'es':('¿POR QUÉ UNA',118,'CALAVERA?',160),'pt':('POR QUE UMA',126,'CAVEIRA?',180)}[SP]; c,_,y=schrift(c,t1,84,240,h1,WEISS); c,x_,y=schrift(c,t2,84,y+84,h2,AKZ,sp=2); print(SP,'Breite',x_)
+    c=pfeil(c,(770,800),(960,985),(1296,868),20,38,100); ende(c,'Panzer_2_Totenkopf_'+VAR+('' if SP=='de' else '_'+SP.upper()))
