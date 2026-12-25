@@ -60,7 +60,7 @@ class Foto:
     def __init__(s, n, k0, k1, par=(46, 10), dz=.05, f=None, sat=.80, isik=None, renk=True, br=1.):
         s.__dict__.update(n=n, k0=k0, k1=k1, par=par, dz=dz, f=f, sat=sat, isik=isik, br=br); s.g = None
     hl = None   # vurgu: hl(t) -> ([(parça, güç, süre)], karartma)
-    yol, pq, zmin = None, None, None   # yol(t): sahneler boyunca kesintisiz kamera; pq(t): derinlik kaymasının yeri (-.5 .. .5)
+    bro = None; yol, pq, zmin = None, None, None   # yol(t): sahneler boyunca kesintisiz kamera; pq(t): derinlik kaymasının yeri (-.5 .. .5)
     on, D = None, 1.   # on: aynı fotoğraftaki önceki kameranın son yeri (kesme yerine tek çekimde süzülür)
     def cam(s, p):
         e = ss(p); c = [lerp(a, b, e) for a, b in zip(s.k0, s.k1)]
@@ -88,7 +88,7 @@ class Foto:
             if ko > .003: o = glanz.uygula(o, im[..., :3], mx, my, (c[0] * w - W / 2 * sc, c[1] * h - H / 2 * sc, sc), li, ko)
         if s.isik:   # gezen ışık
             lx = lerp(s.isik[0], s.isik[1], p) * W; g = .52 + .62 * np.exp(-((xx - lx) / 620) ** 2 - ((yy - H * .42) / 760) ** 2); o = np.clip(o * g[..., None], 0, 255).astype('u1')
-        return o if s.br == 1 else cv2.convertScaleAbs(o, alpha=s.br)
+        b = s.br if s.bro is None else lerp(s.bro, s.br, ss(t / 1.2)); return o if b == 1 else cv2.convertScaleAbs(o, alpha=b)
 # --- müze miğferi: karanlık stüdyo, dönen ışık, hafif dönüş
 bgx = np.exp(-((xx - W * .5) / 900) ** 2 - ((yy - H * .46) / 520) ** 2); STU = np.dstack([bgx * 44 + 7, bgx * 33 + 5, bgx * 25 + 4]).astype('f4')
 class Miger:

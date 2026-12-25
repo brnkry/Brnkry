@@ -50,6 +50,8 @@ for G_ in GR_:
     f = vs[0]
     for v in vs:
         if type(v) is Foto: v.par, v.dz = f.par, f.dz; v.zmin = min(k[1][2] for k in P)
+    for u_, v in zip(vs, vs[1:]):
+        if type(v) is Foto and v.br != u_.br: v.bro = u_.br
     y = Yol(P, a, b, sinirla(f) if type(f) is Foto else None)
     for j, v in zip(G_, vs): v.yol = (lambda q: lambda t: y(t + q))(ST[j]) if 0 else (lambda t, q=ST[j], y=y: y(t + q)); v.pq = (lambda t, q=ST[j], a=a, b=b: min(1., max(0., (t + q - a) / (b - a))) - .5)
 OP = lambda j: S[j][1] if type(S[j][1]) is Foto and S[j][1].n == 'p08.jpg' else None

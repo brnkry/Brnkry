@@ -38,7 +38,7 @@ S = [
 # Blatt 7
 ('Berlin, 17. November', B('b34t.jpg', (.50, .228, .27), (.50, .224, .20), aci=(-3, -1.5), vur=[(.335, .211, .665, .237, .7)], sat=.12, bula=False), [('W', '17. NOVEMBER 1934', None)], 'b'),
 ('Das Reichswehrministerium verschickt', B('b34t.jpg', (.5, .20, .44), (.48, .17, .46), aci=(-1, -1), sat=.12, bula=False), [], 'g'),
-('Oben steht:', B('b34t.jpg', (.36, .11, .32), (.35, .095, .25), aci=(0, 1), vur=[(.065, .062, .50, .093, 'Nur für den')], sat=.12, bula=False), [], 'c'),
+('Oben steht:', B('b34t.jpg', (.36, .11, .32), (.35, .095, .25), aci=(0, 1), vur=[(.065, .062, .50, .093, 'Nur für den')], sat=.12, bula=False), [], 'g'),
 ('Auf Seite 23', B('b34.jpg', (.36, .66, .42), (.33, .70, .28), aci=(2, 0), vur=[(.07, .682, .48, .716, 'Nummer 85')], sat=.12, bula=False), [], 'w'),
 ('Sie ist für Besatzungen', V('F7', 10.42, .6, z=(1., 1.06), son=13.12), [], 'd'),
 ('denn der Versailler', F('f09.jpg', (.52, .30, .50), (.55, .42, .74), par=(-70, 0), dz=.12), [('W', 'PANZER VERBOTEN', 'verbietet')], 'f'),
