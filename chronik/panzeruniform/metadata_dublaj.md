@@ -10,7 +10,7 @@ Her dil için YouTube Studio'da iki yere girilir: **Diller** sayfasında dublaj 
 
 ## İngilizce
 **Titel A:** `Why Did German Tank Crews REALLY Wear Black?`
-**Titel B:** `Why Did German Tank Crews Wear a Skull?`  
+**Titel B:** `Why Did German Tank Crews Wear Black and a Skull?`  
 **Titel C:** `The Real Reason Panzer Uniforms Were Black`
 ```
 Why did German tank crews wear black? This man wears two death's heads on his collar, and many mistake him for someone else. The order that introduced the uniform in 1934 was for official use only and did not give the reason for the colour. This documentary explains what a drop of oil has to do with it, where the skull on the collar may have come from, and why the black jacket led to confusion. At the end you spot the difference yourself, in three places on an old photo.
@@ -40,7 +40,7 @@ Images and film: Deutsche Fotothek / SLUB Dresden, photos: Franz Grasser · Nati
 
 ## İspanyolca
 **Titel A:** `¿Por qué los tanquistas alemanes vestían REALMENTE de negro?`
-**Titel B:** `¿Por qué los tanquistas alemanes llevaban una calavera?`  
+**Titel B:** `¿Por qué los tanquistas alemanes vestían de negro con una calavera?`  
 **Titel C:** `La verdadera razón del uniforme negro de los Panzer`
 ```
 ¿Por qué los tanquistas alemanes vestían de negro? Este hombre lleva dos calaveras en el cuello, y por eso muchos lo confunden con otra persona. La disposición que introdujo el uniforme en 1934 era solo para uso oficial y no mencionaba el motivo del color. Este documental explica qué tiene que ver con ello una gota de aceite, de dónde pudo venir la calavera del cuello y por qué la chaqueta negra causó confusiones. Al final reconocerán la diferencia ustedes mismos, en tres puntos de una foto antigua.
@@ -70,7 +70,7 @@ Imágenes y películas: Deutsche Fotothek / SLUB Dresden, fotos: Franz Grasser �
 
 ## Portekizce
 **Titel A:** `Por que os tanquistas alemães REALMENTE vestiam preto?`
-**Titel B:** `Por que os tanquistas alemães usavam uma caveira?`  
+**Titel B:** `Por que os tanquistas alemães vestiam preto com uma caveira?`  
 **Titel C:** `O verdadeiro motivo do uniforme preto dos Panzer`
 ```
 Por que os tanquistas alemães vestiam preto? Este homem tem duas caveiras na gola, e por isso muitos o confundem com outra pessoa. A ordem que introduziu o uniforme em 1934 era somente para uso oficial e não dizia o motivo da cor. Este documentário explica o que uma gota de óleo tem a ver com isso, de onde pode ter vindo a caveira da gola e por que a jaqueta preta causou confusões. No fim, vocês mesmos reconhecem a diferença, em três pontos de uma foto antiga.

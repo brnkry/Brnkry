@@ -5,8 +5,8 @@ Video: `Panzeruniform_v3.mp4`. Untertitel: `untertitel/captions.de_DE.srt`, `unt
 ## Titel und Thumbnails (für „Test & Vergleich“)
 | | Titel | Türkçesi | Thumbnail |
 |---|---|---|---|
-| A (empfohlen) | Warum trugen deutsche Panzersoldaten WIRKLICH Schwarz? | Alman tank askerleri GERÇEKTE neden siyah giydi? | `Panzer_1_Warum_schwarz_kasten.jpg` |
-| B | Warum trugen deutsche Panzersoldaten einen Totenkopf? | Alman tank askerleri neden kurukafa taşıyordu? | `Panzer_2_Totenkopf_kasten.jpg` |
+| A | Warum trugen deutsche Panzersoldaten WIRKLICH Schwarz? | Alman tank askerleri GERÇEKTE neden siyah giydi? | `Panzer_1_Warum_schwarz_kasten.jpg` |
+| B (empfohlen) | Warum trugen deutsche Panzersoldaten Schwarz und Totenkopf? | Alman tank askerleri neden siyah giyip kurukafa taşıyordu? | `Panzer_2_Totenkopf_kasten.jpg` |
 | C | Der wahre Grund für die schwarze Panzeruniform | Siyah tank üniformasının gerçek nedeni | A oder B |
 
 ## Beschreibung
@@ -93,7 +93,7 @@ Schwarze Uniform, zwei Totenköpfe am Kragen. Der Grund für die Farbe stand 193
 ```
 
 ## Englische Übersetzung (YouTube Studio > Untertitel/Sprachen > Englisch)
-Titel A: `Why Did German Tank Crews REALLY Wear Black?` · Titel B: `Why Did German Tank Crews Wear a Skull?` · Titel C: `The Real Reason Panzer Uniforms Were Black`
+Titel A: `Why Did German Tank Crews REALLY Wear Black?` · Titel B: `Why Did German Tank Crews Wear Black and a Skull?` · Titel C: `The Real Reason Panzer Uniforms Were Black`
 ```
 Why did German tank crews wear black? This man wears two death's heads on his collar, and many mistake him for someone else. The order that introduced the uniform in 1934 was for official use only and did not give the reason for the colour. This documentary explains what a drop of oil has to do with it, where the skull on the collar may have come from, and why the black jacket led to confusion. At the end you spot the difference yourself, in three places on an old photo.
 
