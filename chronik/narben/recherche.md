@@ -42,3 +42,8 @@ Kaç subayda Schmiss olduğu. "Dörtte biri" iddiası kaynaksız, kullanılmaz.
 - Theodor Herzl, Viyana Albia birliğinde, düello sargısıyla fotoğraf: Commons "Herzl (Albia).jpg", kaynak Central Zionist Archives, Einst und Jetzt 45 (2000), s. 124.
 - Commons "Menzur-otto-skorzeny.jpg": yükleyen "kendi eserim" diyor, 277x400; dosya açılamadı, kaynağı şüpheli, kullanılmaz.
 - Stil A'nın kaynağı: Heidelberger Studentenleben, 1886, levha IX, imza Fellner, kamu malı.
+
+## v2 metin (26.12.2026)
+- Yedek subay cümleleri: doğrudan kaynak bulunamadı, bu yüzden "konnte ... mitbringen" diye yumuşatıldı; meslek listesi çıkarıldı.
+- Debus'un yarası: "meist auf eine Mensur zurückgeführt". Skorzeny: en ünlü yüz ifadesi ve kahraman yargısı yok. Eberbach yerine Röhm.
+- Yeni filmler: Volksgerichtshof 1944 (archive.org verraeter-vor-dem-volksgerichtshof-1944, 0:56, 86:37), Apollo 11 (NASA KSC-19690716-MH-NAS01-0001, 27:35 ve 56:20 sonrası), 1. Dünya Savaşı (NARA 111-M-59). Hak: Volksgerichtshof filmi belirsiz.

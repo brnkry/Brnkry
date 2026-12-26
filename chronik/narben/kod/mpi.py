@@ -1,22 +1,22 @@
 """Gerçek 3D kamera: foto + derinlik -> katmanlar (arkaları doldurulmuş) -> kamera gezer. Kamera: u,v (merkez), z (ekran yüksekliği / foto yüksekliği), tx,ty (yan kayma px), dol (ileri), odak derinliği"""
 import cv2,numpy as np,os,sys,subprocess,math
 from multiprocessing import get_context
-cv2.setNumThreads(1); D=os.path.dirname(os.path.abspath(__file__)); W,H,F=1920,1080,25; NP=30
+cv2.setNumThreads(1); D=os.environ.get('NB',os.path.dirname(os.path.abspath(__file__))); W=int(os.environ.get('W',1920)); H=W*9//16; F=25; K=W/1920; NP=30
 ss=lambda a,b,t:(lambda q:q*q*(3-2*q))(min(1.,max(0.,(t-a)/(b-a)))); mix=lambda a,b,k:a+(b-a)*k
-YY,XX=np.mgrid[0:H,0:W].astype('f4'); VG=np.clip(1.16-.62*(((XX-W/2)/1250)**2+((YY-H*.48)/760)**2),.12,1)[...,None]
+YY,XX=np.mgrid[0:H,0:W].astype('f4'); VG=np.clip(1.16-.62*(((XX-W/2)/(1250*K))**2+((YY-H*.48)/(760*K))**2),.12,1)[...,None]
 def fill(im,m):   # im: f4 renk, m: geçerli maske -> boşlukları komşudan doldur
     py=[(im*m[...,None],m)]
     while min(py[-1][1].shape)>4: a,b=py[-1]; s=(max(1,a.shape[1]//2),max(1,a.shape[0]//2)); py.append((cv2.resize(a,s,interpolation=3),cv2.resize(b,s,interpolation=3)))
     a,b=py[-1]; c=a/np.maximum(b,1e-4)[...,None]
     for a,b in py[-2::-1]: u=cv2.resize(c,(a.shape[1],a.shape[0]),interpolation=1); k=np.clip(b,0,1)[...,None]; c=np.where(k>1e-3,a/np.maximum(k,1e-3),0)*k+u*(1-k)
     return c
-def ton(im,renk):
-    g=cv2.cvtColor(im,6).astype('f4'); lo,hi=np.percentile(g,(.7,99.6)); f=lambda x:np.clip((x-lo)/(hi-lo),0,1)
+def ton(im,renk,he=1.):
+    g=cv2.cvtColor(im,6).astype('f4'); lo,hi=np.percentile(g,(.7,99.6)); hi=lo+(hi-lo)*he; f=lambda x:np.clip((x-lo)/(hi-lo),0,1)
     if renk: q=f(im.astype('f4')); y=q@np.array((.114,.587,.299),'f4'); q=y[...,None]+(q-y[...,None])*.62
     else: q=np.dstack([f(g)]*3)
     q=q**1.12; return np.clip(q*np.array((1.02,.97,.90),'f4')*(1-.10*(1-q))+np.array((.035,.024,.017),'f4')*(1-q),0,1)*245
 class Szene:
-    def __init__(s,n,mx=2300,renk=False,gam=1.,entz=0,rand=0,flach=0):
+    def __init__(s,n,mx=2300,renk=False,gam=1.,entz=0,rand=0,flach=0,he=1.):
         im=cv2.imread(f'{D}/../d3/{n}.jpg'); d=cv2.imread(f'{D}/../d3/{n}_d.png',0).astype('f4')/255; k=min(1.,mx/im.shape[1]); im=cv2.resize(im,None,fx=k,fy=k,interpolation=3) if k<1 else im
         if im.shape[1]<1800: im=cv2.resize(im,None,fx=1800/im.shape[1],fy=1800/im.shape[1],interpolation=2)
         if entz: im=cv2.fastNlMeansDenoisingColored(im,None,entz,entz,5,11)
@@ -24,7 +24,7 @@ class Szene:
         # kenarda ara değer kalmasın: ya ön ya arka
         ks=int(s.w/95)|1; a,b=cv2.erode(d,np.ones((ks,ks))),cv2.dilate(d,np.ones((ks,ks))); d=np.where(b-a>.06,np.where(d>a*.72+b*.28,b,a),d); d=cv2.medianBlur(cv2.medianBlur((d*255).astype('u1'),7),7).astype('f4')/255; s.d=d
         d=cv2.bilateralFilter(d,0,.05,s.w/420) if flach else d; s.d=d; jr=int(s.w/130)|1; J=((cv2.dilate(d,np.ones((jr,jr)))-d)>.055).astype('u1')
-        im=ton(im,renk); s.P=[]; e=1/NP
+        im=ton(im,renk,he); s.P=[]; e=1/NP
         el=lambda r:cv2.getStructuringElement(2,(2*r+1,2*r+1)); R=int(s.w*.045); u2=lambda a,r:cv2.resize(cv2.dilate(cv2.resize(a,None,fx=.25,fy=.25,interpolation=3),el(max(1,r//4))),(s.w,s.h),interpolation=0)
         for k in range(NP):
             lo=k*e; own=((d>=lo)&(d<lo+e)).astype('u1') if k<NP-1 else (d>=lo).astype('u1')
@@ -39,7 +39,7 @@ class Szene:
             if rand: x=np.arange(s.w)/s.w; c=c*(np.clip(np.minimum(x,1-x)/rand,0,1)**.8)[None,:,None]
             s.P.append((lo+e/2,np.dstack([c,al*255]).clip(0,255).astype('u1')))
     def bild(s,cam,fo=None,un=0.,licht=None):
-        u,v,z,tx,ty,dol=cam; o=np.zeros((H,W,3),'f4'); S=H/(z*s.h); zf=cam_f=.5 if fo is None else fo; Zm=np.zeros((H,W),'f4')
+        u,v,z,tx,ty,dol=cam; tx*=K; ty*=K; un*=K; o=np.zeros((H,W,3),'f4'); S=H/(z*s.h); zf=cam_f=.5 if fo is None else fo; Zm=np.zeros((H,W),'f4')
         for q,p in s.P:
             k=S*(1+dol*q)/(1+dol*zf); r=abs(q-zf)*un; X=W/2+tx*(q-zf)-u*s.w*k; Y=H/2+ty*(q-zf)-v*s.h*k; M=np.float32([[k,0,X],[0,k,Y]]); a=cv2.warpAffine(p,M,(W,H),flags=1 if k>.6 else cv2.INTER_AREA,borderMode=cv2.BORDER_CONSTANT if q>1.5/NP else cv2.BORDER_REPLICATE)
             if r>1.2: f=2 if r<5 else 4; a=cv2.resize(cv2.GaussianBlur(cv2.resize(a,(W//f,H//f),interpolation=3),(0,0),r/f),(W,H))
@@ -60,7 +60,7 @@ GR=[cv2.resize(np.random.default_rng(i).normal(0,6,(H*2//3,W*2//3)).astype('f4')
 def fin(o,f): return np.clip(o*VG+GR[f%4][...,None],0,255).astype('u1')
 def bump(o,Zm,lx,ly,k):  # gezen yan ışık, hacim derinlikten
     z=cv2.GaussianBlur(cv2.resize(Zm,(W//2,H//2)),(0,0),9)*300; gx,gy=cv2.Sobel(z,5,1,0,ksize=3)/8,cv2.Sobel(z,5,0,1,ksize=3)/8; gx,gy=[cv2.resize(cv2.GaussianBlur(np.clip(a,-3,3),(0,0),3),(W,H)) for a in(gx,gy)]
-    dx,dy=(XX-lx)/900,(YY-ly)/900; n=np.sqrt(gx*gx+gy*gy+1); q=np.sqrt(dx*dx+dy*dy+.55); dif=(gx*dx+gy*dy+.74)/(n*q); return o*(1-k+k*np.clip(1.35*dif*np.exp(-(dx*dx+dy*dy)*.55)+.10,0,1.2))[...,None]
+    dx,dy=(XX-lx*K)/(900*K),(YY-ly*K)/(900*K); n=np.sqrt(gx*gx+gy*gy+1); q=np.sqrt(dx*dx+dy*dy+.55); dif=(gx*dx+gy*dy+.74)/(n*q); return o*(1-k+k*np.clip(1.35*dif*np.exp(-(dx*dx+dy*dy)*.55)+.10,0,1.2))[...,None]
 # ---- sahneler: (dosya ayarı, süre, kamera(t))
 def s1(S,t):   # salona giriş
     p=ss(-.6,4.6,t); o,Z=S.bild((mix(.5,.535,p),mix(.44,.62,p),mix(.72,.46,p),mix(-45,30,p),mix(26,-10,p),mix(-.10,.17,p)),fo=.30,un=5); return staub(strahlen(o,W/2,H*.1,.34),t,.9)*1.12

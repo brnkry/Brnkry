@@ -13,6 +13,8 @@
 Geçiş: son kılıç darbesinin ışığında çizimden 1925 fotoğrafına kesilir. Orada iki gerçek düellocu karşı karşıya durur.
 Aşağıdaki planda "ÇİZİM B" ve "ÇİZİM C" yerine: 1925 salonunun 3D çekimi (08), Closs'un 1890 tablosu, 05 ve 10 portreleri.
 
+Script eki (Skorzeny, Röhm) onaylandı ve `script_de.txt` içinde. Güncel sahne listesi: `SAHNE_LISTESI.md`.
+
 ## Sahne planı
 
 Tür: FİLM = gerçek film, FOTO = 3D derinlikli hareketli fotoğraf, ÇİZİM = benim animasyonum, CANLI = senin üreteceğin sahne (R1 ile R9).

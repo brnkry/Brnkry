@@ -73,3 +73,10 @@ Klasör: `chronik/panzeruniform/`. Senaryo `SENARYO_v5.md`, 5:29, 1920x1080, 95 
 - Dublaj EN, ES (Latin Amerika), PT (Brezilya): `metadata_dublaj.md`, altyazılar `untertitel/dublaj.*.srt`, metin `kod/ses/{en,es,pt}.txt`, ham ses `musik/stimme_jon_{en,es,pt}.mp3` (Jon, eleven_v4, birer üretim, toplam 7.358 kredi).
 - Yöntem: `kod/ses/wl.py` (kelime zamanı) → `kod/ses/dublaj.py DIL` (cümleler Almanca cümlenin saniyesine oturur, atempo ile, kayma yok; rubberband robotik yapıyor, YASAK) → `STIMME=... kod/kurgu/ton.py` (müzik, ortam, efekt içinde, 5:29, -14 LUFS). Çeviri satırları Almanca satırdan uzun yazılmaz.
 - 9:16 sürüm teslim edildi (25.12.2026): `KG=... KOD=dik.py CRF=22 MAXR=9M bash kod/kurgu/lauf.sh KLASÖR 0 8219 4`, 20 dk. Facebook kapağı, story, topluluk görseli: `FORM=dik|story|post kod/kapak/kapak_panzer.py`. Boran videoları paylaştı (25.12.2026). Sıradaki konu: `IDEEN.md` son bölüm, Boran seçecek.
+
+## Narben (Mensur, CDM 16:9, yaklaşık 5:46): kaba kurgu aşaması
+Klasör `chronik/narben/`. Metin `script_de.txt` / `script_tr.txt`, okumalık hali `SENARYO_v2.md`; plan `KURGU_PLANI.md`, sahneler `SAHNE_LISTESI.md`, istenen görseller `GORSEL_PROMPTLARI.md`, kaynaklar `recherche.md`.
+- Stil (Boran'ın kararı): canlanan çizim (`kod/a2.py`) ve derinlikli gerçek fotoğraflar (`kod/mpi.py`); B ve C stilleri elendi. Giriş Skorzeny'nin yakın planıyla başlar. Yaralar büyütülmez, yalnızca ışıkla gösterilir.
+- Kurgu: `kod/kurgu.py k|t|r` (`NB`, `W`, `AUS`, `FINAL=1`). Süreler tahmini; seslendirmeden sonra `kod/zaman.json` gerçek kelime zamanlarını verir.
+- Kapak denemeleri: `kod/kapak/kapak_narben.py` (görseller depoya konmaz). Skorzeny'de kuru kafa ve yaka kadraj dışında.
+- Sırada: metin onayı, seslendirme (Boran onayından sonra, tek üretim), renkli fotoğraflar ve R sahneleri, müzik, final 1080p, yükleme paketi.
