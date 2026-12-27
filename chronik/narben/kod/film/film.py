@@ -150,7 +150,7 @@ def frames(j,AF,aus):
 def rendern(j):
     n=S[j]['f1']-S[j]['f0']; T=[]
     if j: m=S[j-1]['f1']-S[j-1]['f0']; frames(j-1,range(m,m+UB),lambda o,f:T.append(o.astype('f4')))
-    p=subprocess.Popen(f'ffmpeg -v error -y -f rawvideo -pix_fmt bgr24 -s {W}x{H} -r {F} -i - -c:v libx264 -crf 17 -preset fast -pix_fmt yuv420p {AUS}/s{j:02d}.mp4'.split(),stdin=-1)
+    p=subprocess.Popen(f'ffmpeg -v error -y -f rawvideo -pix_fmt bgr24 -s {W}x{H} -r {F} -i - -c:v libx264 -crf 20 -preset fast -pix_fmt yuv420p {AUS}/s{j:02d}.mp4'.split(),stdin=-1)
     def aus(o,f):
         if f<len(T): k=ss(-1,UB,f); o=(T[f]*(1-k)+o*k).astype('u1')
         p.stdin.write(o.tobytes())
