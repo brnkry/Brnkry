@@ -23,6 +23,8 @@ Stimme: ElevenLabs, Thomas Schendel, eleven_v4. Fotos: Bundesarchiv, NARA, IWM, 
 |---|---|
 | `Panther_Neu_1_10_von_200.jpg` („NUR NOCH / 10 VON 200“) | Kursk 1943: Was mit den Panthern wirklich geschah |
 | `Panther_Neu_2_Versagt.jpg` („PANTHER / VERSAGT?“) | Der Panther bei Kursk: Was wirklich schiefging |
+| `Panther_Neu_3_Schwachstelle.jpg` („SEINE / SCHWACHSTELLE“, Seitenvorgelege rot) **Empfehlung** | Kursk 1943: Warum fielen fast alle Panther aus? |
+| `Panther_Neu_4_Defekt.jpg` („WARUM / SO OFT DEFEKT?“) | Der Panther bei Kursk: Was wirklich schiefging |
 
 **Beschreibung**
 ```
