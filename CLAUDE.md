@@ -16,7 +16,7 @@ Boran "video tamam, yükleme için gerekli bilgileri ver" dediğinde, o videonun
 - Facebook: başlıksız metin, 7-8 hashtag. Instagram: metin, en fazla 5 hashtag (Instagram Aralık 2025'ten beri 5 ile sınırlıyor). Hashtagler genişten dara sıralanır: önce #ZweiterWeltkrieg ve #WW2, sonra konu (#Luftwaffe, #UBoot, #Panzer), en sonda dar konu (#Bf109, #TigerI). Kanal adı, yer adı ve kimsenin aramadığı terimler hashtag olmaz.
 - Thumbnail (sabit Yamamoto düzeni, `chronicle/brand/covers4.py`).
 - Facebook 9:16 thumbnail yalnızca Almanca verilir, başka dilde 9:16 yapılmaz. EN, ES, PT için yalnızca YouTube 16:9 kapağı.
-- Almanca kanal (CDM) için ayrıca: senkron İngilizce SRT (`untertitel/captions.en_US.srt`), story videosu ve her açıklamada CDM uyarı metni.
+- Almanca kanal (CDM) için ayrıca: senkron İngilizce SRT (`untertitel/captions.en_US.srt`), story görseli (video değil; 1080x1920, altta HIER KLICKEN ve link çerçevesi), YouTube gönderi görseli (1080x1080) ve her açıklamada CDM uyarı metni.
 - İngilizce kanal (CoP) için aynı paket; SRT ve story hariç.
 
 ## Foto gönderileri (CDM)
