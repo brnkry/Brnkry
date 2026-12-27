@@ -17,32 +17,32 @@ de uma luta em que nenhum
 dos dois podia se esquivar.
 
 5
-00:00:13,103 --> 00:00:17,091
+00:00:13,103 --> 00:00:17,093
 Essa cicatriz se chama Schmiss,
 e a luta se chama Mensur.
 
 6
-00:00:17,131 --> 00:00:20,265
+00:00:17,133 --> 00:00:20,431
 Dois estudantes ficavam frente
 a frente a uma distância fixa
 
 7
-00:00:20,305 --> 00:00:23,692
+00:00:20,471 --> 00:00:23,697
 e golpeavam a cabeça do
 outro com lâminas afiadas.
 
 8
-00:00:23,732 --> 00:00:28,050
+00:00:23,737 --> 00:00:28,530
 Olhos, pescoço e braço eram protegidos,
 as bochechas e a testa ficavam livres.
 
 9
-00:00:28,090 --> 00:00:30,526
+00:00:28,570 --> 00:00:31,134
 Quem recuava envergonhava
 a sua fraternidade,
 
 10
-00:00:30,566 --> 00:00:33,626
+00:00:31,174 --> 00:00:33,750
 mesmo sem ter levado um único golpe.
 
 11
@@ -64,27 +64,27 @@ A razão é simples: a maioria
 dos esgrimistas era destra,
 
 15
-00:00:43,793 --> 00:00:47,230
+00:00:43,793 --> 00:00:47,232
 e o golpe atingia o lado
 esquerdo do rosto do adversário.
 
 16
-00:00:47,270 --> 00:00:51,637
+00:00:47,272 --> 00:00:51,639
 Desde meados do século XIX, uma
 Mensur já não exigia nenhuma briga.
 
 17
-00:00:51,677 --> 00:00:53,817
+00:00:51,679 --> 00:00:54,160
 As fraternidades definiam
 os adversários antes,
 
 18
-00:00:53,857 --> 00:00:56,610
+00:00:54,200 --> 00:00:57,710
 e um médico ficava ao lado
 e costurava as feridas.
 
 19
-00:00:56,650 --> 00:01:03,025
+00:00:57,750 --> 00:01:03,190
 O escritor Mark Twain assistiu a isso
 por um só dia em Heidelberg, em 1878.
 
@@ -271,17 +271,17 @@ rosto cheio de cicatrizes
 e um nariz torto por causa das lutas.
 
 59
-00:03:09,884 --> 00:03:13,490
+00:03:09,884 --> 00:03:13,870
 Em algumas lutas, o próprio
 irmão foi seu padrinho.
 
 60
-00:03:13,530 --> 00:03:17,182
+00:03:13,910 --> 00:03:17,562
 Ele não queria favorecê-lo de
 modo algum, e o protegia tão pouco
 
 61
-00:03:17,222 --> 00:03:20,197
+00:03:17,602 --> 00:03:20,577
 que vieram mais algumas cicatrizes.
 
 62
@@ -290,22 +290,22 @@ Em 1932, Schulenburg entrou no partido
 nazista e fez carreira na administração.
 
 63
-00:03:27,805 --> 00:03:33,392
+00:03:27,806 --> 00:03:33,398
 Em 1940, apresentou-se como tenente da
 reserva e foi para a Frente Oriental.
 
 64
-00:03:33,432 --> 00:03:36,137
+00:03:33,438 --> 00:03:36,529
 Lá ele se tornou cada vez
 mais contrário à guerra.
 
 65
-00:03:36,177 --> 00:03:41,077
+00:03:36,569 --> 00:03:41,824
 Em 20 de julho de 1944, estava em Berlim
 entre os conspiradores contra Hitler
 
 66
-00:03:41,117 --> 00:03:43,242
+00:03:41,864 --> 00:03:43,989
 e foi preso no mesmo dia.
 
 67
@@ -318,21 +318,21 @@ do Povo o condenou à morte,
 e ele foi executado no mesmo dia.
 
 69
-00:03:52,340 --> 00:03:55,078
+00:03:52,340 --> 00:03:55,080
 Nem toda cicatriz no rosto é um Schmiss.
 
 70
-00:03:55,118 --> 00:03:58,573
+00:03:55,120 --> 00:03:58,915
 Ernst Röhm, mais tarde chefe
 da SA, era oficial de carreira.
 
 71
-00:03:58,613 --> 00:04:02,962
+00:03:58,955 --> 00:04:03,513
 Em setembro de 1914, na França,
 um tiro o atingiu no rosto,
 
 72
-00:04:03,002 --> 00:04:06,950
+00:04:03,553 --> 00:04:06,950
 e os médicos tiveram de
 refazer parte do nariz.
 
@@ -427,20 +427,20 @@ na bochecha uma cicatriz
 geralmente atribuída a uma Mensur.
 
 92
-00:05:20,170 --> 00:05:22,228
+00:05:20,170 --> 00:05:22,230
 A Mensur existe até hoje.
 
 93
-00:05:22,268 --> 00:05:25,339
+00:05:22,270 --> 00:05:25,585
 Em 1953, o Tribunal Federal alemão decidiu
 
 94
-00:05:25,379 --> 00:05:27,950
+00:05:25,625 --> 00:05:28,390
 que, com regras fixas de
 proteção, não é crime.
 
 95
-00:05:27,990 --> 00:05:32,325
+00:05:28,430 --> 00:05:32,572
 Mas cicatrizes visíveis no
 rosto se tornaram raras.
 

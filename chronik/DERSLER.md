@@ -150,6 +150,7 @@ Her yeni video (Shorts veya uzun) başlamadan önce bu dosyayı oku.
 - Boran düz geçiş istemiyor: duman, ışık, netlik kayması, içine süzülme gibi film geçişleri, art arda aynısı gelmeden. AI gibi duran masa görseli yerine gerçek belge.
 - Aynı görsel bir filmde iki kez geçmez (Boran, Narben v3). Dosya adı değil görüntünün kendisi karşılaştırılır: aynı levha iki ayrı adla durabilir. Eksik kalırsa önce dönemin kitaplarındaki gravürler (archive.org) aranır.
 - "Sağa sola oynamasın" demek 3D'yi kapatmak değildir: tek yönde, sakin ama açıkça görülen derinlik hareketi ister. Yeni film için yeni basit motor yazma, `narben/kod/film4/motor.py` kullan.
+- Sese sessizlik eklenince kelime ortasından bölünebilir (Narben v4, 57. sn: "Wun...n"). Whisper cümle başını yarım saniye erken verebilir. Kesim yalnız -70 dB altındaki gerçek boşlukta yapılır; her ses teslimden önce `narben/kod/ses/tarama.py` (tek başına kalan heceler, boşluklar) ve `hoer.py` (baştan sona yazıya dökme) ile kontrol edilir, dublajlar dahil.
 - Kaldırılan cümlelerden kalan hece kırıntıları seste aranır; cümleler arası boşluk en çok 1 saniye.
 - Nişanı elle çizme: gerçek fotoğrafı büyüt, kes, çizgilerin tam ortasına iki yakada eşit boyda koy.
 - Ekran yazısı sahnenin son kelimesine bağlanınca okunmadan kayboluyor (Panzer v2, 23. sn). Render'dan önce her yazının okunur süresi ölçülür, en az yaklaşık 1,5 sn olmalı.

@@ -1,6 +1,6 @@
 # Schmiss: Narben im Gesicht (16:9, 5:42)
 
-Video: `Narben_v3.mp4`. Untertitel: `untertitel/captions.de_DE.srt`, `untertitel/captions.en_US.srt`. Thumbnail: `Kapak_Portre.jpg` (nicht im Repo).
+Video: `Narben_v5.mp4`. Untertitel: `untertitel/captions.de_DE.srt`, `untertitel/captions.en_US.srt`. Thumbnail: `Kapak_Portre.jpg` (nicht im Repo).
 
 ## Titel
 | | Titel | Türkçesi |
@@ -90,9 +90,9 @@ Diese Narben stammen nicht von der Front. Sie kamen aus einem Kampf, bei dem kei
 ## Dublaj (YouTube Studio > Diller: ses, altyazı, başlık, açıklama)
 | Dil | Ses (5:42, müzik içinde) | Altyazı | Başlık |
 |---|---|---|---|
-| İngilizce | `Narben_Dublaj_EN.m4a` | `dublaj.en_US.srt` | Why Did German Officers Have Scars on Their Faces? |
-| İspanyolca | `Narben_Dublaj_ES.m4a` | `dublaj.es_LA.srt` | ¿Por qué los oficiales alemanes tenían cicatrices? |
-| Portekizce | `Narben_Dublaj_PT.m4a` | `dublaj.pt_BR.srt` | Por que oficiais alemães tinham cicatrizes no rosto? |
+| İngilizce | `Narben_Dublaj_EN_v2.m4a` | `dublaj.en_US.srt` | Why Did German Officers Have Scars on Their Faces? |
+| İspanyolca | `Narben_Dublaj_ES_v2.m4a` | `dublaj.es_LA.srt` | ¿Por qué los oficiales alemanes tenían cicatrices? |
+| Portekizce | `Narben_Dublaj_PT_v2.m4a` | `dublaj.pt_BR.srt` | Por que oficiais alemães tinham cicatrizes no rosto? |
 
 **EN**
 ```

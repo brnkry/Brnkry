@@ -2,7 +2,7 @@
 import sys,os,re,subprocess,numpy as np
 from scipy.signal import butter,sosfiltfilt,sosfilt
 from scipy.ndimage import binary_closing
-from film import S,SON,D
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))+'/../film4'); from film import S,SON,D      # sahneler v4
 sr=48000; N=int(SON*sr); A=D+'/../../../'
 def load(f,c=2): return np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',f,'-ac',str(c),'-ar',str(sr),'-f','f32le','-'],capture_output=True).stdout,'f4').reshape(-1,c).copy()
 def ff(x,af,out=True): p=subprocess.run(['ffmpeg','-hide_banner','-nostats','-f','f32le','-ar',str(sr),'-ac','2','-i','-','-af',af,'-f',*(('f32le','-') if out else ('null','-'))],input=x.astype('f4').tobytes(),capture_output=True); return np.frombuffer(p.stdout,'f4').reshape(-1,2).copy() if out else p.stderr.decode()
