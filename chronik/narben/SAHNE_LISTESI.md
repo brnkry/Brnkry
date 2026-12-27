@@ -30,6 +30,7 @@ Süreler tahmini, seslendirmeden sonra kesinleşir. Üretim: `NB=<malzeme>/v2 W=
 23 1:37.26  3.08 P nach86                       und viele Verbindungen verboten 
 24 1:40.34  2.29 P albia                        Denn der Schmiss R5
 25 1:42.63  6.71 F F8_Heidelberg_Strasse.mp4    Er zeigte jedem 
+   (yeni)      ~10  P burda31                      Der Verleger Franz Burda (sonraki süreler kayar)
 26 1:49.34  3.13 P juden06                      Auch jüdische 
 27 1:52.47  3.24 F F7_Heidelberg_Stadt.mp4      Viele katholische 
 28 1:55.71  3.30 F ADC-4360d.mp4                So konnten R6

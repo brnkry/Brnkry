@@ -74,6 +74,12 @@ Orijinal: https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_102-15282A,_
 Colorize and upscale this black and white photograph. Keep the composition, faces, poses, focus and film grain exactly as they are. Do not add, remove or redraw anything. Do not beautify or change faces. Keep every existing scar exactly as it is, same size, same place, do not enlarge, add or remove scars. Do not invent insignia or text. Colors: brown uniform and cap, dark leather belt, pale overcast sky, natural skin tone. Muted, natural period color palette. No saturated or painted look. Output at least 3000 px on the long side.
 ```
 
+**21_Burda_1931** (Franz Burda, düğün fotoğrafı, 886x1402)
+Orijinal: https://commons.wikimedia.org/wiki/File:Anna_Lemminger_and_Franz_Burda.jpg
+```
+Colorize and upscale this black and white photograph. Keep the composition, faces, poses, focus and film grain exactly as they are. Do not add, remove or redraw anything. Do not beautify or change faces. Keep every existing scar exactly as it is, same size, same place, do not enlarge, add or remove scars. Do not invent insignia or text. Colors: natural skin tones, dark brown hair, black tailcoat, white shirt, waistcoat and bow tie, white wedding dress and veil, soft pink and white roses with green leaves, light warm grey studio background. Muted, natural period color palette. No saturated or painted look. Output at least 3000 px on the long side.
+```
+
 ### Dokunma, olduğu gibi kalacak
 03 ve 04 (eski çizimler), 13 (Röhm ve Hitler, siyah beyaz kalır), 14 Schulenburg, 15 Debus, 16 Dorpat, 17 Closs tablosu (zaten renkli). Giriş için film karesi (18) ve portre (19) artık gerekmiyor.
 

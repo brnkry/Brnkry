@@ -50,6 +50,7 @@ Kaç subayda Schmiss olduğu. "Dörtte biri" iddiası kaynaksız, kullanılmaz.
 
 ## utterlyinteresting.com ve rarehistoricalphotos.com (27.12.2026)
 - İki blog, kaynak olarak yetmez; fotoğraflarda fotoğrafçı ve hak bilgisi yok. Hatalar: Röhm'ün izi düellodan deniyor (YANLIŞ, 1914 kurşun yarası), Skorzeny "University of Vienna" (doğrusu Technische Hochschule Wien).
-- Kullanılabilir ek (öneri, Boran onayı bekler): Franz Burda, iz büyük ihtimalle kendi açtığı ("soll", de.wikipedia "Schmiss"). Fotoğraf Commons `Anna_Lemminger_and_Franz_Burda.jpg`, 886x1402, 9 Temmuz 1931, Hubert Burda Media, izinli; yüz kesiti `Franz_Burda_Schmiss.jpg` CC BY-SA 3.0. Kaynak yazılır.
+- Kullanılabilir ek (Boran onayladı, metne eklendi): Franz Burda, iz büyük ihtimalle kendi açtığı ("soll", de.wikipedia "Schmiss"). Fotoğraf Commons `Anna_Lemminger_and_Franz_Burda.jpg`, 886x1402, 9 Temmuz 1931, Hubert Burda Media, izinli; yüz kesiti `Franz_Burda_Schmiss.jpg` CC BY-SA 3.0. Kaynak yazılır.
 - Doğrulanmadı, kullanılmaz: 1928'de üst düzey memurların beşte biri Corps üyesi; 137 yara; Bismarck sözü; bisikletten az ölüm.
 - Boran'ın 3 fotoğrafı (ceketli adam, şapkalı öğrenci, profil) bu siteden, 448x557. Aynı fotoğraflardan ceketli adam ve profil öbür blogda 500 px. Kişi ve hak bilinmiyor.
+- Burda kaynağı: Ute Dahmen, Senator Dr. Franz Burda. Geschichten eines Lebens, 2011, s. 24 (de.wikipedia "Schmiss" üzerinden, kitap görülmedi); bu yüzden metinde "soll".

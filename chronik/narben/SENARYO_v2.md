@@ -1,6 +1,6 @@
 # Warum hatten deutsche Offiziere Narben im Gesicht? Senaryo v2
 
-Tahmini süre 5:46. Yeni ya da değişen yerler: yedek subaylar, Skorzeny, Röhm, Debus.
+Tahmini süre 5:56. Yeni ya da değişen yerler: yedek subaylar, Skorzeny, Röhm, Debus, Franz Burda (27.12.2026).
 
 ## Deutsch
 
@@ -12,7 +12,7 @@ Die meisten Schmisse sitzen auf der linken Wange. Der Grund ist einfach, denn di
 
 Seit der Mitte des 19. Jahrhunderts brauchte man für eine Mensur keinen Streit mehr. Die Verbindungen bestimmten die Gegner im Voraus, und ein Arzt stand daneben und nähte die Wunden. Der Schriftsteller Mark Twain sah 1878 in Heidelberg an einem einzigen Tag zu. Er schrieb, dass keiner der Verletzten zuckte oder stöhnte, und dass schon ein verzogenes Gesicht dem Ansehen schadete. Vor dem Ersten Weltkrieg wurden nach Schätzungen rund zwölftausend solcher Kämpfe im Jahr gefochten.
 
-Twain hörte auch, dass manche Studenten Rotwein in die Wunde gossen, damit die Narbe größer wurde. Das gilt heute eher als Legende. Es kam aber vor, dass jemand die heilende Wunde auseinanderzog, und viele Verbindungen verboten das streng. Denn der Schmiss war begehrt. Er zeigte jedem auf der Straße, dass dieser Mann studiert hatte und zu einer schlagenden Verbindung gehörte. Auch jüdische Verbindungen fochten Mensuren. Viele katholische Verbindungen lehnten sie ab.
+Twain hörte auch, dass manche Studenten Rotwein in die Wunde gossen, damit die Narbe größer wurde. Das gilt heute eher als Legende. Es kam aber vor, dass jemand die heilende Wunde auseinanderzog, und viele Verbindungen verboten das streng. Denn der Schmiss war begehrt. Er zeigte jedem auf der Straße, dass dieser Mann studiert hatte und zu einer schlagenden Verbindung gehörte. Der Verleger Franz Burda soll sich seinen Schmiss sogar selbst zugefügt haben, um interessanter zu wirken. Auf seinem Hochzeitsfoto von 1931 ist die Narbe gut zu sehen. Auch jüdische Verbindungen fochten Mensuren. Viele katholische Verbindungen lehnten sie ab.
 
 So konnten die Narben auch in die Armee kommen. Wer Berufsoffizier werden wollte, ging meist direkt von der Schule zur Truppe. Reserveoffiziere dagegen hatten einen zivilen Beruf. Wer von ihnen studiert hatte, konnte einen Schmiss aus dieser Zeit mitbringen. Wie viele Offiziere es waren, hat niemand gezählt. Nach einer Verbindung allein kann man auch nicht gehen. Der Panzerkommandeur Franz Bäke war Zahnarzt und gehörte seit 1918 einer Würzburger Burschenschaft an, doch auf seinem Porträt ist kein Schmiss zu erkennen.
 
@@ -42,7 +42,7 @@ Böyle bir ize Schmiss, dövüşe de Mensur denir. İki öğrenci sabit bir mesa
 
 19. yüzyılın ortasından itibaren Mensur için kavga gerekmiyordu. Rakipleri birlikler önceden belirliyordu, yanda bir doktor bekliyor ve yaraları dikiyordu. Yazar Mark Twain 1878'de Heidelberg'de bir gün boyunca izledi. Yaralananların hiçbirinin irkilmediğini, inlemediğini, yüzünü buruşturmanın bile itibar kaybettirdiğini yazdı. Birinci Dünya Savaşı'ndan önce tahminlere göre yılda yaklaşık on iki bin böyle dövüş yapılıyordu.
 
-Twain, bazı öğrencilerin iz büyüsün diye yaraya kırmızı şarap döktüğünü de duydu. Bu bugün daha çok efsane sayılıyor. Ama iyileşen yarayı çekip açanlar oluyordu ve birçok birlik bunu kesin olarak yasaklıyordu. Çünkü Schmiss gözdeydi. Sokaktaki herkese bu adamın üniversite okuduğunu ve dövüşen bir birliğe üye olduğunu gösteriyordu. Yahudi öğrenci birlikleri de Mensur yapıyordu. Birçok Katolik birlik ise reddediyordu.
+Twain, bazı öğrencilerin iz büyüsün diye yaraya kırmızı şarap döktüğünü de duydu. Bu bugün daha çok efsane sayılıyor. Ama iyileşen yarayı çekip açanlar oluyordu ve birçok birlik bunu kesin olarak yasaklıyordu. Çünkü Schmiss gözdeydi. Sokaktaki herkese bu adamın üniversite okuduğunu ve dövüşen bir birliğe üye olduğunu gösteriyordu. Yayıncı Franz Burda'nın ise izini, daha ilginç görünmek için kendi eliyle açtığı söylenir. 1931 tarihli düğün fotoğrafında bu iz açıkça görülür. Yahudi öğrenci birlikleri de Mensur yapıyordu. Birçok Katolik birlik ise reddediyordu.
 
 İzler orduya da böyle girebiliyordu. Meslekten subay olmak isteyen çoğunlukla okuldan doğrudan birliğe giderdi. Yedek subayların ise sivil bir mesleği vardı. Aralarından üniversite okumuş olanlar, o yıllardan kalma bir Schmiss taşıyabiliyordu. Kaç subayda olduğunu kimse saymadı. Yalnızca birlik üyeliğine bakmak da yetmez. Panzer komutanı Franz Bäke diş hekimiydi ve 1918'den beri Würzburg'da bir öğrenci birliğinin üyesiydi, ama portresinde Schmiss görünmüyor.
 
