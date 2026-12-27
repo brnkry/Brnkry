@@ -4,7 +4,7 @@ from multiprocessing import get_context
 cv2.setNumThreads(1); OUT=sys.argv[1]; W,H,F,K=1920,1080,25,1.5; Y,X=np.mgrid[0:H,0:W].astype('f4'); LK=np.float32((1.,.97,.92))
 ss=lambda a,b,t:(lambda q:q*q*(3-2*q))(np.clip((t-a)/(b-a),0,1)); blur=lambda a,s:cv2.GaussianBlur(a,(0,0),float(s)); hb=lambda a:cv2.resize(a,(W//2,H//2),interpolation=3)
 dis=cv2.DISOpticalFlow_create(2); fl=lambda a,b,q=3:blur(dis.calc(a,b,None),q)
-NR=[int(n) for n in open(OUT+'/einzel.txt').read().split() if os.path.exists(f'{OUT}/e2/{int(n):02d}.png')]; E=[cv2.imread(f'{OUT}/e2/{n:02d}.png',0) for n in NR]; REF=NR.index(56)
+NR=[int(n) for n in open(OUT+'/einzel.txt').read().split() if int(n)>=8 and os.path.exists(f'{OUT}/e2/{int(n):02d}.png')]; E=[cv2.imread(f'{OUT}/e2/{n:02d}.png',0) for n in NR]; REF=NR.index(56)
 def an(x):   # açılış karartması ve titreme: her kare referansın siyah/orta/beyazına çekilir
     q=np.percentile(x[::4,::4],(2,30,55,97)); return np.interp(np.arange(256),np.r_[0,q,255],np.r_[0,Q0,255]).astype('f4')
 Q0=np.percentile(E[REF][::4,::4],(2,30,55,97)); LU=[an(x) for x in E]; E=[LU[i][x].clip(0,255).astype('u1') for i,x in enumerate(E)]
