@@ -6,13 +6,16 @@ def lauf(s,g):   # kenarlar 4'ün katına tamamlanır, sonra kesilir
     h,w=g.shape; p=cv2.copyMakeBorder(g,0,-h%4,0,-w%4,cv2.BORDER_REFLECT_101); q=np.repeat((p.astype('f4')/255)[None,None],3,1); o=s.run(None,{s.get_inputs()[0].name:q})[0][0].mean(0)*255; k=o.shape[0]//p.shape[0]; return o[:h*k,:w*k]
 def netz(g,wh,k=.62):
     a,b=[cv2.resize(lauf(s,g),wh,interpolation=3 if i==0 else 4) for i,s in enumerate(S)]; m=cv2.resize(g.astype('f4'),wh,interpolation=2); o=a*k+b*(1-k); return (o-cv2.GaussianBlur(o,(0,0),25)+cv2.GaussianBlur(m,(0,0),25)).clip(0,255)
-if WAS=='film':
-    os.makedirs(OUT+'/e',exist_ok=True); v=cv2.VideoCapture(NB+'/PAKET/film/F1_Skorzeny_nah1.mp4'); i=0
+if WAS=='film':   # tüm klip; kaynakta tekrar eden kareler atlanır (gerçek kare sayısı ~64), hazır olanlar yeniden hesaplanmaz
+    os.makedirs(OUT+'/e2',exist_ok=True); v=cv2.VideoCapture(NB+'/PAKET/film/F1_Skorzeny_nah1.mp4'); fr=[]
     while 1:
         ok,x=v.read()
         if not ok: break
-        if i>=56: cv2.imwrite(f'{OUT}/e/{i-56:02d}.png',netz(cv2.cvtColor(x,6)[48:334,90:599],(1920,1080)).astype('u1')); print(i,flush=True)
-        i+=1
+        fr.append(cv2.cvtColor(x,6))
+    U=[i for i in range(len(fr)) if i==0 or cv2.absdiff(fr[i],fr[i-1])[60:330,100:560].mean()>.7]; open(OUT+'/einzel.txt','w').write(' '.join(map(str,U))); print(len(U),U,flush=True)
+    for i in sorted(U,key=lambda i:(i<8,i)):
+        f=f'{OUT}/e2/{i:02d}.png'
+        if not os.path.exists(f): cv2.imwrite(f,netz(fr[i][48:334,90:599],(1920,1080)).astype('u1')); print(i,flush=True)
 else:
     g=cv2.imread(f'{NB}/d3/{WAS}.jpg',0); h,w=g.shape; 
     if WAS=='sk_por': g=cv2.fastNlMeansDenoising(g,None,9,5,15)
