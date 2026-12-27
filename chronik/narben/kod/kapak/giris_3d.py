@@ -137,38 +137,39 @@ if VAR=='D':
     def rel(FL,lx,ly,base,rad=185.):
         nx,ny,nz,ri,ma=FL; dx,dy=lx-X,ly-Y; r2=dx*dx+dy*dy; q=np.sqrt(r2+95**2); a,b,c=dx/q,dy/q,95/q; fa=np.exp(-r2/(2*rad**2)); df=np.clip(nx*a+ny*b+nz*c-c,0,None); hz=c+1; sp=np.clip((nx*a+ny*b+nz*hz)/np.sqrt(a*a+b*b+hz*hz),0,1)**30; return (df*fa*ma).astype('f4'),((sp*(.06+.94*np.clip(ri,0,1))*fa*1.35+base*ri)*ma).astype('f4'),fa.astype('f4')
     def heb(FL): m=cv2.dilate(FL[4],cv2.getStructuringElement(2,(25,25))); return np.clip(blur(m,11),0,1)      # öne çıkan parça: yara + çevresindeki ten, yumuşak kenar
-    HF=heb(FF); FPh=flaeche(PG,[HAUPT,OBEN],40,.5); HP=heb(FPh); TC=NA-3.5; T0,T1=16,NA+1; ND=NA+78
+    HF=heb(FF); FPh=flaeche(PG,[HAUPT,OBEN],40,.5); HP=heb(FPh); TC=NA-3.5; T0,T1=16,NA+1; ND=NA+103
     _k=np.exp(-.5*(np.arange(-3,4)/1.1)**2); _k/=_k.sum(); tp=lambda A,q:np.float64(q)@A[:,:2].T+A[:,2]; SF=np.float64([(849,669),(1068,591)]); SPp=np.float64([(1246,648),(1517,493)])
     _Q=np.array([tp(fwd(i),SF) for i in range(M)]); _e=np.pad(_Q,((3,3),(0,0),(0,0)),mode='edge'); QF=sum(_k[j]*_e[j:j+M] for j in range(7)); ch=lambda q:q[1]-q[0]; wi=lambda v:np.arctan2(v[1],v[0]); la=lambda v:float(np.hypot(*v))
     def clamp(z,px,py,th): R=abs(th); hw=(W/2*np.cos(R)+H/2*np.sin(R))/z; hh=(H/2*np.cos(R)+W/2*np.sin(R))/z; return min(max(px,min(hw,W/2)),max(W-hw,W/2)),min(max(py,min(hh,H/2)),max(H-hh,H/2))
     def camF(f):
-        i=min(int(f),M-1); v=min(1,max(0,(f-T0)/(T1-T0)))**2.0; d=i/(M-1); z=(1.045+.05*d)*np.exp(np.log(2.9)*v); m=QF[i].mean(0); q=1-(1.045/z)**1.7 if v>0 else 0.; th=v*.62*(wi(ch(SPp))-wi(ch(QF[i]))); px,py=clamp(z,mix(W/2+60*d,m[0],q),mix(H/2,m[1],q),th); a=-1+2*ss(-.1,1.1,d); return z,px,py,26*a*(1-v),-7*a*(1-v),th
+        i=min(int(f),M-1); v=min(1,max(0,(f-T0)/(T1-T0)))**2.0; d=i/(M-1); z=(1.045+.05*d)*np.exp(np.log(2.9)*v); m=QF[i].mean(0); q=1-(1.045/z)**1.7 if v>0 else 0.; th=0.; px,py=clamp(z,mix(W/2+60*d,m[0],q),mix(H/2,m[1],q),th); a=-1+2*ss(-.1,1.1,d); return z,px,py,26*a*(1-v),-7*a*(1-v),th
     def scr(cam,q,t=.6): z,px,py,ox,oy,th=cam; d=np.float64(q)-(px,py); ct,st=np.cos(th),np.sin(th); return np.c_[ct*d[:,0]-st*d[:,1],st*d[:,0]+ct*d[:,1]]*z+(W/2+ox*(t-.6),H/2+oy*(t-.6))
     CE=camF(NA-1); QE=scr(CE,QF[-1])
-    ZP=la(ch(QE))/la(ch(SPp)); TP=wi(ch(QE))-wi(ch(SPp)); _m=SPp.mean(0); _d=(QE.mean(0)-(W/2,H/2))/ZP; PM=np.array([_m[0]-(np.cos(TP)*_d[0]+np.sin(TP)*_d[1]),_m[1]-(-np.sin(TP)*_d[0]+np.cos(TP)*_d[1])])
-    def camP(f):   # aynı yer, boy, açı; hızla oturur, sonra 3D geri çekilme ve yandan dönüş
-        a=max(0.,(f-TC)/(ND-1-TC)); e=1-(1-a)**2.6; e=e*ss(-.02,.16,a); z=float(np.exp(mix(np.log(ZP*(1+.10*np.exp(-max(0,f-TC)/3))),np.log(1.075),e))); th=TP*(1-e); px,py=clamp(z,mix(PM[0],W/2+22,e),mix(PM[1],H/2-6,e),th); sw=np.sin(np.pi*min(1,a*1.15)); return z,px,py,mix(0,-46,ss(.25,1.,a))+58*sw,mix(0,10,ss(.3,1,a))-14*sw,th
+    ZP=la(ch(QE))/la(ch(SPp)); _m=SPp.mean(0); PM=clamp(ZP,*(_m-(QE.mean(0)-(W/2,H/2))/ZP),0.); Z1=1.09; PE=clamp(Z1,W/2+14,H/2-4,0.)
+    def camP(f):   # portre hep dik ve sabit: tek bir noktadan yavaş geri çekilme (merkez 1/z ile doğrusal, savrulma yok)
+        a=min(1,max(0.,(f-TC)/(ND-1-TC))); e=.35*a+.65*(a*a*(3-2*a)); z=float(np.exp(mix(np.log(ZP),np.log(Z1),e))); q=(1/z-1/ZP)/(1/Z1-1/ZP); return z,mix(PM[0],PE[0],q),mix(PM[1],PE[1],q),mix(-7,7,e),0.,0.
     def hebe(c4,l,mit):   # l 0..1: yara öne gelir; arkası yumuşar, kararır, rengi çekilir
         c,m=c4[...,:3],np.clip(c4[...,3],0,1)
-        if l<.01: return c
+        if l<.01: return c,c,np.zeros((H,W),'f4')
         k=1+.17*l; S=np.float32([[k,0,mit[0]*(1-k)],[0,k,mit[1]*(1-k)-16*l]]); lc=cv2.warpAffine(c,S,(W,H),flags=1,borderMode=1); lm=cv2.warpAffine(m,S,(W,H),flags=1); sh=cv2.warpAffine(m,np.float32([[k,0,mit[0]*(1-k)+20*l],[0,k,mit[1]*(1-k)+30*l]]),(W,H),flags=1)
-        g=cv2.resize(blur(cv2.resize(c,(W//2,H//2),interpolation=3),.5+6.5*l),(W,H)); g=mix(g,g.mean(2,keepdims=True),.22*l)*(1-.42*l); g=g*(1-.50*l*blur(sh,16)[...,None]); a=np.clip(lm*1.25,0,1)[...,None]*min(1,l*3); lc=lc+.55*l*(lc-blur(lc,7)); return (g*(1-a)+lc*(1+.05*l)*a).astype('f4')
-    def tps(ziel,quelle):   # ince levha eğrisi: ekran(ziel) -> kaynak
-        n=len(ziel); U=lambda r2:r2*np.log(r2+1e-9)*.5; a=ziel/1000; K_=U(((a[:,None]-a[None])**2).sum(2))+np.eye(n)*.004; P_=np.c_[np.ones(n),a]; A=np.zeros((n+3,n+3)); A[:n,:n]=K_; A[:n,n:]=P_; A[n:,:n]=P_.T; w=np.linalg.solve(A,np.r_[quelle-ziel,np.zeros((3,2))]); gy,gx=np.mgrid[0:55,0:97]; G=np.c_[gx.ravel()*W/96,gy.ravel()*H/54]/1000; v=U(((G[:,None]-a[None])**2).sum(2))@w[:n]+np.c_[np.ones(len(G)),G]@w[n:]; v=np.clip(v,-700,700).reshape(55,97,2).astype('f4'); M_=np.float32([[W/96,0,0],[0,H/54,0]]); return cv2.warpAffine(v,M_,(W,H),flags=1,borderMode=1)
+        g=cv2.resize(blur(cv2.resize(c,(W//2,H//2),interpolation=3),.5+6.5*l),(W,H)); g=mix(g,g.mean(2,keepdims=True),.22*l)*(1-.42*l); g=g*(1-.50*l*blur(sh,16)[...,None]); a=np.clip(lm*1.25,0,1)[...,None]*min(1,l*3); lc=lc+.30*l*(lc-blur(lc,7)); return g.astype('f4'),(lc*(1+.05*l)).astype('f4'),a[...,0].astype('f4')
+    lif=lambda q,l:(q-q.mean(0))*(1+.17*l)+q.mean(0)-(0,16*l)
     def bildF(f):
-        i=min(int(f),M-1); v=ss(14,NA-4,f); p=.5-.5*np.cos(2*np.pi*(1.5*i/(M-1)+.30)); R=rel(FF,mix(850,1120,p),mix(660,500,p),.34+.10*v,185-45*v); c=licht(farb(tn(ruhig(i)),AB[i]),R,fwd(i),1-.18*v); m=cv2.warpAffine(HF,fwd(i),(W,H),flags=1); cam=camF(f); o=kamera(np.dstack([c,m]),TI[i],*cam[:5],1.,cam[5]); l=ss(18,NA-7,f); return hebe(o,l,scr(cam,QF[i]).mean(0)),scr(cam,tp(fwd(i),LF))
+        i=min(int(f),M-1); v=ss(14,NA-4,f); p=.5-.5*np.cos(2*np.pi*(1.5*i/(M-1)+.30)); R=rel(FF,mix(850,1120,p),mix(660,500,p),.34+.10*v,185-45*v); c=licht(farb(tn(ruhig(i)),AB[i]),R,fwd(i),1-.18*v); m=cv2.warpAffine(HF,fwd(i),(W,H),flags=1); cam=camF(f); o=kamera(np.dstack([c,m]),TI[i],*cam[:5],1.,cam[5]); l=ss(18,NA-7,f); q=scr(cam,QF[i]); return hebe(o,l,q.mean(0)),lif(q,l)
     PFAD=np.float64(HAUPT[::-1]+UNTEN[1:])
     def bildP(f):
-        g=max(0.,f-TC); u=ss(4,40,g); s_=u*(len(PFAD)-1); j=min(int(s_),len(PFAD)-2); lx,ly=mix(PFAD[j],PFAD[j+1],s_-j); if_=1-.80*ss(26,62,g); R=rel(FP,lx,ly,(.10+.26*np.exp(-g/10))*if_,150); c=licht(P0,R,np.float32([[1,0,0],[0,1,0]]),(.55+.20*np.exp(-g/10))*if_); cam=camP(f); o=kamera(np.dstack([c,HP]),PTI,*cam[:5],0.,cam[5]); l=1-ss(1,17,g); return hebe(o,l,scr(cam,SPp).mean(0)),scr(cam,LP_)
+        g=max(0.,f-TC); u=ss(10,95,g); s_=u*(len(PFAD)-1); j=min(int(s_),len(PFAD)-2); lx,ly=mix(PFAD[j],PFAD[j+1],s_-j); aus=(1-ss(14,ND-4-TC,g))**.65     # ışıltı portre boyunca yavaşça söner
+        R=rel(FP,lx,ly,.36*aus,190); c=licht(P0,R,np.float32([[1,0,0],[0,1,0]]),.75*aus); cam=camP(f); o=kamera(np.dstack([c,HP]),PTI,*cam[:5],0.,0.); l=1-ss(9,46,g); q=scr(cam,SPp); return hebe(o,l,q.mean(0)),lif(q,l)
+    def leg(L_,A_,von,nach):   # yalnızca yara parçası: döner, boyu değişir, yerine oturur
+        d0,d1=ch(von),ch(nach); k=la(d1)/la(d0); t=wi(d1)-wi(d0); C=np.array([[np.cos(t),-np.sin(t)],[np.sin(t),np.cos(t)]])*k; S=np.float32(np.c_[C,nach.mean(0)-C@von.mean(0)]); return cv2.warpAffine(L_,S,(W,H),flags=1,borderMode=1),cv2.warpAffine(A_,S,(W,H),flags=1)
     def kare_d(f):
-        w=ss(TC-3.6,TC+3.6,f)
-        if w<=0: c=bildF(f)[0]
-        elif w>=1: c=bildP(f)[0]
+        w=ss(TC-2.2,TC+2.2,f); v=ss(TC-5,TC+10,f)
+        if v<=0: (g,lc,a),_=bildF(f)
+        elif w>=1 and v>=1: (g,lc,a),_=bildP(f)
         else:
-            a,qa=bildF(f); b,qb=bildP(f); q=mix(qa,qb,w); va,vb=tps(q,qa),tps(q,qb); a=cv2.remap(a,X+va[...,0],Y+va[...,1],1,borderMode=1); b=cv2.remap(b,X+vb[...,0],Y+vb[...,1],1,borderMode=1); c=a*(1-w)+b*w
-        g=abs(f-TC); mt=QE.mean(0)
-        if g<6: c=zoomblur(c.astype('f4'),.15*(1-g/6)**1.5,*mt)
-        bl=np.exp(-((f-TC)/(2.0 if f<TC else 3.2))**2); r2=((X-mt[0])/620)**2+((Y-mt[1])/300)**2; c=1-(1-c.clip(0,1))*(1-(bl*.50*np.exp(-r2))[...,None]*LK)
+            (gb,lb,ab),qb=bildP(f); (ga,la_,aa),qa=bildF(f) if f<NA else (*[bildF(NA-1)[0]],bildF(NA-1)[1]); e0,e1=ch(qa),ch(qb); t=mix(wi(e0),wi(e1),v); n=np.exp(mix(np.log(la(e0)),np.log(la(e1)),v)); m=mix(qa.mean(0),qb.mean(0),v); h=np.array([np.cos(t),np.sin(t)])*n/2; q=np.array([m-h,m+h])
+            x=ss(TC-3.5,TC+4.5,f); La,Aa=leg(la_,aa,qa,q); Lb,Ab=leg(lb,ab,qb,q); Aa,Ab=Aa*(1-x),Ab*x; a=Aa+Ab; lc=(La*Aa[...,None]+Lb*Ab[...,None])/np.maximum(a,1e-4)[...,None]; g=ga*(1-w)+gb*w
+        c=g*(1-a[...,None])+lc*a[...,None]; bl=np.exp(-((f-TC)/(2.0 if f<TC else 4.5))**2); mt=QE.mean(0); r2=((X-mt[0])/620)**2+((Y-mt[1])/300)**2; c=1-(1-c.clip(0,1))*(1-(bl*.34*np.exp(-r2))[...,None]*LK)
         return ende(c,f,ss(0,.8,f/F))
     N=ND; kare=kare_d
 if __name__=='__main__':
@@ -177,7 +178,7 @@ if __name__=='__main__':
         ti=cv2.resize(np.asarray(TI[REF],'f4'),(2560,1440)); hg=np.clip((.42-blur(ti,4))/.25,0,1)[...,None]; c=c*(1-hg)+blur(c,6)*hg; c=c+.35*(c-blur(c,1.6)); cv2.imwrite(OUT+'/kapak_bild.png',(c.clip(0,1)*255)); sys.exit()
     cv2.setNumThreads(1)
     with get_context('fork').Pool(4) as P:
-        if TEST: I=[0,14,28,54] if VAR=='A' else [24,34,42,47,49,51,52,54,58,66,84,132] if VAR=='D' else [26,36,42,46,49,52,56,66,80,126] if VAR=='C' else [48,51,53,55,58,64,76,121]; R=[cv2.resize(x,(960,540),interpolation=3) for x in P.map(kare,I)]; cv2.imwrite(f'{OUT}/t3_{VAR}.jpg',np.vstack([np.hstack(R[k:k+2]) for k in range(0,len(R),2)]))
+        if TEST: I=[0,14,28,54] if VAR=='A' else [24,42,47,49,51,53,56,60,68,84,110,157] if VAR=='D' else [26,36,42,46,49,52,56,66,80,126] if VAR=='C' else [48,51,53,55,58,64,76,121]; R=[cv2.resize(x,(960,540),interpolation=3) for x in P.map(kare,I)]; cv2.imwrite(f'{OUT}/t3_{VAR}.jpg',np.vstack([np.hstack(R[k:k+2]) for k in range(0,len(R),2)]))
         else:
             o=subprocess.Popen(f'ffmpeg -v error -y -f rawvideo -pix_fmt bgr24 -s {W}x{H} -r {F} -i - -c:v libx264 -crf 15 -preset medium -pix_fmt yuv420p -movflags +faststart {OUT}/Giris3D_{VAR}.mp4'.split(),stdin=-1)
             for x in P.imap(kare,range(N),2): o.stdin.write(x.tobytes())
