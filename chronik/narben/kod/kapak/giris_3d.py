@@ -181,12 +181,50 @@ if VAR=='E':
     hF=hoehe(pts); hP=hoehe(np.float64(HAUPT[1:]))
     def biegen(I_,q,c):   # görüntü içeriğini kiriş boyunca c(s) kadar kaydır (yara eğrisi eşlensin)
         d=ch(q); L_=la(d); e=d/L_; n=np.array([e[1],-e[0]]); sx=((X-q[0][0])*e[0]+(Y-q[0][1])*e[1])/L_; nn=((X-q[0][0])*n[0]+(Y-q[0][1])*n[1])/L_; t=np.clip(sx,0,1); k=(t*(1-t)*(c[0]+c[1]*t)*np.exp(-(nn/.42)**2)*L_).astype('f4'); return cv2.remap(I_,(X-k*n[0]).astype('f4'),(Y-k*n[1]).astype('f4'),1,borderMode=1)
-    def logz(f):   # portre: aynı hızla girmeye devam eder, durur, yavaşça uzaklaşır
-        x=max(-6.,f-TC); a=min(1,max(0,(f-TC-4)/(N-1-TC-4))); e=a*a*a*(a*(6*a-15)+10); hin=S0*TAU*(1-np.exp(-x/TAU)); return mix(np.log(ZT)+hin,np.log(1.09),e)
+    # --- sarsıntısız film: kafanın hareketi yumuşatılır (zamanla güçlenir), yaklaşmada tamamen durur; doku titremesin diye yanak tek temiz kareye geçer
+    FW=np.array([fwd(i) for i in range(M)],'f8'); _BQ=np.float64([(700,420),(1150,420),(925,880)]); QB=np.array([tp(FW[i],_BQ) for i in range(M)]); FIX=np.average(QB[28:46],0,np.hanning(18))
+    def _gl(i):
+        sg=mix(1.6,6.,ss(4,16,i)); n=np.arange(-30,M+30); g=np.exp(-.5*((n-i)/sg)**2); A=np.concatenate([2*QB[0]-QB[30:0:-1],QB,2*QB[-1]-QB[-2:-32:-1]]); return np.einsum('i,ijk->jk',g/g.sum(),A)
+    QG=np.array([mix(_gl(i),FIX,ss(14,40,i)) for i in range(M)]); QG=np.array([np.average(np.concatenate([QG[:1]]*3+[QG]+[QG[-1:]]*3)[i:i+7],0,(1,3,6,7,6,3,1)) for i in range(M)])
+    AS=np.array([cv2.getAffineTransform(_BQ.astype('f4'),QG[i].astype('f4')) for i in range(M)])     # yara (56. kare) -> sarsıntısız kare i
+    _h3=lambda A:np.vstack([A,[0,0,1]])
+    def _kopf(n=24):   # ilk kareler: yaranın değil bütün kafanın hareketi (öklid ECC); sarsıntı bu yoldan silinir
+        def hp(x): x=cv2.resize(x,(480,270),interpolation=3).astype('f4'); d=blur(x,1.2)-blur(x,12); return (d/(np.sqrt(blur(d*d,14))+4)).astype('f4')
+        m=np.zeros((270,480),'u1'); cv2.ellipse(m,(165,140),(120,125),0,0,360,255,-1); K=[hp(E[i]) for i in range(n)]; T=[(0.,0.,0.)]; c0=np.float64([165,140])
+        for i in range(n-1):
+            b=(-1,None)
+            for dx in (0,-6,6):
+                for dy in (0,-6,6):
+                    try: b=max(b,cv2.findTransformECC(K[i],K[i+1],np.float32([[1,0,dx],[0,1,dy]]),cv2.MOTION_EUCLIDEAN,(3,150,1e-6),m,5),key=lambda t:t[0])
+                    except cv2.error: pass
+            w=b[1]; d=(w@[*c0,1]-c0)*4; T.append((T[-1][0]+d[0],T[-1][1]+d[1],T[-1][2]+float(np.arctan2(w[1,0],w[0,0]))))
+        T=np.array(T); P_=np.concatenate([2*T[0]-T[12:0:-1],T,2*T[-1]-T[-2:-14:-1]]); g=np.exp(-.5*(np.arange(-12,13)/3.2)**2); g/=g.sum(); G=np.array([(g[:,None]*P_[i:i+25]).sum(0) for i in range(n)]); R_=[]
+        for a,b in zip(T,G): t=b[2]-a[2]; C=np.array([[np.cos(t),-np.sin(t)],[np.sin(t),np.cos(t)]]); z0=c0*4+a[:2]; R_.append(np.c_[C,c0*4+b[:2]-C@z0])
+        return np.array(R_)
+    KS=_kopf(); print('kafa duzeltme en fazla px',np.round(np.abs([k@[660,560,1]-[660,560] for k in KS[:16]]).max(0),1),flush=True)
+    def stab(j,i):   # ham kare j -> sarsıntısız kare i
+        S=(_h3(AS[i])@np.linalg.inv(_h3(FW[j])))[:2]; w=ss(7,17,i)
+        if w>=1: return S
+        return mix((_h3(KS[i])@(_h3(FW[i])@np.linalg.inv(_h3(FW[j]))))[:2] if j!=i else KS[i],S,w)
+    _AR=np.array([(_h3(stab(i,i))@_h3(FW[i]))[:2] for i in range(M)]); _AP=np.concatenate([2*_AR[0]-_AR[12:0:-1],_AR]); _g=np.exp(-.5*(np.arange(-12,13)/3.4)**2); _g/=_g.sum()
+    AL=np.array([mix(np.einsum('i,ijk->jk',_g,_AP[i:i+25]),_AR[i],ss(12,20,i)) if i<20 else _AR[i] for i in range(M)])     # ışığın yolu: ilk karelerde tende kaymasın
+    _he=cv2.resize(cv2.imread(OUT+'/kapak_e.png',0),(W,H),interpolation=3).astype('f4'); _he=np.interp(_he,np.percentile(_he,(.6,2,30,55,97,99.6)),np.percentile(E[REF],(.6,2,30,55,97,99.6))).astype('f4'); HELD=farb(tn(_he),AB[REF])
+    WA=np.zeros((H,W),'f4'); cv2.fillPoly(WA,[np.int32([(700,560),(840,420),(960,330),(1240,320),(1250,760),(1130,960),(820,960),(760,760)])],1.); WA=blur(WA,45)
+    HTI=np.mean([cv2.warpAffine(cv2.resize(np.asarray(TI[j],'f4'),(W,H)),FW[j].astype('f4'),(W,H),flags=1|cv2.WARP_INVERSE_MAP,borderMode=1) for j in range(26,46,3)],0)
+    def filmbild(i):   # sarsıntısız kare + derinlik
+        S=stab(i,i).astype('f4'); w2=ss(24,38,i); w1=ss(17,28,i); h=cv2.warpAffine(HELD,AS[i].astype('f4'),(W,H),flags=2,borderMode=1); ti=cv2.warpAffine(HTI,AS[i].astype('f4'),(W,H),flags=1,borderMode=1)
+        h=np.clip(h,0,1)
+        if w2>=1: return h,ti
+        c=cv2.warpAffine(farb(tn(ruhig(i)),AB[i]),S,(W,H),flags=2,borderMode=1); a=np.clip(w2+(1-w2)*w1*cv2.warpAffine(WA,AS[i].astype('f4'),(W,H),flags=1),0,1)[...,None]; wt=ss(12,26,i)
+        if wt<1:
+            J=[j for j in range(i-5,i+6) if 0<=j<M]; g=[np.exp(-.5*((j-i)/2.4)**2) for j in J]; t=sum(k*cv2.warpAffine(np.asarray(TI[j],'f4'),(lambda A,r:np.c_[A[:,:2],A[:,2]*r].astype('f4'))(stab(j,i),TI[j].shape[1]/W),TI[j].shape[::-1],flags=1,borderMode=1) for j,k in zip(J,g))/sum(g); ti=mix(cv2.resize(t,(W,H)),ti,wt)
+        return np.clip(c*(1-a)+h*a,0,1),ti
+    # --- tek kamera hareketi: hız eğrisi baştan sona sürekli (içeri -> an durma -> yavaş uzaklaşma)
+    QE_=tp(AS[M-1],SF); LE=la(ch(QE_)); mE=QE_.mean(0); _t=np.linspace(0,N-1,(N-1)*40+1); _b=lambda a,b:np.where((_t>a)&(_t<b),np.clip((_t-a)*(b-_t),0,None)**2,0.); TU=64; _c=lambda v:np.r_[0,np.cumsum((v[1:]+v[:-1])/2)]
+    _p=_c(_b(-2,TU)); C1=np.log(LT/LE/1.045); _p*=C1/np.interp(TC,_t,_p); _q=_c(_b(TU,N+22)); C2=np.log(1.09/ZT)+C1; _q*=(C2-_p[-1])/_q[-1]; CK=_p+_q; KC=lambda f:float(np.interp(f,_t,CK))
     PE=clamp(1.09,W/2+14,H/2-4,0.); mP=PO.mean(0)
-    def camP(f): z=float(np.exp(logz(f))); q=(1/z-1/ZT)/(1/1.09-1/ZT); return z,mix(mP[0],PE[0],q),mix(mP[1],PE[1],q),0.,0.,0.
-    def camF(f):
-        i=min(int(f),M-1); u=min(1.12,max(0,(f-8)/(TC-8))); zt=LT/la(ch(QF[i])); lr=np.log(zt/1.045); m1=S0*(TC-8)/lr; h=(3*u*u-2*u**3)+m1*(u**3-u*u) if u<=1 else 1+m1*(u-1); z=1.045*np.exp(lr*h); m=QF[i].mean(0); q=(1/1.045-1/z)/(1/1.045-1/zt); r_=ss(.45,1,u); th=r_*(wi(ch(PO))-wi(ch(QF[i]))); px,py=clamp(z,mix(W/2,m[0],q),mix(H/2,m[1],q),th) if u<.75 else (mix(W/2,m[0],q),mix(H/2,m[1],q)); return z,px,py,14*(1-ss(0,1,u))*(-1+2*u),0.,th
+    def camP(f): z=float(np.exp(np.log(ZT)+KC(f)-C1)); q=ss(0,1,(1/z-1/ZT)/(1/1.09-1/ZT)); return z,mix(mP[0],PE[0],q),mix(mP[1],PE[1],q),0.,0.,0.
+    def camF(f): z=float(1.045*np.exp(KC(f))); zt=LT/LE; q=ss(0,1,(1/1.045-1/z)/(1/1.045-1/zt)); th=ss(16,TC+2,f)*(wi(ch(PO))-wi(ch(QE_))); return z,mix(W/2,mE[0],q),mix(H/2,mE[1],q),14*(1-ss(0,TC-6,f))*(-1+2*ss(-6,TC,f)),0.,th
     def glut(f):   # yaranın ışığı: yalnızca portre yarasının kendi kabartısından, iki tarafta da aynı işlev
         p=.5-.5*np.cos(2*np.pi*(f-10)/64); lx,ly=mix(1250,1500,p),mix(640,490,p); R=rel(FE,lx,ly,.50,120); return (.75*R[1]+.25*R[0]).astype('f4')
     AN=lambda f:ss(14,42,f)*(1-ss(TC+16,N-6,f))**.8
@@ -196,16 +234,20 @@ if VAR=='E':
         d=ch(q); L_=la(d); e=d/L_; m=q.mean(0); al=((X-m[0])*e[0]+(Y-m[1])*e[1])/L_; nn=(-(X-m[0])*e[1]+(Y-m[1])*e[0])/L_; D=DU(f); fall=np.exp(-(al/.62)**2-(nn/.30)**2); c=c*((1-D)+D*(.055+.66*fall))[...,None]
         k=L_/1000; kl=lambda s_:cv2.resize(blur(cv2.resize(Gs,(W//4,H//4),interpolation=3),max(.6,s_*k/4)),(W,H)); b1,b2,b3=kl(9),kl(38),kl(120); return c*(1+a*(2.2*b2+2.6*b3)[...,None]*LK)+a*((1.05*Gs+.42*b1+.16*b2+.05*b3)[...,None]*LK)
     def filmE(f):
-        i=min(int(f),M-1); u=ss(20,TC-3,f); p=.5-.5*np.cos(2*np.pi*(1.5*i/(M-1)+.30)); st=1-ss(18,40,f); R=rel(FF,mix(850,1120,p),mix(660,500,p),.34*st,185); c=licht(farb(tn(ruhig(i)),AB[i]),R,fwd(i),1.*st); cam=camF(f); o=kamera(c,TI[i],*cam[:5],0.,cam[5]); q=scr(cam,QF[i]); o=biegen(o,q,(hP-hF)*u)
+        i=min(int(f),M-1); u=ss(16,TC-3,f); p=.5-.5*np.cos(2*np.pi*(1.5*f/(M-1)+.30)); st=1-ss(16,42,f); A=AL[i].astype('f4'); R=rel(FF,mix(850,1120,p),mix(660,500,p),.34*st,185); c,ti=filmbild(i); c=licht(c,R,A,1.*st); cam=camF(f); o=kamera(c,ti,*cam[:5],0.,cam[5]); q=scr(cam,tp(AS[i],SF)); o=biegen(o,q,(hP-hF)*u)
         d0,d1=ch(PO),ch(q); k=la(d1)/la(d0); t=wi(d1)-wi(d0); C=np.array([[np.cos(t),-np.sin(t)],[np.sin(t),np.cos(t)]])*k; S=np.float32(np.c_[C,q.mean(0)-C@mP]); G=biegen(cv2.warpAffine(glut(f),S,(W,H),flags=2),q,(hF-hP)*(1-u)); return o,np.clip(G,0,None),q
-    def portE(f): cam=camP(f); o=kamera(np.dstack([P0,glut(f)]),PTI,*cam[:5],0.,0.); return o[...,:3],o[...,3],scr(cam,PO)
+    PGL=blur(PTI,24)
+    def portE(f): cam=camP(f); o=kamera(np.dstack([P0,glut(f)]),PGL,*cam[:5],0.,0.); return o[...,:3],o[...,3],scr(cam,PO)
+    _kl=lambda c:cv2.resize(blur(cv2.resize(c.astype('f4'),(W//8,H//8),interpolation=3),9),(W,H),interpolation=1)
+    _a,_b0=_kl(filmE(TC)[0]),_kl(portE(TC)[0]); _m=np.exp(-((X-W/2)/420)**2-((Y-H/2)/230)**2)[...,None]; _f=(_a*_m).sum((0,1))/(_b0*_m).sum((0,1)); _la,_lb=_a.mean(2,keepdims=True),_b0.mean(2,keepdims=True)
+    ANG=np.clip((_la+.012)/(_lb+.012),.25,4.)*(_f/_f.mean())     # geçiş anında ten rengi (tek ton) ve gölge aynı; fark sonra ışıkla birlikte yavaşça açılır
     def kare_e(f):
-        w=ss(TC-5,TC+4,f)
+        w=ss(TC-2,TC+12,f)
         if w<=0: c,G,q=filmE(f)
-        elif w>=1: c,G,q=portE(f)
-        else: (ca,_,_),(cb,G,q)=filmE(f),portE(f); c=ca*(1-w)+cb*w
-        c=szene(c,G,q,f,AN(f)); v=abs(logz(f+.5)-logz(f-.5)) if f>=TC else abs(np.log(camF(f)[0]/camF(max(0,f-1))[0]))
-        if v>.012: c=zoomblur(c.astype('f4'),.55*v,*q.mean(0))
+        else:
+            c,G,q=portE(f); r=1-ss(TC+8,TC+56,f); c=c*ANG**r if r>0 else c
+            if w<1: c=filmE(f)[0]*(1-w)+c*w
+        c=szene(c,G,q,f,AN(f)); v=abs(KC(min(N-1,f+.5))-KC(max(0,f-.5))); c=zoomblur(c.astype('f4'),max(0,.5*v-.003),*q.mean(0))
         return ende(c.clip(0,1).astype('f4'),f,ss(0,.8,f/F))
     kare=kare_e
 if __name__=='__main__':
@@ -214,7 +256,7 @@ if __name__=='__main__':
         ti=cv2.resize(np.asarray(TI[REF],'f4'),(2560,1440)); hg=np.clip((.42-blur(ti,4))/.25,0,1)[...,None]; c=c*(1-hg)+blur(c,6)*hg; c=c+.35*(c-blur(c,1.6)); cv2.imwrite(OUT+'/kapak_bild.png',(c.clip(0,1)*255)); sys.exit()
     cv2.setNumThreads(1)
     with get_context('fork').Pool(4) as P:
-        if TEST: I=[0,14,28,54] if VAR=='A' else [20,30,37,42,45,48,50,53,62,80,110,172] if VAR=='E' else [24,42,47,49,51,53,56,60,68,84,110,157] if VAR=='D' else [26,36,42,46,49,52,56,66,80,126] if VAR=='C' else [48,51,53,55,58,64,76,121]; R=[cv2.resize(x,(960,540),interpolation=3) for x in P.map(kare,I)]; cv2.imwrite(f'{OUT}/t3_{VAR}.jpg',np.vstack([np.hstack(R[k:k+2]) for k in range(0,len(R),2)]))
+        if TEST: I=[0,14,28,54] if VAR=='A' else [12,20,28,36,41,45,48,51,55,64,90,120] if VAR=='E' else [24,42,47,49,51,53,56,60,68,84,110,157] if VAR=='D' else [26,36,42,46,49,52,56,66,80,126] if VAR=='C' else [48,51,53,55,58,64,76,121]; R=[cv2.resize(x,(960,540),interpolation=3) for x in P.map(kare,I)]; cv2.imwrite(f'{OUT}/t3_{VAR}.jpg',np.vstack([np.hstack(R[k:k+2]) for k in range(0,len(R),2)]))
         else:
             o=subprocess.Popen(f'ffmpeg -v error -y -f rawvideo -pix_fmt bgr24 -s {W}x{H} -r {F} -i - -c:v libx264 -crf 15 -preset medium -pix_fmt yuv420p -movflags +faststart {OUT}/Giris3D_{VAR}.mp4'.split(),stdin=-1)
             for x in P.imap(kare,range(N),2): o.stdin.write(x.tobytes())
