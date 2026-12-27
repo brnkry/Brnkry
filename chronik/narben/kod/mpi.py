@@ -12,9 +12,10 @@ def fill(im,m):   # im: f4 renk, m: geçerli maske -> boşlukları komşudan dol
     return c
 def ton(im,renk,he=1.):
     g=cv2.cvtColor(im,6).astype('f4'); lo,hi=np.percentile(g,(.7,99.6)); hi=lo+(hi-lo)*he; f=lambda x:np.clip((x-lo)/(hi-lo),0,1)
-    if renk: q=f(im.astype('f4')); y=q@np.array((.114,.587,.299),'f4'); q=y[...,None]+(q-y[...,None])*.62
+    if renk: q=f(im.astype('f4')); y=q@np.array((.114,.587,.299),'f4'); q=y[...,None]+(q-y[...,None])*(.62 if renk is True or renk==1 else renk)
     else: q=np.dstack([f(g)]*3)
-    q=q**1.12; return np.clip(q*np.array((1.02,.97,.90),'f4')*(1-.10*(1-q))+np.array((.035,.024,.017),'f4')*(1-q),0,1)*245
+    if renk and renk!=1: q=np.clip(q,0,1)**.90; return np.clip(q*np.array((.985,.99,1.),'f4')+np.array((.022,.019,.017),'f4')*(1-q),0,1)*245      # Boran'ın renklendirdiği foto: renkler olduğu gibi
+    q=np.clip(q,0,1)**1.12; return np.clip(q*np.array((1.02,.97,.90),'f4')*(1-.10*(1-q))+np.array((.035,.024,.017),'f4')*(1-q),0,1)*245
 class Szene:
     def __init__(s,n,mx=2300,renk=False,gam=1.,entz=0,rand=0,flach=0,he=1.):
         im=cv2.imread(f'{D}/../d3/{n}.jpg'); d=cv2.imread(f'{D}/../d3/{n}_d.png',0).astype('f4')/255; k=min(1.,mx/im.shape[1]); im=cv2.resize(im,None,fx=k,fy=k,interpolation=3) if k<1 else im
