@@ -18,6 +18,12 @@ Stimme: ElevenLabs, Thomas Schendel, eleven_v4. Fotos: Bundesarchiv, NARA, IWM, 
 | `Panther_C_Bester_Panzer.jpg` („Der beste Panzer des Krieges?“) | Wie gut war der Panther wirklich? Mythos und Wahrheit |
 | `Panther_D_Akte_Panther.jpg` („AKTE PANTHER / Panzerkampfwagen V“) | Die ganze Geschichte des berühmtesten deutschen Panzers |
 
+**Neue Cover (Tausch, Stil wie Panzeruniform/Narben; `kod/kapak_neu.py`, Bilder nicht im Repo)**
+| Cover | Titel |
+|---|---|
+| `Panther_Neu_1_10_von_200.jpg` („NUR NOCH / 10 VON 200“) | Kursk 1943: Was mit den Panthern wirklich geschah |
+| `Panther_Neu_2_Versagt.jpg` („PANTHER / VERSAGT?“) | Der Panther bei Kursk: Was wirklich schiefging |
+
 **Beschreibung**
 ```
 Im Sommer 1943 verschob Hitler die Schlacht bei Kursk, weil er auf einen einzigen Panzer wartete: den Panther. Fünf Tage nach Beginn der Schlacht waren von 200 Panthern nur noch 10 einsatzbereit. Lange galt der Panther deshalb als Opfer seiner eigenen Technik. Doch Jahrzehnte später fand der Historiker Roman Töppel durch den Brief eines Richtschützen heraus, was bei Kursk wirklich schiefging.
