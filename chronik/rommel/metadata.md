@@ -106,3 +106,7 @@ Wie seht ihr Erwin Rommel? Schreibt es in die Kommentare!
 
 Cover: thumbnails/DE_FB_A_Gift_oder_Prozess.jpg
 Untertitel: untertitel/captions.de_DE.srt, untertitel/captions.en_US.srt
+
+## Neues Cover (Dez. 2026)
+- Titel: Staatsbegräbnis für eine Lüge: Erwin Rommels Tod
+- Cover: `Rommel_Neu.jpg` („ES WAR / GIFT“, Porträt und Totenmaske), Code `chronik/werkzeuge/kapak_alt.py`

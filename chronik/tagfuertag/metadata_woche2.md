@@ -67,3 +67,7 @@ Umfrage: "Was wusstet ihr vorher nicht?"
 - Die Bzura: Polens großer Gegenangriff
 - Frankreich stoppte an der Saar
 - Moskau wartete auf Warschaus Fall
+
+## Neues Cover Woche 2 (Dez. 2026)
+- Titel: Warum kam keine Hilfe für Polen? September 1939
+- Cover: `Woche2_Neu.jpg` („WO BLEIBT / DIE HILFE?“), Code `chronik/werkzeuge/kapak_alt.py`

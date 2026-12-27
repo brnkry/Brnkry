@@ -82,3 +82,11 @@ Heinrich Lehmann-Willenbrock, Das Boot, U-96, U-256, Lothar-Günther Buchheim, J
 - https://ww2gravestone.com/?p=117600
 - https://archive.seattletimes.com/archive/19931023/1727492/col-erich-hartmann-german-fighter-ace
 - https://www.armedconflicts.com/17040-
+
+## Neues Cover Lehmann-Willenbrock (Dez. 2026)
+- Titel: Der echte Kaleu aus "Das Boot": Heinrich Lehmann-Willenbrock (bleibt)
+- Cover: `Kaleu_Neu.jpg` („DER ECHTE / KALEU“); altes Cover lief am besten (11.000 Aufrufe), daher als Test & Vergleich, Code `chronik/werkzeuge/kapak_alt.py`
+
+## Geplant: Hartmann und Törni (Fotos fehlen)
+- Hartmann: „ER SAH SEINEN / SOHN NIE“, Titel: 352 Luftsiege, dann 10 Jahre Haft: Erich Hartmann
+- Törni: „3 UNIFORMEN / 1 MANN“, Titel: Erst gegen Stalin, dann nach Vietnam: Lauri Törni
