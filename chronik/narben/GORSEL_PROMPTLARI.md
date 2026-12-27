@@ -39,6 +39,8 @@ Colorize and upscale this black and white photograph. Keep the composition, face
 | 05 | `natural skin tones, off-white bandages with dark dried stains, black suits, near black background` |
 | 06 | `natural skin tone, dark brown hair and moustache, dark grey suit, neutral grey background` |
 | 07 | `dark suits, student caps in muted blue, grey stone and wood background` |
+| 18 (film karesi, giriş A) | `field-grey peaked cap with silver cord, natural skin, pale blue-grey sky, blurred green trees, dark brown wooden building` |
+| 19 (portre, giriş B) | `medium brown hair, natural skin, field-grey uniform at the lower edge, dark blue-grey curtain` |
 | 08 | `dark suits, white shirts, dark green garlands, muted flags, pale daylight` |
 | 09 | `field-grey uniform, black collar patches, silver insignia, dark green railway carriage, natural skin tone` |
 | 10 | `field-grey uniform, black collar patches, silver insignia, dark grey curtain, brown hair, natural skin tone` |
