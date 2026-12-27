@@ -74,9 +74,11 @@ Klasör: `chronik/panzeruniform/`. Senaryo `SENARYO_v5.md`, 5:29, 1920x1080, 95 
 - Yöntem: `kod/ses/wl.py` (kelime zamanı) → `kod/ses/dublaj.py DIL` (cümleler Almanca cümlenin saniyesine oturur, atempo ile, kayma yok; rubberband robotik yapıyor, YASAK) → `STIMME=... kod/kurgu/ton.py` (müzik, ortam, efekt içinde, 5:29, -14 LUFS). Çeviri satırları Almanca satırdan uzun yazılmaz.
 - 9:16 sürüm teslim edildi (25.12.2026): `KG=... KOD=dik.py CRF=22 MAXR=9M bash kod/kurgu/lauf.sh KLASÖR 0 8219 4`, 20 dk. Facebook kapağı, story, topluluk görseli: `FORM=dik|story|post kod/kapak/kapak_panzer.py`. Boran videoları paylaştı (25.12.2026). Sıradaki konu: `IDEEN.md` son bölüm, Boran seçecek.
 
-## Narben (Mensur, CDM 16:9, 5:42): film v3 teslim edildi (27.12.2026), Boran'ın görmesi bekleniyor
+## Narben (Mensur, CDM 16:9, 5:42): film v4 (27.12.2026), Boran'ın görmesi bekleniyor
 Klasör `chronik/narben/`. Metin `script_{de,en,es,pt,tr}.txt`, yükleme paketi `metadata.md`, kaynaklar `recherche.md`.
 - Üretim sırası (`kod/film/`, `NB`=çalışma klasörü): `stimme.py` → `bilder.py` (fotoğraf + derinlik), `farbe_hand.py` (12 ve 13'ün elle maskeli renkleri) → `hoch.py UP` (küçük film parçaları 1080p) → `ruhig.py` (tekrar kareleri atar, hareketi eşitler, sarsıntıyı yumuşatır) → `film.py r KLASÖR` (79 sahne) → `ton.py`.
+- **v4 (geçerli olan): `kod/film4/`**. `motor.py` katmanlı gerçek 3D, eğik kitap sayfası ve altı film geçişi (t derinliğe dalış, q netlik, s duman, l ışık, k gölge, p içine süzülme); `film.py` 74 sahne, aynı görsel iki kez geçemez ve aynı geçiş art arda gelemez (assert); `neue_bilder.py` 1886 ve 1880 kitaplarının levhaları (archive.org jp2: heidelbergerstud00mays, trampabroadillus00twaiuoft; sayfalar `NB/buch/j`); `ruhig.py` film parçaları -> `NB/glatt4`. Sıra: `neue_bilder.py` → `ruhig.py` → `film.py r NB/r4`. `kod/film/film.py` ortak yardımcılar için durur. Ses miksi v3 ile aynı.
+- v3 neden olmadı (Boran): 18 fotoğraf 2 ya da 3 kez geçti, 3D hareket görünmeyecek kadar azaltılmıştı, her yerde aynı düz geçiş vardı.
 - Müzik: `chronik/stahlhelm/musik/stahlhelm_musik.mp3`, ilk saniyeden; konuşma altında 17 LU aşağıda.
 - Dublaj EN, ES, PT: `kod/ses/zeilen.txt` (DE|EN|ES|PT), `wl.py`, `dublaj.py DIL`; Jon, eleven_v4, birer üretim, toplam 7.588 kredi.
 - Boran'ın kuralları: R sahnesi yok, çizgi/beyazlatma yok, sağa sola oynayan kamera yok, toz yalnız girişte, sonda takip ve beğeni cümlesi, Röhm fotoğraflarında kol bandı kadraj dışında.
