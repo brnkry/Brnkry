@@ -19,9 +19,9 @@ def a1939():
     c=balken(c.clip(0,1),'NICHT DER ANFANG',375,1100,148,4); bitir(c,'Ursprung_A_1939')
 def niemand():
     c=foto2(62,112); c=blur(ton(c,.2,1.5,(.30,.27,.27)),70); g=np.exp(-(((X-1980)/560)**2+((Y-620)/620)**2)); c=halo(c,g,.8,(60,200))
-    k=person('Teil1_Hitler_freigestellt.png',1380,1960,90); c=c*(1-.55*blur(k[...,3],40)[...,None]); c=leg(c,k,.95)
-    ch=person('Teil1_Chamberlain_freigestellt.png',790,1225,705); g=(ch[...,:3]@G)[...,None]; ch[...,:3]=g*.92; c=c*(1-.6*blur(ch[...,3],26)[...,None]); c=leg(c,ch)
-    c=c*(1-.6*np.clip((Y-1230)/260,0,1))[...,None]
+    k=person('Teil1_Hitler_freigestellt.png',1380,1960,90); f=np.zeros((H,W),'f4'); cv2.rectangle(f,(1200,960),(1497,1290),1,-1); k[...,:3]*=(1-.86*blur(f,5)*np.clip((k[...,1]-.16)/.1,0,1))[...,None]; c=c*(1-.55*blur(k[...,3],40)[...,None]); c=leg(c,k,.95)
+    ch=person('Teil1_Chamberlain_freigestellt.png',980,1308,702); g=(ch[...,:3]@G)[...,None]; ch[...,:3]=g*.92; c=c*(1-.6*blur(ch[...,3],26)[...,None]); c=leg(c,ch)
+    c=c*(1-.6*np.clip((Y-1190)/250,0,1))[...,None]
     c,_,_=schrift(c,'NIEMAND',90,150,230,WEISS,8); c=balken(c,'STOPPTE IHN',104,150+230+62+30,172,4)
     bitir(c.clip(0,1),'Ursprung_B_Niemand')
 if WAHL!='b': a1939()
