@@ -12,7 +12,7 @@ def ruhig(i):   # komşu karelerle hafif ortalama: titreme ve toz azalır
     if i<M-1: q.append(rm(E[i+1].astype('f4'),g2(VO[i])))
     a=np.median(q,0) if len(q)==3 else np.mean(q,0); return (.35*o+.65*a).astype('f4')
 with get_context('fork').Pool(4) as P: E2=P.map(ruhig,range(M))
-a_,b_=np.percentile(E2[0],(.8,99.5)); tn=lambda x:np.clip((x-a_)/(b_-a_),0,1)**.95
+a_,b_=np.percentile(E2[0],(.8,99.5)); tn=lambda x:np.clip((x-a_)/(b_-a_),0,1)**.84
 AB=cv2.resize(np.load(OUT+'/film_ab.npz')['ab'].astype('f4'),(W,H),interpolation=1)*np.float32((.86,.88))
 def lin(L,b): m=np.zeros((H,W),'f4'); [cv2.polylines(m,[np.int32(np.float64(p)*K*8)],False,1,b,cv2.LINE_AA,3) for p in L]; return np.clip(blur(m,9)*1.2,0,1)
 GA=lin([[(566,446),(585,420),(602,402),(630,400),(665,401),(718,394)],[(676,326),(718,336)],[(690,372),(728,386)]],39)
