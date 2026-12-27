@@ -27,6 +27,9 @@ def grund(kirmizi):
 if __name__=='__main__':
     c=grund(.75)*(1-KEN)+yuz*KEN; c,_,_=schrift(c,'SEINE LETZTEN',90,330,128,WEISS,6); h2=230; c=balken(c,'WORTE',106,330+128+66+39,h2,6)
     c=pfeil(c.clip(0,1),(800,1160),(1120,1300),(1500,1232),24,46,112); bitir(c,'Ehrler_Neu_2_Letzte_Worte')
+    # 4: yakın yüz + söz
+    c=grund(.75)*(1-KEN)+yuz*KEN; c,_,_=schrift(c,'„ICH RAMME',84,330,146,WEISS,5); c=balken(c,'JETZT!“',104,330+146+62+36,212,5)
+    c=pfeil(c.clip(0,1),(800,1160),(1120,1300),(1500,1232),24,46,112); bitir(c,'Ehrler_Neu_4_Ich_ramme_jetzt')
     # 3: Me 262 solda, yüz sağda
     m=cv2.imread(glob.glob(HERE+'/foto/Messerschmitt_Me_262_-_The*')[0]).astype('f4')/255; k=np.zeros(m.shape[:2],'f4'); cv2.circle(k,(890,832),62,1,-1); k=blur(k,10)[...,None]; m=m*(1-k)+blur(m,26)*k   # kuyruktaki gamalı haç
     m=yer(m,.66,-190,330); g=(m@np.float32((.11,.59,.30)))[...,None]; m=(g+(m-g)*.8)**1.5*np.float32((.52,.46,.46)); n_=(1200,985); r=np.exp(-(((X-n_[0])/230)**2+((Y-n_[1])/150)**2))[...,None]

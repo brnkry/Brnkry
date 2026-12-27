@@ -18,8 +18,9 @@ Stimme: ElevenLabs, Thomas Schendel, eleven_v4; Funkspruch mit Funkfilter. Fotos
 | | Titel | Cover |
 |---|---|---|
 | A (empfohlen) | „Wir sehen uns in Walhalla!“ Die letzten Worte von Heinrich Ehrler | `Ehrler_A1_Walhalla.jpg` oder `Ehrler_A2_Walhalla.jpg` |
+| NEU 4 (empfohlen) | Der Pilot, der für die Tirpitz büßen musste | `Ehrler_Neu_4_Ich_ramme_jetzt.jpg` (nahes Gesicht, „ICH RAMME / JETZT!“) |
 | NEU (Dez. 2026) | Heinrich Ehrler: Sein letzter Funkspruch im April 1945 | `Ehrler_Neu_Ich_ramme_jetzt.jpg` (`kapak_neu.py`) |
-| NEU 2 (empfohlen) | Was geschah mit Heinrich Ehrler im April 1945? | `Ehrler_Neu_2_Letzte_Worte.jpg` („SEINE LETZTEN / WORTE“) |
+| NEU 2 | Was geschah mit Heinrich Ehrler im April 1945? | `Ehrler_Neu_2_Letzte_Worte.jpg` („SEINE LETZTEN / WORTE“) |
 | NEU 3 | Heinrich Ehrler: Sein letzter Flug in der Me 262 | `Ehrler_Neu_3_Rammte_er.jpg` („RAMMTE ER / EINEN BOMBER?“) |
 | B | „Ich ramme jetzt!“ Die tragischen letzten Worte von Heinrich Ehrler | `Ehrler_B1_Ich_ramme_jetzt.jpg` oder `Ehrler_B2_Ich_ramme_jetzt.jpg` |
 | C | Was sagte Heinrich Ehrler vor seinem Tod? | `Ehrler_C1_Was_sagte_er.jpg` oder `Ehrler_C2_Was_sagte_er.jpg` |
