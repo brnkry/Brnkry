@@ -16,3 +16,20 @@ rim=blur(a[...,0],34)[...,None]*(1-a)      # kırmızı ışık yalnız siluetin
 bg=1-(1-bg)*(1-rim*.95*np.float32((.12,.05,.85))); c=bg*(1-a)+p*a; cv2.imwrite(o+'/_maske.png',(a*255).astype('u1'))
 c,_,_=schrift(c,'„ICH RAMME',90,150,170,WEISS,6); h2=200; c=balken(c,'JETZT!“',104,150+170+62+34,h2,4)
 c=pfeil(c.clip(0,1),(985,880),(1270,880),(1535,625),22,42,104); bitir(c,'Ehrler_Neu_Ich_ramme_jetzt')
+# 2 ve 3: doğrudan bakan yakın yüz (Hauptmann_Heinrich_Ehrler), sol taraf karanlık
+q=cv2.imread(glob.glob(HERE+'/foto/Hauptmann_Heinrich_Ehrler*')[0]).astype('f4')/255; z=.90; PX=W-int(q.shape[1]*z)+70; PY=-20
+def yer(q,z,x,y): return cv2.warpAffine(q,np.float32([[z,0,x],[0,z,y]]),(W,H),flags=cv2.INTER_AREA if z<1 else cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE)
+yuz=yer(q,z,PX,PY); yuz=np.clip(yuz+.35*(yuz-blur(yuz,3))+.08*(yuz-blur(yuz,45)),0,1); g=(yuz@np.float32((.11,.59,.30)))[...,None]; yuz=(g+(yuz-g)*.78)**1.22*np.float32((1.02,1.,1.))
+kafa=np.zeros((H,W),'f4'); cv2.fillPoly(kafa,[np.int32([(1370,300),(1500,60),(1800,-60),(2150,40),(2360,300),(2420,700),(2280,1060),(2230,1500),(1480,1500),(1420,1050),(1290,800),(1300,620)])],1); yuz=yuz*(.30+.70*blur(kafa,55))[...,None]   # yüzün arkası karanlık
+KEN=np.clip((X-(PX+10))/330,0,1)[...,None]**1.3
+def grund(kirmizi): 
+    d=duman(4)[...,None]; b=.05+.10*d**1.5*np.float32((1.1,1.,.95)); r=np.exp(-(((X-1500)/760)**2+((Y-760)/620)**2))[...,None]*d*kirmizi; return b+r*np.float32((.10,.05,.95))
+if __name__=='__main__':
+    c=grund(.75)*(1-KEN)+yuz*KEN; c,_,_=schrift(c,'SEINE LETZTEN',90,330,128,WEISS,6); h2=230; c=balken(c,'WORTE',106,330+128+66+39,h2,6)
+    c=pfeil(c.clip(0,1),(800,1160),(1120,1300),(1500,1232),24,46,112); bitir(c,'Ehrler_Neu_2_Letzte_Worte')
+    # 3: Me 262 solda, yüz sağda
+    m=cv2.imread(glob.glob(HERE+'/foto/Messerschmitt_Me_262_-_The*')[0]).astype('f4')/255; k=np.zeros(m.shape[:2],'f4'); cv2.circle(k,(890,832),62,1,-1); k=blur(k,10)[...,None]; m=m*(1-k)+blur(m,26)*k   # kuyruktaki gamalı haç
+    m=yer(m,.66,-190,330); g=(m@np.float32((.11,.59,.30)))[...,None]; m=(g+(m-g)*.8)**1.5*np.float32((.52,.46,.46)); n_=(1200,985); r=np.exp(-(((X-n_[0])/230)**2+((Y-n_[1])/150)**2))[...,None]
+    m=m*(1-r*.75)+np.clip(g*1.5,0,1)*np.float32((.14,.08,1.))*r*.75; m=m*(1-.5*np.clip((Y-1200)/240,0,1))[...,None]
+    c=m*(1-KEN)+yuz*KEN; c,_,_=schrift(c,'RAMMTE ER',90,110,180,WEISS,8); c=balken(c,'EINEN BOMBER?',104,110+180+58+21,122,3)
+    c=pfeil(c.clip(0,1),(560,700),(900,680),(1105,905),22,42,104); bitir(c,'Ehrler_Neu_3_Rammte_er')
