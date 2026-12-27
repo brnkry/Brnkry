@@ -37,7 +37,7 @@ Colorize and upscale this black and white photograph. Keep the composition, face
 ```
 
 **20_Student_Muetze** (Senin gönderdiğin 2. görsel, şapkalı öğrenci)
-Orijinal: kaynağını Boran verecek
+Orijinal: utterlyinteresting.com, hak sahibi bilinmiyor
 ```
 Colorize and upscale this black and white photograph. Keep the composition, faces, poses, focus and film grain exactly as they are. Do not add, remove or redraw anything. Do not beautify or change faces. Keep every existing scar exactly as it is, same size, same place, do not enlarge, add or remove scars. Do not invent insignia or text. Colors: natural skin tone, black student cap with white band and shiny black peak, dark charcoal pinstripe suit, white stiff collar, dark tie, muted ribbon sash, dark grey-brown studio background. Muted, natural period color palette. No saturated or painted look. Output at least 3000 px on the long side.
 ```
@@ -78,6 +78,38 @@ Colorize and upscale this black and white photograph. Keep the composition, face
 Orijinal: https://commons.wikimedia.org/wiki/File:Anna_Lemminger_and_Franz_Burda.jpg
 ```
 Colorize and upscale this black and white photograph. Keep the composition, faces, poses, focus and film grain exactly as they are. Do not add, remove or redraw anything. Do not beautify or change faces. Keep every existing scar exactly as it is, same size, same place, do not enlarge, add or remove scars. Do not invent insignia or text. Colors: natural skin tones, dark brown hair, black tailcoat, white shirt, waistcoat and bow tie, white wedding dress and veil, soft pink and white roses with green leaves, light warm grey studio background. Muted, natural period color palette. No saturated or painted look. Output at least 3000 px on the long side.
+```
+
+### Boran'ın bulduğu fotoğraflar
+
+**22_Mann_Tweed** (ceketli adam, iz yanakta; metinde ona öğrenci denmez)
+Videodaki yeri: genel anlatım: yüzdeki iz. Hak: fotoğrafçı ve hak sahibi bilinmiyor.
+```
+Colorize and upscale this black and white photograph. Keep the composition, faces, poses, focus and film grain exactly as they are. Do not add, remove or redraw anything. Do not beautify or change faces. Keep every existing scar exactly as it is, same size, same place, do not enlarge, add or remove scars. Do not invent insignia or text. Colors: natural skin tone, light brown hair, grey-brown tweed jacket, off-white open shirt, pale plaster wall, weathered brown wooden shutter. Muted, natural period color palette. No saturated or painted look. Output at least 3000 px on the long side.
+```
+
+**23_Mann_Profil** (yandan duran adam)
+Videodaki yeri: yedek, iz yakın plan. Hak: fotoğrafçı ve hak sahibi bilinmiyor.
+```
+Colorize and upscale this old sepia photograph. Replace the brown sepia tint with natural colors. Keep the composition, faces, poses, focus and film grain exactly as they are. Do not add, remove or redraw anything. Do not beautify or change faces. Keep every existing scar exactly as it is, same size, same place, do not enlarge, add or remove scars. Do not invent insignia or text. Colors: natural skin tone, dark blond hair, dark brown wool jacket, white collar, patterned muted dark red tie, plain warm grey-brown studio background. Muted, natural period color palette. No saturated or painted look. Output at least 3000 px on the long side.
+```
+
+**24_Mensur_Saal_Publikum** (salonda düello, kalabalık izliyor)
+Videodaki yeri: "Zwei Studenten stellten sich im festen Abstand". Hak: fotoğrafçı ve hak sahibi bilinmiyor.
+```
+Colorize and upscale this black and white photograph. Keep the composition, faces, poses, focus and film grain exactly as they are. Do not add, remove or redraw anything. Do not beautify or change faces. Keep every existing scar exactly as it is, same size, same place, do not enlarge, add or remove scars. Do not invent insignia or text. Keep every person in the background, do not add or remove people. Do not change the position of arms, blades or hand guards. Colors: dark suits, white shirts, dark student caps with thin light bands, worn dark brown leather and grey padded fencing clothes, dull steel hand guards and goggles, brown wooden doors and chairs, worn wooden floor, warm electric light from the ceiling lamp. Muted, natural period color palette. No saturated or painted look. Output at least 3000 px on the long side.
+```
+
+**25_Arzt_Verband** (doktor yarayı sarıyor)
+Videodaki yeri: "ein Arzt stand daneben und nähte die Wunden". Hak: fotoğrafçı ve hak sahibi bilinmiyor.
+```
+Colorize and upscale this old sepia photograph. Replace the brown sepia tint with natural colors. Keep the composition, faces, poses, focus and film grain exactly as they are. Do not add, remove or redraw anything. Do not beautify or change faces. Keep every existing scar exactly as it is, same size, same place, do not enlarge, add or remove scars. Do not invent insignia or text. Keep the existing wound marks on the faces and the stains on the cloth exactly as they are, in a dark muted brown-red, do not add blood. Colors: natural skin tones, white caps with dark bands, white sashes, black and dark grey suits, white shirts, off-white bandages and cloth, white enamel bowl, dark padded fencing arm, dull steel hand guard, plain grey-brown studio backdrop, dark curtain on the left. Muted, natural period color palette. No saturated or painted look. Output at least 3000 px on the long side.
+```
+
+**26_Paukant_Schutz** (koruyucu giysi ve gözlük, ayakta)
+Videodaki yeri: "Augen, Hals und Schwertarm waren geschützt". Hak: fotoğrafçı ve hak sahibi bilinmiyor.
+```
+Colorize and upscale this old sepia photograph. Replace the brown sepia tint with natural colors. Keep the composition, faces, poses, focus and film grain exactly as they are. Do not add, remove or redraw anything. Do not beautify or change faces. Keep every existing scar exactly as it is, same size, same place, do not enlarge, add or remove scars. Do not invent insignia or text. Keep the blurred person in the left foreground blurred. Do not change the hand guard or the blade. Colors: natural skin tones, worn dark brown leather padded apron, black goggles, dark neck wrap, off-white padded fencing arm, grey wool trousers and leg wraps, brown leather shoes, white shirts, worn wooden floor, very dark background. Muted, natural period color palette. No saturated or painted look. Output at least 3000 px on the long side.
 ```
 
 ### Dokunma, olduğu gibi kalacak
