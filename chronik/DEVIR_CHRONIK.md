@@ -80,3 +80,4 @@ Klasör `chronik/narben/`. Metin `script_de.txt` / `script_tr.txt`, okumalık ha
 - Kurgu: `kod/kurgu.py k|t|r` (`NB`, `W`, `AUS`, `FINAL=1`). Süreler tahmini; seslendirmeden sonra `kod/zaman.json` gerçek kelime zamanlarını verir.
 - Kapak denemeleri: `kod/kapak/kapak_narben.py` (görseller depoya konmaz). Skorzeny'de kuru kafa ve yaka kadraj dışında.
 - Sırada: metin onayı, seslendirme (Boran onayından sonra, tek üretim), renkli fotoğraflar ve R sahneleri, müzik, final 1080p, yükleme paketi.
+- Canlanan kapak (örnek): `kod/kapak/kapak_canli.py`; filmin ilk karesi kapağın aynısı, sonra kamera ve yaradaki ışık hareket eder. YouTube'da akış içi oynatma açıksa film baştan oynar; kapalıysa YouTube ilk yarıdan 3 saniyeyi kendisi seçer. Boran 3D fotoğraf görünümünü çok beğendi: vereceği görüntüler de aynı yöntemle (mpi.py) işlenecek. Kaliteli Skorzeny görselini sonra verecek.

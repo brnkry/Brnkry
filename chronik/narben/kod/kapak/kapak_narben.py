@@ -15,7 +15,20 @@ def balken(c,t,x,y,hm,sp=2):
     m=schrift(np.zeros((H,W,3),'f4'),t,x,y,hm,(1,1,1),sp)[0][...,:1].clip(0,1); print(t,int(x1)); return c*(1-m)+np.float32((.06,.05,.05))*m
 # 1: Skorzeny 1943, aşırı yakın, kuru kafa ve yaka kadraj dışı
 q=foto('sk43',(68,104,150),7); c=licht(q,2130,850,600,480,.44,.80); c=links(korn(c),760,1560); c=vig(c)
-c,_,_=schrift(c,'WARUM',84,430,205,WEISS); c=balken(c,'DIESE NARBEN?',84,722,112); ende(c,'Narben_1')
+# ışık yalnızca gerçek yaranın üstünde: çizgi fotoğraftan ölçüldü, biçimi değişmez
+def linie(p,b): m=np.zeros((H,W),'f4'); cv2.polylines(m,[np.int32(np.float64(p)*8)],False,1,b,cv2.LINE_AA,3); return m
+NARBE=[(2075,966),(2105,947),(2140,922),(2175,893),(2215,866),(2250,858),(2290,848),(2318,850)]; NARBE2=[(2050,1122),(2082,1112),(2117,1102)]
+GL=np.clip(blur(np.maximum(np.maximum(linie(NARBE,46),linie([(2305,728),(2292,790),(2290,845)],44)),.75*linie(NARBE2,30)),11)*1.15,0,1); LK=np.float32((1.,.97,.90))
+c=c.clip(0,1); c=c*(1-.34*(1-np.clip(blur(GL,38)*1.5,0,1)))[...,None]   # yüzün geri kalanı biraz geride
+def glut(c,gl,k=1.):   # doku kalır: yalnızca çarpan ışık ve yumuşak hale
+    y=c*(1+.55*k*gl[...,None]); y=np.where(y>.72,.72+.28*np.tanh((y-.72)/.28),y)
+    for r,v in ((30,.13),(90,.16)): y=1-(1-y)*(1-(blur(gl,r)*v*k)[...,None].clip(0,.6)*LK)
+    return y.clip(0,1)
+def text1(c): c,_,_=schrift(c,'WARUM',84,430,205,WEISS); return balken(c,'DIESE NARBEN?',84,722,112)
+if os.environ.get('KATMAN'):   # canlanan kapak (kapak_canli.py) için katmanlar
+    T=text1(np.zeros((H,W,3),'f4')); A=text1(np.ones((H,W,3),'f4'))-T; np.savez(os.environ['KATMAN'],c=(c*65535).astype('u2'),g=(GL*255).astype('u1'),T=T.astype('f2'),A=A.astype('f2')); sys.exit()
+ende(text1(glut(c,GL)),'Narben_1')
+if os.environ.get('NUR1'): sys.exit()
 # 2: portre, yarım yüz karanlıkta, ok yanağa
 q=foto('sk_por',(-75,215,455),0); c=licht(q,1960,930,560,460,.36,1.05,1.05); c=links(korn(c),700,1400); c=vig(c)
 c,_,_=schrift(c,'WOHER',84,430,205,WEISS); c=balken(c,'DIE NARBEN?',84,722,122); ende(c,'Narben_2')
