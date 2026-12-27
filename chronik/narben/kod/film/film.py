@@ -51,19 +51,19 @@ FI('Im September 1943',PF+'F6_Storch_Start.mp4',4.2,hq=1,p=(.5,.5),tx='SEPTEMBER
 FI('Geplant und',PF+'F6_Storch_Start.mp4',.78,e=3.4,hq=1,p=(.5,.5))
 FI('Die Propaganda',NEU+'F3_Skorzeny_nah3_zl.mp4',0,hq=1,p=(.5,.42))
 P('Die Alliierten','sk45_c',.5,.27,1,.86,u1=.53)
-P('Auch Fritz-Dietlof','schul_w',.5,.5,1,.94)
+P('Auch Fritz-Dietlof','schul_c',.5,.24,1,.90,u1=.52,v1=.23)
 P('Er studierte ab 1920','clo',.60,.54,.80,.80,u1=.52)
-P('Sein Biograf','schul_w',.54,.46,.80,.72)
+P('Sein Biograf','schul_c',.56,.20,.80,.72,u1=.58)
 P('Bei einigen Kämpfen','mens64',.40,.62,.76,.76,u1=.48)
 P('Der wollte ihn','hirsch',.55,.62,.72,.84,v1=.60)
 FI('Schulenburg trat 1932',PF+'F8_Heidelberg_Strasse.mp4',16.04,hq=1,p=(.5,.42))
 FI('1940 meldete',PZ+'F1_Panzerspaehwagen.mp4',3.4,tx='OSTFRONT')
 FI('Dort wurde',PZ+'F7_Halt_im_Gelaende.mp4',0)
-P('Am 20. Juli','schul_w',.5,.5,.86,.96,tx='20. JULI 1944')
+P('Am 20. Juli','schul_c',.5,.24,.86,1,v1=.27,tx='20. JULI 1944')
 FI('Am 10. August',NEU+'V_5197.mp4',0,hq=1,p=(.5,.42),tx='10. AUGUST 1944')
 FI('und er wurde am selben',NEU+'V_56.mp4',5,hq=1,p=(.5,.42))
 P('Nicht jede Narbe','profil_c',.5,.43,1,.90,u1=.48)
-P('Ernst Röhm','rh_w',.5,.40,1,.92,v1=.38)
+P('Ernst Röhm','rh_w',.5,.285,1,.94,u1=.53,v1=.28)
 FI('Im September 1914',SP+'/ana/film/111-m-59-r3.mp4',440,cr=(.125,.02,.875,.98),tx='SEPTEMBER 1914')
 P('und die Ärzte','roehm_w',.5,.5,.95,.88)
 P('Ein Schmiss ist','muetze_c',.48,.44,.82,.92,v1=.40)
@@ -91,6 +91,7 @@ pos=0
 for q in S: i=TX.index(q['c'],pos); pos=i+1; q['S']=0. if i==0 else zeit(i)-.10
 for q,n in zip(S,S[1:]+[dict(S=SON)]): q['E']=n['S']
 for j,q in enumerate(S): q['j']=j; q['f0'],q['f1']=round(q['S']*F),round(q['E']*F)
+glatt=lambda q:f"{NB}/glatt/{q['j']:02d}.mp4"      # ruhig.py çıktısı: 25 kare/sn, eşit hareket
 hqname=lambda q:f"{NB}/up/{os.path.basename(q['f'])[:-4]}_{q['s']}.mp4"
 def tempo(q,v,n): sf=v.get(5); av=min(v.get(7)-1,round(q.get('e',1e9)*sf))-round(q['s']*sf); return (min(sf/F,av/n) if sf<59 else min(1.,av/n)),sf
 _T={}
@@ -121,9 +122,9 @@ class Foto:
         if zoom: e=1-.050*zoom*w*z; mx,my=u*s.w+(mx-u*s.w)*e,v*s.h+(my-v*s.h)*e; mx=mx-16*K*c*w*z      # ileri: ön plan daha hızlı büyür
         else: mx=mx+float(np.sign(s.b[0]-s.a[0]))*46*K*c*w*z
         return cv2.remap(s.im,mx.astype('f4'),my.astype('f4'),cv2.INTER_CUBIC if c<1.2 else 1,borderMode=1).clip(0,255)
-SW=dict(mens64=.93,mens46=.86,hirsch=.90,vor=.90,hgasse=.92,haus_l=.9,haus_r=.9,razzia=.88,karzer=.92,rh_w=.93,roehm_w=.93,schul_w=.96)
+SW=dict(mens46=.86,hirsch=.90,vor=.90,haus_l=.9,haus_r=.9,razzia=.88)
 def film(q,AF,n,aus):
-    f_=hqname(q) if q.get('hq') and os.path.exists(hqname(q)) else q['f']; hq=f_!=q['f']; v0=cv2.VideoCapture(q['f']); sp,sf=tempo(q,v0,n+UB); v=cv2.VideoCapture(f_); s0=0 if hq else round(q['s']*sf); nv=int(v.get(7)); roh=q.get('roh'); x0,y0,x1,y1=(0,0,1,1) if roh or hq else q.get('cr',(.012,.012,.988,.975)); G=[]
+    f_=hqname(q) if q.get('hq') and os.path.exists(hqname(q)) else q['f']; gl=os.path.exists(glatt(q)); f_=glatt(q) if gl else f_; hq=f_!=q['f']; v0=cv2.VideoCapture(q['f']); sp,sf=(1.,25) if gl else tempo(q,v0,n+UB); v=cv2.VideoCapture(f_); s0=0 if hq else round(q['s']*sf); nv=int(v.get(7)); roh=q.get('roh'); x0,y0,x1,y1=(0,0,1,1) if roh or hq else q.get('cr',(.012,.012,.988,.975)); G=[]
     for zf in np.linspace(0,int((n-1)*sp),6).astype(int):
         v.set(1,min(nv-1,s0+zf)); ok,x=v.read()
         if ok: h,w=x.shape[:2]; g=cv2.cvtColor(x[int(y0*h)+8:int(y1*h)-8,int(x0*w)+8:int(x1*w)-8],6); G.append((np.percentile(g,1)/255,np.percentile(g,99.5)/255))

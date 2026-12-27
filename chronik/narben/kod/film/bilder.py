@@ -10,9 +10,11 @@ def weit(im,x,fl,fr,dunkel):   # im 1080 yüksekliğe, yanlar kendi kenarının 
 NUR=sys.argv[3:]; A={}
 for n in('hgasse','mens64','mens46','razzia','karzer'): A[n]=cv2.imread(HC+n+'.jpg')
 A['mens64']=A['mens64'][8:-34,6:]; A['karzer']=A['karzer'][16:-80,10:-10]; A['mens46']=A['mens46'][10:]; A['razzia']=A['razzia'][:,6:]
-h=cv2.imread(HC+'haeuser.jpg'); A['haus_l']=up(h[210:1560,130:1075],.55)[::2,::2]; A['haus_r']=up(h[330:1600,1262:2205],.55)[::2,::2]
-rd=lambda n:cv2.imread(D+n+'.jpg')
-A['schul_w']=weit(up(rd('schul')),.55,260,200,.55); A['roehm_w']=weit(up(rd('roehm')[:520]),.52,60,60,.12); A['rh_w']=up(rd('rh33')[8:470,6:-6]); A['debus_u']=up(rd('debus'),.5)[::2,::2]
+h=cv2.imread(HC+'haeuser.jpg')
+if not NUR or 'haus_l' in NUR: A['haus_l']=up(h[210:1560,130:1075],.55)[::2,::2]; A['haus_r']=up(h[330:1600,1262:2205],.55)[::2,::2]
+for n in('hgasse','mens64','karzer'): A[n]=cv2.imread(NB+f'/boran2/{n}.jpg')      # Boran'ın renklendirdikleri
+A['schul_c']=cv2.imread(NB+'/boran2/schul.jpg'); A['debus_u']=cv2.imread(NB+'/boran2/debus.jpg'); A['roehm_w']=weit(cv2.imread(NB+'/boran2/roehm.jpg')[:1820],.69,60,1,0)      # kol bandı kadrajın dışında (Boran)
+A['rh_w']=cv2.imread(NB+'/boran2/rh33.jpg')[32:1880,24:1592]
 s=r.InferenceSession(MO,o,providers=['CPUExecutionProvider']); i=s.get_inputs()[0].name; R=[]
 for z,a in A.items():
     if NUR and z not in NUR: continue
