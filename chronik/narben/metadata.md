@@ -127,3 +127,4 @@ Por que alguns oficiais alemães da Segunda Guerra Mundial tinham cicatrizes no 
 
 ## Vor dem Hochladen klären
 - Rechte des Titelporträts (farbige Aufnahme im Intro und auf dem Thumbnail) und der von Boran geschickten Fotos (20, 22 bis 26): Fotograf und Rechteinhaber unbekannt.
+- Neue Bildquellen in v4 (gemeinfrei): "Heidelberger Studentenleben einst und jetzt" (1886), archive.org `heidelbergerstud00mays`; Mark Twain, "A Tramp Abroad" (1880), archive.org `trampabroadillus00twaiuoft`.

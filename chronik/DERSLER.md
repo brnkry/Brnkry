@@ -146,7 +146,7 @@ Her yeni video (Shorts veya uzun) başlamadan önce bu dosyayı oku.
 - Nişan ve yama tahminle çizilmez: ölçü basılı levhadan (TM-E 30-451, Tafel XX/XXI) ya da gerçek parçadan alınır (`panzeruniform/kod/kurgu/yama.py`).
 - Ses seviyeleri `panzeruniform/SES_SEVIYELERI.md` tablosuna göre ölçülerek ayarlanır, kulakla değil.
 - Teslimden önce yalnız donuk ve siyah kare değil, tek karelik SIÇRAMA da ölçülür (komşu karelere göre fark tepesi) ve her geçiş panoda gözle görülür. Aynı fotoğrafta süren sahnede kamera, derinlik kayması, parlaklık ve vurgu kesintisiz olmalı.
-- Arşiv klibinin kendi iç kesmesi ölçülür; klip geçişin sonuna kadar o kesmeye varmamalı (`son=` sınırı). 25 karenin altına düşen ağır çekim ara karelerle doldurulur.
+- Arşiv klibinin kendi iç kesmesi ölçülür (Narben v4, 39. sahnede render sonrası yakalandı); klip geçişin sonuna kadar o kesmeye varmamalı (`son=` sınırı). 25 karenin altına düşen ağır çekim ara karelerle doldurulur.
 - Boran düz geçiş istemiyor: duman, ışık, netlik kayması, içine süzülme gibi film geçişleri, art arda aynısı gelmeden. AI gibi duran masa görseli yerine gerçek belge.
 - Aynı görsel bir filmde iki kez geçmez (Boran, Narben v3). Dosya adı değil görüntünün kendisi karşılaştırılır: aynı levha iki ayrı adla durabilir. Eksik kalırsa önce dönemin kitaplarındaki gravürler (archive.org) aranır.
 - "Sağa sola oynamasın" demek 3D'yi kapatmak değildir: tek yönde, sakin ama açıkça görülen derinlik hareketi ister. Yeni film için yeni basit motor yazma, `narben/kod/film4/motor.py` kullan.
