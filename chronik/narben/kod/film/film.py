@@ -106,7 +106,8 @@ def text(o,q,t):
     d=q['E']-q['S']; e=min(d-.1,4.2); k=ss(.25,.75,t)*(1-ss(e-.5,e,t))
     if k<=0: return o
     g=np.clip((YY-H*.60)/(H*.32),0,1)[...,None]*np.clip(1.3-XX/(W*.62),0,1)[...,None]; o=o*(1-.5*g*k); a=schrift(q['tx'],int(74*K)); h,w=a.shape; x,y=int(110*K),int(H-205*K); r=o[y:y+h,x:x+w]; m=(a*k)[...,None]; r[:]=r*(1-m)+np.array((250,243,238),'f4')*m; return o
-fin=lambda o,f:np.clip(o*VG+GR[f%5][...,None],0,255).astype('u1')
+VG3=np.repeat(VG,3,2).astype('f4'); GR3=[np.repeat(g[...,None],3,2) for g in GR]
+fin=lambda o,f:cv2.convertScaleAbs(cv2.max(cv2.add(cv2.multiply(o.astype('f4'),VG3),GR3[f%5]),0.))
 class Foto:
     def __init__(s,q):
         n=q['n']; im=cv2.imread(f'{NB}/d3/{n}.jpg'); d=cv2.imread(f'{NB}/d3/{n}_d.png',0).astype('f4')/255; b=min(q['a'][2],q['b'][2]); k=min(1.,W*1.12/(b*im.shape[1])); im=cv2.resize(im,None,fx=k,fy=k,interpolation=3) if k<.97 else im
@@ -115,10 +116,10 @@ class Foto:
         s.im=im; r=int(s.w/60)|1; d=cv2.dilate(cv2.resize(d,(s.w//4,s.h//4)),np.ones((max(3,r//4|1),)*2)); d=cv2.GaussianBlur(d,(0,0),s.w/4/85); s.d=cv2.resize(d,(s.w,s.h)); s.dm=float(np.median(s.d))
         s.q=q; f=lambda k:(lambda u,v,b:(min(max(u,b/2),1-b/2),min(max(v,b*s.w*9/16/s.h/2),1-b*s.w*9/16/s.h/2),b))(*k); s.a,s.b=f(q['a']),f(q['b'])      # sınır yalnız uçlarda: arada düz çizgi, ani dönüş olmaz
     def bild(s,f,n):
-        p=f/(n+UB); b=s.a[2]*(s.b[2]/s.a[2])**p; r=(b-s.a[2])/(s.b[2]-s.a[2]) if abs(s.b[2]-s.a[2])>1e-4 else p; u,v=[s.a[i]+(s.b[i]-s.a[i])*r for i in(0,1)]; c=b*s.w/W; mx,my=u*s.w+(XX-W/2)*c,v*s.h+(YY-H/2)*c
-        z=cv2.remap(s.d,mx,my,1,borderMode=1)-s.dm; zoom=np.sign(s.a[2]-s.b[2]); w=p-.5
+        p=f/(n+UB); b=s.a[2]*(s.b[2]/s.a[2])**p; r=(b-s.a[2])/(s.b[2]-s.a[2]) if abs(s.b[2]-s.a[2])>1e-4 else p; u,v=[s.a[i]+(s.b[i]-s.a[i])*r for i in(0,1)]; c=b*s.w/W; c=float(c); u,v=float(u),float(v); mx,my=u*s.w+(XX-W/2)*c,v*s.h+(YY-H/2)*c
+        z=cv2.remap(s.d,mx,my,1,borderMode=1)-s.dm; zoom=float(np.sign(s.a[2]-s.b[2])); w=p-.5
         if zoom: e=1-.050*zoom*w*z; mx,my=u*s.w+(mx-u*s.w)*e,v*s.h+(my-v*s.h)*e; mx=mx-16*K*c*w*z      # ileri: ön plan daha hızlı büyür
-        else: mx=mx+np.sign(s.b[0]-s.a[0])*46*K*c*w*z
+        else: mx=mx+float(np.sign(s.b[0]-s.a[0]))*46*K*c*w*z
         return cv2.remap(s.im,mx.astype('f4'),my.astype('f4'),cv2.INTER_CUBIC if c<1.2 else 1,borderMode=1).clip(0,255)
 SW=dict(mens64=.93,mens46=.86,hirsch=.90,vor=.90,hgasse=.92,haus_l=.9,haus_r=.9,razzia=.88,karzer=.92,rh_w=.93,roehm_w=.93,schul_w=.96)
 def film(q,AF,n,aus):
