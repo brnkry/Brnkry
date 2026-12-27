@@ -130,4 +130,4 @@ Kennt ihr einen ungewöhnlicheren Lebenslauf aus dem Zweiten Weltkrieg? Schreibt
 
 ## Neues Cover (Dez. 2026)
 - Titel: Wie Franz Bäke ein ganzes Panzerregiment führte
-- Cover: `Baeke_Neu.jpg` („ER WAR / ZAHNARZT“). Foto-Quelle noch zu bestätigen (ist es Bäke?), Code `chronik/werkzeuge/kapak_drei.py`
+- Cover: `Baeke_Neu.jpg` („ER WAR / ZAHNARZT“, links im Turm, rechts als Zahnarzt). Foto-Quelle noch zu bestätigen (ist es Bäke?), Code `chronik/werkzeuge/kapak_drei.py`

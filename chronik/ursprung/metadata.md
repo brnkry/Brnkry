@@ -108,5 +108,5 @@ Wo hätte man den Krieg noch aufhalten können? Schreibt es in die Kommentare! �
 3. Videoda haber filmlerindeki semboller bulanıklaştırılmadı; kapakta kol bandı ve rozetler bulanık.
 
 ## Neues Cover (Dez. 2026)
-- Titel: Der Weg in den Zweiten Weltkrieg: 1919 bis 1939
-- Cover: `Koeken_Neu.jpg` („WIE KAM ES / DAZU?“). Foto: für die Kamera nachgestellte Propagandaaufnahme, Code `chronik/werkzeuge/kapak_drei.py`
+- Titel: Der wahre Ursprung des Zweiten Weltkriegs: Er begann nicht 1939
+- Cover: `Koeken_Neu.jpg` („NICHT DER / ANFANG“). Foto: für die Kamera nachgestellte Propagandaaufnahme, Code `chronik/werkzeuge/kapak_drei.py`
