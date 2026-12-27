@@ -1,6 +1,6 @@
-"""Köken, iki yeni kapak: python3 kapak_ursprung.py Quarterback.otf CIKTI FOTO_KLASORU [a|b]"""
+"""Köken, iki yeni kapak: python3 kapak_ursprung.py Quarterback.otf CIKTI FOTO_KLASORU [a|b|c]"""
 import sys,os
-HR=os.path.dirname(os.path.abspath(__file__)); K=HR+'/kapak_drei.py'; WA=(sys.argv+[''])[4]; sys.argv=sys.argv[:4]
+QF=os.path.abspath(sys.argv[1]); HR=os.path.dirname(os.path.abspath(__file__)); K=HR+'/kapak_drei.py'; WA=(sys.argv+[''])[4]; sys.argv=sys.argv[:4]
 exec(compile(open(K).read().split("if __name__=='__main__'")[0].replace('__file__',repr(K),1),K,'exec'))
 WAHL=WA; P=HR+'/../serie/thumbs_personen/'
 def person(n,h,cx,y0,flip=False):
@@ -24,5 +24,22 @@ def niemand():
     c=c*(1-.6*np.clip((Y-1190)/250,0,1))[...,None]
     c,_,_=schrift(c,'NIEMAND',90,150,230,WEISS,8); c=balken(c,'STOPPTE IHN',104,150+230+62+30,172,4)
     bitir(c.clip(0,1),'Ursprung_B_Niemand')
-if WAHL!='b': a1939()
-if WAHL!='a': niemand()
+def faust():
+    from PIL import Image,ImageDraw,ImageFont
+    z=1.25; ox,oy=-150,0
+    c=np.ones((H,W,3),'f4')*np.float32((.055,.045,.05)); c=halo(c,np.exp(-(((X-930)/760)**2+((Y-560)/600)**2)),.95,(60,200))
+    i=cv2.imread(HR+'/../tagfuertag/thumbnails/hitler_cut.png',-1).astype('f4')/255; a=i[...,3:]
+    k=cv2.warpAffine(np.dstack([i[...,:3]*a,a]),np.float32([[z,0,ox],[0,z,oy]]),(W,H),flags=cv2.INTER_CUBIC).clip(0,1)
+    g=(k[...,:3]@G)[...,None]; k[...,:3]=(g+(k[...,:3]-g)*.72)*.93
+    F=ImageFont.truetype(QF,600); b=F.getbbox('1939'); m=Image.new('L',(b[2]-b[0],b[3]-b[1])); ImageDraw.Draw(m).text((-b[0],-b[1]),'1939',font=F,fill=255)
+    x0,x1,y0,y1=522,1326,310,820; m=cv2.resize(np.asarray(m),(x1-x0,y1-y0),interpolation=cv2.INTER_AREA).astype('f4')/255; t=np.zeros((H,W),'f4'); t[y0:y1,x0:x1]=m
+    c=c*(1-.8*blur(t,22))[...,None]; c=c*(1-t[...,None])+np.float32((.93,.96,.97))*t[...,None]
+    m=np.zeros((H,W),'f4'); rng=np.random.default_rng(4)
+    for n in range(26):
+        q=(n-12.5)/12.5; o=q*25; j=rng.uniform(-22,22,2); cv2.line(m,(int(505+j[0]+abs(q)*20),int(745+o)),(int(1345+j[1]-abs(q)*24),int(385+o)),float(rng.uniform(.85,1)),5,cv2.LINE_AA)
+    m=blur(m,1.2)[...,None]; c=c*(1-m)+np.float32((.17,.06,.88))*m
+    c=c*(1-.5*blur(k[...,3],22)[...,None]); c=leg(c,k); c=c*(1-.6*np.clip((Y-1040)/260,0,1))[...,None]
+    c=balken(c.clip(0,1),'NICHT DER ANFANG',375,1130,148,4); bitir(c,'Ursprung_C_Faust')
+if WAHL in ('','a'): a1939()
+if WAHL in ('','b'): niemand()
+if WAHL in ('','c'): faust()
