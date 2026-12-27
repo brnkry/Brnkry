@@ -1,122 +1,195 @@
-# Narben: Görseller, filmler ve promptlar
+# Narben: Görseller ve promptlar (güncel)
 
-## Sıra
-1. Aşağıdaki linkten **orijinal** dosyayı indir (sana gönderdiklerimin bir kısmı küçük önizleme).
-2. A bölümündeki promptla renklendir, adının sonuna `_renk` ekle.
-3. B bölümündeki sahneleri üret.
-4. Hepsini buraya yükle.
+Dosya adının sonuna `_renk` ekleyip yükle. Yüzü değişen, yarası büyüyen ya da kaybolan sonucu kullanma.
 
-Yüzü değişen, yarası büyüyen ya da kaybolan sonucu kullanma. Yaralar olduğu gibi kalmalı.
+## A. Renklendirilecek fotoğraflar
 
-## A. Fotoğraflar
+### Önce bunlar
 
-| Dosya | Orijinal | Boyut | İşlem | Hak |
-|---|---|---|---|---|
-| 01 Nach der Mensur 1886, 02 Saal 1883, 03 Hirschgasse, 04 Vor dem Duell | [Heidelberg kitabı 1886](https://archive.org/details/heidelbergerstud00mays) | 2000 px ve üstü, gönderdiklerim yeterli | 01 ve 02 renk, 03 ve 04 olduğu gibi | Kamu malı |
-| 05 Verbundene Studenten 1906 | [Commons](https://commons.wikimedia.org/wiki/File:Jewish_Students_After_Fencing_Exercise,_Heidelberg,_Germany_1906.JPG) | 640x440 | Renk ve büyütme, öncelikli | Fotoğrafçı bilinmiyor |
-| 06 Bruns | [Commons](https://commons.wikimedia.org/wiki/File:Ludwig-bruns.png) | 569x738 | Renk ve büyütme | Kamu malı işaretli |
-| 07 Albia Wien, en sağda Theodor Herzl | [Commons](https://commons.wikimedia.org/wiki/File:Herzl_(Albia).jpg) | 1453x1870 | Renk | Kamu malı işaretli |
-| 08 Mensur 1925 | [Commons](https://commons.wikimedia.org/wiki/File:Mensur_Hirschgasse_1925.jpg) | 4341x3221 | Renk, EN ÖNCELİKLİ (3D salon sahnesi) | GFDL, kaynak yazılır |
-| 09 Skorzeny 1943 | [Commons](https://commons.wikimedia.org/wiki/File:Lt._Col._Otto_Skorzeny,_September_1943.jpg) | 864x1152 | Renk, öncelikli (kapak adayı) | Kamu malı işaretli |
-| 10 Skorzeny portre | [Commons](https://commons.wikimedia.org/wiki/File:Otto_Skorzeny_portait.jpg) | 2500x3499 | Renk, öncelikli (kapak adayı) | Kamu malı işaretli |
-| 11 Skorzeny Kasım 1945 | [Commons](https://commons.wikimedia.org/wiki/File:Otto_Skorzeny.jpg) | 965x1200 | Renk | Kamu malı işaretli |
-| 12 Röhm 1933 | [Commons](https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_102-15282A,_Ernst_R%C3%B6hm.jpg) | 567x800 | Renk ve büyütme | Bundesarchiv, CC BY-SA 3.0, kaynak yazılır |
-| 13 Röhm ve Hitler 1933 | [Commons](https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_146-1982-159-21A,_N%C3%BCrnberg,_Reichsparteitag,_Hitler_und_R%C3%B6hm.jpg) | 857x1421 | Siyah beyaz kalsın | Bundesarchiv, CC BY-SA 3.0, kaynak yazılır |
-
-17 Closs tablosu 1890: [Commons](https://commons.wikimedia.org/wiki/File:GA_Clo%C3%9F_-_Mensur_im_Walde_bei_T%C3%BCbingen_(1890).jpg), renkli, olduğu gibi kalır.
-
-14 Schulenburg, 15 Debus ve 16 Dorpat zaten renkli, onlara dokunma.
-
-**Her fotoğraf için prompt.** `COLORS` yerine tablodaki satırı koy:
+**08_Mensur_1925_gross** (Mensur salonu, 1925)
+Orijinal: https://commons.wikimedia.org/wiki/File:Mensur_Hirschgasse_1925.jpg
 ```
-Colorize and upscale this black and white photograph. Keep the composition, faces, poses, focus and film grain exactly as they are. Do not add, remove or redraw anything. Do not beautify or change faces. Keep every existing scar exactly as it is, same size, same place, do not enlarge, add or remove scars. Do not invent insignia or text. Colors: COLORS. Muted, natural period color palette. No saturated or painted look. Output at least 3000 px on the long side.
+Colorize and upscale this black and white photograph. Keep the composition, faces, poses, focus and film grain exactly as they are. Do not add, remove or redraw anything. Do not beautify or change faces. Keep every existing scar exactly as it is, same size, same place, do not enlarge, add or remove scars. Do not invent insignia or text. Colors: dark suits, white shirts, dark green garlands, muted flags, pale daylight. Muted, natural period color palette. No saturated or painted look. Output at least 3000 px on the long side.
 ```
 
-| Dosya | COLORS |
-|---|---|
-| 01 | `dark wood panelling, black and dark brown suits, white bandages and shirts, dull daylight from the windows` |
-| 02 | `dark green garlands, dark suits, off-white padded fencing clothes, pale daylight through tall windows` |
-| 05 | `natural skin tones, off-white bandages with dark dried stains, black suits, near black background` |
-| 06 | `natural skin tone, dark brown hair and moustache, dark grey suit, neutral grey background` |
-| 07 | `dark suits, student caps in muted blue, grey stone and wood background` |
-| 18 (film karesi, giriş A) | `field-grey peaked cap with silver cord, natural skin, pale blue-grey sky, blurred green trees, dark brown wooden building` |
-| 19 (portre, giriş B) | `medium brown hair, natural skin, field-grey uniform at the lower edge, dark blue-grey curtain` |
-| 08 | `dark suits, white shirts, dark green garlands, muted flags, pale daylight` |
-| 09 | `field-grey uniform, black collar patches, silver insignia, dark green railway carriage, natural skin tone` |
-| 10 | `field-grey uniform, black collar patches, silver insignia, dark grey curtain, brown hair, natural skin tone` |
-| 11 | `dark olive uniform without insignia, worn beige wall, brown wooden table and chair, white cloth` |
-| 12 | `brown uniform and cap, dark leather belt, pale overcast sky, natural skin tone` |
+**05_Verbundene_Studenten_1906** (Sargılı öğrenciler, 1906 (küçük, büyütme şart))
+Orijinal: https://commons.wikimedia.org/wiki/File:Jewish_Students_After_Fencing_Exercise,_Heidelberg,_Germany_1906.JPG
+```
+Colorize and upscale this black and white photograph. Keep the composition, faces, poses, focus and film grain exactly as they are. Do not add, remove or redraw anything. Do not beautify or change faces. Keep every existing scar exactly as it is, same size, same place, do not enlarge, add or remove scars. Do not invent insignia or text. Colors: natural skin tones, off-white bandages with dark dried stains, black suits, near black background. Muted, natural period color palette. No saturated or painted look. Output at least 3000 px on the long side.
+```
+
+**10_Skorzeny_Portraet** (Skorzeny portre)
+Orijinal: https://commons.wikimedia.org/wiki/File:Otto_Skorzeny_portait.jpg
+```
+Colorize and upscale this black and white photograph. Keep the composition, faces, poses, focus and film grain exactly as they are. Do not add, remove or redraw anything. Do not beautify or change faces. Keep every existing scar exactly as it is, same size, same place, do not enlarge, add or remove scars. Do not invent insignia or text. Colors: field-grey uniform, black collar patches, silver insignia, dark grey curtain, brown hair, natural skin tone. Muted, natural period color palette. No saturated or painted look. Output at least 3000 px on the long side.
+```
+
+**09_Skorzeny_1943** (Skorzeny, Eylül 1943)
+Orijinal: https://commons.wikimedia.org/wiki/File:Lt._Col._Otto_Skorzeny,_September_1943.jpg
+```
+Colorize and upscale this black and white photograph. Keep the composition, faces, poses, focus and film grain exactly as they are. Do not add, remove or redraw anything. Do not beautify or change faces. Keep every existing scar exactly as it is, same size, same place, do not enlarge, add or remove scars. Do not invent insignia or text. Colors: field-grey uniform, black collar patches, silver insignia, dark green railway carriage, natural skin tone. Muted, natural period color palette. No saturated or painted look. Output at least 3000 px on the long side.
+```
+
+**06_Bruns_Schmisse** (Bruns, yaralı yüz)
+Orijinal: https://commons.wikimedia.org/wiki/File:Ludwig-bruns.png
+```
+Colorize and upscale this black and white photograph. Keep the composition, faces, poses, focus and film grain exactly as they are. Do not add, remove or redraw anything. Do not beautify or change faces. Keep every existing scar exactly as it is, same size, same place, do not enlarge, add or remove scars. Do not invent insignia or text. Colors: natural skin tone, dark brown hair and moustache, dark grey suit, neutral grey background. Muted, natural period color palette. No saturated or painted look. Output at least 3000 px on the long side.
+```
+
+**20_Student_Muetze** (Senin gönderdiğin 2. görsel, şapkalı öğrenci)
+Orijinal: kaynağını Boran verecek
+```
+Colorize and upscale this black and white photograph. Keep the composition, faces, poses, focus and film grain exactly as they are. Do not add, remove or redraw anything. Do not beautify or change faces. Keep every existing scar exactly as it is, same size, same place, do not enlarge, add or remove scars. Do not invent insignia or text. Colors: natural skin tone, black student cap with white band and shiny black peak, dark charcoal pinstripe suit, white stiff collar, dark tie, muted ribbon sash, dark grey-brown studio background. Muted, natural period color palette. No saturated or painted look. Output at least 3000 px on the long side.
+```
+
+### Sonra bunlar
+
+**01_Nach_der_Mensur_1886** (Mensur sonrası, 1886)
+Orijinal: https://archive.org/details/heidelbergerstud00mays
+```
+Colorize and upscale this black and white photograph. Keep the composition, faces, poses, focus and film grain exactly as they are. Do not add, remove or redraw anything. Do not beautify or change faces. Keep every existing scar exactly as it is, same size, same place, do not enlarge, add or remove scars. Do not invent insignia or text. Colors: dark wood panelling, black and dark brown suits, white bandages and shirts, dull daylight from the windows. Muted, natural period color palette. No saturated or painted look. Output at least 3000 px on the long side.
+```
+
+**02_Mensur_Saal_1883** (Mensur salonu, 1883)
+Orijinal: https://archive.org/details/heidelbergerstud00mays
+```
+Colorize and upscale this black and white photograph. Keep the composition, faces, poses, focus and film grain exactly as they are. Do not add, remove or redraw anything. Do not beautify or change faces. Keep every existing scar exactly as it is, same size, same place, do not enlarge, add or remove scars. Do not invent insignia or text. Colors: dark green garlands, dark suits, off-white padded fencing clothes, pale daylight through tall windows. Muted, natural period color palette. No saturated or painted look. Output at least 3000 px on the long side.
+```
+
+**07_Albia_Wien** (Albia Viyana)
+Orijinal: https://commons.wikimedia.org/wiki/File:Herzl_(Albia).jpg
+```
+Colorize and upscale this black and white photograph. Keep the composition, faces, poses, focus and film grain exactly as they are. Do not add, remove or redraw anything. Do not beautify or change faces. Keep every existing scar exactly as it is, same size, same place, do not enlarge, add or remove scars. Do not invent insignia or text. Colors: dark suits, student caps in muted blue, grey stone and wood background. Muted, natural period color palette. No saturated or painted look. Output at least 3000 px on the long side.
+```
+
+**11_Skorzeny_Nuernberg** (Skorzeny, Kasım 1945)
+Orijinal: https://commons.wikimedia.org/wiki/File:Otto_Skorzeny.jpg
+```
+Colorize and upscale this black and white photograph. Keep the composition, faces, poses, focus and film grain exactly as they are. Do not add, remove or redraw anything. Do not beautify or change faces. Keep every existing scar exactly as it is, same size, same place, do not enlarge, add or remove scars. Do not invent insignia or text. Colors: dark olive uniform without insignia, worn beige wall, brown wooden table and chair, white cloth. Muted, natural period color palette. No saturated or painted look. Output at least 3000 px on the long side.
+```
+
+**12_Roehm** (Röhm, 1933)
+Orijinal: https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_102-15282A,_Ernst_R%C3%B6hm.jpg
+```
+Colorize and upscale this black and white photograph. Keep the composition, faces, poses, focus and film grain exactly as they are. Do not add, remove or redraw anything. Do not beautify or change faces. Keep every existing scar exactly as it is, same size, same place, do not enlarge, add or remove scars. Do not invent insignia or text. Colors: brown uniform and cap, dark leather belt, pale overcast sky, natural skin tone. Muted, natural period color palette. No saturated or painted look. Output at least 3000 px on the long side.
+```
+
+### Dokunma, olduğu gibi kalacak
+03 ve 04 (eski çizimler), 13 (Röhm ve Hitler, siyah beyaz kalır), 14 Schulenburg, 15 Debus, 16 Dorpat, 17 Closs tablosu (zaten renkli). Giriş için film karesi (18) ve portre (19) artık gerekmiyor.
 
 ## B. Üretilecek sahneler
 
-16:9, en az 1920x1080, tercihen 4K, hareket 5 saniye. Videoda köşede küçük "Rekonstruktion" yazar. YouTube'da "değiştirilmiş veya sentetik içerik" sorusuna evet denir.
+16:9, en az 1920x1080, tercihen 4K, hareket 5 saniye. Önce resmi üret, sonra o resimden hareketi yap. YouTube'da "değiştirilmiş veya sentetik içerik" sorusuna evet denir.
 
-**Her görsel promptunun sonuna ekle:**
+**R2_Fuesse_Linie**
+
+Resim:
 ```
-Photorealistic cinematic film still, 35mm film, shallow depth of field, single motivated light source, deep shadows, cold blue-grey desaturated colors, fine film grain, 16:9. No faces visible, no blood, no text, no logos, no flags, no modern objects.
+Low angle at floor level in an old wooden hall, two pairs of black leather boots standing opposite each other about one meter apart on worn floorboards, a chalk line on the floor in front of each pair, dust in the backlight. Photorealistic cinematic film still, 35mm film, shallow depth of field, single motivated light source, deep shadows, cold blue-grey desaturated colors, fine film grain, 16:9. No faces visible, no blood, no text, no logos, no flags, no modern objects.
+```
+Hareket:
+```
+The boots do not move at all, dust drifts through the light, very slow push-in.
 ```
 
-### R1_Klinge
-```
-Extreme macro of a long, straight, narrow 1900s German student fencing blade lying on dark wood, the round steel hand guard out of focus behind it, one thin line of cold window light running along the edge.
-```
-Hareket: `The line of light travels slowly along the blade from the guard to the tip, camera still.`
+**R3_Arzttisch**
 
-### R2_Fuesse_Linie
+Resim:
 ```
-Low angle at floor level in an old wooden hall, two pairs of black leather boots standing opposite each other about one meter apart on worn floorboards, a chalk line on the floor in front of each pair, dust in the backlight.
+A small wooden table in a 1900s student fencing hall, white cotton bandages, a curved needle with thread on a metal tray, a brass basin with clear water, blurred men in dark suits far in the background. Photorealistic cinematic film still, 35mm film, shallow depth of field, single motivated light source, deep shadows, cold blue-grey desaturated colors, fine film grain, 16:9. No faces visible, no blood, no text, no logos, no flags, no modern objects.
 ```
-Hareket: `The boots do not move at all, dust drifts through the light, very slow push-in.`
+Hareket:
+```
+The water in the basin ripples slightly, slow slide to the right.
+```
 
-### R3_Arzttisch
-```
-A small wooden table in a 1900s student fencing hall, white cotton bandages, a curved needle with thread on a metal tray, a brass basin with clear water, blurred men in dark suits far in the background.
-```
-Hareket: `The water in the basin ripples slightly, slow slide to the right.`
+**R7_Leerer_Stuhl**
 
-### R4_Rotwein
+Resim:
 ```
-A single glass of red wine and a folded white cloth on a dark tavern table, an old student cap beside it, one narrow light from above, black background.
+An empty plain wooden chair standing alone in a large dark courtroom of the 1940s, rows of empty benches behind it, one shaft of cold daylight from a high window. Photorealistic cinematic film still, 35mm film, shallow depth of field, single motivated light source, deep shadows, cold blue-grey desaturated colors, fine film grain, 16:9. No faces visible, no blood, no text, no logos, no flags, no modern objects.
 ```
-Hareket: `The wine moves gently in the glass, very slow push-in.`
+Hareket:
+```
+Very slow push-in towards the empty chair, dust in the light.
+```
 
-### R5_Muetze_Band
-```
-Close-up of a small 1920s German student cap and a plain ribbon sash lying on an open leather-bound book, wooden desk, cold light from a window on the left.
-```
-Hareket: `Slow camera slide, dust in the light.`
+**R9_Gesetzbuch**
 
-### R6_Zwei_Muetzen
+Resim:
 ```
-Two caps side by side on a dark wooden chest of drawers, left an old 1920s student cap, right a plain field-grey peaked officer's cap without any badges, soft side light, black background.
+A thick old law book lying open on a judge's desk, pages out of focus and unreadable, a hand in a black robe sleeve closes the cover, brass lamp switched off, cold window light. Photorealistic cinematic film still, 35mm film, shallow depth of field, single motivated light source, deep shadows, cold blue-grey desaturated colors, fine film grain, 16:9. No faces visible, no blood, no text, no logos, no flags, no modern objects.
 ```
-Hareket: `The light moves slowly from the left cap to the right cap.`
+Hareket:
+```
+The hand closes the book slowly, dust rises.
+```
 
-### R7_Leerer_Stuhl
-```
-An empty plain wooden chair standing alone in a large dark courtroom of the 1940s, rows of empty benches behind it, one shaft of cold daylight from a high window.
-```
-Hareket: `Very slow push-in towards the empty chair, dust in the light.`
+**R4_Rotwein**
 
-### R8_Haus_geschlossen
+Resim:
 ```
-A large German villa of the 1900s on a hillside at dusk in autumn 1935, all windows dark, shutters closed, an iron gate with a chain, wet leaves on the path, no people.
+A single glass of red wine and a folded white cloth on a dark tavern table, an old student cap beside it, one narrow light from above, black background. Photorealistic cinematic film still, 35mm film, shallow depth of field, single motivated light source, deep shadows, cold blue-grey desaturated colors, fine film grain, 16:9. No faces visible, no blood, no text, no logos, no flags, no modern objects.
 ```
-Hareket: `Leaves move in the wind, slow push-in towards the gate.`
+Hareket:
+```
+The wine moves gently in the glass, very slow push-in.
+```
 
-### R9_Gesetzbuch
-```
-A thick old law book lying open on a judge's desk, pages out of focus and unreadable, a hand in a black robe sleeve closes the cover, brass lamp switched off, cold window light.
-```
-Hareket: `The hand closes the book slowly, dust rises.`
+**R5_Muetze_Band**
 
-### R10_Zwei_Schatten (deneme: stil B'nin gerçek film hali)
+Resim:
 ```
-Wide shot of a dark old wooden hall with tall arched windows, two men in black silhouette standing upright opposite each other at a fixed distance, right arms raised high above their heads holding long straight narrow fencing blades that cross in the air, left hands behind their backs, silent spectators as dark shapes along the walls, strong cold backlight, haze.
+Close-up of a small 1920s German student cap and a plain ribbon sash lying on an open leather-bound book, wooden desk, cold light from a window on the left. Photorealistic cinematic film still, 35mm film, shallow depth of field, single motivated light source, deep shadows, cold blue-grey desaturated colors, fine film grain, 16:9. No faces visible, no blood, no text, no logos, no flags, no modern objects.
 ```
-Hareket: `The two men stand completely still, the blades tremble slightly, haze drifts through the backlight, very slow push-in.`
+Hareket:
+```
+Slow camera slide, dust in the light.
+```
 
-R10 iyi çıkarsa benim çizdiğim gölgelerin yerine geçer. Kollar bükük ya da kılıçlar kıvrık çıkarsa kullanma.
+**R6_Zwei_Muetzen**
+
+Resim:
+```
+Two caps side by side on a dark wooden chest of drawers, left an old 1920s student cap, right a plain field-grey peaked officer's cap without any badges, soft side light, black background. Photorealistic cinematic film still, 35mm film, shallow depth of field, single motivated light source, deep shadows, cold blue-grey desaturated colors, fine film grain, 16:9. No faces visible, no blood, no text, no logos, no flags, no modern objects.
+```
+Hareket:
+```
+The light moves slowly from the left cap to the right cap.
+```
+
+**R8_Haus_geschlossen**
+
+Resim:
+```
+A large German villa of the 1900s on a hillside at dusk in autumn 1935, all windows dark, shutters closed, an iron gate with a chain, wet leaves on the path, no people. Photorealistic cinematic film still, 35mm film, shallow depth of field, single motivated light source, deep shadows, cold blue-grey desaturated colors, fine film grain, 16:9. No faces visible, no blood, no text, no logos, no flags, no modern objects.
+```
+Hareket:
+```
+Leaves move in the wind, slow push-in towards the gate.
+```
+
+**R10_Zwei_Schatten** (isteğe bağlı)
+
+Resim:
+```
+Wide shot of a dark old wooden hall with tall arched windows, two men in black silhouette standing upright opposite each other at a fixed distance, right arms raised high above their heads holding long straight narrow fencing blades that cross in the air, left hands behind their backs, silent spectators as dark shapes along the walls, strong cold backlight, haze. Photorealistic cinematic film still, 35mm film, shallow depth of field, single motivated light source, deep shadows, cold blue-grey desaturated colors, fine film grain, 16:9. No faces visible, no blood, no text, no logos, no flags, no modern objects.
+```
+Hareket:
+```
+The two men stand completely still, the blades tremble slightly, haze drifts through the backlight, very slow push-in.
+```
+
+**R1_Klinge** (isteğe bağlı)
+
+Resim:
+```
+Extreme macro of a long, straight, narrow 1900s German student fencing blade lying on dark wood, the round steel hand guard out of focus behind it, one thin line of cold window light running along the edge. Photorealistic cinematic film still, 35mm film, shallow depth of field, single motivated light source, deep shadows, cold blue-grey desaturated colors, fine film grain, 16:9. No faces visible, no blood, no text, no logos, no flags, no modern objects.
+```
+Hareket:
+```
+The line of light travels slowly along the blade from the guard to the tip, camera still.
+```
 
 ## C. Gerçek filmler
 
