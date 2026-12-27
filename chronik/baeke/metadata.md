@@ -127,3 +127,7 @@ Kennt ihr einen ungewöhnlicheren Lebenslauf aus dem Zweiten Weltkrieg? Schreibt
 1. YouTube uzun video (kapak çifti, iki SRT, bölümler açıklamada), sabitlenmiş yorum, topluluk gönderisi.
 2. Shorts (iki SRT, "İlgili video" olarak uzun video).
 3. Yaklaşık 1 saat sonra Instagram Reel, ardından Facebook (uzun 16:9 video).
+
+## Neues Cover (Dez. 2026)
+- Titel: Wie Franz Bäke ein ganzes Panzerregiment führte
+- Cover: `Baeke_Neu.jpg` („ER WAR / ZAHNARZT“). Foto-Quelle noch zu bestätigen (ist es Bäke?), Code `chronik/werkzeuge/kapak_drei.py`

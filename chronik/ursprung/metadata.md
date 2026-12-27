@@ -106,3 +106,7 @@ Wo hätte man den Krieg noch aufhalten können? Schreibt es in die Kommentare! �
 1. Önce YouTube (kapak, bölümler açıklamada hazır, İngilizce SRT'yi yükle), sonra sabitlenmiş yorum ve topluluk gönderisi.
 2. Yaklaşık 1 saat sonra Facebook videosu ve Instagram kapak gönderisi, ardından story.
 3. Videoda haber filmlerindeki semboller bulanıklaştırılmadı; kapakta kol bandı ve rozetler bulanık.
+
+## Neues Cover (Dez. 2026)
+- Titel: Der Weg in den Zweiten Weltkrieg: 1919 bis 1939
+- Cover: `Koeken_Neu.jpg` („WIE KAM ES / DAZU?“). Foto: für die Kamera nachgestellte Propagandaaufnahme, Code `chronik/werkzeuge/kapak_drei.py`
