@@ -26,20 +26,16 @@ def niemand():
     bitir(c.clip(0,1),'Ursprung_B_Niemand')
 def faust():
     from PIL import Image,ImageDraw,ImageFont
-    z=1.25; ox,oy=-150,0
-    c=np.ones((H,W,3),'f4')*np.float32((.055,.045,.05)); c=halo(c,np.exp(-(((X-930)/760)**2+((Y-560)/600)**2)),.95,(60,200))
+    z=1.45; ox,oy=-335,-30
+    c=np.ones((H,W,3),'f4')*np.float32((.055,.045,.05)); c=halo(c,np.exp(-(((X-930)/760)**2+((Y-560)/600)**2)),.62,(60,200))
     i=cv2.imread(HR+'/../tagfuertag/thumbnails/hitler_cut.png',-1).astype('f4')/255; a=i[...,3:]
     k=cv2.warpAffine(np.dstack([i[...,:3]*a,a]),np.float32([[z,0,ox],[0,z,oy]]),(W,H),flags=cv2.INTER_CUBIC).clip(0,1)
     g=(k[...,:3]@G)[...,None]; k[...,:3]=(g+(k[...,:3]-g)*.72)*.93
     F=ImageFont.truetype(QF,600); b=F.getbbox('1939'); m=Image.new('L',(b[2]-b[0],b[3]-b[1])); ImageDraw.Draw(m).text((-b[0],-b[1]),'1939',font=F,fill=255)
-    x0,x1=522,1318; hh=round((x1-x0)*m.height/m.width); y0=525-hh//2; y1=y0+hh; print('1939',x1-x0,hh); m=cv2.resize(np.asarray(m),(x1-x0,y1-y0),interpolation=cv2.INTER_AREA).astype('f4')/255; t=np.zeros((H,W),'f4'); t[y0:y1,x0:x1]=m
+    x0,x1=432,1372; hh=round((x1-x0)*m.height/m.width); y0=470-hh//2; y1=y0+hh; print('1939',x1-x0,hh); m=cv2.resize(np.asarray(m),(x1-x0,y1-y0),interpolation=cv2.INTER_AREA).astype('f4')/255; t=np.zeros((H,W),'f4'); t[y0:y1,x0:x1]=m
     c=c*(1-.8*blur(t,22))[...,None]; c=c*(1-t[...,None])+np.float32((.93,.96,.97))*t[...,None]
-    m=np.zeros((H,W),'f4'); rng=np.random.default_rng(4)
-    for n in range(26):
-        q=(n-12.5)/12.5; o=q*11; j=rng.uniform(-22,22,2); cv2.line(m,(int(505+j[0]+abs(q)*20),int(640+o)),(int(1345+j[1]-abs(q)*24),int(410+o)),float(rng.uniform(.85,1)),5,cv2.LINE_AA)
-    c=c*(1-.92*np.clip(blur(m,5)*2.2,0,1))[...,None]; m=blur(m,1.2)[...,None]; c=c*(1-m)+np.float32((.17,.06,.88))*m
-    c=c*(1-.5*blur(k[...,3],22)[...,None]); c=leg(c,k); c=c*(1-.6*np.clip((Y-1040)/260,0,1))[...,None]
-    c=balken(c.clip(0,1),'NICHT DER ANFANG',375,1130,148,4); bitir(c,'Ursprung_C_Faust')
+    c=c*(1-.5*blur(k[...,3],22)[...,None]); c=leg(c,k); c=c*(1-.6*np.clip((Y-1100)/260,0,1))[...,None]
+    c=balken(c.clip(0,1),'NICHT DER ANFANG',375,1190,148,4); c=pfeil(c.clip(0,1),(850,690),(745,900),(935,1140),28,54,132); bitir(c,'Ursprung_C_Faust')
 if WAHL in ('','a'): a1939()
 if WAHL in ('','b'): niemand()
 if WAHL in ('','c'): faust()

@@ -110,4 +110,4 @@ Wo hätte man den Krieg noch aufhalten können? Schreibt es in die Kommentare! �
 ## Neues Cover (Dez. 2026)
 - Titel: Der 2. Weltkrieg begann nicht 1939: Der wahre Ursprung
 - Cover: `Koeken_Neu.jpg` („1939 WAR / NICHT DER ANFANG“, ohne Pfeil). Foto: für die Kamera nachgestellte Propagandaaufnahme, Code `chronik/werkzeuge/kapak_drei.py`
-- Neue Entwürfe (Schlagbaum-Cover von Boran abgelehnt), Code `chronik/werkzeuge/kapak_ursprung.py`: A „1939 (durchgestrichen) / NICHT DER ANFANG“, B „NIEMAND / STOPPTE IHN“ (Hitler, Chamberlain), C „1939 (durchgestrichen) / NICHT DER ANFANG“ mit Hitler und erhobener Faust (Idee von Boran, empfohlen).
+- Neue Entwürfe (Schlagbaum-Cover von Boran abgelehnt), Code `chronik/werkzeuge/kapak_ursprung.py`: A „1939 (durchgestrichen) / NICHT DER ANFANG“, B „NIEMAND / STOPPTE IHN“ (Hitler, Chamberlain), C „1939 → NICHT DER ANFANG“ (Pfeil, nicht durchgestrichen) mit Hitler und erhobener Faust (Idee von Boran, empfohlen).
