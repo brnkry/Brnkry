@@ -78,6 +78,32 @@ Diese Narben stammen nicht von der Front. Warum hatten manche deutsche Offiziere
 ```
 Türkçesi: Bu yaralar cepheden değil. Bazı Alman subaylarının yüzünde neden kesik izleri vardı?
 
+### Facebook in EN, ES, PT
+**EN**
+```
+These scars did not come from the front. Why did some German officers have cuts on their faces?
+
+⚠️ This post is intended solely for historical education and documentation. It has no ideological, political or propagandistic purpose.
+
+#WorldWar2 #WW2 #Wehrmacht #History #MilitaryHistory #Documentary #Mensur
+```
+**ES**
+```
+Estas cicatrices no vienen del frente. ¿Por qué algunos oficiales alemanes tenían cortes en la cara?
+
+⚠️ Esta publicación tiene únicamente fines de educación y documentación histórica. No persigue ninguna intención ideológica, política ni propagandística.
+
+#SegundaGuerraMundial #WW2 #Wehrmacht #Historia #HistoriaMilitar #Documental #Mensur
+```
+**PT**
+```
+Estas cicatrizes não vieram do front. Por que alguns oficiais alemães tinham cortes no rosto?
+
+⚠️ Esta publicação tem apenas fins de educação e documentação histórica. Não tem nenhuma intenção ideológica, política ou propagandística.
+
+#SegundaGuerraMundial #WW2 #Wehrmacht #História #HistóriaMilitar #Documentário #Mensur
+```
+
 ## Instagram (höchstens 5 Hashtags)
 ```
 Diese Narben stammen nicht von der Front. Sie kamen aus einem Kampf, bei dem keiner ausweichen durfte.
