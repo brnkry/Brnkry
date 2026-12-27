@@ -108,5 +108,5 @@ Wo hätte man den Krieg noch aufhalten können? Schreibt es in die Kommentare! �
 3. Videoda haber filmlerindeki semboller bulanıklaştırılmadı; kapakta kol bandı ve rozetler bulanık.
 
 ## Neues Cover (Dez. 2026)
-- Titel: Der wahre Ursprung des Zweiten Weltkriegs: Er begann nicht 1939
-- Cover: `Koeken_Neu.jpg` („NICHT DER / ANFANG“). Foto: für die Kamera nachgestellte Propagandaaufnahme, Code `chronik/werkzeuge/kapak_drei.py`
+- Titel: Der 2. Weltkrieg begann nicht 1939: Der wahre Ursprung
+- Cover: `Koeken_Neu.jpg` („1939 WAR / NICHT DER ANFANG“, ohne Pfeil). Foto: für die Kamera nachgestellte Propagandaaufnahme, Code `chronik/werkzeuge/kapak_drei.py`

@@ -129,5 +129,5 @@ Hätte ein früher Angriff die Landung aufgehalten? Schreibt es in die Kommentar
 3. Yaklaşık 1 saat sonra Instagram Reel, ardından Facebook (9:16 uzun video).
 
 ## Neues Cover (Dez. 2026)
-- Titel: Erst Olympia-Gold, dann Panzer am D-Day
+- Titel (von Boran gewählt): Der Olympiasieger, der am D-Day Panzer führte
 - Cover: `Oppeln_Neu.jpg` („OLYMPIASIEGER / UND KOMMANDEUR“), Code `chronik/werkzeuge/kapak_drei.py`
