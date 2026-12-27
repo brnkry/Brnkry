@@ -13,7 +13,9 @@ TAKT=344./(len(TX)+11*TX.count('. ')); SON=zeit(len(TX))+2.2
 if os.path.exists(D+'/zaman.json'): ZJ=json.load(open(D+'/zaman.json')); zeit=lambda i: float(np.interp(i,ZJ['i'],ZJ['t'])); SON=ZJ['son']
 # ---- çekimler. P: foto (ad, kamera1, kamera2, ayar) kamera=(u,v,z); FI: film (dosya, başlangıç, ayar); a: yazı, r: gelecek canlı sahne
 S=[]
-def P(c,n,k1,k2,**k): S.append(dict(c=c,t='P',n=n,a_=k1,b=k2,**k))
+def P(c,n,k1,k2,**k):
+    if os.environ.get('FARBE') and os.path.exists(f'{NB}/../d3/{n}_c.jpg'): n+='_c'; k['renk']=1   # renklendirilmiş sürüm varsa onu kullan
+    S.append(dict(c=c,t='P',n=n,a_=k1,b=k2,**k))
 def FI(c,f,s=0,**k): S.append(dict(c=c,t='F',f=f,s=s,**k))
 AP=(.15,.05,.85,.97); W1=(.125,.02,.875,.98)
 FI('Diese Narben',PF+'F1_Skorzeny_nah1.mp4',0,z=(1.25,1.5),p=(.52,.36),gl=1)

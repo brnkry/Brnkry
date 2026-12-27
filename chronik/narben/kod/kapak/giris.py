@@ -33,7 +33,10 @@ def renkB():
     if len(sys.argv)>4: return cv2.resize(cv2.imread(sys.argv[4]),(W2,H),interpolation=3).astype('f4')/255
     face=pol([(565,150),(600,60),(760,40),(1080,45),(1150,130),(1200,330),(1255,225),(1312,225),(1325,300),(1300,440),(1255,545),(1205,530),(1190,725),(690,725),(600,560),(570,400)],w=W2)
     return tint(PB,[(1.0,.93,.86),(pol([(520,0),(1290,0),(1260,200),(1190,230),(1110,60),(600,60),(560,190)],w=W2),(.72,.88,1.05)),(face,(.72,.86,1.10))])
-CA,CB=renkA(),renkB(); grau=lambda c:(c@np.float32((.114,.587,.299)))[...,None]
+AB0=np.load(OUT+'/film_ab.npz')['ab'].astype('f4') if os.path.exists(OUT+'/film_ab.npz') else None   # DDColor (film_ab.py), kare 56 koordinatında
+def labf(g,ab): L=cv2.cvtColor(np.dstack([g.astype('f4')]*3),cv2.COLOR_BGR2Lab)[...,:1]; return cv2.cvtColor(np.dstack([L,ab]),cv2.COLOR_Lab2BGR).clip(0,1)
+VOLL=os.environ.get('VOLL')   # film baştan sona renkli
+CA,CB=(renkA() if AB0 is None else labf(FI[0],AB0)),renkB(); grau=lambda c:(c@np.float32((.114,.587,.299)))[...,None]
 kalt=lambda g:np.clip(g**1.08*np.float32((1.02,.97,.90))*(1-.08*(1-g))+np.float32((.035,.024,.017))*(1-g),0,1)
 VG=np.clip(1.14-.5*(((X-W/2)/840)**2+((Y-H*.48)/520)**2),.25,1)[...,None]
 def glut(c,g):
@@ -46,12 +49,13 @@ def fin(c,f,k=1.): return (np.clip(c*mix(1,VG,k),0,1)*255+np.random.default_rng(
 def filmbild(sp,farbe,g,z):   # sp: ara kare no; farbe 1=renkli
     i=min(len(FI)-1,int(round(sp))); x=FI[i][...,None]; fl=FL[i]; mx,my=X+fl[...,0],Y+fl[...,1]
     c=kalt(x)
-    if farbe>0: q=cv2.remap(CA/np.maximum(blur(grau(CA)[...,0],2)[...,None],.05),mx,my,1,borderMode=1).clip(0,3); q=blur(q,2.); c0=np.clip(x*q,0,1); c0=c0 if i else CA; c=mix(c,c0,farbe)
+    if farbe>0 and AB0 is not None: c=mix(c,labf(x[...,0],cv2.remap(AB0,mx,my,1,borderMode=1)),farbe)
+    elif farbe>0: q=cv2.remap(CA/np.maximum(blur(grau(CA)[...,0],2)[...,None],.05),mx,my,1,borderMode=1).clip(0,3); q=blur(q,2.); c0=np.clip(x*q,0,1); c0=c0 if i else CA; c=mix(c,c0,farbe)
     m=cv2.remap(GA0,mx,my,1)*g(cv2.remap(X,mx,my,1)); return zoom(glut(c,m),z,690,360,b=2)
 nA,nB1,nU,nB=82,72,14,136
 def A(f):
     t=f/F; r=np.arange(f)/F; sp=float(np.sum(.55+2.6*ss(.1,1.5,r)) if f else 0)*(len(FI)-1)/A.tot
-    return fin(filmbild(sp,1-ss(.7,2.1,t),lambda x:.35+.9*welle(x,560,730,ss(.1,2.2,t)),1+.20*ss(-1.2,3.6,t)-.2*ss(-1.2,3.6,0)),f,ss(0,.8,t))
+    return fin(filmbild(sp,1. if VOLL else 1-ss(.7,2.1,t),lambda x:.35+.9*welle(x,560,730,ss(.1,2.2,t)),1+.20*ss(-1.2,3.6,t)-.2*ss(-1.2,3.6,0)),f,ss(0,.8,t))
 A.tot=float(np.sum(.55+2.6*ss(.1,1.5,np.arange(nA)/F)))
 def portre(t):
     p=t/3.; z=1+.30*p**1.15+1.5*ss(2.2,3.6,t)**1.3; tx=95*p; q=DB[:,:W]; px,py=1110,480
@@ -72,6 +76,7 @@ if __name__=='__main__':
         if os.environ.get('T'): cv2.imwrite(OUT+'/A_ilk.png',CA*255); cv2.imwrite(OUT+'/B_ilk.png',CB*255); cv2.imwrite(OUT+'/t.jpg',np.vstack([np.hstack([cv2.resize(x,(640,360),interpolation=3) for x in P.map(fn,L)]) for fn,L in ((A,[0,20,45,80]),(B,[0,35,55,60]),(B,[64,67,71,130]))])); cv2.imwrite(OUT+'/A_ilk.png',CA*255); cv2.imwrite(OUT+'/B_ilk.png',CB*255)
         else:
             for fn,n,nm in ((A,nA,'A'),(B,nB,'B')):
+                if VOLL and nm=='B': continue
                 o=subprocess.Popen(f'ffmpeg -v error -y -f rawvideo -pix_fmt bgr24 -s {W}x{H} -r {F} -i - -c:v libx264 -crf 17 -preset fast -pix_fmt yuv420p {OUT}/{nm}.mp4'.split(),stdin=-1)
                 for x in P.imap(fn,range(n),2): o.stdin.write(x.tobytes())
                 o.stdin.close(); o.wait()
