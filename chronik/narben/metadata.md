@@ -87,7 +87,7 @@ Diese Narben stammen nicht von der Front. Sie kamen aus einem Kampf, bei dem kei
 #ZweiterWeltkrieg #WW2 #Wehrmacht #Geschichte #Mensur
 ```
 
-**Kapaklar (depoda değil):** YouTube `Kapak_Portre.jpg` (DE), `Narben_Kapak_{EN,ES,PT}.jpg`; Facebook 9:16 `Narben_Facebook_9x16_{DE,EN,ES,PT}.jpg`. Üretim: `kod/kapak/kapak_dil.py`.
+**Kapaklar (depoda değil):** YouTube `Kapak_Portre.jpg` (DE), `Narben_Kapak_{EN,ES,PT}.jpg`; Facebook 9:16 `Narben_Facebook_9x16_DE.jpg`. Üretim: `kod/kapak/kapak_dil.py`.
 
 ## Dublaj (YouTube Studio > Diller: ses, altyazı, başlık, açıklama)
 | Dil | Ses (5:42, müzik içinde) | Altyazı | Başlık |
