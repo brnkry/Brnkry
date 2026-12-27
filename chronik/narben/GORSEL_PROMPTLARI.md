@@ -12,10 +12,10 @@ Orijinal: https://commons.wikimedia.org/wiki/File:Mensur_Hirschgasse_1925.jpg
 Colorize and upscale this black and white photograph. Keep the composition, faces, poses, focus and film grain exactly as they are. Do not add, remove or redraw anything. Do not beautify or change faces. Keep every existing scar exactly as it is, same size, same place, do not enlarge, add or remove scars. Do not invent insignia or text. Colors: dark suits, white shirts, dark green garlands, muted flags, pale daylight. Muted, natural period color palette. No saturated or painted look. Output at least 3000 px on the long side.
 ```
 
-**05_Verbundene_Studenten_1906** (Sargılı öğrenciler, 1906 (küçük, büyütme şart))
+**05_Verbundene_Studenten_1906** (Sargılı öğrenciler, 1906; önce renklendir, SONRA yüz düzeltme kapalı büyüt)
 Orijinal: https://commons.wikimedia.org/wiki/File:Jewish_Students_After_Fencing_Exercise,_Heidelberg,_Germany_1906.JPG
 ```
-Colorize and upscale this black and white photograph. Keep the composition, faces, poses, focus and film grain exactly as they are. Do not add, remove or redraw anything. Do not beautify or change faces. Keep every existing scar exactly as it is, same size, same place, do not enlarge, add or remove scars. Do not invent insignia or text. Colors: natural skin tones, off-white bandages with dark dried stains, black suits, near black background. Muted, natural period color palette. No saturated or painted look. Output at least 3000 px on the long side.
+Colorize this black and white photograph from 1906. Only add color, do not redraw, sharpen or change anything. Keep faces, eyes, glasses, bandages and film grain exactly as they are. The man on the left and the man on the right wear thin rimless pince-nez glasses: the glass is clear and transparent, natural skin and natural eye color must be visible through the lenses with the same skin tone as the rest of the face, no grey, dark or tinted glass, no bright white or gold rims, no added reflections. The man on the right has a black cloth patch over his cheek, keep it matte black. Bandages off-white with dried stains in a very dark, dull brown, no bright red. Sashes across the chest muted and desaturated, no bright red or green. Natural, slightly pale skin tones, black suits, near black background. Muted period colors, soft contrast, no painted look.
 ```
 
 **10_Skorzeny_Portraet** (Skorzeny portre)

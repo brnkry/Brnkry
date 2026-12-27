@@ -196,7 +196,7 @@ if VAR=='E':
         S=stab(i,i).astype('f4'); w2=ss(28,36,i); w1=ss(22,32,i); h=cv2.warpAffine(HELD,AS[i].astype('f4'),(W,H),flags=2,borderMode=1); ti=cv2.warpAffine(HTI,AS[i].astype('f4'),(W,H),flags=1,borderMode=1)
         h=np.clip(h,0,1)
         if w2>=1: return h,ti
-        c=cv2.warpAffine(farb(tn(ruhig(i)),AB[i]),S,(W,H),flags=2,borderMode=1); a=np.clip(w2+(1-w2)*w1*cv2.warpAffine(WA,AS[i].astype('f4'),(W,H),flags=1),0,1)[...,None]; wt=ss(12,26,i)
+        c=cv2.warpAffine(farb(tn(E[i].astype("f4")),AB[i]),S,(W,H),flags=2,borderMode=1); a=np.clip(w2+(1-w2)*w1*cv2.warpAffine(WA,AS[i].astype('f4'),(W,H),flags=1),0,1)[...,None]; wt=ss(12,26,i)
         if wt<1:
             J=[j for j in range(i-5,i+6) if 0<=j<M]; g=[np.exp(-.5*((j-i)/2.4)**2) for j in J]; t=sum(k*cv2.warpAffine(np.asarray(TI[j],'f4'),(lambda A,r:np.c_[A[:,:2],A[:,2]*r].astype('f4'))(stab(j,i),TI[j].shape[1]/W),TI[j].shape[::-1],flags=1,borderMode=1) for j,k in zip(J,g))/sum(g); ti=mix(cv2.resize(t,(W,H)),ti,wt)
         return np.clip(c*(1-a)+h*a,0,1),ti
@@ -209,14 +209,14 @@ if VAR=='E':
     GR=rel(FE,1385,560,.50,210)     # ışık SABİT: parlak noktalar gezmez, yara kıpırdamaz
     def glut(f):   # yaranın ışığı: yalnızca portre yarasının kendi kabartısından, iki tarafta da aynı işlev
         R=GR; return (.75*R[1]+.25*R[0]).astype('f4')
-    AN=lambda f:ss(11,34,f)*(1-ss(TC+20,N-4,f))**.8
+    AN=lambda f:mix(.55,1.,ss(2,34,f))*(1-ss(TC+20,N-4,f))**.8
     DU=lambda f:ss(16,TC-3,f)*(1-ss(TC+3,TC+27,f))
     TON=None
     def szene(c,Gs,q,f,a):   # c ekranda temiz görüntü, Gs ekranda yara ışığı
         d=ch(q); L_=la(d); e=d/L_; m=q.mean(0); al=((X-m[0])*e[0]+(Y-m[1])*e[1])/L_; nn=(-(X-m[0])*e[1]+(Y-m[1])*e[0])/L_; D=DU(f); fall=np.exp(-(al/.62)**2-(nn/.30)**2); c=c*((1-D)+D*(.055+.66*fall))[...,None]
         k=L_/1000; kl=lambda s_:cv2.resize(blur(cv2.resize(Gs,(W//4,H//4),interpolation=3),max(.6,s_*k/4)),(W,H)); b1,b2,b3=kl(9),kl(38),kl(120); return c*(1+a*(2.2*b2+2.6*b3)[...,None]*LK)+a*((1.05*Gs+.42*b1+.16*b2+.05*b3)[...,None]*LK)
     def filmE(f):
-        i=min(int(f),M-1); u=ss(12,TC-3,f); st=1-ss(14,34,f); A=AS[i].astype('f4'); R=rel(FF,985,590,.34*st,230); c,ti=filmbild(i); c=licht(c,R,A,1.*st); cam=camF(f); o=kamera(c,ti,*cam[:5],0.,cam[5]); q=scr(cam,tp(AS[i],SF)); o=biegen(o,q,(hP-hF)*u)
+        i=min(int(f),M-1); u=ss(12,TC-3,f); c,ti=filmbild(i); cam=camF(f); o=kamera(c,ti,*cam[:5],0.,cam[5]); q=scr(cam,tp(AS[i],SF)); o=biegen(o,q,(hP-hF)*u)
         d0,d1=ch(PO),ch(q); k=la(d1)/la(d0); t=wi(d1)-wi(d0); C=np.array([[np.cos(t),-np.sin(t)],[np.sin(t),np.cos(t)]])*k; S=np.float32(np.c_[C,q.mean(0)-C@mP]); G=biegen(cv2.warpAffine(glut(f),S,(W,H),flags=2),q,(hF-hP)*(1-u)); return o,np.clip(G,0,None),q
     PGL=blur(PTI,24)
     def portE(f): cam=camP(f); o=kamera(np.dstack([P0,glut(f)]),PGL,*cam[:5],0.,0.); return o[...,:3],o[...,3],scr(cam,PO)
