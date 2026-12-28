@@ -17,7 +17,7 @@ def maske(): # Totenmaske ohne Schrift: zwei alte Cover (16:9 und 9:16) deckungs
     for y in range(600,960): xs=slice(1290,1690) if y>=790 else slice(1725,1745); g[y]=a[y,xs].mean()/max(w[y,xs].mean(),4)
     g[960:]=g[950:960].mean(); g=cv2.GaussianBlur(g[:,None],(0,0),12); w*=g[...,None]
     m=np.zeros((1080,1920),'f4'); m[640:966,960:1264]=1; n=np.zeros((1080,1920),'u1'); n[628:772,1180:1276]=255; n[958:1080,960:1262]=255
-    k=blur(m,3)[...,None]; o=(a*(1-k)+w*k).clip(0,255).astype('u1'); o=cv2.inpaint(o,n,7,cv2.INPAINT_TELEA).astype('f4'); r=np.random.default_rng(2).normal(0,5,(1080,1920,1)); return (o+r*(blur((n>0).astype('f4'),3))[...,None]).clip(0,255).astype('u1')
+    k=blur(m,3)[...,None]; o=(a*(1-k)+w*k).clip(0,255).astype('u1'); o=cv2.inpaint(o,n,7,cv2.INPAINT_TELEA).astype('f4'); h=np.roll(a-blur(a,9),(130,-70),(0,1)); e=n.copy(); e[900:]=0; e=blur((e>0).astype('f4'),5)[...,None]; o=blur(o,7)*e+o*(1-e); return (o+h*e*1.05).clip(0,255).astype('u1') # Struktur der Wange daneben
 def portraet(): # Hochformat-Cover, Logo auf der Stirn durch dieselbe Stelle aus dem 16:9-Cover ersetzt
     b=cv2.imread(C+'rommel/thumbnails/DE_FB_B_Die_Luege.jpg')[:954].astype('f4'); a=cv2.warpAffine(cv2.imread(C+'rommel/thumbnails/DE_YT_B_Die_Luege.jpg'),np.float32([[1.0715,0,25.71],[0,1.0715,0]]),(1080,954),flags=cv2.INTER_CUBIC).astype('f4')
     ring=np.zeros((954,1080),'f4'); ring[70:270,390:680]=1; ring[95:240,415:645]=0; g=(b*ring[...,None]).sum((0,1))/(a*ring[...,None]).sum((0,1))
