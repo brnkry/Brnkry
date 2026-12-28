@@ -84,9 +84,9 @@ Heinrich Lehmann-Willenbrock, Das Boot, U-96, U-256, Lothar-Günther Buchheim, J
 - https://www.armedconflicts.com/17040-
 
 ## Neues Cover Lehmann-Willenbrock (Dez. 2026)
-- Titel: Der echte Kaleu aus "Das Boot": Heinrich Lehmann-Willenbrock (bleibt)
-- Cover: `Kaleu_Neu.jpg` („DAS BOOT / WAR ECHT“, Filmszene und echtes Foto); altes Cover lief am besten (11.000 Aufrufe), daher als Test & Vergleich, Code `chronik/werkzeuge/kapak_alt.py`
+- Titel: „Das Boot“: Der echte Kaleu Heinrich Lehmann-Willenbrock
+- Cover: `Kaleu_Neu.jpg` („DAS BOOT“ / WAR ECHT, Filmszene und echtes Foto); altes Cover lief am besten (11.000 Aufrufe), daher als Test & Vergleich, Code `chronik/werkzeuge/kapak_alt.py`
 
-## Geplant: Hartmann und Törni (Fotos fehlen)
-- Hartmann: „ER SAH SEINEN / SOHN NIE“, Titel: 352 Luftsiege, dann 10 Jahre Haft: Erich Hartmann
-- Törni: „3 UNIFORMEN / 1 MANN“, Titel: Erst gegen Stalin, dann nach Vietnam: Lauri Törni
+## Neue Cover Hartmann und Törni (Dez. 2026), Code `chronik/werkzeuge/kapak_alt.py`
+- Hartmann: `Hartmann_Neu.jpg` („ER SAH SEINEN / SOHN NIE“, 1944 und 1955), Titel: 352 Luftsiege, dann 10 Jahre Haft: Erich Hartmann
+- Törni: `Toerni_Neu.jpg` („3 UNIFORMEN 1 MANN“), Titel: Erst gegen Stalin, dann nach Vietnam: Lauri Törni. Mittleres Foto lokal vergrößert und koloriert (`sw_schaerfen.py`, `toerni_farbe.py`), Farben nicht belegt
