@@ -58,9 +58,9 @@ def staub(o,t,tx,tz,farbe=(210,225,240),k=.5): # Staubkörner im Raum, laufen mi
         X=((x+.05*np.sin(t*.7+f)+t*.02)*W/2-tx*q_*.5)/e; Y=((y+.04*np.cos(t*.5+f)-t*.03)*H/2)/e; r=g*q_*1.25/e; px,py=(X+W/2)/2,(Y+H/2)/2
         if -30<px<W/2+30 and -30<py<H/2+30 and r<26: cv2.circle(L,(int(px*8),int(py*8)),max(2,int(r*8)),float(.42*(.6+.4*np.sin(t*1.7+f*3))/(1+r*.22)),-1,cv2.LINE_AA,3)
     L=cv2.GaussianBlur(L,(0,0),1.3); return o+cv2.resize(L,(W,H))[...,None]*np.float32(farbe)*k
-VIG=(1-.50*np.clip(((XX-W/2)/(W*.80))**2+((YY-H/2)/(H*.66))**2,0,1)**1.3)[...,None]
+VIG=(1-.40*np.clip(((XX-W/2)/(W*.80))**2+((YY-H/2)/(H*.66))**2,0,1)**1.3)[...,None]
 def film(o,i,hell=1.): # gemeinsame Farbstimmung: kühle Schatten, warmes Licht, Glanz, Vignette, Korn
-    o=o.clip(0,255)/255; y=o.mean(2,keepdims=True); o=y+(o-y)*.80; b=cv2.resize(np.clip(o-.70,0,1),(W//8,H//8),interpolation=3); b=cv2.resize(cv2.GaussianBlur(b,(0,0),9),(W,H)); o=o+b*.55
+    o=o.clip(0,255)/255; y=o.mean(2,keepdims=True); o=y+(o-y)*.98; b=cv2.resize(np.clip(o-.70,0,1),(W//8,H//8),interpolation=3); b=cv2.resize(cv2.GaussianBlur(b,(0,0),9),(W,H)); o=o+b*.55
     o=np.clip(o*1.02-.012,0,1.3); o=o/(1+.16*o*o); o=o+.28*(o-.42)*np.clip(1-abs(o-.42)*1.5,0,1); y=np.clip(y,0,1); o=o*(1+(np.float32((.90,.985,1.07))-1)*y+(np.float32((1.10,1.0,.93))-1)*(1-y)); g=np.random.default_rng(i).normal(0,.020,(H//2,W//2)).astype('f4'); g=cv2.resize(g,(W,H))[...,None]
     return ((o*VIG*hell+g*(.4+.6*(1-y)))*255).clip(0,255).astype('u1')
 def tiefenblende(A,zA,B,p): # hinten zuerst: die nahen Dinge der alten Szene ziehen als letzte vorbei
