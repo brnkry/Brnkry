@@ -23,7 +23,9 @@ def portraet(): # Hochformat-Cover, Logo auf der Stirn durch dieselbe Stelle aus
     ring=np.zeros((954,1080),'f4'); ring[70:270,390:680]=1; ring[95:240,415:645]=0; g=(b*ring[...,None]).sum((0,1))/(a*ring[...,None]).sum((0,1))
     m=np.zeros((954,1080),'f4'); m[92:244,412:648]=1; k=blur(m,8)[...,None]; return (b*(1-k)+a*g*k).clip(0,255).astype('u1')
 def spalte(p,x0,x1,yv,B): # Ausschnitt x0..x1 auf Breite B, Bild um yv nach unten
-    i=cv2.imread(p); z=B/(x1-x0); return cv2.warpAffine(i,np.float32([[z,0,-x0*z],[0,z,yv]]),(B,H),flags=cv2.INTER_AREA if z<1 else cv2.INTER_LANCZOS4,borderMode=cv2.BORDER_REFLECT_101).astype('f4')/255
+    i=cv2.imread(p); z=B/(x1-x0); q=cv2.warpAffine(i,np.float32([[z,0,-x0*z],[0,z,yv]]),(B,H),flags=cv2.INTER_AREA if z<1 else cv2.INTER_LANCZOS4,borderMode=cv2.BORDER_REPLICATE).astype('f4')/255
+    if yv>0: n=yv+3; q[:n]=blur(np.repeat(q[n:n+1],n,0),30)+np.random.default_rng(3).normal(0,.012,(n,B,1)).astype('f4')
+    return q
 def naht(c,x): c=c*(1-.9*np.exp(-((X-x)/60)**2))[...,None]; return 1-(1-c)*(1-np.exp(-((X-x)/30)**2)[...,None]*np.float32((.12,.05,.8)))
 def mitte(c,t,y,h,s,b=False): # Zeile waagerecht mittig, b = weißer Balken
     f=lambda x,q:balken(q,t,x,y,h,s) if b else schrift(q,t,x,y,h,WEISS,s)[0]
