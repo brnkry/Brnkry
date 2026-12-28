@@ -85,7 +85,7 @@ Heinrich Lehmann-Willenbrock, Das Boot, U-96, U-256, Lothar-Günther Buchheim, J
 
 ## Neues Cover Lehmann-Willenbrock (Dez. 2026)
 - Titel: Der echte Kaleu aus "Das Boot": Heinrich Lehmann-Willenbrock (bleibt)
-- Cover: `Kaleu_Neu.jpg` („DER ECHTE / KALEU“); altes Cover lief am besten (11.000 Aufrufe), daher als Test & Vergleich, Code `chronik/werkzeuge/kapak_alt.py`
+- Cover: `Kaleu_Neu.jpg` („DAS BOOT / WAR ECHT“, Filmszene und echtes Foto); altes Cover lief am besten (11.000 Aufrufe), daher als Test & Vergleich, Code `chronik/werkzeuge/kapak_alt.py`
 
 ## Geplant: Hartmann und Törni (Fotos fehlen)
 - Hartmann: „ER SAH SEINEN / SOHN NIE“, Titel: 352 Luftsiege, dann 10 Jahre Haft: Erich Hartmann

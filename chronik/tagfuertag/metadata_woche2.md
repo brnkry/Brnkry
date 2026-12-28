@@ -69,5 +69,5 @@ Umfrage: "Was wusstet ihr vorher nicht?"
 - Moskau wartete auf Warschaus Fall
 
 ## Neues Cover Woche 2 (Dez. 2026)
-- Titel: Warum kam keine Hilfe für Polen? September 1939
-- Cover: `Woche2_Neu.jpg` („WO BLEIBT / DIE HILFE?“), Code `chronik/werkzeuge/kapak_alt.py`
+- Titel: Warum kam keine Hilfe für Polen? | Woche 2 (September 1939)
+- Cover: `Woche2_Neu.jpg` („WO BLEIBT / DIE HILFE?“, rotes Schild WOCHE 2; Bild: Julien Bryan, Siege, Warschau September 1939), Code `chronik/werkzeuge/kapak_alt.py`

@@ -279,5 +279,5 @@ Contado de forma objetiva e conferido com as fontes. As lendas também aparecem:
 ```
 
 ## Neues Cover Woche 1 (Dez. 2026)
-- Titel: 1. September 1939: Mit einer Lüge fing alles an
-- Cover: `Woche1_Neu.jpg` („TAG 1 / DES KRIEGES“). Foto: für die Kamera nachgestellte Propagandaaufnahme, Code `chronik/werkzeuge/kapak_alt.py`
+- Titel: 1. September 1939: Mit einer Lüge fing alles an | Woche 1
+- Cover: `Woche1_Neu.jpg` („TAG 1 / DES KRIEGES“, rotes Schild WOCHE 1). Foto: für die Kamera nachgestellte Propagandaaufnahme, Code `chronik/werkzeuge/kapak_alt.py`

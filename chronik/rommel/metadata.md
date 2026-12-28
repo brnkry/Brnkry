@@ -109,4 +109,4 @@ Untertitel: untertitel/captions.de_DE.srt, untertitel/captions.en_US.srt
 
 ## Neues Cover (Dez. 2026)
 - Titel: Staatsbegräbnis für eine Lüge: Erwin Rommels Tod
-- Cover: `Rommel_Neu.jpg` („ES WAR / GIFT“, Porträt und Totenmaske), Code `chronik/werkzeuge/kapak_alt.py`
+- Cover: `Rommel_Neu.jpg` („ES WAR GIFT“ in einer Zeile, Porträt und ganze Totenmaske), Code `chronik/werkzeuge/kapak_alt.py`
