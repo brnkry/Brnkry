@@ -97,3 +97,6 @@ Metinden çıkan kesin olmayanlar: 13 Temmuz günü (başka kaynak 21 Temmuz diy
 Film: archive.org `FB-48` (War Dept Film Bulletin 48, Public Domain Mark, 1280x720, 20:25).
 FB-48 kullanılabilir yerler: 0:42 zırhlı araçta beyaz haç yakın; 1:00 ila 1:20 yol boyunca beyaz haçlı tank kolu (açılış adayı); 2:54 beyaz haçlı telsizli zırhlı; 3:36 tanklar arazide; 11:18 ila 11:24 uçakta haç ("2+"); 16:30 yanan şehirde tank. 11:30'da kuyrukta gamalı haç var, kullanılmaz.
 Boran (29.12.2026): filmde gerçek video parçaları da olacak (1080p aranıyor); son videoların izlenme analizlerini gönderecek, senaryo ona göre son halini alır. Ses onaylanmadı.
+
+## Geçerli senaryo: v2 (29.12.2026), `script_de.txt` ve `script_tr.txt`
+Yukarıdaki v1 metni eskidir. v2 dört videonun izlenme eğrisine göre yazıldı: cevap ilk 15 saniyede, "bu videonun sonunda" cümlesi yok, savaş öncesi ve 1918 bölümü çatışmadan sonraya alındı, girişte tarih ve kaynak sayılmıyor, yaklaşık her 25 saniyede yeni bir bilgi. Ses yalnız Boran'ın onayıyla.

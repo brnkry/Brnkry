@@ -161,3 +161,8 @@ Her yeni video (Shorts veya uzun) başlamadan önce bu dosyayı oku.
 - Kayıp ilk 1:20'de oluyor, sonrası neredeyse düz. Kragen'de düşüş girişin uzun cümlelerinde ve 0:48 ile 1:36 arasındaki iki kitap (yayınevi, yazar, yer) bölümünde. Kural: ilk 30 saniyede cevabın ilk parçası verilir; kaynak, yayınevi, yazar bilgisi en erken 2. dakikadan sonra gelir.
 - Görüntülemelerin çoğu ana sayfadan, büyük kısmı küçük resim tıklaması olmadan geliyor (muhtemelen ana sayfada kendiliğinden, sessiz oynatma). İlk 3 saniye sessizken de anlaşılmalı: yüz, parlayan parça, en çok üç kelimelik bir yazı.
 - (Tahmin, henüz sınanmadı) Uzunluk hedefi 5 ila 7 dakika. Önerilen videolardan gelen izleyici en uzun izleyen; video sonunda bir sonraki "Warum" videosu gösterilir.
+
+## Dört videonun izlenme eğrisi (29 Aralık 2026)
+- En büyük kayıp 10 ile 40. saniye arasında; 1:20'den sonra eğri neredeyse düz. İlk 10 saniye (yakın plan nesne ya da yüz) iyi tutuyor.
+- "Am Ende dieses Videos ..." cümlesi ve hemen ardından tarih anlatmaya başlamak düşüşle aynı yerde; Narben'de ikisi de yok ve ilk dakikası en iyisi (izleyicisi az, kesin sayılmaz). Kural: bu cümle kullanılmaz, girişten sonra doğrudan olay anlatılır.
+- Kapakta parlayan tek nesne ve kısa soru ("Warum diese Form?") en çok tıklanan; yüzü öne alan Narben kapağı en az.
