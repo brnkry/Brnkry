@@ -14,7 +14,12 @@ def staub(g,st=1.):
 def lade(n,P):
     mx=P.get('mx',2400)
     if P.get('neu',1) and os.path.exists(f'{F}/gross/{n}.png'):
-        G=cv2.imread(f'{F}/gross/{n}.png',0); g=cv2.cvtColor(cv2.imread(f'{F}/roh/{n}.jpg'),6); s=mx/max(G.shape); W,H=round(G.shape[1]*s),round(G.shape[0]*s); G=cv2.resize(G,(W,H),interpolation=3 if s<1 else 4); a=cv2.resize(cv2.fastNlMeansDenoising(g,None,4,5,15),(W,H),interpolation=4); e_=P.get('esr',.74); L=G*e_+a*(1-e_); ab=cv2.resize(np.load(f'{F}/ab/{n}.npy'),(W,H),interpolation=1)
+        G=cv2.imread(f'{F}/gross/{n}.png',0); g=cv2.cvtColor(cv2.imread(f'{F}/roh/{n}.jpg'),6); s=mx/max(G.shape); W,H=round(G.shape[1]*s),round(G.shape[0]*s); G=cv2.resize(G,(W,H),interpolation=3 if s<1 else 4); a=cv2.resize(cv2.fastNlMeansDenoising(g,None,4,5,15),(W,H),interpolation=4); e_=P.get('esr',.74)
+        if 'natur' in P: # Gesichter/Hände: Original weich vergrößert statt vom Netz nachgezeichnet
+            Y_,X_=np.mgrid[0:H,0:W].astype('f4'); X_/=W; Y_/=H; m_=np.zeros((H,W),'f4')
+            for x,y,rx,ry in P['natur']: m_=np.maximum(m_,np.exp(-(((X_-x)/rx)**2+((Y_-y)/ry)**2)**2))
+            w_=cv2.resize(cv2.GaussianBlur(cv2.fastNlMeansDenoising(g,None,P.get('nat_h',7),5,15),(0,0),.65),(W,H),interpolation=2).astype('f4'); w_=w_+(w_-cv2.GaussianBlur(w_,(0,0),W/300))*.55; r_=cv2.GaussianBlur(np.random.default_rng(5).normal(0,1,(H,W)).astype('f4'),(0,0),1.1); w_+=r_/r_.std()*2.2; a=a*(1-m_)+w_*m_; e_=e_*(1-m_)+P.get('nat_e',.10)*m_
+        L=G*e_+a*(1-e_); ab=cv2.resize(np.load(f'{F}/ab/{n}.npy'),(W,H),interpolation=1)
         if P.get('staub'): L=staub(L.clip(0,255).astype('u1'),P['staub'])
         L=L.astype('f4'); l=cv2.cvtColor(np.dstack([L/255]*3).astype('f4').clip(0,1),cv2.COLOR_BGR2Lab)[...,:1]
     else:
@@ -67,6 +72,10 @@ def baue(n):
         M[o['n']]=weich(l,cv2.resize(q,(w,h),interpolation=cv2.INTER_CUBIC).clip(0,1),o.get('r'),o.get('eps',2e-3))
         if o.get('zu',0): k=int(o['zu']*w)|1; M[o['n']]=cv2.morphologyEx(M[o['n']],cv2.MORPH_CLOSE,np.ones((k,k),'u1'))
     if not alt: np.savez(mf,**Z_)
+    if os.environ.get('NURMASKE'):
+        c=np.zeros((h,w,3),'f4'); c[:]=(200,60,200); B=bgr(np.dstack([l,ab])).astype('f4')
+        for o in P.get('obj',[])[::-1]: a=M[o['n']][...,None]; c=c*(1-a)+B*a
+        s=430/h; cv2.imwrite(f'/dev/shm/an/m_{n}.jpg',np.hstack([cv2.resize(x.clip(0,255).astype('u1'),None,fx=s,fy=s,interpolation=3) for x in (B,c)])); print('Maske',n,inf,round(time.time()-t0),'s',flush=True); return
     sam.frei(); z_('Masken')
     # ---- Farben ----
     if 'farbe' in P: l,ab=P['farbe'](l,ab,M)
@@ -79,7 +88,11 @@ def baue(n):
         s_=P['schnitt']; y0,y1=s_['y']; b0=np.median(d[int(y0*h):int(y1*h)],0); b0=cv2.GaussianBlur(b0[None].astype('f4'),(0,0),w/60)[0]; m=np.clip((d-b0[None]-s_['dz'])/.025,0,1); m[:int(s_['ab']*h)]=0; e_=cv2.getStructuringElement(2,(max(3,w//400)|1,)*2); m=cv2.morphologyEx(cv2.morphologyEx(m.astype('f4'),cv2.MORPH_CLOSE,e_),cv2.MORPH_OPEN,e_); M[s_['n']]=weich(l,m); P=dict(P,obj=P.get('obj',[])+[dict(n=s_['n'],p=None,**s_.get('k',{}))])
     ob=P.get('obj',[]); R=B.copy(); EB=[]; dr=d.copy(); vorn=np.zeros((h,w),'f4')
     for i,o in enumerate(ob): # vorderstes zuerst
-        a=M[o['n']]*1.; a=a if o.get('ganz') else a*(1-vorn); f=aussen(B if o.get('ganz') is None else R,a); dd=cv2.medianBlur((dr*255).clip(0,255).astype('u1'),5).astype('f4')/255; dd=tief_aussen(dd,a,lo=o.get('lo',2),hi=o.get('hi',98)); dd=cv2.GaussianBlur(dd,(0,0),w/500); 
+        a=M[o['n']]*1.; R,dr=B,d
+        if o.get('ganz') and vorn.max()>.1: # hinter den vorderen Ebenen vervollständigen
+            lo_=cv2.dilate((vorn>.04).astype('u1'),cv2.getStructuringElement(2,(max(5,int(w*.007))|1,)*2)); lo_=lo_*(cv2.dilate((a>.03).astype('u1'),np.ones((41,41),'u1'))); R=fuell.fuelle(B,lo_,P.get('fpx',896)); fuell.frei()
+            k_=4; dk=cv2.resize(d,None,fx=1/k_,fy=1/k_,interpolation=3); lk=cv2.dilate(cv2.resize(lo_,dk.shape[::-1],interpolation=0),np.ones((5,5),'u1')); _,L_=cv2.distanceTransformWithLabels(lk,cv2.DIST_L2,3,labelType=cv2.DIST_LABEL_PIXEL); v_=np.zeros(L_.max()+1,'f4'); v_[L_[lk==0]]=dk[lk==0]; dk=np.where(lk>0,v_[L_],dk).astype('f4'); g_=cv2.GaussianBlur(dk,(0,0),max(2.,dk.shape[1]/60)); dk=np.where(lk>0,g_,dk); dr=cv2.resize(dk,(w,h),interpolation=2)
+        a=a if o.get('ganz') else a*(1-vorn); f=aussen(R,a); dd=cv2.medianBlur((dr*255).clip(0,255).astype('u1'),5).astype('f4')/255; dd=tief_aussen(dd,a,lo=o.get('lo',2),hi=o.get('hi',98)); dd=cv2.GaussianBlur(dd,(0,0),w/500); 
         if 'flach' in o: md=float(np.median(d[a>.6])); dd=md+(dd-md)*o['flach']
         dd=dd+o.get('dz',0.); EB.append((o,f,a,dd)); vorn=np.maximum(vorn,M[o['n']])
     z_('Ebenen'); loch=cv2.dilate((vorn>.04).astype('u1'),cv2.getStructuringElement(2,(max(5,int(w*P.get('weit',.010)))|1,)*2)); 

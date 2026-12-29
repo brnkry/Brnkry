@@ -8,7 +8,7 @@ def offizier(z,t):
         if s<=0: return k
         d=F.ort(.42,-.02,'hg'); d=d/np.linalg.norm(d); e=s**2.6; return Kam(k.p+d*e*95,mix(k.z,k.p+d*40,ss(0,.22,s)),mix(k.fov,64,ss(0,.35,s)),k_roll(s))
     k_roll=lambda s:.35*ss(0,.5,s)
-    b=puls(t,1.80,.045); L=[pnl(P+[0,.03,.05],.55,(9*b,6.4*b,3.4*b)),rl((-.5,-.3,-.6),(.0,.0,.0))]
+    b=puls(t,1.80,.045); L=[pnl(P+[0,.03,.05],.55,(6.2*b,4.4*b,2.4*b)),rl((-.5,-.3,-.6),(.0,.0,.0))]
     k=cam(z,flug,t,L); F.hinten(hell=.80,klar=.95); je=(-.012*puls(t,1.80,.07),-.014*puls(t,1.80,.07),0) if s>0 else (0,0,0)
     F(hell=.86,klar=1.,gam=1.06,fl=t/9.,eb={'mann':dict(je=je,hell=.92,licht=1.),'hg':dict(hell=.80,licht=.05)})
     return dict(fok=float(np.linalg.norm(F.ort(.30,.22,'mann')-k.p)),blende=7,maxc=14,grenze=260),P,s
@@ -68,11 +68,12 @@ def bild1(t):
         o,P,s=offizier(z,t); linse(z,**o); k=Z['_k']
         if 0<=s<.16: ueber(z); feuer(P,.105,s*1.6+.03,hell=30*math.exp(-s*20),saat=3.); feuer(P+[0,.05,0],.06,s*1.6+.02,hell=26*math.exp(-s*22),saat=8.)
         g=dict(belicht=1.06+.55*puls(t,1.80,.05))
-    if 1.95<=t<4.97:
+    if t<1.95: pass
+    elif t<4.97:
         y=A if t>=2.40 else B_; linse(y,**turm(y,t))
         if t<2.40: rauchwisch(A,B_,ss(1.90,2.40,t),farbe=(.62,.64,.68),korn=1.6,zug=(.9,1.6),mitte=(.5,.62))
         else: g=dict(belicht=1.05+1.6*puls(t,4.56,.045),stoss=(.5,.47,(t-4.56)*2.2,.020*(1-ss(4.56,4.95,t)) if t>4.56 else 0.),vig=mix(.45,1.0,ss(4.6,4.97,t)))
-    elif 4.97<=t<9.62:
+    elif t<9.62:
         y=A if t<6.0 else B_; linse(y,**eichen(y,min(t,7.6)))
         if t>=6.0:
             if t>=6.9: linse(C_,**tor(C_,max(t,8.4)))

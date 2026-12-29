@@ -67,9 +67,10 @@ _KW=Voll('kante','uniform sampler2D tb; uniform vec4 l; uniform float weich; voi
 def kante(z,y,x0,y0,nx,ny,weich=.01):
     """Szene y auf der Seite der Linie durch (x0,y0) mit Normale (nx,ny); Bildanteile, y von unten"""
     ctx.disable(mgl.DEPTH_TEST); ctx.enable(mgl.BLEND); ctx.blend_func=BL_ALPHA; z.f2.use(); _KW([('tb',y.c2)],l=(x0,y0,nx,ny),weich=weich); ctx.disable(mgl.BLEND)
-_IR=Voll('iris','uniform sampler2D tb; uniform vec4 k; uniform float weich,dunkel,zack; void main(){ vec2 q=(uv-k.xy)*vec2(res.x/res.y,1.); float r=length(q*vec2(1.,k.w)); if(zack>0.){ float w=atan(q.y,q.x); r*=1.+zack*((vn(vec2(cos(w),sin(w))*2.3+5.)-.5)*1.1+(vn(vec2(cos(w),sin(w))*7.+9.)-.5)*.5); } float a=1.-smoothstep(k.z-weich,k.z,r); vec3 c=texture(tb,uv).rgb*(1.-dunkel*smoothstep(k.z*.55,k.z,r)); o0=vec4(c,a); }',False)
-def iris(z,y,x,yy,r,weich=.02,dunkel=.6,quet=1.,zack=0.):
-    ctx.disable(mgl.DEPTH_TEST); ctx.enable(mgl.BLEND); ctx.blend_func=BL_ALPHA; z.f2.use(); _IR([('tb',y.c2)],k=(x,yy,r,quet),weich=weich,dunkel=dunkel,zack=zack); ctx.disable(mgl.BLEND)
+_IR=Voll('iris','uniform sampler2D tb; uniform vec4 k; uniform float weich,dunkel,zack,skl,hell; void main(){ vec2 q=(uv-k.xy)*vec2(res.x/res.y,1.); float r=length(q*vec2(1.,k.w)); if(zack>0.){ float w=atan(q.y,q.x); r*=1.+zack*((vn(vec2(cos(w),sin(w))*2.3+5.)-.5)*1.1+(vn(vec2(cos(w),sin(w))*7.+9.)-.5)*.5); } float a=1.-smoothstep(k.z-weich,k.z,r); vec3 c=texture(tb,(uv-k.xy)/skl+.5+(k.xy-.5)*step(.999,skl)).rgb*hell*(1.-dunkel*smoothstep(k.z*.55,k.z,r)); o0=vec4(c,a); }',False)
+def iris(z,y,x,yy,r,weich=.02,dunkel=.6,quet=1.,zack=0.,sk=1.,hell=1.):
+    """Szene y in einer (gezackten) Öffnung um (x,yy); r in Bildhöhen; sk<1: die Szene liegt kleiner hinter dem Loch"""
+    ctx.disable(mgl.DEPTH_TEST); ctx.enable(mgl.BLEND); ctx.blend_func=BL_ALPHA; z.f2.use(); _IR([('tb',y.c2)],k=(x,yy,r,quet),weich=weich,dunkel=dunkel,zack=zack,skl=sk,hell=hell); ctx.disable(mgl.BLEND)
 _GL=Voll('fernglas','uniform vec4 k; uniform float ab,weich; void main(){ vec2 q=(uv-k.xy)*vec2(res.x/res.y,1.); float d=min(length(q-vec2(ab,0)),length(q+vec2(ab,0)))-k.z; float a=smoothstep(-weich,weich*.4,d); float s=smoothstep(-k.z*.55,0.,d); o0=vec4(vec3(.004),max(a,s*.62)*k.w); }',False)
 def fernglas(z,x,y,r,ab=.12,weich=.02,deck=1.):
     """Blick durchs Fernglas: zwei verschmolzene Kreise"""
