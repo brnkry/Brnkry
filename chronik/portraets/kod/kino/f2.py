@@ -21,7 +21,7 @@ def haus(z,t):
     F=Foto('haus38'); q=F.q(.55,.50,'panzer'); T=34.69; s=t-T; v=ss(32.6,33.4,t)*1.; w=.30*max(0,t-32.72)*(1-ss(T,T+.25,t)) if t<T else .30*(T-32.72); w=.16*(t-32.4)
     K=weg(F,[(32.6,(.62,.47,.78,.20,-.16,.10)),(33.6,(.54,.48,.73,.08,-.15,.02)),(34.65,(.475,.475,.66,-.06,-.14,-.08)),(35.4,(.465,.48,.67,-.10,-.13,-.04))],'panzer',q,hand=.6,s=61.,stoss=[(T,3.2)])
     P=F.ort(.375,.52,'panzer'); b=puls(t,T,.07); k=cam(z,K,t,[pnl(P+[0,.05,.10],.45,(11*b,7.5*b,3.8*b))]); d=mix(1.,.72,ss(T,T+.3,t)); F.hinten(hell=.7*d); je=(-.55*w,-.10*w*0,.55*w) if s<0 else (-.55*.16*(T-32.4)+.02*math.sin(s*60)*math.exp(-s*9),0,.55*.16*(T-32.4))
-    F(hell=.84*d,klar=.88,ton=(1.,1.,.97),blatt=.0024,rad=RAD38,rph=-w*7.,krw=.25,eb={'panzer':dict(je=je,hell=1.02*d,gam=.93)}); return dict(fok=float(np.linalg.norm(F.ort(.45,.5,'panzer')+np.array(je)-k.p)),blende=7,maxc=12,grenze=220),P+np.array(je)*0,s
+    F(vor=.25,hell=.84*d,klar=.88,ton=(1.,1.,.97),blatt=.0024,rad=RAD38,rph=-w*7.,krw=.25,eb={'panzer':dict(je=je,hell=1.02*d,gam=.93)}); return dict(fok=float(np.linalg.norm(F.ort(.45,.5,'panzer')+np.array(je)-k.p)),blende=7,maxc=12,grenze=220),P+np.array(je)*0,s
 def loch(z,t):
     """Zwei Männer am Durchschuss; die Kamera fährt auf das Loch zu und hinein"""
     F=Foto('loch'); q=F.q(.785,.73,'hg'); K=weg(F,[(34.9,(.50,.42,.92,-.12,.03,.10)),(35.5,(.60,.52,.74,-.06,.02,.0)),(36.05,(.755,.690,.46,.02,.0,-.10)),(36.42,(.788,.726,.17,.03,.0,-.18)),(36.62,(.791,.728,.075,.03,.0,-.22)),(36.8,(.791,.728,.06,.03,.0,-.23))],'hg',q,hand=.35,s=71.)

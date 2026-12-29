@@ -100,11 +100,13 @@ Ein sowjetischer Offizier schoss ihm in den Hals. Otto Carius überlebte und wur
 ```
 
 ## Dublaj (YouTube Studio > Diller: ses, altyazı, başlık, açıklama)
-| Dil | Video (tam) | Yalnız ses | Altyazı | Başlık |
-|---|---|---|---|---|
-| İngilizce | `Carius_EN.mp4` | `Carius_Ses_EN.m4a` | `dublaj.en_US.srt` | Shot in the Neck and Survived: Otto Carius |
-| İspanyolca | `Carius_ES.mp4` | `Carius_Ses_ES.m4a` | `dublaj.es_LA.srt` | Le dispararon en el cuello y sobrevivió: Otto Carius |
-| Portekizce | `Carius_PT.mp4` | `Carius_Ses_PT.m4a` | `dublaj.pt_BR.srt` | Baleado no pescoço, ele sobreviveu: Otto Carius |
+Tek video var (`Carius_DE.mp4`, ekrandaki yazılar Almanca). Diğer diller için yalnız ses dosyası yüklenir; ses videoyla aynı uzunlukta (1:47) ve müziği içinde.
+
+| Dil | Ses | Altyazı | Başlık |
+|---|---|---|---|
+| İngilizce | `Carius_Ses_EN.m4a` | `dublaj.en_US.srt` | Shot in the Neck and Survived: Otto Carius |
+| İspanyolca | `Carius_Ses_ES.m4a` | `dublaj.es_LA.srt` | Le dispararon en el cuello y sobrevivió: Otto Carius |
+| Portekizce | `Carius_Ses_PT.m4a` | `dublaj.pt_BR.srt` | Baleado no pescoço, ele sobreviveu: Otto Carius |
 
 **EN**
 ```

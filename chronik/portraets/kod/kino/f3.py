@@ -1,7 +1,7 @@
 """Teil 3 (46,25 bis 86,69 s): Fernglas -> sowjetische Panzer -> acht Tiger -> zwei -> ins Dorf -> Gefecht -> 22 / 13 -> die Neuen -> Motorrad -> Hinterhalt -> sechs Kugeln -> die Tiger kommen"""
 from hilf import *
 # kleine Wörter unter den Zahlen 22 und 13, je Sprachfassung (SPR=de|en|es|pt); letzte Zahl = Schrifthöhe
-WORT=dict(de=('gemeldet','laut Historiker',.036),en=('reported','historian\'s count',.031),es=('reportados','según un historiador',.0248),pt=('relatados','diz um historiador',.0285))[os.environ.get('SPR','de')]
+WORT=dict(de=('gemeldet','laut Historiker',.0299),en=('reported','historian\'s count',.0257),es=('reportados','según un historiador',.0206),pt=('relatados','diz um historiador',.0237))[os.environ.get('SPR','de')]
 def glas(z,t):
     """Kommandant hebt das Fernglas; die Kamera schiebt an seine Augen heran"""
     F=Foto('glas'); q=F.q(.36,.30,'mann'); K=weg(F,[(46.1,(.40,.48,.95,-.16,.05,.10)),(46.7,(.41,.465,.92,-.12,.04,.05)),(47.6,(.455,.40,.76,-.02,.0,-.05)),(48.5,(.49,.36,.60,.05,-.02,-.13))],'mann',q,hand=.45,s=111.)
@@ -20,12 +20,12 @@ def reihe(z,t):
 def zwei(z,t):
     """Zwei Tiger vor dem Feuer: der hintere rollt, das Rohr des vorderen schiebt sich davor"""
     F=Foto('zwei'); q=F.q(.24,.70,'hinten'); s=t-53.07; K=weg(F,[(52.9,(.235,.615,.70,-.08,.02,.0)),(54.2,(.265,.600,.82,.0,.0,.0)),(54.62,(.33,.610,.74,.03,.0,-.02)),(55.03,(.62,.70,.34,.05,.0,-.06)),(55.3,(.70,.74,.24,.05,.0,-.08))],'hinten',q,hand=.45,s=141.)
-    f=1+.06*math.sin(t*17)+.05*math.sin(t*29+1)+.05*math.sin(t*7.3); k=cam(z,K,t); F.hinten(hell=.75*f); a=.34*(1-aus(lin(53.0,54.75,t),1.6)); F(hell=.92*f,klar=.95,fl=t/2.6,nur=('hg',)); e=ss(53.42,53.62,t)*(1-ss(54.42,54.62,t)); ctx.disable(mgl.DEPTH_TEST); zahl('2',F,k,.245,.485,.10,.185,e,hell=1.0,dy=-.03*(1-e)); ctx.enable(mgl.DEPTH_TEST); F(hell=.92*f,klar=.95,ohne=('hg',),eb={'vorn':dict(je=schub(F,.24,.525,'vorn',a),hell=.80),'hinten':dict(je=schub(F,.24,.7,'hinten',.030-.022*s),hell=.86*f)}); return dict(fok=mix(ab(F,k,.24,.7,'hinten'),ab(F,k,.35,.53,'vorn'),ss(53.9,54.3,t)),blende=8,maxc=13)
+    f=1+.06*math.sin(t*17)+.05*math.sin(t*29+1)+.05*math.sin(t*7.3); k=cam(z,K,t); F.hinten(hell=.75*f); a=.34*(1-aus(lin(53.0,54.75,t),1.6)); F(hell=.92*f,klar=.95,fl=t/2.6,nur=('hg',)); e=ss(53.42,53.62,t)*(1-ss(54.42,54.62,t)); ctx.disable(mgl.DEPTH_TEST); zahl('2',F,k,.245,.485,.10,.185,e,hell=1.0,dy=-.03*(1-e)); ctx.enable(mgl.DEPTH_TEST); F(vor=.25,hell=.92*f,klar=.95,ohne=('hg',),eb={'vorn':dict(je=schub(F,.24,.525,'vorn',a),hell=.80),'hinten':dict(je=schub(F,.24,.7,'hinten',.030-.022*s),hell=.86*f)}); return dict(fok=mix(ab(F,k,.24,.7,'hinten'),ab(F,k,.35,.53,'vorn'),ss(53.9,54.3,t)),blende=8,maxc=13)
 RADD=[('panzer',x,y,.0185,.041) for x,y in [(.633,.582),(.678,.588),(.728,.585)]]
 def dorf(z,t):
     """Zwischen den Scheunen: der Tiger rollt hinter der rechten hervor"""
     F=Foto('dorf'); q=F.q(.66,.45,'panzer'); K=weg(F,[(54.9,(.36,.50,.50,.12,.0,-.10)),(55.2,(.47,.49,.64,.07,-.01,-.08)),(55.8,(.625,.465,.70,.0,-.02,-.12)),(56.5,(.635,.455,.60,-.05,-.03,-.34))],'panzer',q,hand=.55,s=151.)
-    a=.24*(1-ss(54.6,56.45,t)); k=cam(z,K,t); F.hinten(hell=.85); F(hell=.88,klar=.86,ton=(1.04,1.,.92),blatt=.003,rad=RADD,rph=a/.0185,krw=.2,eb={'panzer':dict(je=schub(F,.66,.5,'panzer',a)),'links':dict(hell=.72),'rechts':dict(hell=.80)}); return dict(fok=ab(F,k,.66,.45,'panzer'),blende=7,maxc=13,grenze=240)
+    a=.24*(1-ss(54.6,56.45,t)); k=cam(z,K,t); F.hinten(hell=.85); F(vor=.25,hell=.88,klar=.86,ton=(1.04,1.,.92),blatt=.003,rad=RADD,rph=a/.0185,krw=.2,eb={'panzer':dict(je=schub(F,.66,.5,'panzer',a)),'links':dict(hell=.72),'rechts':dict(hell=.80)}); return dict(fok=ab(F,k,.66,.45,'panzer'),blende=7,maxc=13,grenze=240)
 def rauch(z,t):
     """Tiger bricht durch den Rauch"""
     F=Foto('rauch'); q=F.q(.45,.5,'panzer'); s=t-56.32; K=weg(F,[(56.2,(.315,.475,1.30,-.12,-.04,.06)),(56.8,(.345,.48,1.22,-.03,-.05,.0)),(57.5,(.395,.49,1.10,.08,-.05,.0))],'panzer',q,hand=1.6,s=161.,f=3.2,stoss=[(56.32,.8)])
@@ -46,9 +46,9 @@ def gegen(z,t):
 def wracks(z,t):
     """Soldaten blicken auf die Wracks; die Zahlen stehen auf der Straße im Rauch"""
     F=Foto('wracks'); q=F.q(.5,.45,'hg'); K=weg(F,[(60.4,(.50,.385,.72,-.16,.06,.10)),(62.2,(.49,.425,.78,-.07,.02,.04)),(64.8,(.475,.42,.75,.02,.01,-.06)),(67.0,(.465,.405,.68,.12,.0,-.24))],'hg',q,hand=.35,s=201.)
-    k=cam(z,K,t); F.hinten(hell=.7); a=ss(63.42,64.2,t); g=mix(1.,.86,a); F(hell=.84*g,klar=mix(.52,.40,a),ton=(1.06,1.,.88),blatt=.0025,fl=t/6.,nur=('hg',)); qz=.30; e1=ss(61.60,61.95,t)*(1-ss(65.35,65.75,t)); e2=ss(65.72,66.05,t)*(1-ss(66.62,66.80,t)*0); ctx.disable(mgl.DEPTH_TEST)
-    zahl('22',F,k,.47,.285,qz,.135,e1,hell=.98,dy=-.02*(1-e1)); zahl(WORT[0],F,k,.47,.372,qz,.036,e1*ss(61.9,62.3,t),hell=.90,sperr=10); zahl('13',F,k,.47,.285,qz,.135,e2,hell=.98); zahl(WORT[1],F,k,.47,.372,qz,WORT[2],e2,hell=.90,sperr=8)
-    ctx.enable(mgl.DEPTH_TEST); F(hell=.84*g,klar=mix(.84,.62,a),blatt=.0025,ohne=('hg',)); return dict(fok=mix(ab(F,k,.55,.6,'vorn'),1/qz-k.p[2]*0,ss(61.3,61.7,t)),blende=5,maxc=9)
+    k=cam(z,K,t); F.hinten(hell=.7); a=ss(63.42,64.2,t); g=mix(1.,.86,a); d=mix(1.,.52,ss(61.25,62.15,t)); F(hell=.84*g*d,klar=mix(.52,.40,a),ton=(1.06,1.,.88),blatt=.0025,fl=t/6.,nur=('hg',)); qz=.30; e1=ss(61.60,61.95,t)*(1-ss(65.35,65.75,t)); e2=ss(65.72,66.05,t)*(1-ss(66.62,66.80,t)*0); ctx.disable(mgl.DEPTH_TEST)
+    zahl('22',F,k,.47,.285,qz,.135,e1,hell=.98,dy=-.02*(1-e1)); zahl(WORT[0],F,k,.47,.372,qz,.036,e1*ss(61.9,62.3,t),hell=.98,sperr=10); zahl('13',F,k,.47,.285,qz,.135,e2,hell=.98); zahl(WORT[1],F,k,.47,.372,qz,WORT[2],e2,hell=.98,sperr=8)
+    ctx.enable(mgl.DEPTH_TEST); F(hell=.84*g*mix(1.,d,.45),klar=mix(.84,.62,a),blatt=.0025,ohne=('hg',)); return dict(fok=mix(ab(F,k,.55,.6,'vorn'),1/qz-k.p[2]*0,ss(61.3,61.7,t)),blende=5,maxc=9)
 def rohr(z,t):
     """Zum ersten Mal im Gefecht: Blick der jungen Soldaten auf einen Tiger; Kranfahrt von der Bugplatte zur Mündung, am Ende ins Dunkel des Rohrs"""
     F=Foto('rohr'); q=F.q(.42,.25,'rohr'); K=weg(F,[(66.6,(.70,.80,.34,.10,.02,.05)),(67.6,(.655,.765,.40,.05,.0,.02)),(68.8,(.52,.63,.66,.0,-.02,.0)),(69.9,(.430,.515,.92,-.02,-.05,.0)),(71.5,(.426,.485,.84,.03,-.08,-.08)),(72.02,(.422,.24,.42,.03,-.05,-.10)),(72.33,(.421,.050,.055,.0,.0,-.12))],'rohr',q,hand=.6,s=216.,f=2.6)
@@ -82,7 +82,7 @@ def ruinen(z,t):
 def osten(z,t):
     """Aus dem Dunst rollt der Tiger frontal heran"""
     F=Foto('osten'); q=F.q(.28,.55,'panzer'); s=t-83.46; w=.35+.25*s; K=weg(F,[(83.2,(.36,.53,.70,.12,-.16,-.05)),(85.2,(.32,.545,.60,.04,-.20,-.25)),(86.8,(.295,.55,.52,-.02,-.22,-.45))],'panzer',q,hand=.5+.9*s/3.2,s=251.,f=3.4)
-    k=cam(z,K,t); h=1-ss(83.46,85.6,t); F.hinten(hell=.7); F(hell=.80,klar=.55,ton=(.96,1.,1.05),blatt=.002,fern=(1.2,6.5,.88*h+.10,.17),eb={'panzer':dict(je=schub(F,.28,.6,'panzer',.0,.0015*math.sin(t*41),-.55+.34*s))}); return dict(fok=ab(F,k,.29,.55,'panzer'),blende=7,maxc=12,grenze=220)
+    k=cam(z,K,t); h=1-ss(83.46,85.6,t); F.hinten(hell=.7); F(vor=.4,hell=.80,klar=.55,ton=(.96,1.,1.05),blatt=.002,fern=(1.2,6.5,.88*h+.10,.17),eb={'panzer':dict(je=schub(F,.28,.6,'panzer',.0,.0015*math.sin(t*41),-.55+.34*s))}); return dict(fok=ab(F,k,.29,.55,'panzer'),blende=7,maxc=12,grenze=220)
 def bild3(t):
     z=A; i=round(t*FPS); g={}
     if t<48.35: linse(z,**glas(z,t)); g=dict(belicht=mix(3.2,1.,aus(lin(46.25,46.75,t),2.4)),glanz=mix(.30,.07,ss(46.25,46.8,t)))
