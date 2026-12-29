@@ -163,3 +163,6 @@ Avustralya Savaş Müzesi fotoğrafları için açıklamada "Australian War Memo
 
 ## Boran'ın boyadığı klip (01), kontrol
 Kayma yok (fark en çok 3 piksel), hız ve kare sayısı aynı, haçlar doğru. Hatalar: 4,3. saniyeden sonra sol üstte motosikletler küçük araçlara dönüşmüş; sol üst çimen fazla yeşil; gölgeler hafif mavi. Çözüm: yalnız ilk 4 saniye kullanılır, yeşil kısılır. Açılış denemesi: `kod/giris.py`.
+
+## Yön değişikliği (Boran, 29.12.2026)
+47 saniyelik örnek reddedildi, arşiv filmli kurgu iptal (`kod/film/` yalnız kayıt olarak duruyor). Yeni kurgu: Kragen, Panzer üniforması ve Narben tarzı; Boran'ın klip ve fotoğrafları, 3D foto, gerekli yerde 3D animasyon, çamur görüntüsü yok, bulanık arşiv filmi yok. Seslendirme aynı kalır.

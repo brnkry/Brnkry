@@ -20,6 +20,12 @@ def weg(a, b, q):
     s = a[2] * (b[2] / a[2]) ** q; r = (1 / s - 1 / a[2]) / (1 / b[2] - 1 / a[2]) if abs(b[2] - a[2]) > 1e-3 else q; return mix(a[0], b[0], r), mix(a[1], b[1], r), s
 
 
+def folge(n, t0, t1, s0, s1, a=(.5, .5), d=(0, 0), nachz=.02):
+    """Kamera geht von der Mitte a auf die verfolgte Stelle n zu (t0..t1), Vergroesserung s0 -> s1, danach leise weiter"""
+    def k(t, u, p): x, y, s, w = spur(n, u); q = s5((t - t0) / (t1 - t0)); return mix(a[0], x / W + d[0], q), mix(a[1], y / H + d[1], q), s0 * (s1 / s0) ** q + nachz * (t - t0 if t < t1 else t1 - t0 + (t - t1) * 1.5) * .5
+    return k
+
+
 def szene(sid, stil, a, b=None, par=.16, fo=.4, tx=(0, 0), ty=(0, 0), dr=(0, 0), kv=.5, zk=.6, du=None, fu=None, un=None, ton=None, bahn=None, tempo=None, ab=0., nr=None, vor=None, nach=None, hell=None, look=None, von=None, bis=None, sat=None):
     """a, b = (u, v, s) Anfang/Ende oder a = Funktion(t, u, p) -> (u, v, s);  nr(t) = Bildnummer;  vor/nach = Zeichnen vor/nach der Kamera"""
     M = MAT[sid]; v, e = von if von is not None else M['von'], bis if bis is not None else M['bis']; sd = sum(map(ord, sid)); tp = tempo or M['tempo']; nr = nr or ((lambda t: float(math.floor(ab * 25 + (t - M['von'] + M['vorl']) * 25 + .5))) if tp == 1 else (lambda t: ab * 25 + (t - M['von'] + M['vorl']) * 25 * tp))    # Tempo 1: nur echte Bilder

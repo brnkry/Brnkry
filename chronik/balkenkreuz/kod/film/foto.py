@@ -81,10 +81,10 @@ class Foto:
     dol = Fahrt in die Tiefe (Anfang/Ende); fo = Tiefe, um die sich alles dreht; un = Unschaerfe ausserhalb; li = wanderndes Licht
     """
     def __init__(s, n, a, b, tx=(60, -60), ty=(0, 0), dol=(-.04, .20), fo=.45, un=(0, 0), li=.30, dreh=(0, 0), scharf=.35, zk=1.):
-        im = cv2.imread(FO + n + '.jpg'); d = cv2.imread(FO + n + '_d.png', 0).astype('f4') / 255; bm = min(a[2], b[2]); q = min(W * 1.06 / (bm * im.shape[1]), 2.); im = cv2.resize(im, None, fx=q, fy=q, interpolation=3 if q < 1 else 2)
+        im = cv2.imread(FO + n + '.jpg'); d = cv2.imread(FO + n + '_d.png', 0).astype('f4') / 255; bm = min(a[2], b[2]); q = min(W * 1.06 / (bm * im.shape[1]), 1.2); im = cv2.resize(im, None, fx=q, fy=q, interpolation=3 if q < 1 else 2)
         g = cv2.GaussianBlur(im, (0, 0), 1.4).astype('f4'); im = np.clip(im + scharf * (im - g), 0, 255).astype('f4'); s.h, s.w = h, w = im.shape[:2]; d = np.clip(.5 + (d - .5) * zk, 0, 1)
         d = cv2.medianBlur((cv2.resize(d, (w, h)) * 255).clip(0, 255).astype('u1'), 7).astype('f4') / 255; ks = int(w / 95) | 1; lo_, hi_ = cv2.erode(d, np.ones((ks, ks))), cv2.dilate(d, np.ones((ks, ks))); d = np.where(hi_ - lo_ > .06, np.where(d > lo_ * .72 + hi_ * .28, hi_, lo_), d); d = cv2.medianBlur(cv2.medianBlur((d * 255).astype('u1'), 7), 7).astype('f4') / 255
-        s.zk = cv2.GaussianBlur(cv2.resize(d, (w // 4, h // 4), interpolation=3), (0, 0), 3); jr = int(w / 130) | 1; J = ((cv2.dilate(d, np.ones((jr, jr))) - d) > .055).astype('u1'); s.P = []; e = 1 / NP
+        s.zk = cv2.GaussianBlur(cv2.resize(d, (w // 4, h // 4), interpolation=3), (0, 0), 3); jr = int(w / 360) | 1; J = ((cv2.dilate(d, np.ones((jr, jr))) - d) > .055).astype('u1'); s.P = []; e = 1 / NP
         el = lambda r: cv2.getStructuringElement(2, (2 * r + 1, 2 * r + 1)); R = int(w * .045); u2 = lambda m, r: cv2.resize(cv2.dilate(cv2.resize(m, None, fx=.25, fy=.25, interpolation=3), el(max(1, r // 4))), (w, h), interpolation=0)
         for i in range(NP):
             lo = i * e; own = ((d >= lo) & (d < lo + e)).astype('u1') if i < NP - 1 else (d >= lo).astype('u1')
@@ -94,9 +94,12 @@ class Foto:
             else: gr = cv2.morphologyEx(own, cv2.MORPH_OPEN, el(max(2, w // 500))); al = own | (near & cv2.dilate(own, el(9))) | (near & u2(gr, R)); al = cv2.GaussianBlur(al.astype('f4'), (0, 0), .8)
             val = ((d >= lo - 1.5 * e) & (d < lo + 2.6 * e)).astype('u1') & (1 - J)
             if val.sum() < 200: val = own if own.sum() > 200 else np.ones_like(own)
-            y, x = np.nonzero(al > .004); p = 40; y0, y1, x0, x1 = max(0, y.min() - p), min(h, y.max() + p), max(0, x.min() - p), min(w, x.max() + p); f = .5
-            c = fuelle(cv2.resize(im, None, fx=f, fy=f, interpolation=3), cv2.resize(val.astype('f4'), (int(round(w * f)), int(round(h * f))), interpolation=3)); c = cv2.resize(c, (w, h)); vm = cv2.GaussianBlur(cv2.erode(val, np.ones((3, 3))).astype('f4'), (0, 0), .7)[..., None]; c = c * (1 - vm) + im * vm
-            s.P.append((lo + e / 2 if i else 0., x0, y0, np.dstack([c, al * 255])[y0:y1, x0:x1].clip(0, 255).astype('u1')))
+            if i: ys, xs = np.flatnonzero(al.max(1) > .004), np.flatnonzero(al.max(0) > .004); p = 40; y0, y1, x0, x1 = max(0, ys[0] - p), min(h, ys[-1] + p), max(0, xs[0] - p), min(w, xs[-1] + p)
+            else: y0, y1, x0, x1 = 0, h, 0, w
+            I, v_, hh, ww = im[y0:y1, x0:x1], val[y0:y1, x0:x1], y1 - y0, x1 - x0
+            if v_.sum() < 200: v_ = np.ones_like(v_)
+            c = fuelle(cv2.resize(I, None, fx=.5, fy=.5, interpolation=3), cv2.resize(v_.astype('f4'), (int(round(ww * .5)), int(round(hh * .5))), interpolation=3)); c = cv2.resize(c, (ww, hh)); vm = cv2.GaussianBlur(cv2.erode(v_, np.ones((3, 3))).astype('f4'), (0, 0), .7)[..., None]; c = c * (1 - vm) + I * vm
+            s.P.append((lo + e / 2 if i else 0., x0, y0, np.dstack([c, al[y0:y1, x0:x1] * 255]).clip(0, 255).astype('u1')))
         s.tx, s.ty, s.dol, s.fo, s.un, s.li, s.dr = tx, ty, dol, fo, un, li, dreh; s.a, s.b = s.klemm(*a, 0), s.klemm(*b, 1)
 
     def klemm(s, u, v, b, i):                                               # in keiner Ebene darf der Fotorand sichtbar werden
@@ -116,7 +119,7 @@ class Foto:
             if dr: A = np.float32([[cc, -sn, W / 2 - cc * W / 2 + sn * H / 2], [sn, cc, H / 2 - sn * W / 2 - cc * H / 2]]) @ np.vstack([A, [0, 0, 1]]).astype('f4')
             m = int(3 * r) + 2; E = A[:, :2] @ np.float32([[0, w, 0, w], [0, 0, h, h]]) + A[:, 2:]; ax, ay, bx, by = (max(0, int(E[0].min()) - m), max(0, int(E[1].min()) - m), min(W, int(E[0].max()) + m + 1), min(H, int(E[1].max()) + m + 1)) if q else (0, 0, W, H)
             if bx - ax < 3 or by - ay < 3: continue
-            A = A.copy(); A[:, 2] -= (ax, ay); z = cv2.warpAffine(im, A, (bx - ax, by - ay), flags=1, borderMode=0 if q else 1)
+            A = A.copy(); A[:, 2] -= (ax, ay); z = cv2.warpAffine(im, A, (bx - ax, by - ay), flags=2 if k > 1.25 else 1, borderMode=0 if q else 1)
             if r > 1.2: f = 2 if r < 5 else 4; c = z.shape; z = cv2.resize(cv2.GaussianBlur(cv2.resize(z, (max(1, c[1] // f), max(1, c[0] // f)), interpolation=3), (0, 0), r / f), (c[1], c[0]))
             if not q: o[:] = z[..., :3]; continue
             m = cv2.merge([z[..., 3]] * 3).astype('f4') / 255; R = o[ay:by, ax:bx]; R += (z[..., :3].astype('f4') - R) * m
