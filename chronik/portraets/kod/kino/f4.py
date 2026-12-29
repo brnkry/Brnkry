@@ -39,13 +39,13 @@ def arzt(z,t):
 RADH=[('panzer',x,y,.029,.031) for x,y in [(.485,.63),(.58,.645),(.67,.655),(.745,.665)]]
 def hoehe(z,t):
     """Tiger auf der Höhe, tiefe Kamera, Wolkenzug; die Zahl steht hinter dem Panzer am Himmel"""
-    F=Foto('hoehe'); q=F.q(.5,.5,'panzer'); s=t-103.2; K=weg(F,[(103.0,(.36,.56,.70,-.26,-.18,.10)),(105.0,(.46,.50,.82,-.06,-.16,.05)),(107.0,(.52,.47,.90,.12,-.14,.05))],'panzer',q,hand=.35,s=351.); a=-.050*(1-aus(lin(103.0,107.0,t),1.3)); k=cam(z,K,t); F.hinten(hell=.85); F(hell=.88,klar=.80,ton=(1.02,1.,.96),fl=t/6.,nur=('hg',)); d=ss(103.45,103.85,t)
-    ctx.disable(mgl.DEPTH_TEST); xm=bahn([(103.0,(.36,)),(105.0,(.46,)),(107.0,(.52,))],t); zahl('150',F,k,xm*.80+.097,.188,.12,.175,d,hell=1.0,dy=-.045*(1-aus(lin(103.45,104.3,t)))); ctx.enable(mgl.DEPTH_TEST)
+    F=Foto('hoehe'); q=F.q(.5,.5,'panzer'); s=t-103.2; K=weg(F,[(103.0,(.37,.485,.76,-.24,-.15,.08)),(105.0,(.46,.478,.83,-.06,-.15,.05)),(107.0,(.52,.47,.90,.12,-.14,.05))],'panzer',q,hand=.35,s=351.); a=-.050*(1-aus(lin(103.0,107.0,t),1.3)); k=cam(z,K,t); F.hinten(hell=.85); F(hell=.88,klar=.80,ton=(1.02,1.,.96),fl=t/6.,nur=('hg',)); d=ss(103.45,103.85,t)
+    ctx.disable(mgl.DEPTH_TEST); xm=bahn([(103.0,(.36,)),(105.0,(.46,)),(107.0,(.52,))],t); zahl('150',F,k,xm*.80+.097,.232,.12,.152,d,hell=1.0,dy=-.045*(1-aus(lin(103.45,104.3,t)))); ctx.enable(mgl.DEPTH_TEST)
     F(hell=.86,klar=.84,ton=(1.02,1.,.96),rad=RADH,rph=(a+.05)/.029,krw=.15,eb={'panzer':dict(je=schub(F,.5,.6,'panzer',a))},ohne=('hg',)); return dict(fok=ab(F,k,.55,.5,'panzer'),blende=4,maxc=8)
 def t217(z,t):
     """Tiger 217: die Zahl hundert, das Bild wird leiser"""
-    F=Foto('t217'); q=F.q(.40,.35,'panzer'); K=weg(F,[(106.7,(.44,.38,.88,.16,-.05,.08)),(109.5,(.40,.375,.82,.0,-.04,.0)),(111.3,(.300,.56,.52,-.10,-.02,-.14))],'panzer',q,hand=.3,s=361.); k=cam(z,K,t); e=ss(109.8,110.9,t); F.hinten(hell=.85); F(hell=.50,klar=mix(.62,.45,e),ton=(1.02,1.,.95),nur=('hg',)); d=(1-ss(109.9,110.4,t)); xm=bahn([(106.8,(.372,)),(107.8,(.380,)),(108.8,(.396,)),(109.7,(.386,)),(110.5,(.36,))],t)
-    ctx.disable(mgl.DEPTH_TEST); zahl('150',F,k,xm,.055,.12,.180,d*(1-ss(108.45,108.75,t)),hell=1.1); zahl('100',F,k,xm,.055,.12,.180,d*ss(108.61,108.95,t),hell=1.1); ctx.enable(mgl.DEPTH_TEST)
+    F=Foto('t217'); q=F.q(.40,.35,'panzer'); K=weg(F,[(106.7,(.44,.38,.88,.16,-.05,.08)),(109.0,(.405,.372,.835,.03,-.04,.02)),(109.95,(.395,.385,.80,-.01,-.04,.0)),(111.3,(.300,.56,.52,-.10,-.02,-.14))],'panzer',q,hand=.3,s=361.); k=cam(z,K,t); e=ss(109.8,110.9,t); F.hinten(hell=.85); F(hell=.50,klar=mix(.62,.45,e),ton=(1.02,1.,.95),nur=('hg',)); d=(1-ss(110.0,110.45,t)); xm=bahn([(106.8,(.372,)),(107.8,(.380,)),(108.8,(.396,)),(109.9,(.386,)),(110.6,(.36,))],t)
+    ctx.disable(mgl.DEPTH_TEST); zahl('150',F,k,xm,.103,.12,.152,d*(1-ss(108.45,108.75,t)),hell=1.1); zahl('100',F,k,xm,.103,.12,.152,d*ss(108.61,108.95,t),hell=1.1); ctx.enable(mgl.DEPTH_TEST)
     F(hell=.84,klar=mix(.80,.50,e),ton=(1.02,1.,.95),blatt=.002,vor=.35,ohne=('hg',)); return dict(fok=ab(F,k,.35,.5,'panzer'),blende=5,maxc=9)
 def apotheke(z,t):
     """Apothekenregal: dicht an den Gläsern entlang, dann zurück bis zur ganzen Wand"""

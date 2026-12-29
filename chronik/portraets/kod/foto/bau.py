@@ -61,13 +61,14 @@ def ngl(q,l,fov,rel=1.):
     hh,hw=q.shape; ax=math.tan(math.radians(fov)/2); X,Y=np.meshgrid(np.linspace(-ax,ax,hw),np.linspace(ax*hh/hw,-ax*hh/hw,hh)); Z=1/np.maximum(cv2.GaussianBlur(q,(0,0),max(2.,hw/350)),.02); p=np.dstack([X*Z,Y*Z,-Z]); N=np.cross(np.gradient(p,axis=1),-np.gradient(p,axis=0)); N/=np.linalg.norm(N,axis=2,keepdims=True)+1e-9; N[(N*p).sum(2)>0]*=-1
     e=cv2.GaussianBlur(l,(0,0),.8)-cv2.GaussianBlur(l,(0,0),9); N[...,0]-=np.gradient(e,axis=1)*2.6*rel; N[...,1]+=np.gradient(e,axis=0)*2.6*rel; N[...,:2]*=.85; return N/(np.linalg.norm(N,axis=2,keepdims=True)+1e-9)
 def baue(n):
-    import hashlib,pickle; P=PLAN[n]; t0=time.time(); z_=lambda s:print(s,round(time.time()-t0,1),flush=True) if os.environ.get('ZEIT') else 0; l,ab=lade(n,P); ab=zahm(ab,P.get('satt',20.),P.get('satk',.30)); h,w=l.shape[:2]; kl=cv2.resize(bgr(np.dstack([l,ab])).astype('u1'),None,fx=1024/max(h,w),fy=1024/max(h,w),interpolation=3); M={}; inf=[]; key=hashlib.md5(repr((P.get('obj'),P.get('hilf'),kl.shape)).encode()).hexdigest()[:10]; mf=f'{F}/cache/{n}_{key}.npz'; k2=hashlib.md5(repr([(q_['n'],q_['p'],q_.get('l'),q_.get('nah',True)) for q_ in P.get('obj',[])+P.get('hilf',[])]+[kl.shape]).encode()).hexdigest()[:10]; m2=f'{F}/cache/{n}_{k2}.npz'; mf=m2 if os.path.exists(m2) or not os.path.exists(mf) else mf; alt=os.path.exists(mf); Z_=dict(np.load(mf)) if alt else {}; E=None if alt else sam.enc(kl[...,::-1])
+    import hashlib,pickle; P=PLAN[n]; t0=time.time(); z_=lambda s:print(s,round(time.time()-t0,1),flush=True) if os.environ.get('ZEIT') else 0; l,ab=lade(n,P); ab=zahm(ab,P.get('satt',20.),P.get('satk',.30)); h,w=l.shape[:2]; kl=cv2.resize(bgr(np.dstack([l,ab])).astype('u1'),None,fx=1024/max(h,w),fy=1024/max(h,w),interpolation=3); M={}; inf=[]; key=hashlib.md5(repr((P.get('obj'),P.get('hilf'),kl.shape)).encode()).hexdigest()[:10]; mf=f'{F}/cache/{n}_{key}.npz'; k2=hashlib.md5(repr([(q_['n'],q_['p'],q_.get('l'),q_.get('nah',True)) for q_ in P.get('obj',[])+P.get('hilf',[])]+[kl.shape]).encode()).hexdigest()[:10]; m2=f'{F}/cache/{n}_{k2}.npz'; mf=m2 if os.path.exists(m2) or not os.path.exists(mf) else mf; alt=os.path.exists(mf); Z_=dict(np.load(mf)) if alt else {}; rein=lambda o:'poly' in o and not o.get('plus',1) and o.get('hart',.36)<=-1; E=None if alt or all(rein(o_) for o_ in P.get('obj',[])+P.get('hilf',[])) else sam.enc(kl[...,::-1]) # reine Handumrisse brauchen kein SAM
     # ---- Masken ----
     for o in P.get('obj',[])+P.get('hilf',[]):
         q=np.zeros(kl.shape[:2],'f4')
         for pts,lab_ in (o['p'] if isinstance(o['p'],list) and isinstance(o['p'][0],tuple) and isinstance(o['p'][0][0],list) else [(o['p'],o.get('l'))]):
-            if alt: break
+            if alt or rein(o): break
             m,s=sam.maske(kl[...,::-1],pts,lab_ or [1]*len(pts),E,nah=o.get('nah',True)); q=np.maximum(q,m); inf.append((o['n'],round(s,2),round(float(m.mean()),3)))
+        if rein(o): q=np.ones(kl.shape[:2],'f4')
         if alt: q=Z_[o['n']].astype('f4')/255
         else: Z_[o['n']]=(q*255).astype('u1')
         q=np.clip((q-o.get('hart',.36))/.28,0,1)

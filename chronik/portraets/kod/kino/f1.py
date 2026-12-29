@@ -35,7 +35,7 @@ def stube(z,t,port,tor_):
     ctx.disable(mgl.DEPTH_TEST); tafel(T,P,hell=.74,lin_=False,vor=.05); tafel(port,H1,hell=.92 if t>7. else mix(1.,.92,ss(6.15,7.,t)),vor=.056); tafel(T,P2,hell=.70,lin_=False,vor=.05)
     if tor_ is not None: tafel(tor_,H2,hell=mix(.80,1.,ss(9.0,9.55,t)),vor=.056)
     ctx.enable(mgl.DEPTH_TEST); F(hell=.80,klar=.86,ton=(.98,1.,1.02),nur=('alt',)); d=ss(7.55,7.85,t)*(1-ss(8.88,9.08,t))
-    if d>0: x=schrift('OTTO CARIUS',170,22); c=K(max(8.4,t)); o=c.p+c.w*.62-c.u*.083+c.r*(.006+.010*(1-aus(lin(7.55,8.9,t),3))); b=.112; M=np.eye(4); M[:3,0]=c.r*b; M[:3,1]=c.u*b/x.extra; M[:3,2]=-c.w; M[:3,3]=o; schild(x,M,hell=.92,deck=d)
+    if d>0: x=schrift('OTTO CARIUS',170,22); c=K(max(8.4,t)); o=c.p+c.w*.62-c.u*.060+c.r*(.006+.010*(1-aus(lin(7.55,8.9,t),3))); b=.112; M=np.eye(4); M[:3,0]=c.r*b; M[:3,1]=c.u*b/x.extra; M[:3,2]=-c.w; M[:3,3]=o; schild(x,M,hell=.92,deck=d)
     fk=float(np.linalg.norm(F.ort(.52,.27,'alt')-k.p)); fw=float(np.linalg.norm(H1.mean(0)-k.p)); f2=float(np.linalg.norm(H2.mean(0)-k.p)); return dict(fok=mix(mix(fw,fk,ss(6.9,7.6,t)),f2,ss(8.9,9.3,t)),blende=9,maxc=16,grenze=240)
 def tor(z,t):
     """Kasernentor: Blick zwischen den Posten hindurch in den hellen Durchgang; dann geht das Licht aus und die Kamera weicht zurück"""

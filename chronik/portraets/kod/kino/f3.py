@@ -5,14 +5,14 @@ def glas(z,t):
     F=Foto('glas'); q=F.q(.36,.30,'mann'); K=weg(F,[(46.1,(.40,.48,.95,-.16,.05,.10)),(46.7,(.41,.465,.92,-.12,.04,.05)),(47.6,(.455,.40,.76,-.02,.0,-.05)),(48.5,(.49,.36,.60,.05,-.02,-.13))],'mann',q,hand=.45,s=111.)
     k=cam(z,K,t); F.hinten(hell=.85); F(hell=.84,klar=.86,ton=(1.03,1.,.94),blatt=.0022,eb={'hg':dict(hell=.86),'kuppel':dict(hell=.74)}); return dict(fok=ab(F,k,.42,.30,'mann'),blende=9,maxc=15,grenze=240)
 def is2(z,t):
-    """Blick durchs Glas: am Rohr entlang bis zur Besatzung"""
-    F=Foto('is2'); q=F.q(.5,.5,'panzer'); K=weg(F,[(48.2,(-.03,.43,1.30,.0,.0,.0)),(48.65,(.11,.42,1.30,.0,.0,.0)),(49.5,(.33,.43,1.30,.05,.0,.0)),(50.4,(.52,.45,1.26,.09,.0,-.02)),(51.0,(.57,.45,1.05,.10,.0,-.06)),(51.3,(.58,.44,.80,.10,.0,-.10))],'panzer',q,hand=1.3,s=121.,f=1.5)
+    """Blick durchs Glas: am Rohr entlang bis zur Besatzung, dann reißt der Kommandant das Glas nach links zu den eigenen Panzern"""
+    F=Foto('is2'); q=F.q(.5,.5,'panzer'); K=weg(F,[(48.2,(-.03,.43,1.30,.0,.0,.0)),(48.65,(.11,.42,1.30,.0,.0,.0)),(49.5,(.33,.43,1.30,.05,.0,.0)),(50.35,(.525,.44,1.26,.09,.0,-.02)),(50.78,(.535,.44,1.25,.09,.0,-.02)),(51.0,(.46,.44,1.25,.07,.0,.0)),(51.24,(.17,.445,1.25,.02,.0,.0)),(51.4,(-.10,.45,1.25,.0,.0,.0))],'panzer',q,hand=1.3,s=121.,f=1.5)
     k=cam(z,K,t); F.hinten(hell=.7); F(hell=.82,klar=.72,ton=(1.,1.,.96),blatt=.0045); f=ab(F,k,.45,.45,'panzer'); return dict(fok=f*mix(mix(.38,1.12,ss(48.35,48.75,t)),1.,ss(48.75,49.0,t)),blende=16,maxc=24)
 def reihe(z,t):
     """Tiger ziehen über das Feld, die Kamera fährt dicht über dem Boden mit; die 8 steht hinter ihnen im Himmel"""
-    F=Foto('reihe'); q=F.q(.5,.52,'t4'); s=t-51.24; X=[(51.1,(.880,.475,.50,.10,-.05,.10)),(52.0,(.76,.47,.56,.02,-.05,.0)),(53.3,(.485,.455,.70,-.14,-.03,-.08))]; K=weg(F,X,'t4',q,hand=.6,s=131.); xm=float(np.atleast_1d(bahn(X,t))[0])
+    F=Foto('reihe'); q=F.q(.5,.52,'t4'); s=t-51.24; X=[(51.1,(.965,.475,.50,.10,-.05,.10)),(51.24,(.905,.475,.50,.10,-.05,.10)),(51.46,(.835,.474,.51,.07,-.05,.07)),(52.0,(.765,.47,.56,.02,-.05,.0)),(53.3,(.485,.455,.70,-.14,-.03,-.08))]; K=weg(F,X,'t4',q,hand=.6,s=131.); xm=float(np.atleast_1d(bahn(X,t))[0])
     k=cam(z,K,t); d=ss(52.55,53.05,t); to=(mix(1.03,1.55,d),mix(1.,.72,d),mix(.93,.38,d)); F.hinten(hell=.85,ton=to); v={'t6':-.050,'t5':-.047,'t4':-.044}
-    F(hell=mix(.84,.74,d),klar=mix(.86,.8,d),ton=to,fl=t/14.,nur=('hg',)); e=ss(51.30,51.55,t)*(1-ss(52.58,52.82,t)); ctx.disable(mgl.DEPTH_TEST); zahl('8',F,k,xm*.88+.12*.74,.335+.02*(1-e),.05,.135,e,hell=.98); ctx.enable(mgl.DEPTH_TEST)
+    F(hell=mix(.84,.74,d),klar=mix(.86,.8,d),ton=to,fl=t/14.,nur=('hg',)); e=ss(51.44,51.68,t)*(1-ss(52.58,52.82,t)); ctx.disable(mgl.DEPTH_TEST); zahl('8',F,k,xm*.88+.12*.74,.335+.02*(1-e),.05,.135,e,hell=.98); ctx.enable(mgl.DEPTH_TEST)
     F(hell=mix(.84,.74,d),klar=mix(.86,.8,d),ton=to,ohne=('hg',),eb={n:dict(je=schub(F,x,y,n,v[n]*s),sil=mix(.42,.85,d),silf=(.012,.009,.006)) for n,x,y in [('t6',.97,.54),('t5',.81,.51),('t4',.5,.51)]})
     return dict(fok=ab(F,k,.6,.5,'hg'),blende=5,maxc=10)
 def zwei(z,t):
@@ -85,9 +85,10 @@ def bild3(t):
     z=A; i=round(t*FPS); g={}
     if t<48.35: linse(z,**glas(z,t)); g=dict(belicht=mix(3.2,1.,aus(lin(46.25,46.75,t),2.4)),glanz=mix(.30,.07,ss(46.25,46.8,t)))
     elif t<51.24:
-        linse(z,**is2(z,t)); r=.300+1.4*ein(lin(50.90,51.24,t),2.); w=wack(t,5.,1.4)*.010; fernglas(z,.5+w[0],.52+w[1],r,ab=.105,weich=.022,deck=.965)
+        linse(z,**is2(z,t)); w=wack(t,5.,1.4)*.010; fernglas(z,.5+w[0],.52+w[1],.300,ab=.105,weich=.022,deck=.965)
     elif t<53.07:
         linse(z,**reihe(z,t))
+        if t<51.74: w=wack(t,5.,1.4)*.010; fernglas(z,.5+w[0],.52+w[1],.300+1.4*ein(lin(51.32,51.72,t),2.),ab=.105,weich=.022,deck=.965)
         if t>=52.80: linse(B_,**zwei(B_,t)); mische(z,B_,ss(52.80,53.07,t))
     elif t<55.03: linse(z,**zwei(z,t))
     elif t<56.32:

@@ -3,7 +3,7 @@ import os,sys,cv2,numpy as np,onnxruntime as r
 T=int(os.environ.get('NT','2')); o=r.SessionOptions(); o.intra_op_num_threads=T; o.enable_cpu_mem_arena=False; o.enable_mem_pattern=False; _E=_D=None
 def _netze():
     global _E,_D
-    if _E is None: _E=r.InferenceSession('/dev/shm/mod/sam_enc.onnx',o,providers=['CPUExecutionProvider']); _D=r.InferenceSession('/dev/shm/mod/sam_dec.onnx',o,providers=['CPUExecutionProvider'])
+    if _E is None: import ovnetz; _E=ovnetz.Netz('/dev/shm/mod/sam_enc.onnx',T); _D=r.InferenceSession('/dev/shm/mod/sam_dec.onnx',o,providers=['CPUExecutionProvider'])
 def frei():
     global _E,_D
     import gc,ctypes; _E=_D=None; gc.collect(); ctypes.CDLL('libc.so.6').malloc_trim(0)
