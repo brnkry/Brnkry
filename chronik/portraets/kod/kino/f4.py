@@ -7,11 +7,11 @@ def angriff(z,t):
     K=weg(F,[(86.5,(.62,.50,.86,-.10,.0,.12)),(87.9,(.545,.47,.80,-.02,.0,.0)),(89.7,(.44,.45,.84,.10,.0,-.05))],'zweiter',q,hand=1.3,s=301.,f=3.)
     def G(t): k=K(t); o=np.array([1.05*(t-86.69),0,0]); return Kam(k.p+o,k.z+o,k.fov,.02*math.sin(t*9))
     k=cam(z,G,t); F.hinten(hell=.8,klar=.5); F(hell=.86,klar=.50,ton=(1.05,1.,.90),eb={'zweiter':dict(je=(X+.02*s,g(0,8.2),0)),'vorn':dict(je=(X-.03*s,g(1.4,8.0),0),hell=.80)}); return dict(fok=float(np.linalg.norm(F.ort(.6,.4,'zweiter')+[X,0,0]-k.p)),blende=6,maxc=11,grenze=280)
-S3=[93.17,93.62,94.08]
+S3=[93.17,93.62,94.08]; T3=96.40   # drei Schüsse; danach derselbe Moment gedehnt: der dritte trifft
 def dritte(z,t):
     """Der Offizier als Schattenriss im Gegenlicht: Pistole, drei Schüsse, danach dehnt sich die Zeit"""
-    F=Foto('kombat'); q=F.q(.36,.26,'mann'); P=F.ort(.223,.030,'mann'); K=weg(F,[(89.3,(.46,.44,1.0,.34,-.18,.24)),(91.2,(.42,.38,.94,.22,-.20,.08)),(92.36,(.33,.24,.74,.12,-.18,-.06)),(93.1,(.285,.185,.60,.08,-.17,-.12)),(94.6,(.275,.175,.56,.05,-.17,-.14)),(96.6,(.245,.110,.36,.02,-.16,-.26))],'mann',q,hand=.45,s=311.,stoss=[(x,1.5) for x in S3])
-    b=ruck(t,S3,1.,.045); k=cam(z,K,t,[pnl(P+[0,.03,.05],.55,(7*b,4.9*b,2.5*b)),rl((.25,-.55,1.),(.35,.33,.30))]); d=mix(1.,.62,ss(94.4,96.3,t)); F.hinten(hell=.7*d,klar=.3); r=ruck(t,S3,1.,.07); je=(-.012*r,-.014*r,0)
+    F=Foto('kombat'); q=F.q(.36,.26,'mann'); P=F.ort(.223,.030,'mann'); K=weg(F,[(89.3,(.46,.44,1.0,.34,-.18,.24)),(91.2,(.42,.38,.94,.22,-.20,.08)),(92.36,(.33,.24,.74,.12,-.18,-.06)),(93.1,(.285,.185,.60,.08,-.17,-.12)),(94.6,(.275,.175,.56,.05,-.17,-.14)),(96.6,(.245,.110,.36,.02,-.16,-.26))],'mann',q,hand=.45,s=311.,stoss=[(x,1.5) for x in S3+[T3]])
+    b=ruck(t,S3+[T3],1.,.045); k=cam(z,K,t,[pnl(P+[0,.03,.05],.55,(7*b,4.9*b,2.5*b)),rl((.25,-.55,1.),(.35,.33,.30))]); d=mix(1.,.62,ss(94.4,96.3,t)); F.hinten(hell=.7*d,klar=.3); r=ruck(t,S3+[T3],1.,.07); je=(-.012*r,-.014*r,0)
     F(hell=.80*d,klar=.30,gam=.92,ton=(1.06,1.,.90),fl=t/(6. if t<94.6 else 9.),eb={'mann':dict(je=je,hell=.34,sil=.80,silf=(.005,.0055,.0065),licht=.55)}); return dict(fok=ab(F,k,.30,.15,'mann'),blende=7,maxc=13,grenze=260),P,k
 def himmel(z,t):
     """Blick eines Liegenden: Wolken, langsam drehend; die Lider werden schwer"""
@@ -49,12 +49,12 @@ def t217(z,t):
     F(hell=.84,klar=mix(.80,.50,e),ton=(1.02,1.,.95),blatt=.002,vor=.35,ohne=('hg',)); return dict(fok=ab(F,k,.35,.5,'panzer'),blende=5,maxc=9)
 def apotheke(z,t):
     """Apothekenregal: dicht an den Gläsern entlang, dann zurück bis zur ganzen Wand"""
-    F=Foto('apotheke'); q=F.q(.45,.25,'glas'); K=weg(F,[(110.9,(.30,.60,.20,-.10,.0,-.10)),(112.6,(.40,.365,.24,-.04,.0,-.08)),(114.8,(.49,.215,.30,.03,.0,-.05)),(117.0,(.465,.27,.52,.05,.0,.0)),(118.9,(.465,.48,.92,.0,.02,.06)),(120.6,(.465,.56,.80,-.02,.0,.0)),(121.4,(.462,.80,.34,.0,-.02,-.14))],'glas',q,hand=.35,s=371.); p=.16*math.sin(t*.7); k=cam(z,K,t,[pnl(F.ort(.47,.16,'glas')+[p,.05,.25],.35,(.22,.17,.09))]); F.hinten(hell=.6); F(hell=.82,klar=.82,ton=(1.03,1.,.92)); d=ss(117.87,118.4,t)*(1-ss(120.5,120.9,t))
+    F=Foto('apotheke'); q=F.q(.45,.25,'glas'); K=weg(F,[(110.9,(.30,.60,.20,-.10,.0,-.10)),(112.6,(.40,.365,.24,-.04,.0,-.08)),(114.8,(.49,.215,.30,.03,.0,-.05)),(117.0,(.465,.27,.52,.05,.0,.0)),(118.9,(.465,.48,.92,.0,.02,.06)),(121.25,(.465,.56,.80,-.02,.0,.0)),(122.2,(.462,.80,.34,.0,-.02,-.14))],'glas',q,hand=.35,s=371.); p=.16*math.sin(t*.7); k=cam(z,K,t,[pnl(F.ort(.47,.16,'glas')+[p,.05,.25],.35,(.22,.17,.09))]); F.hinten(hell=.6); F(hell=.82,klar=.82,ton=(1.03,1.,.92)); d=ss(117.87,118.4,t)*(1-ss(121.15,121.6,t))
     if d>0: ctx.disable(mgl.DEPTH_TEST); zahl('TIGER-APOTHEKE',F,k,(.465),.338,F.q(.465,.33,'hg'),.034,d,hell=.98,sperr=10,px=200); ctx.enable(mgl.DEPTH_TEST)
     return dict(fok=ab(F,k,.45 if t<116 else .465,.30,'glas'),blende=mix(12,5,ss(115.5,118,t)),maxc=mix(18,9,ss(115.5,118,t)))
 def c91(z,t):
     """Otto Carius mit 91 Jahren: ruhiger letzter Blick; die Jahreszahlen stehen hinter ihm an der Wand"""
-    F=Foto('c91'); q=F.q(.49,.42,'mann'); K=weg(F,[(121.0,(.60,.40,.84,.14,.0,.05)),(122.8,(.525,.385,.88,.05,.0,.0)),(127.0,(.500,.385,.83,-.04,.0,-.04))],'mann',q,hand=.3,s=381.); k=cam(z,K,t); d=mix(1.,.62,ss(122.6,125.6,t)); F.hinten(hell=.8*d); F(hell=.80*d,klar=.80,ton=(1.02,1.,.97),nur=('hg','vorhang'))
+    F=Foto('c91'); q=F.q(.49,.42,'mann'); K=weg(F,[(121.7,(.60,.40,.87,.15,.0,.06)),(123.3,(.535,.387,.885,.07,.0,.02)),(125.2,(.512,.386,.845,.01,.0,-.02)),(127.1,(.500,.384,.800,-.05,.0,-.06)),(129.0,(.488,.382,.755,-.11,.0,-.10))],'mann',q,hand=.3,s=381.); k=cam(z,K,t); d=mix(1.,.62,ss(122.6,125.6,t)); F.hinten(hell=.8*d); F(hell=.80*d,klar=.80,ton=(1.02,1.,.97),nur=('hg','vorhang'))
     ctx.disable(mgl.DEPTH_TEST); qw=F.q(.52,.08,'hg'); zahl('1922',F,k,.424,.128,qw,.054,ss(122.9,123.4,t),hell=1.0); zahl('2015',F,k,.594,.128,qw,.054,ss(123.53,124.0,t),hell=1.0); ctx.enable(mgl.DEPTH_TEST)
     F(hell=mix(.84,.80,ss(122.6,125.6,t)),klar=.88,ton=(1.01,1.,.98),nur=('mann',)); return dict(fok=ab(F,k,.49,.42,'mann'),blende=6,maxc=11)
 def bild4(t):
@@ -70,12 +70,9 @@ def bild4(t):
                 s=t-x
                 if 0<=s<.16: ueber(z); feuer(P,.105,s*1.6+.03,hell=26*math.exp(-s*20),saat=3.+n*4); feuer(P+[0,.05,0],.06,s*1.6+.02,hell=22*math.exp(-s*22),saat=8.+n*3)
             m=schirm(k,P)
-            for x,e_ in [(94.52,(-.55,.30)),(95.20,(1.62,.22))]:
-                s=(t-x)/.32
-                if 0<=s<=1.25: streif(z,m,e_,s,1.)
-            s=lin(96.12,96.54,t)
-            if s>0: streif(z,m,(.5+.02*s,.47),.20+.80*s,1.+2.*s)
-        g=dict(belicht=1.05+.7*ruck(t,S3,1.,.05)+.25*(puls(t,94.74,.05)+puls(t,95.42,.05)),weiss=ein(lin(96.49,96.55,t),1.2),vig=.75,korn=.09)
+            if t>94.16: qualm(z,m,(t-94.13)*.85,ss(94.13,94.22,t)*(1-ss(95.6,96.4,t)))
+            if t>=T3: ueber(z); s=t-T3; feuer(P,.105,s*1.6+.03,hell=26*math.exp(-s*12),saat=11.); feuer(P+[0,.05,0],.06,s*1.6+.02,hell=22*math.exp(-s*12),saat=17.)
+        g=dict(belicht=1.05+.7*ruck(t,S3,1.,.05)+1.2*lin(T3,T3+.06,t),weiss=ein(lin(96.45,96.55,t),1.2),vig=.75,korn=.09)
     elif t<99.27: linse(z,**himmel(z,t)); lid(z,lider(t)); g=dict(weiss=(1-aus(lin(96.55,97.4,t),2.2))*.96,vig=.6,belicht=mix(1.05,.70,ss(98.3,99.2,t)))
     elif t<101.35: linse(z,**besatz(z,t)); lid(z,lider(t)); g=dict(belicht=mix(.60,1.,aus(lin(99.27,100.0,t),1.6)))
     elif t<103.20: linse(z,**arzt(z,t))
@@ -83,11 +80,11 @@ def bild4(t):
     elif t<111.21:
         linse(z,**t217(z,t))
         if t>=110.85: linse(B_,**apotheke(B_,t)); mische(z,B_,ss(110.85,111.45,t))
-    elif t<121.26:
+    elif t<122.05:
         linse(z,**apotheke(z,t))
         if t<111.45: linse(B_,**t217(B_,t)); mische(z,B_,1-ss(110.85,111.45,t))
-        if t>=120.95: linse(B_,**c91(B_,t)); mische(z,B_,ss(120.95,121.6,t))
+        if t>=121.72: linse(B_,**c91(B_,t)); mische(z,B_,ss(121.72,122.38,t))
     else:
         linse(z,**c91(z,t))
-        if t<121.6: linse(B_,**apotheke(B_,t)); mische(z,B_,1-ss(120.95,121.6,t))
+        if t<122.38: linse(B_,**apotheke(B_,t)); mische(z,B_,1-ss(121.72,122.38,t))
     return ausgabe(z,i,T,**g)

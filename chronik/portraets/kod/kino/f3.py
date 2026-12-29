@@ -1,5 +1,7 @@
 """Teil 3 (46,25 bis 86,69 s): Fernglas -> sowjetische Panzer -> acht Tiger -> zwei -> ins Dorf -> Gefecht -> 22 / 13 -> die Neuen -> Motorrad -> Hinterhalt -> sechs Kugeln -> die Tiger kommen"""
 from hilf import *
+# kleine Wörter unter den Zahlen 22 und 13, je Sprachfassung (SPR=de|en|es|pt); letzte Zahl = Schrifthöhe
+WORT=dict(de=('gemeldet','laut Historiker',.036),en=('reported','historian\'s count',.031),es=('reportados','según un historiador',.0248),pt=('relatados','diz um historiador',.0285))[os.environ.get('SPR','de')]
 def glas(z,t):
     """Kommandant hebt das Fernglas; die Kamera schiebt an seine Augen heran"""
     F=Foto('glas'); q=F.q(.36,.30,'mann'); K=weg(F,[(46.1,(.40,.48,.95,-.16,.05,.10)),(46.7,(.41,.465,.92,-.12,.04,.05)),(47.6,(.455,.40,.76,-.02,.0,-.05)),(48.5,(.49,.36,.60,.05,-.02,-.13))],'mann',q,hand=.45,s=111.)
@@ -45,7 +47,7 @@ def wracks(z,t):
     """Soldaten blicken auf die Wracks; die Zahlen stehen auf der Straße im Rauch"""
     F=Foto('wracks'); q=F.q(.5,.45,'hg'); K=weg(F,[(60.4,(.50,.385,.72,-.16,.06,.10)),(62.2,(.49,.425,.78,-.07,.02,.04)),(64.8,(.475,.42,.75,.02,.01,-.06)),(67.0,(.465,.405,.68,.12,.0,-.24))],'hg',q,hand=.35,s=201.)
     k=cam(z,K,t); F.hinten(hell=.7); a=ss(63.42,64.2,t); g=mix(1.,.86,a); F(hell=.84*g,klar=mix(.52,.40,a),ton=(1.06,1.,.88),blatt=.0025,fl=t/6.,nur=('hg',)); qz=.30; e1=ss(61.60,61.95,t)*(1-ss(65.35,65.75,t)); e2=ss(65.72,66.05,t)*(1-ss(66.62,66.80,t)*0); ctx.disable(mgl.DEPTH_TEST)
-    zahl('22',F,k,.47,.285,qz,.135,e1,hell=.98,dy=-.02*(1-e1)); zahl('gemeldet',F,k,.47,.372,qz,.036,e1*ss(61.9,62.3,t),hell=.90,sperr=10); zahl('13',F,k,.47,.285,qz,.135,e2,hell=.98); zahl('laut Historiker',F,k,.47,.372,qz,.036,e2,hell=.90,sperr=8)
+    zahl('22',F,k,.47,.285,qz,.135,e1,hell=.98,dy=-.02*(1-e1)); zahl(WORT[0],F,k,.47,.372,qz,.036,e1*ss(61.9,62.3,t),hell=.90,sperr=10); zahl('13',F,k,.47,.285,qz,.135,e2,hell=.98); zahl(WORT[1],F,k,.47,.372,qz,WORT[2],e2,hell=.90,sperr=8)
     ctx.enable(mgl.DEPTH_TEST); F(hell=.84*g,klar=mix(.84,.62,a),blatt=.0025,ohne=('hg',)); return dict(fok=mix(ab(F,k,.55,.6,'vorn'),1/qz-k.p[2]*0,ss(61.3,61.7,t)),blende=5,maxc=9)
 def rohr(z,t):
     """Zum ersten Mal im Gefecht: Blick der jungen Soldaten auf einen Tiger; Kranfahrt von der Bugplatte zur Mündung, am Ende ins Dunkel des Rohrs"""
@@ -117,8 +119,6 @@ def bild3(t):
         if B:
             ueber(z)
             for P,a in B: feuer(P,.17,a*1.2+.03,hell=30*math.exp(-a*15),saat=3.+P[0]*5,n=3)
-            for P,a in B:
-                if a<.15: m=schirm(k,P); streif(z,m,(.5+(m[0]-.5)*5.+(.25 if n%2 else -.25),.5+(m[1]-.5)*3.+(.30 if n%3 else -.25)),a/.15,.7)
         if t<79.14: linse(B_,**fahrt(B_,t)); rauchwisch(z,B_,1-ss(78.72,79.14,t),farbe=(.46,.40,.32),korn=2.2,zug=(-1.6,.2),mitte=(.35,.5))
         h=ss(79.,80.2,t); g=dict(belicht=1.+.40*ruck(t,T6,1.,.035),vig=mix(.5,.62,h),korn=mix(.07,.10,h),satt_=mix(.96,.66,h),schwarz=ss(82.75,83.35,t),stoss=(.5,.5,(t-max([x for x in T6 if x<=t] or [80.7]))*2.6,.010 if 80.7<=t<82.2 else 0.))
     else: linse(z,**osten(z,t)); g=dict(schwarz=1-ss(83.40,84.3,t),vig=.7)

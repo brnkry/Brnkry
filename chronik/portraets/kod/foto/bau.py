@@ -1,7 +1,8 @@
 """Foto -> Objektebenen für die Kino-Kulisse.
 python3 bau.py name ...   nutzt plan.PLAN[name]; schreibt /dev/shm/kino/name.npz und Kontrollbild /dev/shm/an/b_name.jpg"""
-import os,sys,cv2,math,time,numpy as np
-sys.path.insert(0,'/dev/shm/f'); import sam,fuell; from plan import PLAN
+import os,sys; sys.path.insert(0,'/dev/shm/f'); import platz; platz.nimm(3900) if __name__=='__main__' else None
+import cv2,math,time,numpy as np
+import sam,fuell; from plan import PLAN
 D3='/tmp/claude-0/s/732440802147/scratchpad/cf/d3'; F='/dev/shm/f'; VOR='/dev/shm/kino'; os.makedirs(VOR,exist_ok=True)
 def lab(b): return cv2.cvtColor(b.astype('f4')/255,cv2.COLOR_BGR2Lab)
 def bgr(l): return (cv2.cvtColor(l.astype('f4'),cv2.COLOR_Lab2BGR).clip(0,1)*255)

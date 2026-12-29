@@ -13,7 +13,8 @@ def weg(F,K,e='hg',q=None,hand=.0,s=0.,f=1.,stoss=()):
 def puls(t,t0,ab=.10,an=.0): return 0. if t<t0-an else (ss(t0-an,t0,t) if t<t0 else math.exp(-(t-t0)/ab))
 def pnl(p,R,f): return (np.array([*p,R]),np.array([*f,0.]))      # Punktlicht
 def rl(d,f): return (np.array([*d,0.]),np.array([*f,1.]))         # Richtungslicht (Strahlrichtung)
-def ausgabe(z,i,schriften=(),**k): return film(z,i,schriften,**{**dict(scharf=1.1,kontrast=.40,satt_=.96,vig=.45,korn=.070,glanz=.07,strich=.0,ca=.0011,halo=.03,schatten=(.97,1.,1.04),lichter=(1.02,1.,.965)),**k})
+NR=[None]   # laufende Bildnummer (ablauf.py), damit Korn und Bildstand gleichmäßig laufen
+def ausgabe(z,i,schriften=(),**k): return film(z,i if NR[0] is None else NR[0],schriften,**{**dict(scharf=1.1,kontrast=.40,satt_=.96,vig=.45,korn=.070,glanz=.07,strich=.0,ca=.0011,halo=.03,schatten=(.97,1.,1.04),lichter=(1.02,1.,.965)),**k})
 def tafel_ecken(F,E,seiten,e='hg',q=None):
     """Rechteck im Foto (4 Ecken lo,ro,ru,lu in 0..1, Seitenverhältnis b/h) -> echte Raumlage (PnP), auf Tiefe der Ebene skaliert"""
     f=F.W2/(2*F.ax); U=np.array([F.uv(x,y) for x,y in E])*[F.W2,F.H2]-[F.W2/2,F.H2/2]; O=np.float64([[-seiten/2,.5,0],[seiten/2,.5,0],[seiten/2,-.5,0],[-seiten/2,-.5,0]]); ok,r,v=cv2.solvePnP(O,np.float64(U)*[1,1],np.float64([[f,0,0],[0,f,0],[0,0,1]]),None,flags=cv2.SOLVEPNP_IPPE); R,_=cv2.Rodrigues(r); P=(R@O.T).T+v.ravel(); P=P*[1,-1,-1]; m=np.mean([[x for x in p] for p in E],0); s=(1/(q or F.q(*m,e)))/abs(P[:,2].mean()); return P*s
@@ -42,3 +43,8 @@ def streif(z,m,e,s,st=1.):
     """Leuchtspur: Schuss kommt von der Mündung m (Bildanteile) auf die Kamera zu und geht bei e am Bild vorbei; s=0..1"""
     m=np.array(m,float); e=np.array(e,float); b=m+(e-m)*s**2.3; a=m+(e-m)*max(0.,s-.34)**2.3; w=lambda x:.0009+.0125*x**2.3
     ctx.disable(mgl.DEPTH_TEST); ctx.enable(mgl.BLEND); ctx.blend_func=BL_ADD; z.f2.use(); _STR(pa=tuple(a),pb=tuple(b),wa=w(max(0.,s-.34)),wb=w(s),st=float(st),asp=W/H); ctx.blend_func=BL_ALPHA; ctx.disable(mgl.BLEND)
+_QUA=Voll('qualm','uniform vec2 m; uniform float al,st,asp; void main(){ vec2 p=vec2((uv.x-m.x)*asp,uv.y-m.y+.014); float h=p.y; if(h<-.03||h>.6){ discard; } float q=max(h,0.),H=.09+.36*(1.-exp(-al*1.1)); float x=(fbm(vec2(q*6.5-al*.55,al*.16+3.))-.5)*.30*smoothstep(0.,.20,q)+.16*q*q/.25; float w=.0055+.125*q; float d=exp(-pow((p.x-x)/w,2.)); float f=fbm(vec3((p.x-x)*16./(.25+q*3.),q*9.-al*1.15,al*.3)); d*=smoothstep(.12,.70,f)*1.6*smoothstep(-.002,.012,h)*(1.-smoothstep(H*.45,H,q))*exp(-q*2.4); vec2 c=p-vec2(.012+.02*al,.055+.085*al); float R=.052+.075*al; float g=exp(-dot(c,c)/(R*R))*smoothstep(.30,.72,fbm(vec3(p*15.-vec2(0.,al*.5),al*.45+9.)))*1.5*exp(-al*1.15); o0=vec4(vec3(.36,.342,.315),clamp((d+g*(1.-d))*st,0.,.8)); }',False)
+def qualm(z,m,alter,st=1.):
+    """dünner Rauchfaden steigt von der Mündung m (Bildanteile, y von unten) auf"""
+    if st<=.003: return
+    ctx.disable(mgl.DEPTH_TEST); ctx.enable(mgl.BLEND); ctx.blend_func=BL_ALPHA; z.f2.use(); _QUA(m=tuple(float(x) for x in m),al=float(alter),st=float(st),asp=W/H); ctx.disable(mgl.BLEND)

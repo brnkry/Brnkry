@@ -52,8 +52,8 @@ def bild2(t):
         if t>=34.76: linse(B_,**loch(B_,max(t,34.95))); rauchwisch(z,B_,ss(34.74,35.30,t),farbe=(.20,.18,.16),korn=2.,zug=(.5,.9),mitte=(.42,.48))
     elif t<36.62:
         linse(z,**loch(z,t))
-        if t>=35.85:
-            F=Foto('loch'); k=Z['_k']; x,y=schirm(k,F.ort(.791,.728,'hg')); a=schirm(k,F.ort(.827,.728,'hg'))[0]; r=abs(a-x)*W/H; e=ss(36.38,36.62,t); linse(B_,**wrack(B_,t)); iris(z,B_,mix(x,.5,e),mix(y,.5,e),r*(1+1.6*e),weich=.010+.03*e,dunkel=.80*(1-e),quet=mix(1.38,.6,e),zack=.30*(1-e),sk=min(1.,mix(r/.24+.10,1.,ss(36.42,36.60,t))),hell=ss(35.85,36.15,t))
+        if t>=35.45:
+            F=Foto('loch'); k=Z['_k']; x,y=schirm(k,F.ort(.791,.728,'hg')); a=schirm(k,F.ort(.827,.728,'hg'))[0]; r=abs(a-x)*W/H; e=ss(36.38,36.62,t); linse(B_,**wrack(B_,t)); iris(z,B_,mix(x,.5,e),mix(y,.5,e),r*(1+1.6*e),weich=.010+.03*e,dunkel=.80*(1-e),quet=mix(1.38,.6,e),zack=.30*(1-e),sk=min(1.,mix(r/.24+.10,1.,ss(36.42,36.60,t))),hell=ss(35.45,35.72,t))
     elif t<40.27: linse(z,**wrack(z,t))
     elif t<43.55:
         linse(z,**wald(z,t))

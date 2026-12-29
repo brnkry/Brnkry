@@ -1,5 +1,6 @@
 """Wie gross.py (gleiche Gewichte, aus den ONNX-Dateien geholt), aber mit PyTorch und AMX/BF16: gross2.py name faktor modell rausch aus threads"""
-import sys,time,cv2,numpy as np; sys.path.insert(0,'/dev/shm/pt/lib26'); import torch,torch.nn as nn,torch.nn.functional as Fn
+import sys; sys.path.insert(0,'/dev/shm/f'); import platz; platz.nimm(800) if __name__=='__main__' else None
+import time,cv2,numpy as np; sys.path.insert(0,'/dev/shm/pt/lib26'); import torch,torch.nn as nn,torch.nn.functional as Fn
 class D(nn.Module):
     def __init__(s,n=64,g=32):
         super().__init__(); s.conv1,s.conv2,s.conv3,s.conv4,s.conv5=[nn.Conv2d(n+k*g,g if k<4 else n,3,1,1) for k in range(5)]

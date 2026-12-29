@@ -1,3 +1,4 @@
+import sys; sys.path.insert(0,'/dev/shm/f'); import platz; platz.nimm(2800)
 import sys,cv2,numpy as np
 sys.path.insert(0,'/home/user/Brnkry/chronik/narben/kod/kapak'); import ddcolor as dd,onnxruntime as r
 S='/tmp/claude-0/s/732440802147/scratchpad'; o=r.SessionOptions(); o.intra_op_num_threads=2; s=r.InferenceSession(S+'/ana/ddc/ddcolor.onnx',o,providers=['CPUExecutionProvider'])

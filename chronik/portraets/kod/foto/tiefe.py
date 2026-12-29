@@ -4,7 +4,7 @@ import sys,cv2,numpy as np,onnxruntime as r,time,os
 o=r.SessionOptions(); o.intra_op_num_threads=int(os.environ.get('NT','2')); o.enable_cpu_mem_arena=False; s=None
 def lade():
     global s
-    if s is None: import ovnetz; s=ovnetz.Netz('/dev/shm/mod2/dal.onnx',int(os.environ.get('NT','2')))
+    if s is None: import ovnetz; s=ovnetz.Netz('/dev/shm/mod2/dal.xml',int(os.environ.get('NT','2')))
 def frei():
     global s
     import gc,ctypes; s=None; gc.collect(); ctypes.CDLL('libc.so.6').malloc_trim(0)

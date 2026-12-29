@@ -86,16 +86,19 @@ Klasör `chronik/narben/`. Metin `script_{de,en,es,pt,tr}.txt`, yükleme paketi 
 - Ders: ayrı kare sayısını filmde ölç (480 px, fark < .35 x çevre = tekrar kare); arka planda `pgrep -f` ile bekleyen döngü kendini bulur, kullanma.
 - Sırada: Boran'ın notları, sonra Balkenkreuz (`balkenkreuz/KURGU_TASLAK.md`) ve portre serisi (`portraets/STIL_PLAN.md`).
 
-## Otto Carius (CDM, 9:16, 2:07): foto filmi, sessiz sürüm (29.12.2026)
+## Otto Carius (CDM, 9:16, 1:47): foto filmi, 4 dil (29.12.2026)
 Senaryo `portraets/CARIUS_SENARYO.md` (v3), kullanılan fotoğraflar ve hak durumu `portraets/CARIUS_FOTOS.md`, kod `portraets/kod/kino/` (sahneler `f1.py` ile `f4.py`, zaman çizelgesi `ablauf.py`, ses `ton.py`) ve `portraets/kod/foto/` (fotoğraf hazırlama).
 - Boran'ın isteği: yalnız gerçek fotoğraflar, 2.5D, film gibi, sinematik geçişler. **Bilgisayar yapımı insan ya da tank modeli YOK** ("manken gibi kötü durmuşlar"). Eski CG modülleri (`mensch, tiger, wald3d, s01, s02, s04, s09`) kullanılmaz.
-- Akış: fotoğraf → `gross.py` (büyütme) → `ab.py` (renk) → elle çizilen ya da SAM maskeleri (`plan.py`) → LaMa ile arka plan tamamlama → derinlik → `bau.py NAME` (`.npz` katmanlar) → `kino/foto.py` gerçek 3D kamera. Film: `voll2.sh 0 3804 4`, birleştirme `misch.sh`.
+- Akış: fotoğraf → `gross.py` (büyütme) → `ab.py` (renk) → elle çizilen ya da SAM maskeleri (`plan.py`) → LaMa ile arka plan tamamlama → derinlik → `bau.py NAME` (`.npz` katmanlar) → `kino/foto.py` gerçek 3D kamera. Film: `kino/voll.sh de 0 3210 4` (dil, ilk kare, son kare, işlem sayısı), birleştirme `kino/fertig.sh`.
 - Yüzler: büyütme ağı düşük çözünürlüklü yüzü "çizim" gibi yapar. `esr` .3 ile .5 arası ve `natur=[(x,y,rx,ry)]` ile yüzler orijinalden alınır. Kötü yüzler siluet ya da netlik dışı gösterilir.
 - Fotoğraf kenarı: siyah çerçeve çizgisi `rahmen=`, toz ve saç `fleck=`, eksik kenar `ext=` ile giderilir. Teslimden önce her sahneden bir kare tam boyda incelenir; küçük panoda bu kusurlar görünmüyor.
 - **Makine yeniden başlarsa `/dev/shm` tamamen silinir** (29.12.2026'da oldu; katmanlar ve bitmiş parçalar gitti). `foto/sicher.sh` biten her dosyayı scratchpad altındaki `cf/foto_stand/` klasörüne kopyalar; iş bitene kadar arka planda çalışmalı.
 - Hız: işlemcide AMX var. `gross2.py` (PyTorch, aynı ağırlıklar) `gross.py`'den 7 kat hızlı; derinlik ve kesme ağları `ovnetz.py` (OpenVINO) ile 3 ile 5 kat hızlı. Çıktılar eskisiyle karşılaştırıldı, aynı.
 - Çok küçük kaynaklar (sovyet IS-2, 340 px) yalnız dürbün içinden gösterilir; yakın planda insanlar heykel gibi duruyor. `kopie=` fotoğrafın bir parçasını ölçekleyip başka yere koyar (ormanda ikinci askerin ışıkta kaybolan miğferi).
-- Zamanlama tahmini cümle sürelerine göre. Seslendirme (yaklaşık 1.700 kredi) Boran'ın onayını bekliyor; ses gelince kelime zamanları yeniden bağlanır.
+- Zamanlama: `kino/zeit.py` sesin saniyesini sahne zamanına çevirir (`W(T)`), geri dönüşü `U(t)`. Yeni ses gelirse yalnız `K` listesindeki kelime saniyeleri değişir, sahneler aynı kalır. İlk 18,4 saniye doğrudan gerçek zamanda (`f1.py`).
+- Ses: `python3 ton.py stimme.wav ziel.wav` (müzik, zemin ve efektler hazır, 17 sn; -14 LUFS). Anlatım -15, müzik ve efektler altında -30 LUFS civarı. Kontrol: bitmiş miks kelime tanımadan geçirilir, metinle karşılaştırılır.
+- Dublaj: `ses/dublaj.py en|es|pt` (her cümle Almanca karşılığının saniyesinde başlar, atempo en çok 1,18) ve `ses/dublaj.py de` (Almanca SRT ile Almanca videoya senkron İngilizce SRT). Görüntüdeki iki küçük yazı ("gemeldet", "laut Historiker") dile göre değişir: `SPR=en` ile yalnız 52,0 ile 57,8 sn arası yeniden render edilir.
+- Boran'ın notu "bazı geçişlerde bi gariplik var": sebepler kamera kayarken görülen siyah leke, havada kalan kol, kuyruklu yıldız gibi ışık çizgileri ve cümleden önce değişen sahneydi. Ders: her geçiş ses saniyesinde kare kare şerit olarak incelenir (`kod/foto/streifen.sh`), sonra küçük tam kopyada donma ve sıçrama testi yapılır (`klein.sh`, `sprung.py`).
 
 ## Sıradaki işler (Narben'den sonra)
 - Balkenkreuz uzun videosu: `balkenkreuz/KURGU_TASLAK.md` (senaryo v1 DE + TR, bilgi kontrolü). Boran onayı bekliyor.

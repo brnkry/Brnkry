@@ -1,6 +1,8 @@
-# Otto Carius, 9:16 portre filmi (taslak v3, Boran'ın onayı bekleniyor)
+# Otto Carius, 9:16 portre filmi (v3, onaylandı ve seslendirildi: 29.12.2026)
 
-Biçim: Hans Philipp videosu gibi renkli portreler, tek kişi. Fark: fotoğraflar 3D (kişi, uniforma, arka plan ayrı katman). Geçişler sade, fotodan fotoya. Altyazı yok.
+Ses: Jon, eleven_v4, dört dil (DE 905, EN 841, ES 875, PT 877 kredi). Dosyalar `carius/stimme_jon_{de,en,es,pt}.mp3`, çeviriler satır satır `carius/zeilen.txt` (DE|EN|ES|PT), altyazılar `carius/untertitel/`.
+
+Biçim (son hâli): yalnız gerçek fotoğraflar, 2.5D (kişi, uniforma, arka plan ayrı katman), film gibi geçişler. Görüntüde altyazı yok, SRT ayrı verilir.
 
 Anlatım kuralı (Boran): önce olay, isim cümlenin sonunda; sonraki cümleler de doğal bağlarla (en çok bir "doch", tekrar eden iki nokta üst üste yok) hikâye gibi akar.
 
