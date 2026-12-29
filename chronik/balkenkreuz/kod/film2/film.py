@@ -142,7 +142,7 @@ def s1(t):                                                # Kolonne: heran an da
     o=fokus(o,(X,Y,kb*z*.95,kb*z*.8),ss(t,2.4,3.4),st=9); o=hervor(o,[(X,Y,kb*z,1)],ss(t,1.0,1.9),dunkel=.62,licht=.45*(1-.6*ss(t,3.3,4.0))); return zeile(o,t,.35,3.2,'POLEN','SEPTEMBER 1939')
 def s2(t):                                                # Kreuz auf Stahl: Licht streicht darueber; am Ende faehrt die Kamera schnell zurueck
     l=weg(t,[(3.5,-900,-1000,1300),(5.0,-1500,-700,1050),(7.9,1000,-1150,1350),(10.,1400,-1200,1350)]); q=s5(t,8.45,9.1); N=None
-    if q>0: m=m4(x4(t)); b=np.hypot(m[2],m[3]); a=np.arctan2(m[3],m[2]); D=np.array([[np.cos(a),np.sin(a)],[-np.sin(a),np.cos(a)]]); N=np.eye(2)*(1-q)+D@np.column_stack([m[2:4],m[4:6]])/b*q
+    if q>0: m=m4(max(71.5,x4(t))); b=np.hypot(m[2],m[3]); a=np.arctan2(m[3],m[2]); D=np.array([[np.cos(a),np.sin(a)],[-np.sin(a),np.cos(a)]]); N=np.eye(2)*(1-q)+D@np.column_stack([m[2:4],m[4:6]])/b*q
     return frontal(t,x1(t),4.0,5.6,kurve(t,B1),0,0,l,kraft=1.12,amb=.46,scharf=600,N=N,kreuz=.32*(1-ss(t,4.1,5.2))+.16*puls(t,7.9,8.3,8.4,9.0)+.25*q)
 def s3(t):                                                # Kreuz mit der 8 am Turm, die Kamera weicht zurueck
     x=x4(t); m=m4(x); b=float(np.hypot(m[2],m[3])); q=s5(t,9.2,10.9); o,ort=klip('k04').sicht(x,m[0]+30*q,m[1]+150*q,b*W/kurve(t,B1),float(np.arctan2(m[3],m[2]))*(1-s5(t,9.2,10.7))); X,Y,z=ort(m[0],m[1])
@@ -156,7 +156,7 @@ TX=[0,.44,1.5,1.8,2.0,2.2,2.4,2.6,2.9,3.1,3.3,3.5,3.9]; TY1=[405,575,570,585,705
 FT={}
 def s4(t):                                                # Foto mit Tiefe: dunkelgrauer Panzer, das Kreuz ist schon von weitem zu sehen
     if 'pz4' not in FT: FT['pz4']=Foto('pz4',(.46,.42,.96),(.315,.40,.40),tx=(120,-70),dol=(-.06,.24),fo=.5,un=(3,10),li=.15)
-    p=(t-14.7)/4.5; p=mix(p,s5(t,14.7,19.2),.55); o,_,ort=FT['pz4'].bild(p); X,Y,k=ort(.3005,.3925); b=.0345*FT['pz4'].w*k; return hervor(o,[(X,Y,b*1.1,1)],ss(t,16.5,17.4),dunkel=.55,licht=.5)
+    p=(t-14.7)/4.5; p=mix(p,s5(t,14.7,19.2),.55); o,_,ort=FT['pz4'].bild(p); X,Y,k=ort(.3005,.3925); b=.0345*FT['pz4'].w*k; return hervor(o,[(X,Y,b*.92,1)],ss(t,16.5,17.4),dunkel=.55,licht=.5)
 def fokus(o,P,k,st=9.):                                  # Schaerfe liegt auf dem Ziel, alles andere wird weich; P = (x,y,Radius x,Radius y)
     if k<=0: return o
     d=np.sqrt(((XX-P[0])/P[2])**2+((YY-P[1])/P[3])**2); u=np.clip((d-1)/1.1,0,1); u=u*u*(3-2*u)*k*3; lv=[o,G(o,st*.28),Gg(o,st*.62,2),Gg(o,st*1.15,4)]; r=0
@@ -208,6 +208,6 @@ if __name__=='__main__':
         cv2.imwrite(sys.argv[2],np.vstack([np.hstack(R[i:i+sp_]) for i in range(0,len(R),sp_)]),[1,92])
     else:
         aus=sys.argv[2]; a,b=int(float(sys.argv[3])*25),int(round(float(sys.argv[4])*25)); d=aus+'.t'; os.makedirs(d,exist_ok=True); J=[(f'{d}/{n:05d}.mp4',n,min(b,n+25)) for n in range(a,b,25)]
-        be=[int(x) for x in sys.argv[5].split('-')] if len(sys.argv)>5 else [0,0]                       # vorhandene Stuecke dieser Bilder behalten
-        with cx.Pool(4) as p: p.map(stueck,[j for j in J if not be[0]<=j[1]<be[1]],1)
+        neu=[int(x) for x in sys.argv[5].split(',')] if len(sys.argv)>5 else None                       # nur diese Stuecke (Anfangsbild) neu rechnen
+        with cx.Pool(4) as p: p.map(stueck,[j for j in J if neu is None or j[1] in neu],1)
         open(d+'/l.txt','w').write(''.join(f"file '{j[0]}'\n" for j in J)); subprocess.run(['ffmpeg','-v','error','-y','-f','concat','-safe','0','-i',d+'/l.txt','-c','copy',aus],check=True); print('FERTIG')
