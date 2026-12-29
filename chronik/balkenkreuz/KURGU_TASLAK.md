@@ -76,3 +76,18 @@ Savaştan sonra Balkenkreuz geri dönmedi. Bundeswehr 1956'da yine kolları kavi
 
 ## Görüntü
 Örnek videodaki Tankfest çekimleri ve sunucu başkasına ait, kullanılmaz. Polonya 1939 film arşivi (hafta 1 ila 3) elimizde. Eksik kalan: beyaz haçlı tank yakın planı, çamurlu haç, ganimet T-34, 1918 uçağı. Bunlar için Boran'a prompt ya da foto listesi çıkarılacak.
+
+## Karar (29.12.2026, Boran)
+Uzun yatay video, son üç videonun (Kragen, siyah Panzer üniforması, Narben) tarzında: gerçek kitap sayfaları, 3D görseller, ama daha sinematik. Carius tarzı YAPILMAZ. Motor: `narben/kod/film4/motor.py`.
+Sıra: görsel listesi Boran'a → ses (yalnız onayla) → ilk 15 saniye gösterilir → onay gelirse devam.
+
+## Boran'dan istenen görseller
+1. 1939, Polonya: kulesinde büyük beyaz haç olan Alman tankı, yakın (açılış ve kapak)
+2. Aynı dönem: haçı çamurla ya da boyayla kapatılmış tank
+3. Siyah haçlı, ince beyaz kenarlı tank, yandan yakın (1941 ila 1943)
+4. Üzerine kocaman haç boyanmış ele geçirilmiş T-34
+5. 1918 Alman uçağı, düz haçlı (Fokker D.VII)
+6. 1918 Alman tankı A7V, haçlı
+7. Tankın üstüne bayrak serilmiş ya da arkasında beyaz dikdörtgen
+8. Bugünkü Alman ordusunun tankı, kavisli haçlı (Leopard)
+Bizden: Polonya 1939 film arşivi (hafta 1 ila 3), dönemin kitap sayfaları (archive.org).
