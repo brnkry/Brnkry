@@ -1,0 +1,43 @@
+"""Szene 4: Der Rat des Vaters (21,6 bis 27,9 s). Fensterwand z=0, draussen fährt ein Panzer 38(t) vorbei. Meter"""
+from motor import *; from requisite import *; from mensch import *; from umwelt import *
+RAUM='''uniform float pz1,pz2,sonne; uniform vec4 fa,fb; const float WX=1.22,WU=.82,WO=3.62; const vec3 SL=normalize(vec3(-.20,.30,-1.));
+float seg(vec2 p,vec2 a,vec2 b,float r){vec2 q=p-a,c=b-a;return length(q-c*clamp(dot(q,c)/dot(c,c),0.,1.))-r;}
+float kasten(vec2 p,vec2 a,vec2 b,float r){ vec2 m=(a+b)*.5,h=(b-a)*.5-r; vec2 d=abs(p-m)-h; return length(max(d,0.))+min(max(d.x,d.y),0.)-r; }
+float person(vec2 p,vec4 f,float hut){ p-=f.xy; float g=f.w; p/=g; float d=seg(p,vec2(0,.80),vec2(0,1.32),.175); d=min(d,length((p-vec2(0,1.63))*vec2(1.2,1.))-.11); d=min(d,seg(p,vec2(-.19,1.38),vec2(-.24,.86),.055)); d=min(d,seg(p,vec2(.19,1.38),vec2(.24,.86),.055)); d=min(d,seg(p,vec2(-.09,.95),vec2(-.10,.05),.08)); d=min(d,seg(p,vec2(.09,.95),vec2(.10,.05),.08)); if(hut>.5){ d=min(d,seg(p,vec2(-.11,1.765),vec2(.11,1.765),.040)); d=min(d,seg(p,vec2(-.13,1.09),vec2(-.17,.45),.11)); d=min(d,seg(p,vec2(.13,1.09),vec2(.17,.45),.11)); } return d*g; }
+float panzer(vec2 p){ // Panzer 38(t) von der Seite, fährt nach links; Boden y=0
+ float d=kasten(p,vec2(-2.26,.03),vec2(2.22,.86),.36); d=min(d,kasten(p,vec2(-2.05,.72),vec2(2.25,1.12),.05)); vec2 q=p; float ob=kasten(p,vec2(-1.30,1.05),vec2(.95,1.62),.05); ob=max(ob,-(p.x+1.46+(p.y-1.05)*-.30)); d=min(d,ob); float hk=max(kasten(p,vec2(.8,1.0),vec2(2.28,1.50),.04),(p.x-1.0)*.26+(p.y-1.50)); d=min(d,hk); d=min(d,kasten(p,vec2(-.72,1.55),vec2(.62,2.16),.10)); d=min(d,kasten(p,vec2(-.02,2.05),vec2(.50,2.40),.05)); d=min(d,seg(p,vec2(-.6,1.90),vec2(-2.02,1.93),.040)); d=min(d,seg(p,vec2(-.6,1.88),vec2(-1.05,1.89),.075)); d=min(d,seg(p,vec2(-1.2,1.36),vec2(-1.62,1.37),.028)); d=min(d,length(p-vec2(.23,2.73))-.105); d=min(d,seg(p,vec2(.23,2.40),vec2(.23,2.52),.17)); d=min(d,seg(p,vec2(.12,2.78),vec2(.34,2.80),.045)); d=min(d,seg(p,vec2(1.15,1.44),vec2(1.95,1.33),.09)); d=min(d,seg(p,vec2(.80,2.1),vec2(1.02,3.3),.010)); return d; }
+float tank(vec2 p){ const float g=1.42; return min(panzer((p-vec2(pz1,-.62))/g),panzer((p-vec2(pz2,-.62))/g))*g; }
+float baeume(vec2 p){ float h=1.15+1.25*vn(vec2(p.x*.55,3.))+.5*vn(vec2(p.x*2.1,7.))+.16*vn(vec2(p.x*9.,2.)); return p.y-h; }
+float gitt(vec2 p,float w){ float s=smoothstep(-w,w,WX-abs(p.x))*smoothstep(-w,w,p.y-WU)*smoothstep(-w,w,WO-p.y); float b=smoothstep(.030-w,.030+w,abs(p.x)); b*=smoothstep(.016-w,.016+w,abs(abs(p.x)-.61)); b*=smoothstep(.030-w,.030+w,abs(p.y-2.72)); b*=smoothstep(.015-w,.015+w,abs(p.y-1.77)); return s*b; }
+const float ZT=-3.0;
+float sicht(vec3 p){ float k=-p.z/SL.z; vec3 q=p+SL*k; float w=.006+.016*k; float s=gitt(q.xy,w); if(s<.002)return 0.; float kt=(ZT-p.z)/SL.z; vec3 z=p+SL*kt; float u=.05+.020*kt; s*=smoothstep(-u,u,tank(z.xy)); if(p.z>fa.z){float e=(fa.z-p.z)/SL.z;vec3 f=p+SL*e;float v=.012+.02*e;s*=smoothstep(-v,v,person(f.xy,fa,1.));} if(p.z>fb.z){float e=(fb.z-p.z)/SL.z;vec3 f=p+SL*e;float v=.012+.02*e;s*=smoothstep(-v,v,person(f.xy,fb,0.));} return s; }
+'''
+ZIMMER=Voll('zimmer',RAUM+'''uniform vec3 lichtf; const float X=2.35,Y=4.35;
+float diele(vec2 p){ float r=floor(p.x/.15); float o=h11(r)*3.; float e=abs(fract(p.x/.15)-.5); float f=abs(fract((p.y+o)/1.7)-.5); return smoothstep(.5,.47,e)*smoothstep(.5,.494,f)*(.72+.4*h21(vec2(r,floor((p.y+o)/1.7)))); }
+vec3 draussen(vec3 o,vec3 rd){ vec3 q=o+rd*(ZT-o.z)/rd.z; vec3 c=lichtf*mix(1.10,.62,smoothstep(0.,4.6,q.y)); vec3 h=o+rd*(-16.-o.z)/rd.z; float b=baeume(h.xy*vec2(1.,.72)); c*=mix(.36,1.,smoothstep(-.10,.28,b)); float g=tank(q.xy); float w=.035; c*=mix(.035,1.,smoothstep(-w,w,g)); float st=exp(-max(0.,q.y+.35)*1.5)*(.25+.75*fbm(vec3(q.x*.8+t*1.9,q.y*1.3,t*.7)))*smoothstep(6.,1.,min(abs(q.x-pz1),abs(q.x-pz2))-1.2); c=mix(c,lichtf*.34,st*.45); return c; }
+void main(){ vec3 rd=strahl(); vec3 iv=1./rd; float tx=((rd.x>0.?X:-X)-ro.x)*iv.x,ty=((rd.y>0.?Y:0.)-ro.y)*iv.y,tz=(rd.z<0.)?(0.-ro.z)*iv.z:1e9; if(tz<0.){ o0=vec4(draussen(ro,rd)*sonne,1); o1=vec4(200.,0,0,1); gl_FragDepth=.9999; return; } float d=min(tx,min(ty,tz)); vec3 p=ro+rd*d,n; vec3 al; float gl=0.; vec3 sonn=lichtf*sonne;
+ if(d==tz){ float g=gitt(p.xy,.004); if(g>.5){ vec3 c=draussen(ro,rd)*sonne; float sm=fbm(p.xy*7.)*.10+smoothstep(.10,.0,min(WX-abs(p.x),min(p.y-WU,WO-p.y)))*.25; c=mix(c,sonn*.35,sm*.5); o0=vec4(c,1); o1=vec4(40.,0,0,1); gl_FragDepth=.9995; return; } }
+ float ao=1.; float offen=1.-.72*smoothstep(1.1,-.2,min(abs(pz1),abs(pz2))-1.1);
+ if(d==ty&&rd.y<0.){ n=vec3(0,1,0); float di=diele(p.xz); float k=vn(vec3(p.xz*vec2(60.,3.),2.))*.5+vn(vec3(p.xz*vec2(9.,1.2),5.))*.5; al=vec3(.150,.105,.072)*di*(.5+.7*k); gl=.5*(.5+.6*k)*(.35+.65*di); }
+ else if(d==ty){ n=vec3(0,-1,0); al=vec3(.16,.155,.145)*.6; }
+ else { n=(d==tx)?vec3(-sign(rd.x),0,0):vec3(0,0,1); vec2 w=(d==tx)?p.zy:p.xy; float f=fbm(w*1.7)*.6+fbm(w*7.)*.4; float un=smoothstep(1.02,1.00,p.y); al=mix(vec3(.24,.215,.18)*(.85+.3*smoothstep(.45,.55,fract(w.x*3.3))),vec3(.115,.080,.055),un)*(.55+.75*f); al*=1.-.6*smoothstep(.022,.0,abs(p.y-1.01)); if(d==tz){ float r=max(abs(p.x)-WX,max(p.y-WO,WU-p.y)); float ra=smoothstep(.17,.16,r); al=mix(al,vec3(.13,.10,.075)*(.7+.5*f),ra); if(r<0.) al=vec3(.055,.042,.032); } }
+ float v=sicht(p); vec3 c=al*sonn*v*max(0.,dot(n,SL))*1.6; vec3 q=vec3(clamp(p.x,-WX,WX)*.7,2.1,.05); vec3 e=q-p; float r2=dot(e,e); c+=al*sonn*offen*.85*max(0.,dot(n,normalize(e))*.8+.2)*max(.0,abs(e.z)/sqrt(r2)+.10)/(1.+r2*.45); vec3 bo=vec3(.2,0.,2.9); vec3 u=bo-p; c+=al*sonn*offen*.22*(max(0.,dot(n,normalize(u)))+.15)/(1.+dot(u,u)*.5); c+=al*vec3(.06,.07,.09)*.5;
+ if(gl>0.){ vec3 r=vec3(rd.x,-rd.y,rd.z); r.x+=(vn(vec3(p.xz*vec2(30.,2.),3.))-.5)*.05; float k=-p.z/r.z; vec3 h=p+r*k; float s=gitt(h.xy,.03+.05*k); vec3 z=p+r*((ZT-p.z)/r.z); s*=smoothstep(-.1,.1,tank(z.xy)); if(p.z>fa.z){float y=(fa.z-p.z)/r.z;vec3 f=p+r*y;s*=smoothstep(-.02,.05,person(f.xy,fa,1.));} if(p.z>fb.z){float y=(fb.z-p.z)/r.z;vec3 f=p+r*y;s*=smoothstep(-.02,.05,person(f.xy,fb,0.));} float fr=.05+.6*pow(1.-max(0.,-rd.y),4.); c+=sonn*s*fr*gl*.8; }
+ o0=vec4(c,1); tief(d,rd,1.); }''')
+def pz(t): return bahn([(24.6,10.),(25.5,5.4),(26.35,1.0),(27.3,-3.2),(28.2,-8.)],t)
+VA,SO=(-.50,0.,2.55,1.03),(.15,0.,2.42,.985)
+def cam(t):
+    beb=ss(24.8,26.2,t)*.006; p=bahn([(21.3,(1.05,1.30,7.4)),(23.6,(.42,1.22,6.4)),(25.6,(.02,1.24,5.5)),(26.9,(-.06,1.50,4.3)),(27.6,(-.05,1.72,2.7)),(28.0,(-.06,1.80,1.5))],t); q=bahn([(21.3,(-.35,1.72,0)),(24,(-.14,1.74,0)),(26.4,(-.10,1.80,0)),(28.0,(-.10,1.75,-2))],t); w=wack(t,4)*.018+np.array([math.sin(t*63),math.sin(t*77+1),0])*beb
+    return Kam(p+w,q+w*1.5,fov=bahn([(21.3,46),(25.5,45),(28,54)],t),roll=.008*math.sin(t*.8),n=.05)
+def szene(t,z):
+    k=cam(t); so=1.75; lf=(1.,.90,.72); p1=pz(t); U=dict(pz1=p1,pz2=p1+11.,sonne=so,fa=VA,fb=SO); zu=1-.72*ss(1.1,-.2,min(abs(p1),abs(p1+11.))-1.1)
+    kamera(k,t,[((0,2.1,.1,2.3),(lf[0]*so*1.1*zu,lf[1]*so*1.1*zu,lf[2]*so*1.1*zu,0)),((.20,-.30,1.,1),(lf[0]*so*.7*zu,lf[1]*so*.7*zu,lf[2]*so*.7*zu,1))],cam(t-1/70)); start(z); ZIMMER(lichtf=lf,**U)
+    a=ss(23.6,24.7,t); JV=haltung(1.80,.185,kopf=.10+.10*ss(24.4,25,t)+.03*math.sin(t*1.7),arme=(.05,.05+.92*a),ell=(.14,.18+.60*a),ab=(.12,.02),beug=.03); dr=ss(25.7,26.5,t)
+    mensch(JV,VA[:3],ry=-1.22,hut=2,stoff=(.080,.078,.070),dick=1.10,mantel=.62,basis=.012); JS=haltung(1.72,.155,kopf=.22-.20*dr+.02*math.sin(t*1.2),arme=(.03,.02),ell=(.18,.15),ab=(.09,.09),beug=.03); mensch(JS,SO[:3],ry=1.18-1.30*dr,hut=0,stoff=(.090,.078,.066),dick=.88,mantel=.24,basis=.012)
+    from s03 import stamm_vorn; stamm_vorn(t,k)
+    nebel(z,dichte=.12,wolke=.55,korn=1.2,farbe=(.005,.006,.007),weit=14.,wind=(.04,.06,.10),name='zimmer',n=30,glsl_u=RAUM+'uniform vec3 lichtf;',lichtf=lf,glsl_d='float dichte(vec3 p){if(p.z<0.)return 0.;return nb.x*mix(1.,smoothstep(.25,.8,fbm3(p*nb.w+wind*t))*1.9,nbk);}',glsl_s='vec3 streuung(vec3 p,vec3 rd){return nbf+lichtf*sonne*(sicht(p)*(.13+.55*pow(max(0.,dot(rd,SL)),4.))+.030*3./(1.+dot(p-vec3(0,2,0),p-vec3(0,2,0))*.30));}',**U)
+    linse(z,fok=bahn([(21.3,5.4),(25.4,3.2),(26.6,3.4),(27.5,7.),(28,7.)],t),blende=9,maxc=18,grenze=70); st=ss(25.4,26.4,t)
+    teilchen(900,(4.6,4.2,7),mitte=(0,2.,3.4),vel=(.03,-.06-.35*st,.05),gr=.0065,streu=.7,farbe=(1.,.95,.84),hell=1.25+.7*st,basis=.05,fok=4.,blende=7,maxc=11,wirbel=.05,saat=23,nah=.35)
+    rauchwand(z,ss(26.9,27.9,t)**1.6,t-26,hell=(.62,.52,.40),dunkel=(.05,.042,.035),quelle=(.42,.44))
+    return dict(belicht=1.12,strich=.16,glanz=.12,kontrast=.5,schatten=(.96,1.,1.05),lichter=(1.04,1.,.94),vig=.5)
+def s4(t): return film(A,int(t*FPS),**szene(t,A))

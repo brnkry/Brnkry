@@ -3,7 +3,7 @@ from motor import *
 _M=Voll('mensch','''uniform vec3 j[16]; uniform int hut; uniform vec3 stoff,haut,vorn; uniform float dick,basis,waffe,mantel,skala,rauh; uniform vec3 wa,wb; 
 float rk(vec3 p,vec3 a,vec3 b,float r1,float r2){vec3 ba=b-a;float l2=dot(ba,ba),rr=r1-r2,a2=l2-rr*rr,il=1./l2;vec3 pa=p-a;float y=dot(pa,ba),z=y-l2;vec3 q=pa*l2-ba*y;float x2=dot(q,q),y2=y*y*l2,z2=z*z*l2,k=sign(rr)*rr*rr*x2;if(sign(z)*a2*z2>k)return sqrt(x2+z2)*il-r2;if(sign(y)*a2*y2<k)return sqrt(x2+y2)*il-r1;return (sqrt(x2*a2*il)+y*rr)*il-r1;}
 float sm(float a,float b,float k){float h=max(k-abs(a-b),0.)/k;return min(a,b)-h*h*k*.25;}
-float karte(vec3 p){ vec3 s=normalize(j[5]-j[4]); vec3 v=normalize(cross(s,vec3(0,1,0))); 
+float karte(vec3 p){ vec3 s=normalize(j[5]-j[4]); vec3 v=normalize(cross(vec3(0,1,0),s)); 
  vec3 q=p-(j[2]+j[3])*.5; vec3 e=vec3(dot(q,s),q.y,dot(q,v)); float d=rk(vec3(e.x,e.y,e.z*1.38),vec3(0,(j[2].y-j[3].y)*.5,0),vec3(0,-(j[2].y-j[3].y)*.5,0),.158*dick,.135*dick)*.8; d=sm(d,rk(p,j[4],j[5],.062*dick,.062*dick),.07);
  d=sm(d,rk(p,j[1],j[0],.056,.052),.045); float h=length((p-j[0])/vec3(.080,.112,.098))*.09-.09; h=sm(h,length(p-j[0]-v*.02+vec3(0,.055,0))-.062,.03); {vec3 g=p-j[0]-vec3(0,.030,0)+v*.022; float ha=length(g/vec3(.090,.098,.104))*.095-.095; ha=max(ha,-(dot(p-j[0],v)*-.9+.030+(p.y-j[0].y)*.55)); if(hut==0) h=sm(h,ha,.012); h=min(h,length((p-j[0]-s*.081*sign(dot(p-j[0],s)))/vec3(.016,.030,.020))*.02-.02);} d=sm(d,h,.02);
  float a=sm(rk(p,j[4],j[6],.056*dick,.047*dick),rk(p,j[6],j[8],.046*dick,.036*dick),.02); a=min(a,sm(rk(p,j[5],j[7],.056*dick,.047*dick),rk(p,j[7],j[9],.046*dick,.036*dick),.02)); a=min(a,min(length(p-j[8]),length(p-j[9]))-.043); d=sm(d,a,.035);

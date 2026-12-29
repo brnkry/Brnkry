@@ -5,7 +5,7 @@ SONNE=((.62,-.50,.60,1),(2.6,2.05,1.35,1))
 def wisch(t,a=21.05,e=21.95): # Birkenstamm zieht dicht an der Kamera vorbei
     return mix(.60,-.60,lin(a,e,t)) if a<=t<=e else None
 def cam3(t):
-    a=max(0,t-18.6); p=bahn([(18.5,(-1.95,-.55,-2.6)),(19.4,(-1.75,-.45,-2.9)),(20.6,(-.75,-.15,-4.0)),(21.9,(.55,.05,-5.6))],t); q=bahn([(18.5,(-2.02,-.62,-6.)),(19.4,(-1.5,-.45,-7.)),(20.6,(.35,-.05,-12)),(21.9,(1.3,.25,-15))],t); w=wack(t,3)*.022; g=.018*abs(math.sin(math.pi*t*1.9))
+    a=max(0,t-18.6); p=bahn([(18.5,(-1.95,-.55,-2.6)),(19.4,(-1.75,-.45,-2.9)),(20.6,(-.75,-.15,-4.0)),(21.9,(.55,.05,-5.6))],t); q=bahn([(18.5,(-2.02,-.40,-6.)),(19.4,(-1.5,-.22,-7.)),(20.6,(.35,-.05,-12)),(21.9,(1.3,.25,-15))],t); w=wack(t,3)*.022; g=.018*abs(math.sin(math.pi*t*1.9))
     return Kam(p+w+(0,g,0),q+w*3,fov=bahn([(18.5,44),(20.6,47),(21.9,50)],t),roll=.01*math.sin(t*.9),n=.03)
 def stamm_vorn(t,k):
     x=wisch(t)
@@ -31,14 +31,14 @@ def szene4(t,z):
     linse(z,fok=bahn([(21,6.),(23,5.),(25,3.4),(28,3.)],t),blende=9,maxc=24,grenze=90)
     teilchen(520,(9,6,12),vel=(.12,-.04,.08),gr=.008,farbe=(1.,.96,.82),hell=1.5,basis=.25,fok=5,blende=10,maxc=20,wirbel=.12,saat=6,nah=.4); rauchwand(z,rauch4(t),t-26,quelle=(.50,.42)); return dict(belicht=1.15,strich=.14,glanz=.13,kontrast=.48,satt_=.84,schatten=(.95,1.02,1.03),lichter=(1.05,1.01,.92),vig=.62)
 def cam5(t):
-    e=ss(31.7,32.72,t)**1.5; sx,sy,sz=SCHL; p=bahn([(27.7,(-.16,-.62,-.55)),(29.2,(-.06,-.40,-.50)),(30.8,(.12,.06,-.25)),(31.9,(.02,.05,-.45))],t); q=bahn([(27.7,(.05,-.28,-3)),(29.2,(.02,-.06,-3)),(30.8,(.02,.50,-3)),(31.9,(-.03,.15,-3))],t); s=np.array(SCHL); p=p*(1-e)+(s+np.array([0,0,.035]))*e; q=mix(q,s+np.array([0,0,-1.]),ss(31.4,32.3,t)); w=wack(t,5)*.012*(1-e); return Kam(p+w,q+w*2,fov=bahn([(27.7,40),(30.8,44),(32.7,40)],t),roll=.010*math.sin(t*.8),n=.005)
+    e=ss(31.7,32.72,t)**1.5; sx,sy,sz=SCHL; p=bahn([(27.7,(-.16,-.62,-.55)),(29.2,(-.06,-.40,-.50)),(30.8,(.12,.06,-.25)),(31.9,(.02,.05,-.45))],t); q=bahn([(27.7,(.05,-.16,-3)),(29.2,(.02,.10,-3)),(30.8,(.02,.56,-3)),(31.9,(-.03,.15,-3))],t); s=np.array(SCHL); p=p*(1-e)+(s+np.array([0,0,.035]))*e; q=mix(q,s+np.array([0,0,-1.]),ss(31.4,32.3,t)); w=wack(t,5)*.012*(1-e); return Kam(p+w,q+w*2,fov=bahn([(27.7,40),(30.8,44),(32.7,40)],t),roll=.010*math.sin(t*.8),n=.005)
 K5=2.9
 def _schl(): K=Kulisse('mann8'); return K.ort(.476,.556,.62)*K5
 SCHL=(0,0,0)
 def szene5(t,z):
     global SCHL; K=Kulisse('mann8'); SCHL=tuple(_schl()); k=cam5(t); kamera(k,t,[((-.28,-.42,.86,1),(2.4,2.1,1.7,1)),((.9,1.9,-6.,3),(1.6,1.3,.9,0))],cam5(t-1/70)); start(z); M=Mat((0,0,0),K5); hinten(K,M,basis=.55,dunkel=.35,om=(.0,.8),unten=(.012,.010,.009)); K(M,basis=.40,ton=(1.,.98,.92),rand=(.03,.03,.08,.04),blatt=.002)
     nebel(z,dichte=.022,hoehe=5.,abfall=0.,korn=.5,wolke=.5,farbe=(.04,.042,.045),weit=30.,wind=(.15,.05,.05),name='wald5',n=22,glsl_u='uniform float sfr;',sfr=.8,glsl_s=WALD_S,phase=1.7); linse(z,fok=bahn([(27.7,1.9),(29.4,2.2),(31,3.0),(32.7,.6)],t),blende=9,maxc=22,grenze=110)
-    teilchen(420,(5,4,6),vel=(.10,.05,.05),gr=.005,farbe=(1.,.96,.85),hell=1.5,basis=.25,fok=2.5,blende=9,maxc=18,wirbel=.08,saat=7,nah=.25); rauchwand(z,1-ss(27.85,29.0,t)**.8 if t<29 else 0,t-26,quelle=(.50,.42)); d=k.proj((.9,1.9,-6.))
+    teilchen(420,(5,4,6),vel=(.10,.05,.05),gr=.005,farbe=(1.,.96,.85),hell=1.5,basis=.25,fok=2.5,blende=9,maxc=18,wirbel=.08,saat=7,nah=.25); rauchwand(z,1-ss(27.85,29.0,t)**.8 if t<29 else 0,t-26,hell=(.62,.52,.40),dunkel=(.05,.042,.035),quelle=(.42,.44)); d=k.proj((.9,1.9,-6.))
     return dict(belicht=1.10,strich=.14,glanz=.15,kontrast=.45,satt_=.84,schatten=(.95,1.,1.06),lichter=(1.05,1.,.93),vig=.6,schwarz=ss(32.45,32.72,t))
 def s3(t):
     f=szene3 if t<21.5 else szene4 if t<27.85 else szene5; return film(A,int(t*FPS),**f(t,A))

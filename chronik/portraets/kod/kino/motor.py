@@ -122,7 +122,7 @@ class Kulisse:
         if n in c.L: return c.L[n]
         s=object.__new__(c); a=np.load(f'{VOR}/{n}.npz'); s.E=[]; k=0
         while f'c{k}' in a: s.E.append((textur(a[f'c{k}']),textur(a[f'q{k}'].astype('f4'),False),textur(a[f'n{k}'],False))); k+=1
-        s.w,s.h=a['c0'].shape[1],a['c0'].shape[0]; s.fov=fov; vb,ib=gitter(220,max(20,int(220*s.h/s.w))); s.p=prog('ebene',LIB+_EV,LIB+_EF); s.v=ctx.vertex_array(s.p,[(vb,'2f','g')],index_buffer=ib,index_element_size=4); c.L[n]=s
+        s.V=(textur(a['cv']),textur(a['qv'].astype('f4'),False),textur(a['nv'],False)) if 'cv' in a else None; s.rand=[float(x) for x in a['rand']] if 'rand' in a else None; s.w,s.h=a['c0'].shape[1],a['c0'].shape[0]; s.fov=fov; vb,ib=gitter(220,max(20,int(220*s.h/s.w))); s.p=prog('ebene',LIB+_EV,LIB+_EF); s.v=ctx.vertex_array(s.p,[(vb,'2f','g')],index_buffer=ib,index_element_size=4); c.L[n]=s
         while len(c.L)>5: c.L.pop(next(iter(c.L)))
         return s
     def __call__(s,M=None,basis=1.,ton=(1,1,1),rand=(0,0,0,0),sil=0.,silf=(0,0,0),deck=1.,blatt=0.,tief=1.,flach=0.,gam=1.,klar=1.,saum=(0,0,0,0),nur=None,vorz=1.,je=None):
@@ -132,6 +132,10 @@ class Kulisse:
             c.use(0); q.use(1); n.use(2); setz(s.p,blatt=blatt if k<2 else 0.)
             if je is not None: N=np.array(np.eye(4) if M is None else M); N[:3,3]+=je(k); setz(s.p,M=N)
             s.v.render()
+        if s.V and nur is None: s.V[0].use(0); s.V[1].use(1); s.V[2].use(2); N=(np.eye(4) if M is None else np.array(M)); N=N@np.diag([.994,.994,.994,1.]); setz(s.p,blatt=0.,M=N); s.v.render()
+    def fuss(s,M,x=.5,y=.95):
+        """Raumpunkt am unteren Bildrand (dort schliesst der 3D-Boden an)"""
+        p=M@np.array([*s.ort(x,y,s.rand[0]),1.]); return p[:3]
     def ort(s,x,y,q):
         """Fotopunkt (0..1) mit Kehrtiefe q -> Raumpunkt der Kulisse"""
         ax=math.tan(math.radians(s.fov)/2); return np.array([(x*2-1)*ax,(1-2*y)*ax*s.h/s.w,-1.])/q
@@ -177,7 +181,7 @@ void main(){ float id=float(gl_InstanceID)+saat*1000.; id_=id; vec3 b=vec3(h11(i
  vec2 s=c.xy/d, s0=(c0.w>.01)?c0.xy/c0.w:s; vec2 v=(s-s0)*res*.5; float l=min(length(v),260.*sk); vec2 e=l>.5?v/max(length(v),1e-4):vec2(1,0); lang=1.+l*.5/r; al/=pow(lang,.8); k=q*vec2(lang,1.); vec2 o=e*q.x*(r+l*.5)+vec2(-e.y,e.x)*q.y*r; gl_Position=vec4((s+o/(res*.5))*d,c.z,d); if(c.w<.01)gl_Position=vec4(9,9,9,1);}'''
 _TF='''
 in vec2 k; in float al; in vec3 wp; flat in float id_; in float lang; layout(location=0) out vec4 o0; uniform int art; uniform vec3 farbe; uniform float hell,dichte_,basis;
-void main(){ vec2 e=vec2(max(0.,abs(k.x)-lang+1.),k.y); float r=length(e); if(art==2) r*=1.+.5*(vn(vec3(k*1.6,id_))-.5); if(r>1.) discard; float m=art==3?exp(-r*r*5.)*1.6:smoothstep(1.,art==0?.0:.45,r); vec3 L=art==3?farbe*hell*(.4+1.2*h11(id_*3.3+floor(t*9.))):farbe*(basis+min(licht(wp,normalize(ro-wp),.8),vec3(2.5)))*hell; float a=al*m*dichte_; o0=art==3?vec4(L*a,0.):vec4(L*a,a);}'''
+void main(){ vec2 e=vec2(max(0.,abs(k.x)-lang+1.),k.y); float r=length(e); if(art==2) r*=1.+.5*(vn(vec3(k*1.6,id_))-.5); if(r>1.) discard; float m=art==3?exp(-r*r*5.)*1.6:art==1?exp(-r*r*2.6)*smoothstep(1.,.55,r)*1.15:smoothstep(1.,art==0?.0:.45,r); float lk=abs(k.x)/max(lang,1.); m*=mix(1.,1.-lk*lk*lk,min(1.,(lang-1.)*.6)); vec3 L=art==3?farbe*hell*(.4+1.2*h11(id_*3.3+floor(t*9.))):farbe*(basis+min(licht(wp,normalize(ro-wp),.8),vec3(2.5)))*hell; float a=al*m*dichte_; o0=art==3?vec4(L*a,0.):vec4(L*a,a);}'''
 _tq=ctx.buffer(np.float32([-1,-1,1,-1,-1,1,1,1]).tobytes()); _tv=None
 def teilchen(n,box,mitte=None,vel=(0,0,0),gr=.01,streu=.6,farbe=(1,1,1),hell=1.,basis=.3,art=0,versch=1/60,wirbel=.0,fok=5.,blende=20.,maxc=40.,dichte=1.,saat=1.,nah=.05):
     """art 0 Staub, 1 Schnee, 2 Asche, 3 Glut/Funken; folgt der Kamera, wenn mitte None"""
@@ -188,18 +192,18 @@ def teilchen(n,box,mitte=None,vel=(0,0,0),gr=.01,streu=.6,farbe=(1,1,1),hell=1.,
     setz(p,box=box,mitte=m,vel=vel,gr=gr,streu=streu,farbe=farbe,hell=hell,basis=basis,art=art,versch=versch,wirbel=wirbel,fok=fok,blende=blende,maxc=maxc,dichte_=dichte,saat=float(saat),nah=nah); _tv.render(mgl.TRIANGLE_STRIP,vertices=4,instances=n); ctx.blend_func=BL_ALPHA
 # ---------- Nebel mit Lichtstrahlen (Raymarch durch die Szene) ----------
 _NB='''
-uniform sampler2D td; uniform vec4 nb; uniform vec3 nbf,wind; uniform float nbk,nbw,phase; const int N=%d;
+uniform sampler2D td; uniform vec4 nb; uniform vec3 nbf,wind; uniform float nbk,nbw,phase,nbt; const int N=%d;
 %s
-void main(){ vec3 rd=strahl(); float D=abs(texture(td,uv).r); float E=min(D,nbw); float j=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715)))+t*7.13); float T=1.; vec3 S=vec3(0); float a=0.;
- for(int i=0;i<N;i++){ float x=(float(i)+j)/float(N); float d=E*x*x*.75+E*x*.25; float dt=E/float(N)*(1.5*x+.25); vec3 p=ro+rd*d; float r=dichte(p); if(r>1e-4){ float e=exp(-r*dt); S+=T*(1.-e)*streuung(p,rd); T*=e; if(T<.01)break; } }
+void main(){ vec3 rd=strahl(); float D=abs(texture(td,uv).r); float E=min(D,nbw); float d0=(ro.y>nbt&&rd.y<-1e-3)?min(E,(ro.y-nbt)/-rd.y):0.; E-=d0; float j=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715)))+t*7.13); float T=1.; vec3 S=vec3(0); float a=0.;
+ for(int i=0;i<N;i++){ float x=(float(i)+j)/float(N); float d=d0+E*x*x*.75+E*x*.25; float dt=E/float(N)*(1.5*x+.25); vec3 p=ro+rd*d; float r=dichte(p); if(r>1e-4){ float e=exp(-r*dt); S+=T*(1.-e)*streuung(p,rd); T*=e; if(T<.01)break; } }
  o0=vec4(S,T); o1=vec4(0); gl_FragDepth=0.; }'''
 _NBstd='''float dichte(vec3 p){float h=exp(-max(0.,p.y-nb.y)*nb.z); if(h<.004)return 0.; return nb.x*h*mix(1.,smoothstep(.25,.85,fbm3(p*nb.w+wind*t))*2.,nbk);}'''
 _NSstd='''vec3 streuung(vec3 p,vec3 rd){vec3 s=nbf;for(int i=0;i<nl;i++){if(lc[i].w>.5){float c=max(0.,dot(rd,-normalize(lp[i].xyz)));s+=lc[i].rgb*(.08+phase*pow(c,6.));}else{vec3 d=lp[i].xyz-p;float r=dot(d,d),R=lp[i].w*lp[i].w;s+=lc[i].rgb*R/(r+.02*R)*.10;}}return s;}'''
 _up=Voll('nb_auf','uniform sampler2D tb; uniform vec2 hp; void main(){vec4 s=vec4(0);for(int x=-1;x<=1;x++)for(int y=-1;y<=1;y++)s+=texture(tb,uv+vec2(x,y)*hp*.9)*(x==0?2.:1.)*(y==0?2.:1.);o0=s/16.;}',False)
-def nebel(z,dichte=.05,hoehe=0.,abfall=0.,korn=.5,wolke=.6,farbe=(.1,.12,.15),wind=(.05,0,.02),weit=60.,phase=1.,n=20,name='std',glsl_d=None,glsl_s=None,**k):
+def nebel(z,dichte=.05,hoehe=0.,abfall=0.,korn=.5,wolke=.6,farbe=(.1,.12,.15),wind=(.05,0,.02),weit=60.,phase=1.,n=20,name='std',glsl_d=None,glsl_s=None,oben=1e9,**k):
     f=_P.get('V'+name)
     if f is None: f=_P['V'+name]=Voll('nebel_'+name,_NB%(n,(k.pop('glsl_u','')+(glsl_d or _NBstd)+'\n'+(glsl_s or _NSstd))))
-    k.pop('glsl_u',None); ctx.disable(mgl.BLEND|mgl.DEPTH_TEST); _hf[0].use(); f([('td',z.d)],nb=(dichte,hoehe,abfall,korn),nbf=farbe,nbk=wolke,nbw=weit,wind=wind,phase=phase,**k)
+    k.pop('glsl_u',None); ctx.disable(mgl.BLEND|mgl.DEPTH_TEST); _hf[0].use(); f([('td',z.d)],nb=(dichte,hoehe,abfall,korn),nbf=farbe,nbk=wolke,nbw=weit,wind=wind,phase=phase,nbt=oben,**k)
     z.f1.use(); ctx.enable(mgl.BLEND); ctx.blend_func=(mgl.ONE,mgl.SRC_ALPHA); _up([('tb',_h[0])],hp=(1/hw,1/hh)); ctx.blend_func=BL_ALPHA; ctx.enable(mgl.DEPTH_TEST); z.fb.use()
 # ---------- Nachbearbeitung ----------
 _mb=Voll('bewegung','''uniform sampler2D tc,td; uniform mat4 VP0; uniform float grenze;

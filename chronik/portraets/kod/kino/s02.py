@@ -1,5 +1,5 @@
 """Szene 2: Die Tür (9,5 bis 18,6 s). Meter. Türwand z=0, wir stehen bei z>0"""
-from motor import *; from requisite import *; from mensch import *
+from motor import *; from requisite import *; from mensch import *; from umwelt import rohr
 TUER='''uniform float th,sonne; uniform vec3 fig; uniform float figk; const float B=1.12,HO=3.35; const vec3 SL=normalize(vec3(.10,.40,-1.)); // zum Licht
 float seg(vec2 p,vec2 a,vec2 b,float r){vec2 q=p-a,c=b-a;return length(q-c*clamp(dot(q,c)/dot(c,c),0.,1.))-r;}
 float figur(vec2 p){ p-=fig.xy; float d=seg(p,vec2(0,1.05),vec2(0,1.30),.155); d=min(d,length((p-vec2(0,1.63+figk))*vec2(1.25,1.))-.11); d=min(d,seg(p,vec2(-.17,1.40),vec2(-.235,.86),.05)); d=min(d,seg(p,vec2(.17,1.40),vec2(.235,.86),.05)); d=min(d,seg(p,vec2(-.09,.95),vec2(-.10,.05),.072)); d=min(d,seg(p,vec2(.09,.95),vec2(.10,.05),.072)); return d; }
@@ -41,5 +41,6 @@ def szene(t,z):
     nebel(z,dichte=.085,wolke=.55,korn=1.1,farbe=(.004,.006,.009),weit=20.,wind=(.03,.05,.10),name='halle',n=26,glsl_u=TUER+'uniform vec3 lichtf;',lichtf=tuple(lf),glsl_d='float dichte(vec3 p){if(p.z<0.)return 0.;return nb.x*mix(1.,smoothstep(.25,.8,fbm3(p*nb.w+wind*t))*1.9,nbk);}',glsl_s='vec3 streuung(vec3 p,vec3 rd){return nbf+lichtf*sonne*(sicht(p)*(.17+.55*pow(max(0.,dot(rd,SL)),5.))+.05*clamp(spalt()/B,0.,1.)*3./(1.+dot(p,p)*.12));}',**U)
     linse(z,fok=max(1.,k.p[2]-fz),blende=9,maxc=16,grenze=70); s=sum(math.exp(-(t-a)*1.3)*ss(a,a+.08,t) for a in (13.62,15.46))
     teilchen(700,(5.2,4.4,9),mitte=(0,2.,4.5),vel=(.03,.03+.0*s,.06),gr=.007,streu=.7,farbe=(1.,.97,.9),hell=.9*(of+.05)+.4*s,basis=.03,fok=5,blende=6,maxc=9,wirbel=.05,saat=3,nah=.4)
+    if t<10.2: px=k.proj((0,1.7,0)); e=ss(9.46,10.2,t)**2.2; rohr(z,.014+1.5*e,mi=(mix(.5,px[0],ss(9.46,9.7,t)),mix(.5,px[1],ss(9.46,9.7,t))),weg=(t-9.46)*9,licht=(.55,.72,1.),hell=1.1*(1-ss(9.5,10.1,t)),zug=1.,drall=.22)
     return dict(belicht=1.05,strich=.22,glanz=.13,kontrast=.5,schatten=(.95,1.,1.07),lichter=(1.02,1.,.97),vig=.5)
 def s2(t): z=A; return film(z,int(t*FPS),**szene(t,z))
