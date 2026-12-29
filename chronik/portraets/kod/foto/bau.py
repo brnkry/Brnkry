@@ -35,6 +35,11 @@ def lade(n,P):
         h_,w_=l.shape[:2]; m_=np.zeros((h_,w_),'u1')
         for q_,b_ in P['fleck']: cv2.polylines(m_,[np.int32([(x*w_,y*h_) for x,y in q_])],False,255,max(2,int(b_*w_)))
         i_=bgr(np.dstack([l,ab])).clip(0,255).astype('u1'); r_=lab(cv2.inpaint(i_,m_,5,cv2.INPAINT_TELEA)); a_=(cv2.GaussianBlur(m_,(0,0),1.3)/255.)[...,None].astype('f4'); l=l*(1-a_)+r_[...,:1]*a_; ab=ab*(1-a_)+r_[...,1:]*a_
+    if 'kopie' in P: # Teil des Fotos verkleinert an eine zweite Stelle setzen: (Vieleck, Anker, Ziel, Maßstab, Helligkeit)
+        h_,w_=l.shape[:2]
+        for q_,(ax,ay),(zx,zy),k_,g_ in P['kopie']:
+            A_=np.float32([[k_,0,(zx-k_*ax)*w_],[0,k_,(zy-k_*ay)*h_]]); m_=np.zeros((h_,w_),'f4'); cv2.fillPoly(m_,[np.int32([(x*w_,y*h_) for x,y in q_])],1.); w2=lambda v,b:cv2.warpAffine(cv2.GaussianBlur(v,(0,0),b),A_,(w_,h_),flags=cv2.INTER_LINEAR)
+            a_=w2(m_,w_/1100)[...,None]; b_=w2(np.dstack([l,ab]).astype('f4'),.8); l=l*(1-a_)+b_[...,:1]*g_*a_; ab=ab*(1-a_)+b_[...,1:]*a_
     if 'zu' in P: x0,y0,x1,y1=P['zu']; H,W=l.shape[:2]; k=(slice(int(y0*H),int(y1*H)),slice(int(x0*W),int(x1*W))); l=l[k]; ab=ab[k]; l=l if l.ndim==3 else l[...,None]
     return l,ab
 def weich(l,m,r=None,eps=2e-3):

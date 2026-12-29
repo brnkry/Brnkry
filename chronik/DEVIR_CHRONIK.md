@@ -92,6 +92,9 @@ Senaryo `portraets/CARIUS_SENARYO.md` (v3), kullanılan fotoğraflar ve hak duru
 - Akış: fotoğraf → `gross.py` (büyütme) → `ab.py` (renk) → elle çizilen ya da SAM maskeleri (`plan.py`) → LaMa ile arka plan tamamlama → derinlik → `bau.py NAME` (`.npz` katmanlar) → `kino/foto.py` gerçek 3D kamera. Film: `voll2.sh 0 3804 4`, birleştirme `misch.sh`.
 - Yüzler: büyütme ağı düşük çözünürlüklü yüzü "çizim" gibi yapar. `esr` .3 ile .5 arası ve `natur=[(x,y,rx,ry)]` ile yüzler orijinalden alınır. Kötü yüzler siluet ya da netlik dışı gösterilir.
 - Fotoğraf kenarı: siyah çerçeve çizgisi `rahmen=`, toz ve saç `fleck=`, eksik kenar `ext=` ile giderilir. Teslimden önce her sahneden bir kare tam boyda incelenir; küçük panoda bu kusurlar görünmüyor.
+- **Makine yeniden başlarsa `/dev/shm` tamamen silinir** (29.12.2026'da oldu; katmanlar ve bitmiş parçalar gitti). `foto/sicher.sh` biten her dosyayı scratchpad altındaki `cf/foto_stand/` klasörüne kopyalar; iş bitene kadar arka planda çalışmalı.
+- Hız: işlemcide AMX var. `gross2.py` (PyTorch, aynı ağırlıklar) `gross.py`'den 7 kat hızlı; derinlik ve kesme ağları `ovnetz.py` (OpenVINO) ile 3 ile 5 kat hızlı. Çıktılar eskisiyle karşılaştırıldı, aynı.
+- Çok küçük kaynaklar (sovyet IS-2, 340 px) yalnız dürbün içinden gösterilir; yakın planda insanlar heykel gibi duruyor. `kopie=` fotoğrafın bir parçasını ölçekleyip başka yere koyar (ormanda ikinci askerin ışıkta kaybolan miğferi).
 - Zamanlama tahmini cümle sürelerine göre. Seslendirme (yaklaşık 1.700 kredi) Boran'ın onayını bekliyor; ses gelince kelime zamanları yeniden bağlanır.
 
 ## Sıradaki işler (Narben'den sonra)
