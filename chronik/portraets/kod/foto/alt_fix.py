@@ -10,3 +10,10 @@ d['c0']=np.dstack([np.clip(np.vstack([o,g]),0,255).astype('u1'),np.vstack([np.fu
 for n in('q0','n0','f0'):
     if n in d: x=d[n]; p=int(round(P/H*x.shape[0])); d[n]=np.concatenate([np.repeat(x[3:4],p,0),x],0)
 np.savez(V+'.neu.npz',**d); os.replace(V+'.neu.npz',V); print(d['c0'].shape,d['feld0'],d['q0'].shape)
+# turm: Himmel über dem Foto gespiegelt weiterführen; kurz nach dem Schuss war die Oberkante als heller Streifen zu sehen
+V='/dev/shm/kino/turm.npz'; A='/dev/shm/an/turm_alt.npz'
+if not os.path.exists(A): shutil.copy2(V,A)
+d=dict(np.load(A)); H=d['c0'].shape[0]; P=220
+for n in ('c0','q0','n0','f0'):
+    if n in d: x=d[n]; p=int(round(P/H*x.shape[0])); d[n]=np.pad(x,((p,0),)+((0,0),)*(x.ndim-1),mode='reflect' if n in('c0','n0') else 'edge')
+f=d['feld0']; d['feld0']=np.array([f[0],f[1]-P/H*f[3],f[2],f[3]*(1+P/H)],'f4'); np.savez(V+'.neu.npz',**d); os.replace(V+'.neu.npz',V); print('turm',d['c0'].shape,d['feld0'])
