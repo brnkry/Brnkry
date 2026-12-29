@@ -59,8 +59,8 @@ T6=[80.70,80.93,81.17,81.40,81.66,81.92]
 RADB=[('krad',.900,.857,.106,.118),('krad',.100,.893,.096,.106)]
 def fahrt(z,t):
     """Beiwagengespann in voller Fahrt: vom drehenden Vorderrad hinauf zu den Schattenrissen vor dem brennenden Dorf"""
-    F=Foto('beiwagen'); q=F.q(.49,.46,'krad'); s=t-75.52; g=mix(.38,1.,ss(75.9,76.9,t))
-    K=weg(F,[(75.3,(.835,.830,.36,-.03,.0,.0,.05)),(76.1,(.80,.765,.42,-.02,.0,.0,.03)),(77.3,(.50,.535,.70,-.02,-.05,.03,.0)),(79.3,(.40,.500,.72,.06,-.08,.04,-.02))],'krad',q,hand=1.25,s=231.,f=2.6)
+    F=Foto('beiwagen'); q=F.q(.49,.46,'krad'); s=t-75.52; g=mix(.52,1.,ss(75.75,76.5,t))
+    K=weg(F,[(75.3,(.815,.835,.36,-.09,.0,.0,.07)),(75.85,(.82,.785,.40,-.02,.0,.0,.04)),(76.8,(.50,.535,.70,-.02,-.05,.03,.0)),(79.3,(.40,.500,.72,.06,-.08,.04,-.02))],'krad',q,hand=1.25,s=231.,f=2.6)
     je=(0,.0045*math.sin(t*47)+.003*math.sin(t*71),0); D=.16-.115*s; k=cam(z,K,t,[rl((-.35,.25,1.),(.9*g,.72*g,.46*g))]); F.hinten(hell=.9,klar=.5,ton=(1.10,1.,.80))
     F(fl=t/5.,rad=RADB,rph=-t*21.,krw=.95,vor=0,eb={'hg':dict(je=(D,0,0),hell=mix(.62,1.05,g),klar=mix(.6,.42,g),ton=(1.16,1.,.70),fern=(1.1,6.,.70*g+.15,.86)),'krad':dict(je=je,hell=.80,klar=.7,ton=(1.05,1.,.88),sil=.93*g,silf=(.016,.012,.008)),'gabel':dict(je=je,hell=.80,klar=.7,ton=(1.05,1.,.88),sil=.93*g,silf=(.016,.012,.008))})
     teilchen(520,(3.0,2.2,2.6),mitte=tuple(k.p+k.w*1.5),vel=(-3.2,.12,.2),gr=.0055,streu=.8,farbe=(1.,.90,.70),hell=.75,basis=.5,fok=1.6,blende=9,maxc=16,wirbel=.25,saat=8,nah=.2)
@@ -69,7 +69,7 @@ MB=[(.452,.408),(.585,.40),(.375,.43),(.525,.385),(.640,.415),(.435,.41)]
 def ruinen(z,t):
     """Der Hinterhalt: Blick des Fahrers in das leere, verbrannte Dorf. Die Zeit dehnt sich, sechs Blitze, die Kamera stürzt in den Schutt"""
     F=Foto('truemmer'); q=F.q(.47,.55,'hg'); n=sum(t>=x for x in T6); r=1-ss(78.95,79.7,t); f=ss(81.95,82.95,t)
-    K=weg(F,[(78.4,(.520,.500,.96,-.10,.04,.26,.03)),(79.1,(.500,.490,.92,-.04,.03,.06,.015)),(80.70,(.490,.480,.82,.0,.02,-.10,.0)),(81.92,(.478,.475,.76,.03,.01,-.20,-.02)),(82.55,(.50,.63,.66,.03,-.10,-.22,.32)),(83.1,(.53,.80,.56,.02,-.24,-.20,.62)),(83.6,(.535,.82,.55,.02,-.25,-.20,.66))],'hg',q,hand=.45+1.4*r,s=235.,f=1.1+1.9*r,stoss=[(x,2.6) for x in T6]+[(82.95,3.)])
+    K=weg(F,[(78.4,(.520,.500,.96,-.10,.04,.26,.03)),(79.1,(.500,.490,.92,-.04,.03,.06,.015)),(80.70,(.490,.480,.82,.0,.02,-.10,.0)),(81.92,(.478,.475,.76,.03,.01,-.20,-.02)),(82.55,(.50,.63,.66,.03,-.10,-.22,.32)),(83.1,(.53,.80,.56,.02,-.24,-.20,.62)),(83.6,(.535,.82,.55,.02,-.25,-.20,.66))],'hg',q,hand=.45+1.4*r,s=235.,f=1.1+1.9*r,stoss=[(x,1.7) for x in T6]+[(82.95,3.)])
     L=[]; B=[]
     for (x,y),x0 in zip(MB,T6):
         a=t-x0; P=F.ort(x,y,'hg')*.985
@@ -115,10 +115,10 @@ def bild3(t):
         o,B,k=ruinen(z,t); linse(z,**o); n=sum(t>=x for x in T6)
         if B:
             ueber(z)
-            for P,a in B: feuer(P,.105,a*1.2+.03,hell=24*math.exp(-a*17),saat=3.+P[0]*5,n=2)
+            for P,a in B: feuer(P,.17,a*1.2+.03,hell=30*math.exp(-a*15),saat=3.+P[0]*5,n=3)
             for P,a in B:
                 if a<.15: m=schirm(k,P); streif(z,m,(.5+(m[0]-.5)*5.+(.25 if n%2 else -.25),.5+(m[1]-.5)*3.+(.30 if n%3 else -.25)),a/.15,.7)
         if t<79.14: linse(B_,**fahrt(B_,t)); rauchwisch(z,B_,1-ss(78.72,79.14,t),farbe=(.46,.40,.32),korn=2.2,zug=(-1.6,.2),mitte=(.35,.5))
-        h=ss(79.,80.2,t); g=dict(belicht=1.+.40*ruck(t,T6,1.,.035),vig=mix(.5,.8,h),korn=mix(.07,.10,h),satt_=mix(.96,.60,h),schwarz=ss(82.75,83.35,t),stoss=(.5,.5,(t-max([x for x in T6 if x<=t] or [80.7]))*2.6,.010 if 80.7<=t<82.2 else 0.))
+        h=ss(79.,80.2,t); g=dict(belicht=1.+.40*ruck(t,T6,1.,.035),vig=mix(.5,.62,h),korn=mix(.07,.10,h),satt_=mix(.96,.66,h),schwarz=ss(82.75,83.35,t),stoss=(.5,.5,(t-max([x for x in T6 if x<=t] or [80.7]))*2.6,.010 if 80.7<=t<82.2 else 0.))
     else: linse(z,**osten(z,t)); g=dict(schwarz=1-ss(83.40,84.3,t),vig=.7)
     return ausgabe(z,i,(),**g)

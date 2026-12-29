@@ -1,0 +1,5 @@
+#!/bin/bash
+# Stücke zusammensetzen, Ton dazu, Lautheit -14 LUFS: misch.sh ende_bild ton.wav ziel.mp4 [crf]
+D=/dev/shm/kw; L=$D/liste.txt; : > $L; for a in $(seq 0 52 $(($1-1))); do f=$D/$(printf %05d $a).mp4; [ -s $f ] || { echo fehlt $f; exit 1; }; echo "file '$f'" >> $L; done
+T=$(python3 -c "print($1/30)"); G=$(ffmpeg -hide_banner -nostats -t $T -i $2 -af volume=4.2dB,alimiter=limit=0.84:attack=4:release=120:level=false,ebur128 -f null - 2>&1 | grep "I:" | tail -1 | awk '{print $2}'); echo "LUFS nach Stufe 1: $G"; K=$(python3 -c "print(round(-14-($G),2))")
+ffmpeg -y -v error -f concat -safe 0 -i $L -t $T -i $2 -map 0:v -map 1:a -af "volume=4.2dB,alimiter=limit=0.84:attack=4:release=120:level=false,volume=${K}dB,alimiter=limit=0.86:level=false" -c:v libx264 -preset medium -crf ${4:-19} -maxrate 16M -bufsize 32M -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -movflags +faststart -c:a aac -b:a 256k -ar 48000 $3; ls -la $3 | awk '{print $5}'; ffprobe -v error -show_entries stream=codec_type,nb_frames,duration -of csv=p=0 $3

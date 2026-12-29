@@ -54,8 +54,8 @@ def apotheke(z,t):
     return dict(fok=ab(F,k,.45 if t<116 else .465,.30,'glas'),blende=mix(12,5,ss(115.5,118,t)),maxc=mix(18,9,ss(115.5,118,t)))
 def c91(z,t):
     """Otto Carius mit 91 Jahren: ruhiger letzter Blick; die Jahreszahlen stehen hinter ihm an der Wand"""
-    F=Foto('c91'); q=F.q(.49,.42,'mann'); K=weg(F,[(121.0,(.60,.43,.84,.14,.0,.05)),(122.8,(.525,.455,.87,.05,.0,.0)),(127.0,(.500,.462,.82,-.04,.0,-.04))],'mann',q,hand=.3,s=381.); k=cam(z,K,t); d=mix(1.,.62,ss(122.6,125.6,t)); F.hinten(hell=.8*d); F(hell=.80*d,klar=.80,ton=(1.02,1.,.97),nur=('hg','vorhang'))
-    ctx.disable(mgl.DEPTH_TEST); qw=F.q(.52,.08,'hg'); zahl('1922',F,k,.424,.142,qw,.056,ss(122.9,123.4,t),hell=1.0); zahl('2015',F,k,.594,.142,qw,.056,ss(123.53,124.0,t),hell=1.0); ctx.enable(mgl.DEPTH_TEST)
+    F=Foto('c91'); q=F.q(.49,.42,'mann'); K=weg(F,[(121.0,(.60,.40,.84,.14,.0,.05)),(122.8,(.525,.385,.88,.05,.0,.0)),(127.0,(.500,.385,.83,-.04,.0,-.04))],'mann',q,hand=.3,s=381.); k=cam(z,K,t); d=mix(1.,.62,ss(122.6,125.6,t)); F.hinten(hell=.8*d); F(hell=.80*d,klar=.80,ton=(1.02,1.,.97),nur=('hg','vorhang'))
+    ctx.disable(mgl.DEPTH_TEST); qw=F.q(.52,.08,'hg'); zahl('1922',F,k,.424,.128,qw,.054,ss(122.9,123.4,t),hell=1.0); zahl('2015',F,k,.594,.128,qw,.054,ss(123.53,124.0,t),hell=1.0); ctx.enable(mgl.DEPTH_TEST)
     F(hell=mix(.84,.80,ss(122.6,125.6,t)),klar=.88,ton=(1.01,1.,.98),nur=('mann',)); return dict(fok=ab(F,k,.49,.42,'mann'),blende=6,maxc=11)
 def bild4(t):
     z=A; i=round(t*FPS); g={}; T=[]
