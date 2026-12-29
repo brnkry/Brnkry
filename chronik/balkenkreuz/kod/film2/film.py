@@ -53,14 +53,14 @@ def klip(n):
     return K[n]
 
 # ---------------------------------------------------------------- Kreuz hervorheben (wie in den frueheren Filmen: Umgebung dunkler, Zeichen leuchtet)
-def hervor(o,P,k,dunkel=.62,licht=.5):
+def hervor(o,P,k,dunkel=.62,licht=.5,ab=.50):
     """P = Liste (x,y,Breite,Staerke) auf dem Bildschirm"""
     k=float(k)
     if k<=0: return o
     hell=o.min(2); m=np.zeros((H,W),'f4'); hof=m.copy()
     for x,y,b,s in [tuple(map(float,q)) for q in P]:
         if s<=0: continue
-        r=b*.60; f=np.clip(1.15-np.maximum(np.abs(XX-x),np.abs(YY-y))/r,0,.15)/.15*s; m=np.maximum(m,np.clip((hell-.50)/.16,0,1)*f); hof=np.maximum(hof,np.exp(-((XX-x)**2+(YY-y)**2)/(2*(b*1.15)**2))*s)
+        r=b*.60; f=np.clip(1.15-np.maximum(np.abs(XX-x),np.abs(YY-y))/r,0,.15)/.15*s; m=np.maximum(m,np.clip((hell-ab)/.16,0,1)*f); hof=np.maximum(hof,np.exp(-((XX-x)**2+(YY-y)**2)/(2*(b*1.15)**2))*s)
     m=G(m,1.2)[...,None]; g=o.mean(2,keepdims=True); um=(g+(o-g)*.45)*np.array([1.06,1.,.95],'f4')*(1-dunkel*(1-.72*hof[...,None])); q=o*(1-k)+um*k
     q=q*(1-m*k)+m*k*(o*.35+np.array([.72,.70,.67],'f4')); m0=m[...,0]*k; return q+(Gg(m0,16)*licht+Gg(m0,60)*licht*.9)[...,None]*np.array([1.,.97,.92],'f4')
 
@@ -147,7 +147,7 @@ def s2(t):                                                # Kreuz auf Stahl: Lic
     return frontal(t,x1(t),4.0,5.6,kurve(t,B1),0,0,l,kraft=1.12,amb=.46,scharf=600,N=N,kreuz=.32*(1-ss(t,4.1,5.2))+.16*puls(t,7.9,8.3,8.4,9.0)+.25*q)
 def s3(t):                                                # Kreuz mit der 8 am Turm, die Kamera weicht zurueck
     x=x4(t); m=m4(x); b=float(np.hypot(m[2],m[3])); q=s5(t,9.2,10.9); o,ort=klip('k04').sicht(x,m[0]+30*q,m[1]+150*q,b*W/kurve(t,B1),float(np.arctan2(m[3],m[2]))*(1-s5(t,9.2,10.7))); X,Y,z=ort(m[0],m[1])
-    return hervor(o,[(X,Y,b*z*1.02,1)],1-ss(t,9.5,10.6),dunkel=.45,licht=.30)
+    return hervor(o,[(X,Y,b*z*1.02,1)],1-ss(t,9.5,10.6),dunkel=.45,licht=.12,ab=.70)
 def s3b(t):                                               # Gefecht: der Panzer im Feld wird zum Ziel
     x=30*(t-11.17); q=s5(t,12.3,15.6); a=x/30; zx=float(np.interp(a,TX,TY1)); zy=float(np.interp(a,TX,TY2)); o,ort=klip('k07').sicht(x,mix(960,zx,q),mix(540,zy-20,q),mix(1900,1000,q)); X,Y,z=ort(zx,zy+22); k=ss(t,13.0,13.6)
     o=fokus(o,(X,Y,210*z,130*z),ss(t,12.7,14.0),st=9); f=np.exp(-(((XX-X)/(330*z))**2+((YY-Y)/(220*z))**2)); o=o*(1-.38*k*(1-f))[...,None]
@@ -184,7 +184,7 @@ def ueber(A,B,art,p,d,t,c=(W/2,H/2)):
     q=p*p*(3-2*p); bogen=float(np.sin(np.pi*p))
     if art=='gleich_': return A*(1-q)+B*q
     if art=='iris':                                       # das neue Bild waechst aus dem Zeichen nach aussen, vorn laeuft ein schmaler Lichtsaum
-        rd=np.hypot(XX-c[0],(YY-c[1])*1.12)+46*np.sin(np.arctan2(YY-c[1],XX-c[0])*3+1.3)+22*np.sin(np.arctan2(YY-c[1],XX-c[0])*7+t); e=p*p*(1.6-.6*p); w=170+330*e; r=-w+e*(1300+2*w); m=np.clip((r-rd)/w+.5,0,1); m=(m*m*(3-2*m))[...,None]; s=np.exp(-((rd-r)/(w*.42))**2)[...,None]*bogen*.16
+        rd=np.hypot(XX-c[0],(YY-c[1])*1.12); wl=np.arctan2(YY-c[1],XX-c[0]); wk=np.clip(rd/420,0,1); wk=wk*wk*(3-2*wk); rd=rd+wk*(46*np.sin(wl*3+1.3)+22*np.sin(wl*7+t)); e=p*p*(1.6-.6*p); w=170+330*e; r=-w+e*(1300+2*w); m=np.clip((r-rd)/w+.5,0,1); m=(m*m*(3-2*m))[...,None]; s=np.exp(-((rd-r)/(w*.42))**2)[...,None]*bogen*.16
         return zoomweich(A,.05*bogen,(c[0]/W,c[1]/H))*(1-m)+B*m+s*np.array([1.,.96,.90],'f4')
     if art=='licht':                                      # ein Lichtstreif zieht schraeg durch das Bild und nimmt das alte mit
         x=(XX+.36*YY)/(W+.36*H); e=-.28+1.56*q; m=np.clip((e-x)/.20+.5,0,1); m=(m*m*(3-2*m))[...,None]; A=np.roll(A,int(-46*q),1) if 0 else A; s=np.exp(-((x-e)/.085)**2)[...,None]*bogen; return A*(1-m)+B*m+s*np.array([.40,.37,.34],'f4')*(.35+(A*(1-m)+B*m))
