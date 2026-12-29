@@ -30,7 +30,9 @@ rg = lambda s: np.random.default_rng(s)
 # ------------------------------------------------------------------ echte Aufnahmen
 STUECKE = dict(fahrt=('a', 92, 14), nah=('a', 150, 6), tief=('b', 82, 12), laut=('c', 116, 12), kette=('a', 3, 8), rollt=('b', 156, 11), schuss1=('a', 30.38, 1.9), schuss2=('a', 32.58, 1.9), schuss3=('a', 39.18, 1.9))
 @functools.lru_cache(None)
-def echt(n): f, a, d = STUECKE[n]; return lade(f'{DV}{f}.mp4', 2, a, d)
+def echt(n):
+    if n == 'flieger': return flug().astype('f4')
+    f, a, d = STUECKE[n]; return lade(f'{DV}{f}.mp4', 2, a, d)
 def motor(n, dauer, hoch=60, tief=5000, gang=None, seed=1):
     """Motor- und Kettengeraeusch beliebiger Laenge; gang(t) = Drehzahl (1 = echt, darunter Zeitlupe)"""
     q = echt(n); u = int(.9 * sr); w = np.linspace(0, 1, u)[:, None]; r = q[:-u].copy(); r[:u] = q[:u] * np.sqrt(w) + q[-u:] * np.sqrt(1 - w); t = Z(dauer); g = np.array([gang(x) for x in t[::480]]) if gang else np.ones(len(t[::480])); g = np.interp(t, t[::480], g); i = (np.cumsum(g) + rg(seed).integers(0, len(r))) % (len(r) - 1); k = i.astype(int); f = (i - k)[:, None]; x = r[k] * (1 - f) + r[k + 1] * f
@@ -66,12 +68,26 @@ def rieseln(d=.9, seed=8, n=70):                                           # Erd
 # ------------------------------------------------------------------ Ablauf des Films
 UMGEBUNG = [  # von, bis, Stueck, Pegel (dB zum Mittel), hoch, tief, Seite von/nach, Drehzahl
     (0, 4.2, 'fahrt', 1.5, 45, 6000, .3, -.1, None), (0, 3.8, 'kette', -5, 250, 4500, .4, -.2, None), (9.0, 11.6, 'fahrt', 0, 45, 5000, .5, .1, None), (11.3, 15.0, 'laut', 0, 45, 4500, .2, -.1, None),
-    (14.8, 18.9, 'tief', -5, 35, 500, 0, 0, None), (18.7, 23.6, 'rollt', 0, 45, 3800, .3, 0, None)]
+    (14.8, 18.9, 'tief', -5, 35, 500, 0, 0, None), (18.7, 23.6, 'rollt', 0, 45, 3800, .3, 0, None),
+    (52.4, 59.9, 'tief', -8, 35, 420, 0, 0, None), (59.5, 65.3, 'tief', -3, 35, 700, -.3, .2, None), (131.7, 136.8, 'fahrt', 0, 45, 4600, -.4, .3, None), (148.9, 153.9, 'rollt', 0, 45, 4200, .2, .5, None), (161.0, 175.0, 'tief', -9, 35, 380, 0, 0, None),
+    (180.4, 185.9, 'flieger', 1, 60, 1500, -.3, .4, None), (185.5, 190.6, 'flieger', -6, 50, 600, .2, .6, None), (190.4, 194.6, 'tief', -6, 35, 500, 0, 0, None), (214.3, 219.6, 'kette', -2, 60, 3800, -.2, .1, None), (214.3, 219.6, 'tief', -3, 40, 900, 0, 0, None), (233.6, 238.1, 'tief', -7, 35, 480, 0, 0, None), (293.4, 300., 'tief', -10, 35, 380, 0, 0, None)]
+def schrubb(d, seed): return wisch(d, 700, 2600, seed, -.35, .35, .35)       # Pinsel
+def flug(d=16., seed=21):                                                  # mehrere Kolbenmotoren, leicht verstimmt
+    t = Z(d); x = 0
+    for k, f in enumerate((88., 91.5, 85.2, 94.)): w = f * t + .35 * np.sin(2 * math.pi * (.21 + .05 * k) * t); x = x + sum(np.sin(2 * math.pi * w * h + k * h) / h ** 1.05 for h in range(1, 13)) * (1 + .22 * np.sin(2 * math.pi * (f / 6) * t + k))
+    return st(x / np.abs(x).max()) + rausch(d, 120, 900, seed) * .10
 GERAEUSCH = [  # Zeit, Klang, Spitze (dBFS)
     (1.02, lambda: wucht(1.4, 42, 2), -16), (3.58, lambda: sog(.42), -22), (3.98, lambda: wucht(1.2, 48, 5), -17), (8.62, lambda: wisch(.7, 260, 1700, 9, 0, 0), -20), (9.12, lambda: wucht(1.1, 46, 6), -17),
     (11.26, lambda: wisch(.40, 420, 2600, 2, -.8, .8), -21), (12.62, lambda: schuss(2, 900), -18), (16.95, lambda: wucht(.9, 50, 8), -20), (18.50, lambda: sog(.36, 9), -24), (18.86, lambda: wucht(.9, 52, 4), -20),
     (23.08, lambda: sog(.42, 4), -23), (23.50, lambda: wucht(1.2, 42, 9), -17), (24.36, lambda: metall(520, 6, .5), -26), (28.25, lambda: wisch(.7, 700, 3000, 13, 0, .5), -28), (29.05, lambda: klick(6), -24), (29.80, lambda: wisch(.7, 700, 3000, 14, -.4, .3), -28), (30.62, lambda: klick(7), -24)]
-MUSIK = [(0., 48.6, 102.42)]                                               # von, bis, Beginn im Musikstueck
+GERAEUSCH += [(31.44, lambda: wucht(1.2, 44, 31), -21), (34.7, lambda: rieseln(1.4, 31, 60), -30)]
+GERAEUSCH += [(36.5 + .165 * i, lambda i=i: schaben(.15, 40 + i), -27) for i in range(10)]
+GERAEUSCH += [(a + i * .42, lambda i=i, a=a: schrubb(.44, 60 + i + int(a)), -30) for a, n in ((38.8, 3), (40.55, 3), (45.15, 3), (86.2, 3), (157.0, 3), (228.45, 5)) for i in range(n)]
+GERAEUSCH += [(t, lambda t=t: wucht(1.2, 46, int(t)), p) for t, p in ((47.36, -23), (56.95, -22), (69.8, -24), (87.95, -22), (102.05, -23), (105.55, -23), (125.6, -20), (140.36, -22), (146.6, -23), (153.65, -23), (169.6, -23), (179.3, -21), (194.45, -24), (213.4, -22), (219.4, -23), (238.0, -22), (263.95, -23), (274.9, -24), (282.5, -22), (286.98, -23), (293.6, -22))]
+GERAEUSCH += [(t - .22, lambda t=t: wisch(.42, 380, 2000, int(t), -.6, .6), -25) for t in (98.44, 109.28, 131.86, 180.58, 214.46, 248.7)]
+GERAEUSCH += [(t - .40, lambda t=t: sog(.42, int(t)), -27) for t in (52.5, 83.0, 119.6, 144.26, 190.46, 227.0)]
+GERAEUSCH += [(t, lambda t=t: klick(int(t)), -27) for t in (241.75, 244.2, 246.35, 249.4)] + [(225.35, lambda: schrubb(1.0, 99), -29)]
+MUSIK = [(0., 71., 102.42), (69.4, 193., 196.2), (191.4, 238.4, 331.), (236.8, 300., 389.5)]                                               # von, bis, Beginn im Musikstueck
 
 
 def lege(z, s, t, g=1.):
@@ -88,7 +104,7 @@ def misch(aus, bis=300., stimme=None):
     for a, b, o in MUSIK:
         d = min(b, bis) - a
         if d <= 0: continue
-        m = lade(CH + 'stahlhelm/musik/stahlhelm_musik.mp3', 2, o, d + .05); e = np.sqrt(np.convolve((m ** 2).mean(1)[::480], np.ones(900) / 900, 'same') + 1e-9); g = np.clip((np.percentile(e, 60) / e) ** .45, .6, 3); m = m * np.interp(np.arange(len(m)), np.arange(len(g)) * 480, g)[:, None]; lege(M, m * huell(len(m), .02, 2.2), a)
+        m = lade(CH + 'stahlhelm/musik/stahlhelm_musik.mp3', 2, o, d + .05); e = np.sqrt(np.convolve((m ** 2).mean(1)[::480], np.ones(900) / 900, 'same') + 1e-9); g = np.clip((np.percentile(e, 60) / e) ** .45, .6, 3); m = m * np.interp(np.arange(len(m)), np.arange(len(g)) * 480, g)[:, None]; lege(M, m * huell(len(m), 1.6 if a else .02, 1.6 if b < 299 else 2.6), a)
     M = ff(M, 'equalizer=f=3200:t=q:w=0.8:g=-3,highpass=f=35')[:N]; M = np.pad(M, ((0, N - len(M)), (0, 0))); M = M * db(-15 - lufs(M)) * 10 ** ((-8 - 9 * duck) / 20)
     U = np.zeros((N, 2))
     for k, (a, b, n, p, hp, tp, s0, s1, gang) in enumerate(UMGEBUNG):

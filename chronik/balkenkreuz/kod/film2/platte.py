@@ -42,6 +42,9 @@ schmutz=np.clip(fbm(4,6,15,a=2.5)*.5+.2,0,1)*.42+np.exp(-((cy+L_-yy)/260)**2)*.1
 A=grau*var[...,None]; ro=.55*sm(2.2,3.0,fbm(45,5,16)+.5*fbm(6,2,17))[...,None]; A=A*(1-.6*ro)+rost*.6*ro
 A=A*(1-.55*kr[...,None])+metall*.55*kr[...,None]
 Wf=weiss*(1-schmutz[...,None]*np.array([.75,.62,.55],'f4'))*(1+.02*strich)[...,None]*(1-.35*kr[...,None])
+A0=A.copy(); hf=(h-paint*(5.0+strich*.8)).astype('f4')                      # dieselbe Platte ohne Farbe, dazu Rauschen fuer Raender und Pinsel
+gx0,gy0=cv2.Sobel(hf,5,1,0,ksize=3)/8,cv2.Sobel(hf,5,0,1,ksize=3)/8; n0=np.dstack([-gx0,-gy0,np.ones_like(hf)]); n0/=np.linalg.norm(n0,axis=2,keepdims=True)
+np.savez('/tmp/claude-0/s/732440802147/scratchpad/bk/neu/platte0.npz',n=(n0[...,:2]*127+128).clip(0,255).astype('u1'),A=(np.sqrt(A0.clip(0,1))*255).astype('u1'),M=np.dstack([ao.clip(0,1.2)/1.2*255,kr.clip(0,1)*255,(rand*24+128).clip(0,255)]).astype('u1'),R=np.dstack([(chip*30+128).clip(0,255),(strich*30+128).clip(0,255),(schmutz*400).clip(0,255)]).astype('u1')); del n0,A0,hf
 A=A*(1-paint[...,None])+Wf*paint[...,None]
 # Mass: duenne helle Linien, liegen auf der Platte
 def text(img,s,x,y,g,rot=0):

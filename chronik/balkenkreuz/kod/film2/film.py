@@ -110,6 +110,7 @@ def zeile(o,t,a,e,gross,klein='',x=118,y=838):
     if k<=0: return o
     im=Image.new('L',(W,H)); d=ImageDraw.Draw(im); d.text((x+26,y),gross,font=schrift(78,700),fill=255)
     if klein: d.text((x+28,y+88),klein,font=schrift(44),fill=225)
+    o=o*(1-.50*k*np.exp(-(((XX-x-230)/560)**2+((YY-y-70)/170)**2)**1.3))[...,None]
     m=np.array(im).astype('f4')/255; s=schrift(78,700).getbbox(gross)[2]+320; m*=np.clip((ss(t,a,a+.6)*s*1.25-(XX-x))/160,0,1)*(1-ss(t,e-.4,e)); h=int((150 if klein else 92)*s5(t,a-.05,a+.35)); b=np.zeros((H,W),'f4'); b[y+8:y+8+h,x:x+5]=1-ss(t,e-.4,e)
     o=o*(1-.55*Gg(np.maximum(m,b),18)*1.6).clip(.4,1)[...,None]; o=o*(1-m[...,None])+m[...,None]*.96; return o*(1-b[...,None])+b[...,None]*np.array([.98,.83,.62],'f4')
 
@@ -175,20 +176,35 @@ def zoomweich(o,k,c=(.5,.5)):                             # Bewegungsunschaerfe 
     a=o.copy(); n=16
     for i in range(1,n): z=1+k*i/n; a+=cv2.warpAffine(o,np.float32([[z,0,W*c[0]*(1-z)],[0,z,H*c[1]*(1-z)]]),(W,H),flags=1,borderMode=1)
     return a/n
-SZ=[(0,s1),(3.98,s2),(9.12,s3),(11.44,s3b),(14.88,s4),(18.84,s5_),(23.48,s6),(31.6,None)]
+SZ=[(0,s1,'',0),(3.98,s2,'iris',.62),(9.32,s3,'iris',.74),(11.44,s3b,'reiss',.40),(14.88,s4,'weich',.44),(18.84,s5_,'tauch',.44),(23.48,s6,'iris',.40)]
+def zentrum(j,t):                                         # wo das Zeichen beim Uebergang steht
+    return (W/2,H/2)
+def ueber(A,B,art,p,d,t,c=(W/2,H/2)):
+    """Uebergang von A nach B, p = 0..1"""
+    q=p*p*(3-2*p); bogen=float(np.sin(np.pi*p))
+    if art=='gleich_': return A*(1-q)+B*q
+    if art=='iris':                                       # das neue Bild waechst aus dem Zeichen nach aussen, vorn laeuft ein schmaler Lichtsaum
+        rd=np.hypot(XX-c[0],(YY-c[1])*1.12)+46*np.sin(np.arctan2(YY-c[1],XX-c[0])*3+1.3)+22*np.sin(np.arctan2(YY-c[1],XX-c[0])*7+t); e=p*p*(1.6-.6*p); w=170+330*e; r=-w+e*(1300+2*w); m=np.clip((r-rd)/w+.5,0,1); m=(m*m*(3-2*m))[...,None]; s=np.exp(-((rd-r)/(w*.42))**2)[...,None]*bogen*.16
+        return zoomweich(A,.05*bogen,(c[0]/W,c[1]/H))*(1-m)+B*m+s*np.array([1.,.96,.90],'f4')
+    if art=='licht':                                      # ein Lichtstreif zieht schraeg durch das Bild und nimmt das alte mit
+        x=(XX+.36*YY)/(W+.36*H); e=-.28+1.56*q; m=np.clip((e-x)/.20+.5,0,1); m=(m*m*(3-2*m))[...,None]; A=np.roll(A,int(-46*q),1) if 0 else A; s=np.exp(-((x-e)/.085)**2)[...,None]*bogen; return A*(1-m)+B*m+s*np.array([.40,.37,.34],'f4')*(.35+(A*(1-m)+B*m))
+    if art=='tiefe':                                      # durch das alte Bild hindurch in das neue
+        z=1+.55*q*q; a=cv2.warpAffine(A,np.float32([[z,0,W/2*(1-z)],[0,z,H/2*(1-z)]]),(W,H),flags=1); a=zoomweich(a,.22*q); y=1.16-.16*q; b=cv2.warpAffine(B,np.float32([[y,0,W/2*(1-y)],[0,y,H/2*(1-y)]]),(W,H),flags=1); s=14*(1-q); b=Gg(b,s) if s>3 else b; k=kl((q-.18)/.64); k=k*k*(3-2*k); return a*(1-k)+b*k
+    if art=='rauch':
+        from motor import dunstfeld
+        n=cv2.resize(dunstfeld(t,11,2.),(W,H),interpolation=1); m=np.clip((q*1.9-.45-n)/.35+.5,0,1)[...,None]; g=np.clip(bogen*1.25*(.35+n),0,.88)[...,None]; o=A*(1-m)+B*m; return o*(1-g)+g*(np.array([.36,.37,.375],'f4')*(.7+.6*n[...,None]))
+    if art=='tauch': return zoomweich(A,.5*q)*(1-q)+zoomweich(B,.35*(1-q))*q
+    if art=='reiss': n=int(4+230*bogen); f=lambda x,d:cv2.blur(np.roll(x,int(d*W*.18),1),(n*2+1,1)); return f(A,-q)*(1-q)+f(B,1-q)*q
+    if art=='weich': s=1+26*bogen; A=Gg(A,s) if s>3 else A; B=Gg(B,s) if s>3 else B; return A*(1-q)+B*q
 def rahmen(t):
-    i=max(j for j in range(len(SZ)-1) if SZ[j][0]<=t+1e-6); o=SZ[i][1](t)
-    def ueb(a,d): return kl((t-a+d/2)/d)
-    for j in range(1,len(SZ)-1):                          # Uebergaenge
-        a,f=SZ[j]; art,d={1:('gleich_',.50),2:('gleich_',.32),3:('reiss',.40),4:('weich',.44),5:('tauch',.44),6:('gleich_',.24)}[j]
-        if not a-d/2<t<a+d/2: continue
-        A,B=(o,f(t)) if i<j else (SZ[j-1][1](t),o); p=ueb(a,d); q=p*p*(3-2*p)
-        if art=='gleich_': o=A*(1-q)+B*q
-        elif art=='tauch': A=zoomweich(A,.5*q); B=zoomweich(B,.35*(1-q)); o=A*(1-q)+B*q
-        elif art=='dunkel': o=np.maximum(A*(1-q),B*q)
-        elif art=='reiss': n=int(4+230*np.sin(np.pi*p)); f=lambda x,d:cv2.blur(np.roll(x,int(d*W*.18),1),(n*2+1,1)); o=f(A,-q)*(1-q)+f(B,1-q)*q
-        elif art=='weich': s=1+26*np.sin(np.pi*p)*(d>.5); A=Gg(A,s) if s>3 else A; B=Gg(B,s) if s>3 else B; o=A*(1-q)+B*q
-    return o
+    if len(SZ)<10:
+        import teil2; SZ.extend(teil2.ZWEI)
+    i=max(j for j in range(len(SZ)) if SZ[j][0]<=t+1e-6)
+    for j in (i,i+1):
+        if 0<j<len(SZ):
+            a,f,art,d=SZ[j]
+            if a-d/2<t<a+d/2: return ueber(SZ[j-1][1](t),f(t),art,kl((t-a+d/2)/d),d,t,zentrum(j,t))
+    return SZ[i][1](t)
 def fertig(t):
     n=int(round(t*25)); o=np.clip(rahmen(t),0,1.3).astype('f4'); o=np.where(o>.85,.85+(1-np.exp(-(o-.85)/.15))*.15,o); g=o.mean(2,keepdims=True); o=(g+(o-g)*.90)*np.array([1.02,1.,.985],'f4')*VIG
     r=np.random.default_rng(n); o=o+G(r.standard_normal((H//2,W//2)).astype('f4'),.6).repeat(2,0).repeat(2,1)[...,None]*.012; return (np.clip(o,0,1)*255+.5).astype('u1')
@@ -198,8 +214,10 @@ def stueck(a):
     p.stdin.close(); p.wait(); print(aus[-9:],flush=True)
 def bildchen(t): return cv2.resize(fertig(t),(BR,BR*9//16),interpolation=3)
 if __name__=='__main__':
-    for n in KL: klip(n)
-    platte(); cx=get_context('fork')
+    sys.modules['film']=sys.modules['__main__']; import teil2; SZ.extend(teil2.ZWEI)
+    zt=[float(x) for x in sys.argv[4:]] if sys.argv[1]=='b' else [float(sys.argv[3]),float(sys.argv[4])]; frueh=min(zt)<32
+    if frueh: platte(); [klip(n) for n in KL if (n!='k07' or 1)]
+    teil2.platte0() if max(zt)>31 else 0; teil2.vorrat(zt,sys.argv[1]=='b'); cx=get_context('fork')
     if sys.argv[1]=='b':
         sp_=int(sys.argv[3]); BR=2560//sp_; T=[float(x) for x in sys.argv[4:]]
         with cx.Pool(4) as p: R=p.map(bildchen,T,1)
