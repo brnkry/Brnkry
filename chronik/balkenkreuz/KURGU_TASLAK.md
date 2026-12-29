@@ -108,7 +108,8 @@ v2'ye eklenenler ve kaynakları:
 | Çamur ve nişan noktası için başka kaynaklar | mikesresearch.com (Lwów fotoğraf altı), en.topwar.ru, justarmour.substack.com |
 | 1918'de ele geçirilen İngiliz tanklarında haç | warhistory.org/2017/11/08/beutepanzern |
 | Haça rağmen T-34'e ateş edilmesi | rbth.com/history/333625 |
-| 14 Mayıs 1940 Chémery, kendi uçakları vurdu | yalnız arama özetinden (scribd 709152980); seslendirmeden önce ikinci kaynak |
+| 14 Mayıs 1940 Chémery, kendi uçakları vurdu | ardennes1940aceuxquiontresiste.org, empereurperdu.com, scribd 709152980 (arama özetleri); tugay karargâhı doğrulanmadı, metinde yok |
 | ABD yıldızına daire, 1943 | nationalww2museum.org (shop talk); yıldızı kapatma: forumlar |
 | Tank numarası, 131, R, komutan tankını gizleme | tankmuseum.org/article/why-tiger-131, panzernet.net |
 Örnek videoda olup bizde olmayan: 13 Temmuz, 12 Ekim günleri (tek kaynak, gün tartışmalı) ve tümen işaretleri. Örnekte olmayan, bizde olan: Chémery, T-34'e ateş, ABD yıldızı, 131'in okunuşu, İngiliz ganimet tankları.
+Sonradan eklenen: beyaz rengin tahmini sebebi ve karşı kanıt (panzernet.net), A7V adları (panzernet.net), 131'in rakamlarının 2001'de düzeltilmesi (tankmuseum.org).
