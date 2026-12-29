@@ -13,7 +13,7 @@ vec4 hol(vec2 v){ vec4 c=texture(tc,v);
  float a=fract(flt),b=fract(flt+.5),w=abs(2.*a-1.); vec4 A=texture(tc,v-F.rg*(a-.5)),B=texture(tc,v-F.rg*(b-.5)); vec4 m=mix(A,B,w); return vec4(mix(c.rgb,m.rgb,F.a),mix(c.a,m.a,F.a)); }
 void main(){ vec2 v=k; vec4 n=texture(tn,v); if(blatt>0.) v+=(vec2(vn(vec3(u*vec2(46.,38.),t*1.4)),vn(vec3(u*vec2(46.,38.)+9.,t*1.2)))-.5)*blatt*n.a;
  vec4 c=hol(v); float a=c.a*deck; if(kreis.w>0.) a*=smoothstep(kreis.z,kreis.z+kreis.w,length((u-kreis.xy)*vec2(1.,1.))); if(a<.012) discard; vec3 alb=pow(c.rgb,vec3(2.2*gam)); float y=dot(alb,vec3(.3,.59,.11)); alb=mix(vec3(y),alb,klar)+heb; vec3 N=normalize(mat3(M)*(n.xyz*2.-1.)); vec3 f=alb*(basis*ton+licht(wp,N,.22)*rhell); f=mix(f,silf,sil); if(fern.z>0.) f=mix(f,vec3(fern.w),fern.z*smoothstep(fern.x,fern.y,dd)); o0=vec4(f,a); o1=vec4(dd*vorz,0,0,a);}'''
-_HF='''uniform sampler2D tc; uniform mat4 Mi; uniform vec2 weit; uniform float basis,klar,gam,lod; uniform vec3 ton; void main(){ vec3 rd=strahl(); vec3 d=(Mi*vec4(rd,0.)).xyz; float z=max(-d.z,1e-3); vec2 u=vec2(d.x/z/weit.x*.5+.5,.5-.5*d.y/z/weit.y); u=1.-abs(1.-mod(u,2.)); vec3 c=pow(textureLod(tc,u,lod).rgb,vec3(2.2*gam)); float y=dot(c,vec3(.3,.59,.11)); c=mix(vec3(y),c,klar)*ton*basis; o0=vec4(c,1); o1=vec4(120.,0,0,1); gl_FragDepth=.99996; }'''
+_HF='''uniform sampler2D tc; uniform mat4 Mi; uniform vec2 weit; uniform vec4 feld; uniform float basis,klar,gam,lod; uniform vec3 ton; void main(){ vec3 rd=strahl(); vec3 d=(Mi*vec4(rd,0.)).xyz; float z=max(-d.z,1e-3); vec2 u=vec2(d.x/z/weit.x*.5+.5,.5-.5*d.y/z/weit.y); u=(u-feld.xy)/feld.zw; u=1.-abs(1.-mod(u,2.)); vec3 c=pow(textureLod(tc,u,lod).rgb,vec3(2.2*gam)); float y=dot(c,vec3(.3,.59,.11)); c=mix(vec3(y),c,klar)*ton*basis; o0=vec4(c,1); o1=vec4(120.,0,0,1); gl_FragDepth=.99996; }'''
 class Foto:
     L={}
     def __new__(c,n):
@@ -37,7 +37,7 @@ class Foto:
     def hinten(s,M=None,hell=1.,ton=(1,1,1),klar=1.,gam=1.,lod=2.5):
         global _hin
         if '_hin' not in globals(): _hin=Voll('foto_hinten',_HF)
-        ctx.disable(mgl.BLEND); R=np.eye(4); q=(np.eye(4) if M is None else M)[:3,:3]; R[:3,:3]=np.linalg.inv(q/np.linalg.norm(q[:,0])); _hin([('tc',s.E[0][0])],Mi=R,weit=(s.ax,s.ay),basis=hell,ton=ton,klar=klar,gam=gam,lod=lod); ctx.enable(mgl.BLEND)
+        ctx.disable(mgl.BLEND); R=np.eye(4); q=(np.eye(4) if M is None else M)[:3,:3]; R[:3,:3]=np.linalg.inv(q/np.linalg.norm(q[:,0])); _hin([('tc',s.E[0][0])],Mi=R,weit=(s.ax,s.ay),feld=s.E[0][3],basis=hell,ton=ton,klar=klar,gam=gam,lod=lod); ctx.enable(mgl.BLEND)
     def __call__(s,M=None,hell=1.,ton=(1,1,1),klar=1.,gam=1.,blatt=0.,fl=0.,kph=0.,rad=(),rph=0.,krw=0.,eb={},nur=None,ohne=(),deck=1.,sil=0.,silf=(0,0,0),licht=1.,vorz=1.,heb=0.,vor=.05,kreis=(0,0,0,0),fern=(0,1,0,0)):
         """eb: je Ebene {'name':dict(je=(x,y,z)|M=4x4, hell=, ton=, klar=, sil=, silf=, deck=, rph=, kph=, gam=, licht=)}"""
         M0=np.eye(4) if M is None else np.array(M,float); ctx.enable(mgl.BLEND); ctx.blend_func=BL_ALPHA

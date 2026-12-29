@@ -12,11 +12,11 @@ def is2(z,t):
     k=cam(z,K,t); F.hinten(hell=.7); F(hell=.82,klar=.72,ton=(1.,1.,.96),blatt=.0045); f=ab(F,k,.45,.45,'panzer'); return dict(fok=f*mix(mix(.38,1.12,ss(48.35,48.75,t)),1.,ss(48.75,49.0,t)),blende=16,maxc=24)
 def reihe(z,t):
     """Tiger ziehen über das Feld, die Kamera fährt dicht über dem Boden mit; die 8 steht hinter ihnen im Himmel"""
-    F=Foto('reihe'); q=F.q(.5,.52,'t4'); s=t-51.24; X=[(51.1,(.965,.475,.50,.10,-.05,.10)),(51.24,(.905,.475,.50,.10,-.05,.10)),(51.46,(.835,.474,.51,.07,-.05,.07)),(52.0,(.765,.47,.56,.02,-.05,.0)),(53.3,(.485,.455,.70,-.14,-.03,-.08))]; K=weg(F,X,'t4',q,hand=.6,s=131.); xm=float(np.atleast_1d(bahn(X,t))[0])
+    F=Foto('reihe'); q=F.q(.5,.52,'t4'); s=t-51.24; X=[(51.1,(.850,.470,.66,.08,-.04,.08)),(51.24,(.838,.470,.66,.08,-.04,.08)),(52.0,(.760,.467,.66,.02,-.04,.0)),(53.3,(.600,.462,.68,-.10,-.03,-.07))]; K=weg(F,X,'t4',q,hand=.6,s=131.); xm=float(np.atleast_1d(bahn(X,t))[0])
     k=cam(z,K,t); d=ss(52.55,53.05,t); to=(mix(1.03,1.55,d),mix(1.,.72,d),mix(.93,.38,d)); F.hinten(hell=.85,ton=to); v={'t6':-.050,'t5':-.047,'t4':-.044}
     F(hell=mix(.84,.74,d),klar=mix(.86,.8,d),ton=to,fl=t/14.,nur=('hg',)); e=ss(51.44,51.68,t)*(1-ss(52.58,52.82,t)); ctx.disable(mgl.DEPTH_TEST); zahl('8',F,k,xm*.88+.12*.74,.335+.02*(1-e),.05,.135,e,hell=.98); ctx.enable(mgl.DEPTH_TEST)
-    F(hell=mix(.84,.74,d),klar=mix(.86,.8,d),ton=to,ohne=('hg',),eb={n:dict(je=schub(F,x,y,n,v[n]*s),sil=mix(.42,.85,d),silf=(.012,.009,.006)) for n,x,y in [('t6',.97,.54),('t5',.81,.51),('t4',.5,.51)]})
-    return dict(fok=ab(F,k,.6,.5,'hg'),blende=5,maxc=10)
+    F(hell=mix(.84,.74,d),klar=mix(.86,.8,d),ton=to,ohne=('hg',),eb={n:dict(je=schub(F,x,y,n,v[n]*s),sil=mix(.42,.85,d),silf=(.012,.009,.006)) for n,x,y in [('t6',.97,.54),('t5',.81,.51),('t4',.5,.51)]},vor=.5)   # vor: sonst verdeckt der nahe Ackerboden die Ketten
+    return dict(fok=ab(F,k,.81,.51,'t5'),blende=5,maxc=8)
 def zwei(z,t):
     """Zwei Tiger vor dem Feuer: der hintere rollt, das Rohr des vorderen schiebt sich davor"""
     F=Foto('zwei'); q=F.q(.24,.70,'hinten'); s=t-53.07; K=weg(F,[(52.9,(.235,.615,.70,-.08,.02,.0)),(54.2,(.265,.600,.82,.0,.0,.0)),(54.62,(.33,.610,.74,.03,.0,-.02)),(55.03,(.62,.70,.34,.05,.0,-.06)),(55.3,(.70,.74,.24,.05,.0,-.08))],'hinten',q,hand=.45,s=141.)
@@ -62,9 +62,9 @@ RADB=[('krad',.900,.857,.106,.118),('krad',.100,.893,.096,.106)]
 def fahrt(z,t):
     """Beiwagengespann in voller Fahrt: vom drehenden Vorderrad hinauf zu den Schattenrissen vor dem brennenden Dorf"""
     F=Foto('beiwagen'); q=F.q(.49,.46,'krad'); s=t-75.52; g=mix(.52,1.,ss(75.75,76.5,t))
-    K=weg(F,[(75.3,(.815,.835,.36,-.09,.0,.0,.07)),(75.85,(.82,.785,.40,-.02,.0,.0,.04)),(76.8,(.50,.535,.70,-.02,-.05,.03,.0)),(79.3,(.40,.500,.72,.06,-.08,.04,-.02))],'krad',q,hand=1.25,s=231.,f=2.6)
+    K=weg(F,[(75.3,(.820,.775,.40,-.09,.0,.0,.06)),(75.85,(.800,.750,.44,-.04,.0,.0,.035)),(77.0,(.605,.545,.74,-.02,-.03,.02,.0)),(79.3,(.590,.530,.78,.04,-.05,.03,-.015))],'krad',q,hand=1.0,s=231.,f=2.6)
     je=(0,.0045*math.sin(t*47)+.003*math.sin(t*71),0); D=.16-.115*s; k=cam(z,K,t,[rl((-.35,.25,1.),(.9*g,.72*g,.46*g))]); F.hinten(hell=.9,klar=.5,ton=(1.10,1.,.80))
-    F(fl=t/5.,rad=RADB,rph=-t*21.,krw=.95,vor=0,eb={'hg':dict(je=(D,0,0),hell=mix(.62,1.05,g),klar=mix(.6,.42,g),ton=(1.16,1.,.70),fern=(1.1,6.,.70*g+.15,.86)),'krad':dict(je=je,hell=.80,klar=.7,ton=(1.05,1.,.88),sil=.93*g,silf=(.016,.012,.008)),'gabel':dict(je=je,hell=.80,klar=.7,ton=(1.05,1.,.88),sil=.93*g,silf=(.016,.012,.008))})
+    F(fl=t/5.,rad=RADB,rph=-t*21.,krw=.95,vor=0,eb={'hg':dict(je=(D,0,0),hell=mix(.62,1.05,g),klar=mix(.6,.42,g),ton=(1.16,1.,.70),fern=(1.1,6.,.70*g+.15,.86)),'krad':dict(je=je,hell=.80,klar=.7,ton=(1.05,1.,.88),sil=.86*g,silf=(.016,.012,.008)),'gabel':dict(je=je,hell=.80,klar=.7,ton=(1.05,1.,.88),sil=.86*g,silf=(.016,.012,.008))})
     teilchen(520,(3.0,2.2,2.6),mitte=tuple(k.p+k.w*1.5),vel=(-3.2,.12,.2),gr=.0055,streu=.8,farbe=(1.,.90,.70),hell=.75,basis=.5,fok=1.6,blende=9,maxc=16,wirbel=.25,saat=8,nah=.2)
     return dict(fok=float(np.linalg.norm(F.ort(.49,.46,'krad')-k.p))*mix(.72,.90,g),blende=mix(8,22,g),maxc=mix(15,30,g),grenze=240)
 MB=[(.452,.408),(.585,.40),(.375,.43),(.525,.385),(.640,.415),(.435,.41)]
@@ -87,10 +87,10 @@ def bild3(t):
     z=A; i=round(t*FPS); g={}
     if t<48.35: linse(z,**glas(z,t)); g=dict(belicht=mix(3.2,1.,aus(lin(46.25,46.75,t),2.4)),glanz=mix(.30,.07,ss(46.25,46.8,t)))
     elif t<51.24:
-        linse(z,**is2(z,t)); w=wack(t,5.,1.4)*.010; fernglas(z,.5+w[0],.52+w[1],.300,ab=.105,weich=.022,deck=.965)
+        linse(z,**is2(z,t)); w=wack(t,5.,1.4)*.010; fernglas(z,.5+w[0],.52+w[1],.300,ab=.105,weich=.022,deck=.985)
     elif t<53.07:
         linse(z,**reihe(z,t))
-        if t<51.74: w=wack(t,5.,1.4)*.010; fernglas(z,.5+w[0],.52+w[1],.300+1.4*ein(lin(51.32,51.72,t),2.),ab=.105,weich=.022,deck=.965)
+        if t<51.74: w=wack(t,5.,1.4)*.010; fernglas(z,.5+w[0],.52+w[1],.300+1.4*ein(lin(51.32,51.72,t),2.),ab=.105,weich=.022,deck=.985)
         if t>=52.80: linse(B_,**zwei(B_,t)); mische(z,B_,ss(52.80,53.07,t))
     elif t<55.03: linse(z,**zwei(z,t))
     elif t<56.32:

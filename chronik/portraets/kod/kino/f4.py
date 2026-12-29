@@ -10,7 +10,7 @@ def angriff(z,t):
 S3=[93.17,93.62,94.08]; T3=96.40   # drei Schüsse; danach derselbe Moment gedehnt: der dritte trifft
 def dritte(z,t):
     """Der Offizier als Schattenriss im Gegenlicht: Pistole, drei Schüsse, danach dehnt sich die Zeit"""
-    F=Foto('kombat'); q=F.q(.36,.26,'mann'); P=F.ort(.223,.030,'mann'); K=weg(F,[(89.3,(.46,.44,1.0,.34,-.18,.24)),(91.2,(.42,.38,.94,.22,-.20,.08)),(92.36,(.33,.24,.74,.12,-.18,-.06)),(93.1,(.285,.185,.60,.08,-.17,-.12)),(94.6,(.275,.175,.56,.05,-.17,-.14)),(96.6,(.245,.110,.36,.02,-.16,-.26))],'mann',q,hand=.45,s=311.,stoss=[(x,1.5) for x in S3+[T3]])
+    F=Foto('kombat'); q=F.q(.36,.26,'mann'); P=F.ort(.223,.030,'mann'); K=weg(F,[(89.3,(.375,.375,.86,.34,-.18,.24)),(91.2,(.350,.335,.83,.22,-.20,.08)),(92.36,(.33,.24,.74,.12,-.18,-.06)),(93.1,(.285,.185,.60,.08,-.17,-.12)),(94.6,(.275,.175,.56,.05,-.17,-.14)),(96.6,(.245,.110,.36,.02,-.16,-.26))],'mann',q,hand=.45,s=311.,stoss=[(x,1.5) for x in S3+[T3]])
     b=ruck(t,S3+[T3],1.,.045); k=cam(z,K,t,[pnl(P+[0,.03,.05],.55,(7*b,4.9*b,2.5*b)),rl((.25,-.55,1.),(.35,.33,.30))]); d=mix(1.,.62,ss(94.4,96.3,t)); F.hinten(hell=.7*d,klar=.3); r=ruck(t,S3+[T3],1.,.07); je=(-.012*r,-.014*r,0)
     F(hell=.80*d,klar=.30,gam=.92,ton=(1.06,1.,.90),fl=t/(6. if t<94.6 else 9.),eb={'mann':dict(je=je,hell=.34,sil=.80,silf=(.005,.0055,.0065),licht=.55)}); return dict(fok=ab(F,k,.30,.15,'mann'),blende=7,maxc=13,grenze=260),P,k
 def himmel(z,t):

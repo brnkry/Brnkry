@@ -11,7 +11,7 @@ def turm(z,t):
     F=Foto('turm'); q=F.q(.515,.34,'mann'); T=3.42
     K=weg(F,[(1.3,(.500,.415,1.00,-.05,.05,.22,.02)),(2.1,(.506,.395,.84,.0,.02,.12,.01)),(T,(.514,.385,.60,.08,-.02,-.04,-.004)),(3.9,(.512,.390,.565,.09,-.03,-.06,.018)),(4.5,(.508,.398,.55,.09,-.04,-.07,.034))],'mann',q,hand=.35,s=5.,stoss=[(T,1.1)])
     k=cam(z,K,t); d=mix(1.,.0,ss(T+.05,4.10,t)**.8); sa=mix(1.,.25,ss(T+.02,3.95,t)); F.hinten(hell=.75*d,klar=sa,lod=4.)
-    F(hell=.88*d,klar=sa,eb={'hg':dict(hell=.80*d),'deckel':dict(hell=.70*d),'mann':dict(hell=1.0*d),'kuppel':dict(hell=.80*d)})
+    F(hell=.88*d,klar=sa,eb={'hg':dict(hell=.80*d),'deckel':dict(hell=.70*d),'mann':dict(hell=1.0*d),'kuppel':dict(hell=.80*d)},ohne=('deckel',))   # Lukendeckel weggelassen: am Bildrand wirkte er wie ein Fremdkörper
     return dict(fok=float(np.linalg.norm(F.ort(.515,.34,'mann')-k.p)),blende=mix(7.,11.,ss(T,4.1,t)),maxc=18,grenze=240)
 RA=[(.1505,.0225),(.4822,.0675),(.4822,.3552),(.1505,.3465)]; RB=.8307; LO=(.2538,.7311,.1519,.8562)  # Rahmen an der Wand (Ecken im Foto), Seitenverhältnis, Bildausschnitt im Rahmen
 def loch_(P): a=lambda x,y:P[0]+(P[1]-P[0])*x+(P[3]-P[0])*y; x0,x1,y0,y1=LO; return np.array([a(x0,y0),a(x1,y0),a(x1,y1),a(x0,y1)])
