@@ -98,5 +98,17 @@ Film: archive.org `FB-48` (War Dept Film Bulletin 48, Public Domain Mark, 1280x7
 FB-48 kullanılabilir yerler: 0:42 zırhlı araçta beyaz haç yakın; 1:00 ila 1:20 yol boyunca beyaz haçlı tank kolu (açılış adayı); 2:54 beyaz haçlı telsizli zırhlı; 3:36 tanklar arazide; 11:18 ila 11:24 uçakta haç ("2+"); 16:30 yanan şehirde tank. 11:30'da kuyrukta gamalı haç var, kullanılmaz.
 Boran (29.12.2026): filmde gerçek video parçaları da olacak (1080p aranıyor); son videoların izlenme analizlerini gönderecek, senaryo ona göre son halini alır. Ses onaylanmadı.
 
-## Geçerli senaryo: v2 (29.12.2026), `script_de.txt` ve `script_tr.txt`
+## Eski: v2 (29.12.2026), `script_de.txt` ve `script_tr.txt`
 Yukarıdaki v1 metni eskidir. v2 dört videonun izlenme eğrisine göre yazıldı: cevap ilk 15 saniyede, "bu videonun sonunda" cümlesi yok, savaş öncesi ve 1918 bölümü çatışmadan sonraya alındı, girişte tarih ve kaynak sayılmıyor, yaklaşık her 25 saniyede yeni bir bilgi. Ses yalnız Boran'ın onayıyla.
+
+## Geçerli senaryo: v3 (29.12.2026, Boran: 5 ila 6 dakika, boş bilgi yok), `script_de.txt` ve `script_tr.txt`
+v2'ye eklenenler ve kaynakları:
+| Bilgi | Kaynak |
+|---|---|
+| Çamur ve nişan noktası için başka kaynaklar | mikesresearch.com (Lwów fotoğraf altı), en.topwar.ru, justarmour.substack.com |
+| 1918'de ele geçirilen İngiliz tanklarında haç | warhistory.org/2017/11/08/beutepanzern |
+| Haça rağmen T-34'e ateş edilmesi | rbth.com/history/333625 |
+| 14 Mayıs 1940 Chémery, kendi uçakları vurdu | yalnız arama özetinden (scribd 709152980); seslendirmeden önce ikinci kaynak |
+| ABD yıldızına daire, 1943 | nationalww2museum.org (shop talk); yıldızı kapatma: forumlar |
+| Tank numarası, 131, R, komutan tankını gizleme | tankmuseum.org/article/why-tiger-131, panzernet.net |
+Örnek videoda olup bizde olmayan: 13 Temmuz, 12 Ekim günleri (tek kaynak, gün tartışmalı) ve tümen işaretleri. Örnekte olmayan, bizde olan: Chémery, T-34'e ateş, ABD yıldızı, 131'in okunuşu, İngiliz ganimet tankları.
