@@ -111,15 +111,24 @@ def zeile(o,t,a,e,gross,klein='',x=118,y=838):
     o=o*(1-.55*Gg(np.maximum(m,b),18)*1.6).clip(.4,1)[...,None]; o=o*(1-m[...,None])+m[...,None]*.96; return o*(1-b[...,None])+b[...,None]*np.array([.98,.83,.62],'f4')
 
 # ================================================================ Szenen
-C1=SPUR[1]; C2=SPUR[2]
+C1=SPUR[1]; C2=SPUR[2]; M1=np.array(json.load(open(HIER+'/mass01.json')))   # M1: Mitte x,y, Breite, Hoehe
 def sp(P,x): return [float(np.interp(x,range(len(P)),P[:,c])) for c in range(3)]
+# Die Kamera faehrt ganz an das Kreuz heran; dort wird es zum Kreuz auf Stahl: gleicher Ort, gleiche Groesse, aufrecht
+def sm(x): return [float(np.interp(x,range(145),M1[:,c])) for c in range(4)]
+def kurve(t,K):                                           # glatte Fahrt durch (t, Breite des Kreuzes auf dem Schirm)
+    from scipy.interpolate import PchipInterpolator as P; a=np.array(K,float); return float(np.exp(P(a[:,0],np.log(a[:,1]))(kl(t,a[0,0],a[-1,0]))))
+B1=[(0,118),(.5,124),(1.6,190),(2.8,285),(3.5,430),(4.1,690),(4.7,800),(6.2,850),(8.4,900),(10.,930)]
+B2=[(18.8,88.6),(20.5,100),(22.5,150),(24.2,232),(25.0,330),(25.7,520),(26.3,600),(27.5,622),(29.,634),(32.4,655)]
+def x1(t): return 14+29*(1.35*(1-np.exp(-t/1.35))+.13*t)
+def x5(t): return min(143.9,98+(t-18.8)*6.4)
+def frontal(t,x,a,e,br,ox,oy,l,**k):                      # Stahlkreuz aufrecht; am Anfang geneigt wie auf dem Turm, dann richtet es sich auf
+    _,_,b,h=sm(x); q=s5(t,a,e); return stahl(float(np.arccos(kl(h/b,.6,1)))*(1-q),0,0,ox*q,oy*q,2200*1240/br,*l,**k)
 def s1(t):                                                # Kolonne: heran an das weisse Kreuz, die Zeit wird langsamer
-    x=14+29*(1.35*(1-np.exp(-t/1.35))+.13*t); kx,ky,kb=sp(C1,x); q=s5(t,.15,2.9); b=mix(1180,520,q)-9*max(0,t-2.6)*2; b*=1-.35*ss(t,3.55,4.3)**2
-    o,ort=klip('k01').sicht(x,mix(600,kx+8,q),mix(380,ky+10,q),b); X,Y,z=ort(kx,ky); X2,Y2,_=ort(*sp(C2,x)[:2])
-    o=hervor(o,[(X,Y,kb*z*1.12,1)],ss(t,1.0,1.9),dunkel=.70,licht=.55+.10*np.sin(t*2.4)); return zeile(o,t,.35,3.5,'POLEN','SEPTEMBER 1939')
-def s2(t):                                                # Stahl: dicht an der Farbe entlang, dann das ganze Kreuz, dann Schatten
-    k=weg(t,[(3.5,-.95,.35,-.30,-560,60,1500),(6.3,-.80,.22,-.16,-160,30,2050),(8.3,-.42,.10,-.05,0,0,3150),(10.,-.34,.05,-.03,0,-10,3000)]); l=weg(t,[(3.5,-1900,-500,700),(6.3,-900,-900,900),(8.3,-500,-900,1500),(10.,-300,-900,1500)])
-    d=1-.93*ss(t,8.35,9.12); return stahl(*k,*l,kraft=1.12*d,amb=.40*d,scharf=260,kreuz=.22*puls(t,7.9,8.35,8.5,9.0))
+    x=x1(t); kx,ky,kb,_=sm(x); q=s5(t,.15,2.7); b=kb*W/kurve(t,B1); o,ort=klip('k01').sicht(x,mix(600,kx,q),mix(380,ky,q),b); X,Y,z=ort(kx,ky); X2,Y2,_=ort(*sp(C2,x)[:2])
+    o=fokus(o,(X,Y,kb*z*.95,kb*z*.8),ss(t,2.4,3.4),st=9); o=hervor(o,[(X,Y,kb*z,1)],ss(t,1.0,1.9),dunkel=.62,licht=.45*(1-.6*ss(t,3.3,4.0))); return zeile(o,t,.35,3.2,'POLEN','SEPTEMBER 1939')
+def s2(t):                                                # Kreuz auf Stahl: Licht streicht darueber, dann Schatten
+    l=weg(t,[(3.5,-900,-1000,1300),(5.0,-1500,-700,1050),(7.9,1000,-1150,1350),(10.,1400,-1200,1350)]); d=1-.93*ss(t,8.35,9.12)
+    return frontal(t,x1(t),3.95,5.6,kurve(t,B1),0,0,l,kraft=1.12*d,amb=.46*d,scharf=600,kreuz=.32*(1-ss(t,4.1,5.2))+.16*puls(t,7.9,8.3,8.4,9.0))
 T4=[74,82,98,114,130]; X4=[1196,1124,1089,1048,1028]; Y4=[368,374,350,319,217]; B4=[252,232,209,186,162]
 def s3(t):                                                # Kreuz am Turm, Mann in der Luke
     x=74+(t-9.1)*17.5; X,Y,b=[float(np.interp(x,T4,q)) for q in (X4,Y4,B4)]; q=s5(t,9.2,11.8); o,ort=klip('k04').sicht(x,mix(1060,X+110,q),mix(500,Y+90,q),mix(1560,1080,q)); px,py,z=ort(X,Y)
@@ -141,28 +150,28 @@ def fokus(o,P,k,st=9.):                                  # Schaerfe liegt auf de
     for i in range(4): r=r+lv[i]*np.clip(1-np.abs(u-i),0,1)[...,None]
     return r
 def s5_(t):                                               # dieselbe Fahrt weiter: langsam heran, die Schaerfe wandert auf das Kreuz
-    x=98+(t-18.8)*6.4; kx,ky,kb=sp(C1,x); f=kb/42.7; q=s5(t,18.6,26.6); v=mix(620,kx+4*f,q); w=mix(360,ky+10*f,q)
-    o,ort=klip('k01').sicht(x,v,w,mix(1270,560,q)); X,Y,z=ort(kx,ky); X2,Y2,_=ort(*sp(C2,x)[:2]); r=s5(t,20.6,24.4)
-    o=fokus(o,(X+12*z,Y+10*z,mix(330,62,r)*z,mix(260,50,r)*z),ss(t,19.6,22.4),st=11)
-    return hervor(o,[(X,Y,kb*z*1.15,1),(X2,Y2,sp(C2,x)[2]*z*1.25,1-ss(t,19.0,20.4))],1.,dunkel=mix(.55,.36,r),licht=.45+.12*puls(t,24.1,24.6,25.0,25.6))
+    x=x5(t); kx,ky,kb,_=sm(x); q=s5(t,18.6,24.6); o,ort=klip('k01').sicht(x,mix(620,kx,q),mix(360,ky,q),kb*W/kurve(t,B2)); X,Y,z=ort(kx,ky); X2,Y2,_=ort(*sp(C2,x)[:2]); r=s5(t,20.6,24.4)
+    o=fokus(o,(X+12*z*(1-r),Y+10*z*(1-r),mix(330,50,r)*z,mix(260,42,r)*z),ss(t,19.6,22.4),st=11)
+    return hervor(o,[(X,Y,kb*z,1),(X2,Y2,sp(C2,x)[2]*z*1.25,1-ss(t,19.0,20.4))],1.,dunkel=mix(.55,.36,r),licht=.45*(1-.6*ss(t,25.0,25.6)))
 def s6(t):                                                # 40 x 40 cm
-    k=weg(t,[(25.3,-.62,.62,-.10,-60,40,4500),(28.2,-.32,.44,-.04,130,90,3800),(32.4,-.24,.30,-.02,180,105,3560)]); l=weg(t,[(25.3,-1700,-700,1200),(29,-1200,-1200,1500),(32.4,-700,-1250,1550)])
-    return zeile(stahl(*k,*l,kraft=1.75,mw=s5(t,29.75,30.6),mh=s5(t,28.2,29.05),th=ss(t,28.75,29.1),tw=ss(t,30.3,30.65),kreuz=.18*puls(t,25.9,26.6,27.6,28.3)),t,26.3,28.1,'PANZER II','TURM, VORDERSEITE')
+    l=weg(t,[(25.,-900,-1000,1300),(28.5,-1300,-1100,1400),(32.4,-700,-1250,1500)])
+    return zeile(frontal(t,x5(t),25.6,27.3,kurve(t,B2),180,105,l,kraft=1.45,scharf=600,mw=s5(t,29.75,30.6),mh=s5(t,28.2,29.05),th=ss(t,28.75,29.1),tw=ss(t,30.3,30.65),kreuz=.32*(1-ss(t,25.7,26.8))),t,26.5,28.1,'PANZER II','TURM, VORDERSEITE')
 def zoomweich(o,k,c=(.5,.5)):                             # Bewegungsunschaerfe zur Mitte
     k=float(k)
     if k<=0: return o
     a=o.copy(); n=16
     for i in range(1,n): z=1+k*i/n; a+=cv2.warpAffine(o,np.float32([[z,0,W*c[0]*(1-z)],[0,z,H*c[1]*(1-z)]]),(W,H),flags=1,borderMode=1)
     return a/n
-SZ=[(0,s1),(4.02,s2),(9.46,s3),(11.56,s3b),(14.98,s4),(18.80,s5_),(25.74,s6),(31.6,None)]
+SZ=[(0,s1),(3.98,s2),(9.46,s3),(11.56,s3b),(14.98,s4),(18.80,s5_),(25.62,s6),(31.6,None)]
 def rahmen(t):
     i=max(j for j in range(len(SZ)-1) if SZ[j][0]<=t+1e-6); o=SZ[i][1](t)
     def ueb(a,d): return kl((t-a+d/2)/d)
     for j in range(1,len(SZ)-1):                          # Uebergaenge
-        a,f=SZ[j]; art,d={1:('tauch',.62),2:('dunkel',.60),3:('reiss',.44),4:('weich',.70),5:('gleich',.0),6:('tauch',.56)}[j]
+        a,f=SZ[j]; art,d={1:('gleich_',.50),2:('dunkel',.60),3:('reiss',.44),4:('weich',.70),5:('gleich',.0),6:('gleich_',.50)}[j]
         if not a-d/2<t<a+d/2: continue
         A,B=(o,f(t)) if i<j else (SZ[j-1][1](t),o); p=ueb(a,d); q=p*p*(3-2*p)
-        if art=='tauch': A=zoomweich(A,.5*q); B=zoomweich(B,.35*(1-q)); o=A*(1-q)+B*q
+        if art=='gleich_': o=A*(1-q)+B*q
+        elif art=='tauch': A=zoomweich(A,.5*q); B=zoomweich(B,.35*(1-q)); o=A*(1-q)+B*q
         elif art=='dunkel': o=np.maximum(A*(1-q),B*q)
         elif art=='reiss': n=int(4+230*np.sin(np.pi*p)); f=lambda x,d:cv2.blur(np.roll(x,int(d*W*.18),1),(n*2+1,1)); o=f(A,-q)*(1-q)+f(B,1-q)*q
         elif art=='weich': s=1+26*np.sin(np.pi*p)*(d>.5); A=Gg(A,s) if s>3 else A; B=Gg(B,s) if s>3 else B; o=A*(1-q)+B*q
@@ -186,5 +195,6 @@ if __name__=='__main__':
         cv2.imwrite(sys.argv[2],np.vstack([np.hstack(R[i:i+sp_]) for i in range(0,len(R),sp_)]),[1,92])
     else:
         aus=sys.argv[2]; a,b=int(float(sys.argv[3])*25),int(round(float(sys.argv[4])*25)); d=aus+'.t'; os.makedirs(d,exist_ok=True); J=[(f'{d}/{n:05d}.mp4',n,min(b,n+25)) for n in range(a,b,25)]
-        with cx.Pool(4) as p: p.map(stueck,J,1)
+        be=[int(x) for x in sys.argv[5].split('-')] if len(sys.argv)>5 else [0,0]                       # vorhandene Stuecke dieser Bilder behalten
+        with cx.Pool(4) as p: p.map(stueck,[j for j in J if not be[0]<=j[1]<be[1]],1)
         open(d+'/l.txt','w').write(''.join(f"file '{j[0]}'\n" for j in J)); subprocess.run(['ffmpeg','-v','error','-y','-f','concat','-safe','0','-i',d+'/l.txt','-c','copy',aus],check=True); print('FERTIG')
