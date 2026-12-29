@@ -65,13 +65,12 @@ def rieseln(d=.9, seed=8, n=70):                                           # Erd
 
 # ------------------------------------------------------------------ Ablauf des Films
 UMGEBUNG = [  # von, bis, Stueck, Pegel (dB zum Mittel), hoch, tief, Seite von/nach, Drehzahl
-    (0, 4.3, 'fahrt', 1.5, 45, 6000, .3, -.1, lambda t: max(.6, 1 - max(0, t - .8) * .2)), (0, 3.6, 'kette', -5, 250, 4500, .4, -.2, None), (9.3, 11.7, 'fahrt', 0, 45, 5000, .5, .1, None), (11.4, 15.2, 'laut', 0, 45, 4500, .2, -.1, None),
-    (14.7, 25.75, 'rollt', 0, 45, 3800, 0, 0, None)]
+    (0, 4.2, 'fahrt', 1.5, 45, 6000, .3, -.1, None), (0, 3.8, 'kette', -5, 250, 4500, .4, -.2, None), (9.0, 11.6, 'fahrt', 0, 45, 5000, .5, .1, None), (11.3, 15.0, 'laut', 0, 45, 4500, .2, -.1, None),
+    (14.8, 18.9, 'tief', -5, 35, 500, 0, 0, None), (18.7, 23.6, 'rollt', 0, 45, 3800, .3, 0, None)]
 GERAEUSCH = [  # Zeit, Klang, Spitze (dBFS)
-    (1.02, lambda: wucht(1.4, 42, 2), -16), (3.62, lambda: sog(.42), -22), (4.02, lambda: wucht(1.2, 48, 5), -17), (9.10, lambda: sog(.36, 9), -25), (9.46, lambda: wucht(1.0, 46, 6), -19), (10.15, lambda: metall(520, 6, .5), -27),
-    (11.36, lambda: wisch(.42, 420, 2600, 2, -.8, .8), -21), (12.05, lambda: schuss(2, 900), -17), (16.72, lambda: wucht(.9, 50, 8), -20), (17.55, lambda: wucht(.9, 56, 9), -21),
-    
-    (24.34, lambda: wucht(1.1, 46, 5), -19), (25.36, lambda: sog(.4, 4), -24), (25.76, lambda: wucht(1.2, 42, 9), -17), (28.25, lambda: wisch(.7, 700, 3000, 13, 0, .5), -28), (29.05, lambda: klick(6), -24), (29.80, lambda: wisch(.7, 700, 3000, 14, -.4, .3), -28), (30.62, lambda: klick(7), -24)]
+    (1.02, lambda: wucht(1.4, 42, 2), -16), (3.58, lambda: sog(.42), -22), (3.98, lambda: wucht(1.2, 48, 5), -17), (8.62, lambda: wisch(.7, 260, 1700, 9, 0, 0), -20), (9.12, lambda: wucht(1.1, 46, 6), -17),
+    (11.26, lambda: wisch(.40, 420, 2600, 2, -.8, .8), -21), (12.62, lambda: schuss(2, 900), -18), (16.95, lambda: wucht(.9, 50, 8), -20), (18.50, lambda: sog(.36, 9), -24), (18.86, lambda: wucht(.9, 52, 4), -20),
+    (23.08, lambda: sog(.42, 4), -23), (23.50, lambda: wucht(1.2, 42, 9), -17), (24.36, lambda: metall(520, 6, .5), -26), (28.25, lambda: wisch(.7, 700, 3000, 13, 0, .5), -28), (29.05, lambda: klick(6), -24), (29.80, lambda: wisch(.7, 700, 3000, 14, -.4, .3), -28), (30.62, lambda: klick(7), -24)]
 MUSIK = [(0., 48.6, 102.42)]                                               # von, bis, Beginn im Musikstueck
 
 

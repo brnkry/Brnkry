@@ -3,6 +3,8 @@ python3 film.py b AUS.jpg SPALTEN t...  |  python3 film.py r AUS.mp4 von bis"""
 import sys,os,json,cv2,subprocess,numpy as np
 from multiprocessing import get_context
 from PIL import Image,ImageDraw,ImageFont
+sys.path.append(os.path.dirname(os.path.abspath(__file__))+'/../film')
+from foto import Foto
 SP='/tmp/claude-0/s/732440802147/scratchpad/'; NEU=SP+'bk/neu/'; HIER=os.path.dirname(os.path.abspath(__file__))
 W,H=1920,1080; cv2.setNumThreads(1)
 G=lambda x,s:cv2.GaussianBlur(x,(0,0),s)
@@ -42,8 +44,8 @@ class Klip:
         if k>.96: return s.F[i+1].astype('f4')/255
         f,g,m=s.fluss(i); yy,xx=np.mgrid[0:s.h,0:s.w].astype('f4'); a=cv2.remap(s.F[i],xx-f[...,0]*k,yy-f[...,1]*k,1,borderMode=1).astype('f4'); b=cv2.remap(s.F[i+1],xx-g[...,0]*(1-k),yy-g[...,1]*(1-k),1,borderMode=1).astype('f4')
         n=s.F[i+(k>.5)].astype('f4'); m=m[...,None]; return ((a*(1-k)+b*k)*m+n*(1-m))/255
-    def sicht(s,x,u,v,b):                                 # (u,v) Bildmitte in Quellpixeln, b sichtbare Breite
-        b=min(b,s.w); hb=b*9/16; u=kl(u,b/2,s.w-b/2); v=kl(v,hb/2,s.h-hb/2); z=W/b; A=np.float32([[z,0,W/2-u*z],[0,z,H/2-v*z]]); o=cv2.warpAffine(s.bild(x),A,(W,H),flags=2,borderMode=1)
+    def sicht(s,x,u,v,b,w_=0.):                                 # (u,v) Bildmitte in Quellpixeln, b sichtbare Breite
+        b=min(b,s.w); hb=b*9/16; u=kl(u,b/2,s.w-b/2); v=kl(v,hb/2,s.h-hb/2); z=W/b; A=np.float32([[z,0,W/2-u*z],[0,z,H/2-v*z]]); A=A if not w_ else (cv2.getRotationMatrix2D((W/2,H/2),float(np.degrees(w_)),1)@np.vstack([A,[0,0,1]])).astype('f4'); o=cv2.warpAffine(s.bild(x),A,(W,H),flags=2,borderMode=1)
         r=max(1.2,z*.8); o=np.clip(o+.45*(o-G(o,r)),0,1.2); return o,(lambda px,py:(W/2+(px-u)*z,H/2+(py-v)*z,z))
 K={}
 def klip(n):
@@ -71,10 +73,11 @@ def platte():
     return PL
 def rot(ax,ay,az):
     c,s=np.cos,np.sin; return np.array([[1,0,0],[0,c(ax),-s(ax)],[0,s(ax),c(ax)]])@np.array([[c(ay),0,s(ay)],[0,1,0],[-s(ay),0,c(ay)]])@np.array([[c(az),-s(az),0],[s(az),c(az),0],[0,0,1]])
-def stahl(ax,ay,az,ox,oy,z,lx,ly,lz,kraft=1.6,amb=.42,mw=0,mh=0,tw=0,th=0,scharf=330.,kreuz=0.):
+def stahl(ax,ay,az,ox,oy,z,lx,ly,lz,kraft=1.6,amb=.42,mw=0,mh=0,tw=0,th=0,scharf=330.,kreuz=0.,N=None):
     """Kamera schaut auf Plattenpunkt (Kreuzmitte+ox,+oy) aus Abstand z; Lampe lx,ly,lz relativ zur Kreuzmitte"""
     q=1.35; w,h=int(W*q),int(H*q); f=2200*q; r=rot(ax,ay,az); cx,cy=1920.,1440.
     Hm=np.array([[f,0,w/2],[0,f,h/2],[0,0,1.]])@np.column_stack([r[:,0],r[:,1],[0,0,z]])@np.array([[1,0,-cx-ox],[0,1,-cy-oy],[0,0,1.]])
+    if N is not None: C=np.array([[1,0,w/2],[0,1,h/2],[0,0,1.]]); S=np.eye(3); S[:2,:2]=N; Hm=C@S@np.linalg.inv(C)@Hm
     p=platte(); half=f/z<.62; e='2' if half else ''; M=Hm@np.diag([2.,2.,1.]) if half else Hm
     wp=lambda x:cv2.warpPerspective(x,M,(w,h),flags=1,borderMode=cv2.BORDER_REFLECT_101)
     n=(wp(p['n'+e]).astype('f4')-128)/127; A=(wp(p['A'+e]).astype('f4')/255)**2; MD=np.dstack([wp(p['MD'+e][...,:3]),wp(p['MD'+e][...,3:])]).astype('f4')/255; ao=MD[...,0]*1.2; kr=MD[...,1]; pa=MD[...,2]
@@ -117,57 +120,67 @@ def sp(P,x): return [float(np.interp(x,range(len(P)),P[:,c])) for c in range(3)]
 def sm(x): return [float(np.interp(x,range(145),M1[:,c])) for c in range(4)]
 def kurve(t,K):                                           # glatte Fahrt durch (t, Breite des Kreuzes auf dem Schirm)
     from scipy.interpolate import PchipInterpolator as P; a=np.array(K,float); return float(np.exp(P(a[:,0],np.log(a[:,1]))(kl(t,a[0,0],a[-1,0]))))
-B1=[(0,118),(.5,124),(1.6,190),(2.8,285),(3.5,430),(4.1,690),(4.7,800),(6.2,850),(8.4,900),(10.,930)]
-B2=[(18.8,88.6),(20.5,100),(22.5,150),(24.2,232),(25.0,330),(25.7,520),(26.3,600),(27.5,622),(29.,634),(32.4,655)]
-def x1(t): return 14+29*(1.35*(1-np.exp(-t/1.35))+.13*t)
-def x5(t): return min(143.9,98+(t-18.8)*6.4)
+B1=[(0,131),(1,180),(2,275),(3,430),(4.,650),(4.8,770),(6.5,840),(8.35,890),(8.75,790),(9.1,560),(9.5,400),(10.2,318),(11.8,285)]
+B2=[(18.6,150),(19.8,166),(21.2,205),(22.4,285),(23.2,420),(23.8,540),(24.6,600),(26.5,618),(29.,634),(32.4,655)]
+def x1(t): return 29*t                                    # alle Klips laufen in ihrem echten Tempo
+def x4(t): return 70+30*(t-9.0)
+def x5(t): return min(143.9,29*(t-18.62))
+A4={int(k):np.array(v) for k,v in json.load(open(HIER+'/spur04.json')).items()}
+def m4(x):                                                # Klip 04: Mitte des Kreuzes, Richtung und Laenge beider Balken (Pixel)
+    a=lambda i:np.hstack([A4[i][:,:2]@np.array([1130.,381])+A4[i][:,2],A4[i][:,:2]@np.array([230.,-23]),A4[i][:,:2]@np.array([24.,223])])
+    from scipy.interpolate import PchipInterpolator as P
+    if 'm4' not in PL4:
+        t=[62,66,70,74,78,82]; Q=[np.mean([a(i+d) for d in (-1,0,1)],0) for i in t]; e=Q[-1]
+        for i,cx,cy,b in ((98,1095,357,211),(114,1054,326,191),(130,1034,224,165),(138,1011,208,150),(149,990,172,140)): t.append(i); Q.append(np.hstack([[cx,cy],e[2:]*b/np.hypot(*e[2:4])]))
+        PL4['m4']=P(t,np.array(Q))
+    return PL4['m4'](kl(x,62,149))
+PL4={}
 def frontal(t,x,a,e,br,ox,oy,l,**k):                      # Stahlkreuz aufrecht; am Anfang geneigt wie auf dem Turm, dann richtet es sich auf
     _,_,b,h=sm(x); q=s5(t,a,e); return stahl(float(np.arccos(kl(h/b,.6,1)))*(1-q),0,0,ox*q,oy*q,2200*1240/br,*l,**k)
 def s1(t):                                                # Kolonne: heran an das weisse Kreuz, die Zeit wird langsamer
-    x=x1(t); kx,ky,kb,_=sm(x); q=s5(t,.15,2.7); b=kb*W/kurve(t,B1); o,ort=klip('k01').sicht(x,mix(600,kx,q),mix(380,ky,q),b); X,Y,z=ort(kx,ky); X2,Y2,_=ort(*sp(C2,x)[:2])
+    x=x1(t); kx,ky,kb,_=sm(x); q=s5(t,.1,2.6); b=kb*W/kurve(t,B1); o,ort=klip('k01').sicht(x,mix(600,kx,q),mix(380,ky,q),b); X,Y,z=ort(kx,ky); X2,Y2,_=ort(*sp(C2,x)[:2])
     o=fokus(o,(X,Y,kb*z*.95,kb*z*.8),ss(t,2.4,3.4),st=9); o=hervor(o,[(X,Y,kb*z,1)],ss(t,1.0,1.9),dunkel=.62,licht=.45*(1-.6*ss(t,3.3,4.0))); return zeile(o,t,.35,3.2,'POLEN','SEPTEMBER 1939')
-def s2(t):                                                # Kreuz auf Stahl: Licht streicht darueber, dann Schatten
-    l=weg(t,[(3.5,-900,-1000,1300),(5.0,-1500,-700,1050),(7.9,1000,-1150,1350),(10.,1400,-1200,1350)]); d=1-.93*ss(t,8.35,9.12)
-    return frontal(t,x1(t),3.95,5.6,kurve(t,B1),0,0,l,kraft=1.12*d,amb=.46*d,scharf=600,kreuz=.32*(1-ss(t,4.1,5.2))+.16*puls(t,7.9,8.3,8.4,9.0))
-T4=[74,82,98,114,130]; X4=[1196,1124,1089,1048,1028]; Y4=[368,374,350,319,217]; B4=[252,232,209,186,162]
-def s3(t):                                                # Kreuz am Turm, Mann in der Luke
-    x=74+(t-9.1)*17.5; X,Y,b=[float(np.interp(x,T4,q)) for q in (X4,Y4,B4)]; q=s5(t,9.2,11.8); o,ort=klip('k04').sicht(x,mix(1060,X+110,q),mix(500,Y+90,q),mix(1560,1080,q)); px,py,z=ort(X,Y)
-    return hervor(o,[(px,py,b*z*1.1,1)],ss(t,10.0,10.7),dunkel=.55,licht=.40)
+def s2(t):                                                # Kreuz auf Stahl: Licht streicht darueber; am Ende faehrt die Kamera schnell zurueck
+    l=weg(t,[(3.5,-900,-1000,1300),(5.0,-1500,-700,1050),(7.9,1000,-1150,1350),(10.,1400,-1200,1350)]); q=s5(t,8.45,9.1); N=None
+    if q>0: m=m4(x4(t)); b=np.hypot(m[2],m[3]); a=np.arctan2(m[3],m[2]); D=np.array([[np.cos(a),np.sin(a)],[-np.sin(a),np.cos(a)]]); N=np.eye(2)*(1-q)+D@np.column_stack([m[2:4],m[4:6]])/b*q
+    return frontal(t,x1(t),4.0,5.6,kurve(t,B1),0,0,l,kraft=1.12,amb=.46,scharf=600,N=N,kreuz=.32*(1-ss(t,4.1,5.2))+.16*puls(t,7.9,8.3,8.4,9.0)+.25*q)
+def s3(t):                                                # Kreuz mit der 8 am Turm, die Kamera weicht zurueck
+    x=x4(t); m=m4(x); b=float(np.hypot(m[2],m[3])); q=s5(t,9.2,10.9); o,ort=klip('k04').sicht(x,m[0]+30*q,m[1]+150*q,b*W/kurve(t,B1),float(np.arctan2(m[3],m[2]))*(1-s5(t,9.2,10.7))); X,Y,z=ort(m[0],m[1])
+    return hervor(o,[(X,Y,b*z*1.02,1)],1-ss(t,9.5,10.6),dunkel=.45,licht=.30)
 def s3b(t):                                               # Gefecht: der Panzer im Feld wird zum Ziel
-    x=30*(1.92+(t-11.2)*.48); q=s5(t,11.8,14.6); a=x/30; zx=float(np.interp(a,TX,TY1)); zy=float(np.interp(a,TX,TY2)); o,ort=klip('k07').sicht(x,mix(960,zx,q),mix(560,zy-20,q),mix(1700,960,q)); X,Y,z=ort(zx,zy+22); k=ss(t,13.0,13.6)
+    x=30*(t-11.17); q=s5(t,12.3,15.6); a=x/30; zx=float(np.interp(a,TX,TY1)); zy=float(np.interp(a,TX,TY2)); o,ort=klip('k07').sicht(x,mix(960,zx,q),mix(540,zy-20,q),mix(1900,1000,q)); X,Y,z=ort(zx,zy+22); k=ss(t,13.0,13.6)
     o=fokus(o,(X,Y,210*z,130*z),ss(t,12.7,14.0),st=9); f=np.exp(-(((XX-X)/(330*z))**2+((YY-Y)/(220*z))**2)); o=o*(1-.38*k*(1-f))[...,None]
     return o
 # Panzer im Feld (Quellsekunden -> Pixel 1920x1080)
 TX=[0,.44,1.5,1.8,2.0,2.2,2.4,2.6,2.9,3.1,3.3,3.5,3.9]; TY1=[405,575,570,585,705,925,1110,1170,1130,1130,1030,995,1000]; TY2=[570,600,665,645,610,625,640,660,640,640,640,645,665]
-def s4(t):                                                # von weitem zu sehen: ein Kreuz nach dem anderen leuchtet
-    x=48+(t-14.8)*12.2; o,ort=klip('k01').sicht(x,mix(560,620,s5(t,14.8,19.2)),360,mix(930,1270,s5(t,14.7,18.8))); P=[]
-    X,Y,z=ort(*sp(C1,x)[:2]); P.append((X,Y,sp(C1,x)[2]*z*1.15,ss(t,16.7,17.1)))
-    if x>76: X2,Y2,_=ort(*sp(C2,x)[:2]); P.append((X2,Y2,sp(C2,x)[2]*z*1.25,ss(t,17.5,17.9)))
-    return hervor(o,P,ss(t,16.6,17.5),dunkel=.55,licht=.5)
+FT={}
+def s4(t):                                                # Foto mit Tiefe: dunkelgrauer Panzer, das Kreuz ist schon von weitem zu sehen
+    if 'pz4' not in FT: FT['pz4']=Foto('pz4',(.46,.42,.96),(.315,.40,.40),tx=(120,-70),dol=(-.06,.24),fo=.5,un=(3,10),li=.15)
+    p=(t-14.7)/4.5; p=mix(p,s5(t,14.7,19.2),.55); o,_,ort=FT['pz4'].bild(p); X,Y,k=ort(.3005,.3925); b=.0345*FT['pz4'].w*k; return hervor(o,[(X,Y,b*1.1,1)],ss(t,16.5,17.4),dunkel=.55,licht=.5)
 def fokus(o,P,k,st=9.):                                  # Schaerfe liegt auf dem Ziel, alles andere wird weich; P = (x,y,Radius x,Radius y)
     if k<=0: return o
     d=np.sqrt(((XX-P[0])/P[2])**2+((YY-P[1])/P[3])**2); u=np.clip((d-1)/1.1,0,1); u=u*u*(3-2*u)*k*3; lv=[o,G(o,st*.28),Gg(o,st*.62,2),Gg(o,st*1.15,4)]; r=0
     for i in range(4): r=r+lv[i]*np.clip(1-np.abs(u-i),0,1)[...,None]
     return r
-def s5_(t):                                               # dieselbe Fahrt weiter: langsam heran, die Schaerfe wandert auf das Kreuz
-    x=x5(t); kx,ky,kb,_=sm(x); q=s5(t,18.6,24.6); o,ort=klip('k01').sicht(x,mix(620,kx,q),mix(360,ky,q),kb*W/kurve(t,B2)); X,Y,z=ort(kx,ky); X2,Y2,_=ort(*sp(C2,x)[:2]); r=s5(t,20.6,24.4)
-    o=fokus(o,(X+12*z*(1-r),Y+10*z*(1-r),mix(330,50,r)*z,mix(260,42,r)*z),ss(t,19.6,22.4),st=11)
-    return hervor(o,[(X,Y,kb*z,1),(X2,Y2,sp(C2,x)[2]*z*1.25,1-ss(t,19.0,20.4))],1.,dunkel=mix(.55,.36,r),licht=.45*(1-.6*ss(t,25.0,25.6)))
-def s6(t):                                                # 40 x 40 cm
-    l=weg(t,[(25.,-900,-1000,1300),(28.5,-1300,-1100,1400),(32.4,-700,-1250,1500)])
-    return zeile(frontal(t,x5(t),25.6,27.3,kurve(t,B2),180,105,l,kraft=1.45,scharf=600,mw=s5(t,29.75,30.6),mh=s5(t,28.2,29.05),th=ss(t,28.75,29.1),tw=ss(t,30.3,30.65),kreuz=.32*(1-ss(t,25.7,26.8))),t,26.5,28.1,'PANZER II','TURM, VORDERSEITE')
+def s5_(t):                                               # Kolonne in echtem Tempo: heran, die Schaerfe wandert auf das Kreuz, dann in den Stahl
+    x=x5(t); kx,ky,kb,_=sm(x); q=s5(t,18.8,22.4); o,ort=klip('k01').sicht(x,mix(620,kx,q),mix(360,ky,q),kb*W/kurve(t,B2)); X,Y,z=ort(kx,ky); X2,Y2,_=ort(*sp(C2,x)[:2]); r=s5(t,20.4,23.0); an=ss(t,19.7,20.6)
+    o=fokus(o,(X+12*z*(1-r),Y+10*z*(1-r),mix(330,58,r)*z,mix(260,48,r)*z),ss(t,20.4,22.4),st=10)
+    return hervor(o,[(X,Y,kb*z,1)],an,dunkel=mix(.50,.36,r),licht=.45*(1-.6*ss(t,23.0,23.6)))
+def s6(t):                                                # das Kreuz als Zielpunkt, dann 40 x 40 cm
+    l=weg(t,[(23.,-900,-1000,1300),(25.4,-300,-1200,1250),(28.5,-1300,-1100,1400),(32.4,-700,-1250,1500)])
+    return zeile(frontal(t,x5(t),23.6,25.2,kurve(t,B2),180*s5(t,25.2,27.6),105*s5(t,25.2,27.6),l,kraft=1.45,scharf=600,mw=s5(t,29.75,30.6),mh=s5(t,28.2,29.05),th=ss(t,28.75,29.1),tw=ss(t,30.3,30.65),kreuz=.32*(1-ss(t,23.7,24.2))+.42*puls(t,24.2,24.5,24.9,25.7)),t,26.2,28.1,'PANZER II','TURM, VORDERSEITE')
 def zoomweich(o,k,c=(.5,.5)):                             # Bewegungsunschaerfe zur Mitte
     k=float(k)
     if k<=0: return o
     a=o.copy(); n=16
     for i in range(1,n): z=1+k*i/n; a+=cv2.warpAffine(o,np.float32([[z,0,W*c[0]*(1-z)],[0,z,H*c[1]*(1-z)]]),(W,H),flags=1,borderMode=1)
     return a/n
-SZ=[(0,s1),(3.98,s2),(9.46,s3),(11.56,s3b),(14.98,s4),(18.80,s5_),(25.62,s6),(31.6,None)]
+SZ=[(0,s1),(3.98,s2),(9.12,s3),(11.44,s3b),(14.88,s4),(18.84,s5_),(23.48,s6),(31.6,None)]
 def rahmen(t):
     i=max(j for j in range(len(SZ)-1) if SZ[j][0]<=t+1e-6); o=SZ[i][1](t)
     def ueb(a,d): return kl((t-a+d/2)/d)
     for j in range(1,len(SZ)-1):                          # Uebergaenge
-        a,f=SZ[j]; art,d={1:('gleich_',.50),2:('dunkel',.60),3:('reiss',.44),4:('weich',.70),5:('gleich',.0),6:('gleich_',.50)}[j]
+        a,f=SZ[j]; art,d={1:('gleich_',.50),2:('gleich_',.32),3:('reiss',.40),4:('weich',.44),5:('tauch',.44),6:('gleich_',.24)}[j]
         if not a-d/2<t<a+d/2: continue
         A,B=(o,f(t)) if i<j else (SZ[j-1][1](t),o); p=ueb(a,d); q=p*p*(3-2*p)
         if art=='gleich_': o=A*(1-q)+B*q
