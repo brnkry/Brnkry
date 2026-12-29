@@ -37,7 +37,7 @@ Für die eigenen Flugzeuge reichte das Kreuz nicht. Aus der Luft war es an der S
 
 Besonders wichtig wurde das Kreuz auf erbeuteten Panzern. Ein sowjetischer T-34 in deutscher Hand sah aus wie jeder andere T-34. Viele Schützen achteten zuerst auf die Form, nicht auf das Zeichen. Darum malten die Besatzungen das Kreuz dort oft besonders groß. Es sagte nicht, wo der Panzer gebaut wurde, sondern wer darin saß.
 
-Nach dem Krieg kehrte das Balkenkreuz nicht zurück. Die Bundeswehr wählte 1956 wieder das Kreuz mit den geschwungenen Armen, schwarz mit weißem Rand. Ihre Fahrzeuge tragen es bis heute. Das Balkenkreuz blieb ein Kompromiss. Die eigenen Leute sollten es sehen, der Gegner möglichst nicht.
+Nach dem Krieg kehrte das Balkenkreuz nicht zurück. Die Bundeswehr wählte 1956 wieder das Kreuz mit den geschwungenen Armen, schwarz mit weißem Rand. Ihre Fahrzeuge tragen es bis heute. Das Balkenkreuz blieb ein Kompromiss. Die eigenen Leute sollten es sehen, der Gegner möglichst nicht. Wenn ihr mehr solcher Geschichten sehen wollt, abonniert Chronik der Macht und vergesst nicht, dem Video ein Like zu geben.
 
 ## Senaryo (Türkçe)
 Polonya, Eylül 1939. Alman tankçılar kendi tanklarına çamur sürüyor. Tankı saklamak için değil, üzerindeki beyaz haçı saklamak için. Oysa onları koruması gereken tam da bu haçtı.
@@ -58,7 +58,7 @@ Kendi uçakları için haç yetmiyordu. Tankın yanındaki haç havadan zor gör
 
 Haç en çok ele geçirilen tanklarda önem kazandı. Alman elindeki bir Sovyet T-34'ü öteki T-34'lerden farksızdı. Birçok nişancı işarete değil, önce şekle bakıyordu. Bu yüzden mürettebat haçı oraya çoğu kez özellikle büyük boyadı. Haç tankın nerede yapıldığını değil, içinde kimin oturduğunu söylüyordu.
 
-Savaştan sonra Balkenkreuz geri dönmedi. Bundeswehr 1956'da yine kolları kavisli haçı seçti, siyah ve beyaz kenarlı. Araçları onu bugün de taşıyor. Balkenkreuz bir uzlaşma olarak kaldı. Kendi askeri görmeli, düşman ise olabildiğince görmemeliydi.
+Savaştan sonra Balkenkreuz geri dönmedi. Bundeswehr 1956'da yine kolları kavisli haçı seçti, siyah ve beyaz kenarlı. Araçları onu bugün de taşıyor. Balkenkreuz bir uzlaşma olarak kaldı. Kendi askeri görmeli, düşman ise olabildiğince görmemeliydi. Böyle hikâyelerden daha fazlasını görmek istiyorsanız Chronik der Macht'a abone olun ve videoyu beğenmeyi unutmayın.
 
 ## Bilgi kontrolü
 | Bilgi | Durum | Kaynak |
