@@ -21,7 +21,7 @@ Haç kendi askerini korumak için boyandı, ama düşmana nişan noktası oldu. 
 ## Senaryo (Almanca)
 Polen, September 1939. Deutsche Panzersoldaten beschmieren ihren eigenen Panzer mit Schlamm. Nicht um den Panzer zu verstecken, sondern das weiße Kreuz darauf. Dabei sollte genau dieses Kreuz sie schützen.
 
-Vor dem Krieg tragen deutsche Panzer meist kein solches Zeichen. Bei Manövern ist es nicht nötig, denn einen echten Gegner gibt es dort nicht. Das ändert sich im Sommer 1939. Am 13. Juli, sieben Wochen vor dem Überfall auf Polen, ordnet das Heer an, dass alle gepanzerten Fahrzeuge ein weißes Kreuz tragen müssen. Der Grund ist einfach. Im Staub und im Rauch eines Gefechts bleiben oft nur Sekunden, um Freund und Feind zu unterscheiden. Wer das Kreuz erkennt, soll nicht auf die eigenen Leute schießen. Ein Panzerfahrzeug ohne Kreuz soll als feindlich gelten.
+Vor dem Krieg tragen deutsche Panzer meist kein solches Zeichen. Bei Manövern ist es nicht nötig, denn einen echten Gegner gibt es dort nicht. Das ändert sich im Sommer 1939. Im Juli, keine zwei Monate vor dem Überfall auf Polen, ordnet das Heer an, dass alle gepanzerten Fahrzeuge ein weißes Kreuz tragen müssen. Der Grund ist einfach. Im Staub und im Rauch eines Gefechts bleiben oft nur Sekunden, um Freund und Feind zu unterscheiden. Wer das Kreuz erkennt, soll nicht auf die eigenen Leute schießen. Fahrzeuge ohne Kreuz, so wird berichtet, sollten sogar als feindlich gelten.
 
 Der Befehl legt genau fest, wo das Kreuz sitzt und wie groß es ist. Vorn am Turm eines Panzer II sind es vierzig mal vierzig Zentimeter. Warum das Heer ein ganz weißes Kreuz wählt, ist bis heute nicht sicher geklärt.
 
@@ -31,9 +31,9 @@ Viele Besatzungen warten nicht auf einen neuen Befehl. Manche verschmieren das K
 
 Im Oktober 1939, kurz nach dem Feldzug, reagiert die Führung. Das Kreuz verschwindet von der Vorderseite. Denn vorn steht im Gefecht meist der Gegner, nicht der eigene Nachbar. An den Seiten und am Heck bleibt es, aber kleiner und unauffälliger. Statt einer weißen Fläche gibt es nun ein schwarzes Kreuz mit schmalen weißen Winkeln. Manchmal fehlt auch das Schwarz, und in der Mitte ist nur die Farbe des Panzers zu sehen. Diese Form bleibt bis 1945, in vielen Größen und Varianten.
 
-Das Zeichen selbst ist älter als der Zweite Weltkrieg. Es heißt Balkenkreuz, und mit dem Balkan hat das nichts zu tun. Gemeint sind gerade Balken. Im Ersten Weltkrieg tragen deutsche Flugzeuge zuerst ein Kreuz mit geschwungenen Armen, ähnlich dem Eisernen Kreuz. Im März 1918 kommt der Befehl zum Wechsel. Das neue Kreuz ist schwarz, gerade und weiß umrandet, damit man es besser erkennt. Später im selben Jahr erscheint es auch auf Panzern. Es war kein Parteizeichen, sondern ein militärisches Kennzeichen. Ab 1939 stand es zugleich auf den Fahrzeugen, mit denen Deutschland seine Nachbarn überfiel.
+Das Zeichen selbst ist älter als der Zweite Weltkrieg. Es heißt Balkenkreuz, und mit dem Balkan hat das nichts zu tun. Gemeint sind gerade Balken. Im Ersten Weltkrieg tragen deutsche Flugzeuge zuerst ein Kreuz mit geschwungenen Armen, ähnlich dem Eisernen Kreuz. Im März 1918 kommt der Befehl zum Wechsel. Das neue Kreuz ist schwarz, gerade und weiß umrandet, damit man es besser erkennt. Auch einige deutsche Panzer tragen damals schon ein gerades Kreuz. Es war kein Parteizeichen, sondern ein militärisches Kennzeichen. Ab 1939 stand es zugleich auf den Fahrzeugen, mit denen Deutschland seine Nachbarn überfiel.
 
-Für die eigenen Flugzeuge reichte das Kreuz nicht. Aus der Luft war es an der Seite eines Panzers kaum zu sehen. Deshalb sollten die Panzer schon 1939 ein weißes Rechteck auf dem Heck tragen, einen Meter breit und einen halben Meter hoch. Später legten Besatzungen auch Flaggen über das Fahrzeug.
+Für die eigenen Flugzeuge reichte das Kreuz nicht. Aus der Luft war es an der Seite eines Panzers kaum zu sehen. Deshalb gab es schon 1939 ein eigenes Zeichen für die Flieger, hinten auf der Motorabdeckung. Später legten Besatzungen auch Flaggen über das Fahrzeug.
 
 Besonders wichtig wurde das Kreuz auf erbeuteten Panzern. Ein sowjetischer T-34 in deutscher Hand sah aus wie jeder andere T-34. Viele Schützen achteten zuerst auf die Form, nicht auf das Zeichen. Darum malten die Besatzungen das Kreuz dort oft besonders groß. Es sagte nicht, wo der Panzer gebaut wurde, sondern wer darin saß.
 
@@ -42,7 +42,7 @@ Nach dem Krieg kehrte das Balkenkreuz nicht zurück. Die Bundeswehr wählte 1956
 ## Senaryo (Türkçe)
 Polonya, Eylül 1939. Alman tankçılar kendi tanklarına çamur sürüyor. Tankı saklamak için değil, üzerindeki beyaz haçı saklamak için. Oysa onları koruması gereken tam da bu haçtı.
 
-Savaştan önce Alman tanklarında çoğunlukla böyle bir işaret yoktur. Tatbikatta gerekmez, çünkü orada gerçek düşman yoktur. Bu, 1939 yazında değişir. 13 Temmuz'da, Polonya'ya saldırıdan yedi hafta önce, ordu bütün zırhlı araçların beyaz haç taşımasını emreder. Sebep basittir. Çatışmanın tozunda ve dumanında dostu düşmandan ayırmak için çoğu kez yalnızca saniyeler vardır. Haçı tanıyan, kendi askerine ateş etmesin istenir. Haçsız zırhlı araç düşman sayılacaktır.
+Savaştan önce Alman tanklarında çoğunlukla böyle bir işaret yoktur. Tatbikatta gerekmez, çünkü orada gerçek düşman yoktur. Bu, 1939 yazında değişir. Temmuz'da, Polonya'ya saldırıya iki aydan az kala, ordu bütün zırhlı araçların beyaz haç taşımasını emreder. Sebep basittir. Çatışmanın tozunda ve dumanında dostu düşmandan ayırmak için çoğu kez yalnızca saniyeler vardır. Haçı tanıyan, kendi askerine ateş etmesin istenir. Aktarıldığına göre haçsız araçlar düşman bile sayılacaktı.
 
 Emir haçın yerini ve büyüklüğünü ayrıntılı belirler. Panzer II kulesinin önünde kırka kırk santimetredir. Ordunun neden bembeyaz bir haç seçtiği bugün bile kesin bilinmiyor.
 
@@ -52,9 +52,9 @@ Birçok mürettebat yeni emri beklemez. Kimi haçı çamurla kapatır. Kimi boya
 
 Ekim 1939'da, seferin hemen ardından komuta tepki verir. Haç ön taraftan kalkar. Çünkü çatışmada önde çoğunlukla düşman vardır, yandaki kendi tankı değil. Yanlarda ve arkada kalır, ama daha küçük ve daha az göze batan haliyle. Beyaz yüzeyin yerini ince beyaz köşeli siyah bir haç alır. Bazen siyah da yoktur, ortada yalnızca tankın rengi görünür. Bu biçim, birçok boyda ve çeşitte, 1945'e kadar kalır.
 
-İşaretin kendisi İkinci Dünya Savaşı'ndan eskidir. Adı Balkenkreuz'dur ve Balkanlarla ilgisi yoktur. Düz kirişler kastedilir. Birinci Dünya Savaşı'nda Alman uçakları önce Demir Haç'a benzeyen, kolları kavisli bir haç taşır. Mart 1918'de değişim emri gelir. Yeni haç siyah, düz ve beyaz kenarlıdır, daha kolay tanınsın diye. Aynı yılın ilerleyen aylarında tanklarda da görülür. Parti işareti değil, askeri bir tanıtma işaretiydi. 1939'dan sonra ise Almanya'nın komşularına saldırdığı araçların üzerindeydi.
+İşaretin kendisi İkinci Dünya Savaşı'ndan eskidir. Adı Balkenkreuz'dur ve Balkanlarla ilgisi yoktur. Düz kirişler kastedilir. Birinci Dünya Savaşı'nda Alman uçakları önce Demir Haç'a benzeyen, kolları kavisli bir haç taşır. Mart 1918'de değişim emri gelir. Yeni haç siyah, düz ve beyaz kenarlıdır, daha kolay tanınsın diye. O dönemde bazı Alman tanklarında da düz haç vardır. Parti işareti değil, askeri bir tanıtma işaretiydi. 1939'dan sonra ise Almanya'nın komşularına saldırdığı araçların üzerindeydi.
 
-Kendi uçakları için haç yetmiyordu. Tankın yanındaki haç havadan zor görünüyordu. Bu yüzden tankların daha 1939'da arka kısımda bir metre eninde, yarım metre boyunda beyaz bir dikdörtgen taşıması istendi. Sonraları mürettebat aracın üzerine bayrak da serdi.
+Kendi uçakları için haç yetmiyordu. Tankın yanındaki haç havadan zor görünüyordu. Bu yüzden daha 1939'da uçaklar için ayrı bir işaret vardı, arkada motor kapağının üstünde. Sonraları mürettebat aracın üzerine bayrak da serdi.
 
 Haç en çok ele geçirilen tanklarda önem kazandı. Alman elindeki bir Sovyet T-34'ü öteki T-34'lerden farksızdı. Birçok nişancı işarete değil, önce şekle bakıyordu. Bu yüzden mürettebat haçı oraya çoğu kez özellikle büyük boyadı. Haç tankın nerede yapıldığını değil, içinde kimin oturduğunu söylüyordu.
 
@@ -91,3 +91,9 @@ Sıra: görsel listesi Boran'a → ses (yalnız onayla) → ilk 15 saniye göste
 7. Tankın üstüne bayrak serilmiş ya da arkasında beyaz dikdörtgen
 8. Bugünkü Alman ordusunun tankı, kavisli haçlı (Leopard)
 Bizden: Polonya 1939 film arşivi (hafta 1 ila 3), dönemin kitap sayfaları (archive.org).
+
+## İkinci bilgi kontrolü (29.12.2026)
+Metinden çıkan kesin olmayanlar: 13 Temmuz günü (başka kaynak 21 Temmuz diyor), dikdörtgenin ölçüsü, "yılın ikinci yarısında tanklarda". "Düşman sayılır" cümlesi "so wird berichtet" ile yumuşatıldı. 1939 ayrıntılarının ana kaynağı panzernet.net (sayfa okundu): Temmuz emri, 40 x 40 cm, çamur, kazıma, sarı ya da gri boya, küçük haç, Ekim kuralı. 1956: gesetze-im-internet.de (1.10.1956) ve bundeswehr.de.
+Film: archive.org `FB-48` (War Dept Film Bulletin 48, Public Domain Mark, 1280x720, 20:25).
+FB-48 kullanılabilir yerler: 0:42 zırhlı araçta beyaz haç yakın; 1:00 ila 1:20 yol boyunca beyaz haçlı tank kolu (açılış adayı); 2:54 beyaz haçlı telsizli zırhlı; 3:36 tanklar arazide; 11:18 ila 11:24 uçakta haç ("2+"); 16:30 yanan şehirde tank. 11:30'da kuyrukta gamalı haç var, kullanılmaz.
+Boran (29.12.2026): filmde gerçek video parçaları da olacak (1080p aranıyor); son videoların izlenme analizlerini gönderecek, senaryo ona göre son halini alır. Ses onaylanmadı.
