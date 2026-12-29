@@ -145,5 +145,21 @@ Süreler harf sayısından hesaplandı (toplam yaklaşık 5:07), ses gelince kes
 | 111-adc-3853 | 6:47 | ele geçirilen zırhlı araç, haç | NARA |
 Kullanılmaz: sturmpanzerwagena7v1918 (A7V, üzerinde Bundeswehr logosu, izin belirtilmemiş). 44362'de 12:22 ila 12:39 arasında gamalı haçlı standart var, alınmaz.
 
+## Değişiklik (Boran, 29.12.2026): kitap sayfası çok az, fotoğraf ve 3D ağırlıklı
+Kitap sayfası sahneleri çıkarıldı. Yerlerine 3D fotoğraf sahneleri (`narben/kod/film4/motor.py`) ve kendi 3D çizimlerimiz gelir. Bütün siyah beyaz fotoğraf ve klipleri Boran renklendirir, promptlar `KLIP_PROMPTLARI.md` içinde tek tek hazır.
+| Bölüm | Fotoğraf | Kaynak ve hak |
+|---|---|---|
+| 1 | F8 haça çamur süren eller, üretilecek, filmde NACHGESTELLT yazılır | fotoğraf bulunamadı |
+| 6 | F1 Halberstadt 15342/17, düz haç | awm.gov.au P10221.017, telifsiz |
+| 6 | F5 A7V Elfriede, eski kavisli haç | awm.gov.au E02369 |
+| 6 | F2 A7V Gretchen, düz haç, Ekim 1918 | awm.gov.au H13461, telifsiz |
+| 6 | F4 A7V Mephisto | awm.gov.au E02876, telifsiz |
+| 6 | F3 ele geçirilen Mark IV, kavisli haç | awm.gov.au P02882.015, telifsiz |
+| 9 | 17 numaralı klip: 613, arka kapakta açık renk örtü. Bayrak olduğu görülmüyor, öyle denmez | 44317.9, 1:05, CC0 |
+| 10 | haçlı T-34 | Boran indirecek: commons.wikimedia.org/wiki/File:T-34_german.jpg |
+| 12 | F6 Tiger 121, Tunus 1943. 131 DEĞİL; 131'in rakamları 3D çizim olur | awm.gov.au MEC0003, telifsiz |
+| 13 | F7 Leopard 2, kavisli haç, Grafenwöhr 2011 | dvidshub.net/image/496514 |
+Avustralya Savaş Müzesi fotoğrafları için açıklamada "Australian War Memorial" ve numaralar yazılır. Fotoğraflar 640 piksel, daha büyüğü ücretli.
+
 ## Boran'ın boyadığı klip (01), kontrol
 Kayma yok (fark en çok 3 piksel), hız ve kare sayısı aynı, haçlar doğru. Hatalar: 4,3. saniyeden sonra sol üstte motosikletler küçük araçlara dönüşmüş; sol üst çimen fazla yeşil; gölgeler hafif mavi. Çözüm: yalnız ilk 4 saniye kullanılır, yeşil kısılır. Açılış denemesi: `kod/giris.py`.
