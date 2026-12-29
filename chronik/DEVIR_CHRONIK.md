@@ -86,6 +86,14 @@ Klasör `chronik/narben/`. Metin `script_{de,en,es,pt,tr}.txt`, yükleme paketi 
 - Ders: ayrı kare sayısını filmde ölç (480 px, fark < .35 x çevre = tekrar kare); arka planda `pgrep -f` ile bekleyen döngü kendini bulur, kullanma.
 - Sırada: Boran'ın notları, sonra Balkenkreuz (`balkenkreuz/KURGU_TASLAK.md`) ve portre serisi (`portraets/STIL_PLAN.md`).
 
+## Otto Carius (CDM, 9:16, 2:07): foto filmi, sessiz sürüm (29.12.2026)
+Senaryo `portraets/CARIUS_SENARYO.md` (v3), kullanılan fotoğraflar ve hak durumu `portraets/CARIUS_FOTOS.md`, kod `portraets/kod/kino/` (sahneler `f1.py` ile `f4.py`, zaman çizelgesi `ablauf.py`, ses `ton.py`) ve `portraets/kod/foto/` (fotoğraf hazırlama).
+- Boran'ın isteği: yalnız gerçek fotoğraflar, 2.5D, film gibi, sinematik geçişler. **Bilgisayar yapımı insan ya da tank modeli YOK** ("manken gibi kötü durmuşlar"). Eski CG modülleri (`mensch, tiger, wald3d, s01, s02, s04, s09`) kullanılmaz.
+- Akış: fotoğraf → `gross.py` (büyütme) → `ab.py` (renk) → elle çizilen ya da SAM maskeleri (`plan.py`) → LaMa ile arka plan tamamlama → derinlik → `bau.py NAME` (`.npz` katmanlar) → `kino/foto.py` gerçek 3D kamera. Film: `voll2.sh 0 3804 4`, birleştirme `misch.sh`.
+- Yüzler: büyütme ağı düşük çözünürlüklü yüzü "çizim" gibi yapar. `esr` .3 ile .5 arası ve `natur=[(x,y,rx,ry)]` ile yüzler orijinalden alınır. Kötü yüzler siluet ya da netlik dışı gösterilir.
+- Fotoğraf kenarı: siyah çerçeve çizgisi `rahmen=`, toz ve saç `fleck=`, eksik kenar `ext=` ile giderilir. Teslimden önce her sahneden bir kare tam boyda incelenir; küçük panoda bu kusurlar görünmüyor.
+- Zamanlama tahmini cümle sürelerine göre. Seslendirme (yaklaşık 1.700 kredi) Boran'ın onayını bekliyor; ses gelince kelime zamanları yeniden bağlanır.
+
 ## Sıradaki işler (Narben'den sonra)
 - Balkenkreuz uzun videosu: `balkenkreuz/KURGU_TASLAK.md` (senaryo v1 DE + TR, bilgi kontrolü). Boran onayı bekliyor.
 - Renkli portre serisi, sinematik 3D, altyazısız, 4 dil: `portraets/STIL_PLAN.md`. İlk örnek Hans Philipp, Narben bitince.
