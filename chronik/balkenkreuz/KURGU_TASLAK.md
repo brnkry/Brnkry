@@ -113,3 +113,37 @@ v2'ye eklenenler ve kaynakları:
 | Tank numarası, 131, R, komutan tankını gizleme | tankmuseum.org/article/why-tiger-131, panzernet.net |
 Örnek videoda olup bizde olmayan: 13 Temmuz, 12 Ekim günleri (tek kaynak, gün tartışmalı) ve tümen işaretleri. Örnekte olmayan, bizde olan: Chémery, T-34'e ateş, ABD yıldızı, 131'in okunuşu, İngiliz ganimet tankları.
 Sonradan eklenen: beyaz rengin tahmini sebebi ve karşı kanıt (panzernet.net), A7V adları (panzernet.net), 131'in rakamlarının 2001'de düzeltilmesi (tankmuseum.org).
+
+# Kurgu planı (29.12.2026, geçerli)
+Süreler harf sayısından hesaplandı (toplam yaklaşık 5:07), ses gelince kesinleşir. Klip numaraları `balkenkreuz_klipler/` adlarıyla aynı. "Çizim" = kendi 3D çizimimiz. Aynı görüntü iki kez kullanılmaz, aynı geçiş art arda gelmez.
+| Bölüm | Görüntü sırası | Geçiş | Eksik |
+|---|---|---|---|
+| 1 Kanca | 01 renkli tank kolu: haça yaklaşma, haç öne çıkar, haçın içinden dalış; 02 zırhlı araçta haç; çamurlu haç yakın plan | haçın içinden dalış, sonra ışık | **çamurlu haç** |
+| 2 Hedef olan haç | 03 Panzer IV; FB-48 tank kolu (0:48); nişan bakışı 07'nin benzeri çizim; kule önünde 40 x 40 cm ölçüsü çizim | duman, odak | yok |
+| 3 Çamur, kazıma, gri | FB-48 mürettebat tank temizliyor (8:14); 04 ortası koyu haç; aynı haçın dört hali çizim | ışık, kayma | yok |
+| 4 Emir | 44381.2 kalkan tanklar (6:37); duman ve toz FB-48 (3:24); 44381.2 yanan kasaba (2:06) | duman | yok |
+| 5 Neden beyaz | FB-48 havadan görüntü (12:02); beyaz ve siyah haç yan yana çizim | odak, dalış | yok |
+| 6 1918 | uçakta kavisli ve düz haç; A7V; ele geçirilen İngiliz tankı; kitap sayfası | dalış, kayma | **1918 uçağı, haçlı 1918 tankı** |
+| 7 Adı | haç çizimi: düz kirişler, tek yazı BALKENKREUZ | ışık | yok |
+| 8 Yeni kural | 05 numara 114; 06 numara 625; açık haç: 44317.9 numara 324 (2:24); eski ve yeni haç çizim | kayma, odak | yok |
+| 9 Hava | 08 Stukalar; 44381.3 pike ve kokpit (7:35); arka kapakta işaret 01'in son karesi değil, FB-48 (1:10); harita Chémery | dalış, duman | **tankın üstünde bayrak** |
+| 10 Ganimet T-34 | T-34 büyük haçlı; 09 Doğu cephesi; 16 ele geçirilmiş zırhlı | odak, ışık | **haçlı T-34** |
+| 11 Yıldız | 12 düz yıldız; 10 daire içinde yıldız; 11 kum torbalarının arkasında kalan işaretler | kayma, dalış | yok |
+| 12 Numaralar | 13 ve 14 numara 300; 15 kule numarası; kitap sayfası; 131'in açılımı çizim | sayfa, odak | **Tiger 131** |
+| 13 Bugün | Leopard, kavisli haç; iki haç yan yana; sakin kapanış tank kolu FB-48 (0:18) | ışık | **Leopard** |
+| 14 Kapanış | 44317.9 kırda tanklar (2:52), yavaş uzaklaşma | duman | yok |
+
+## Yeni bulunan filmler
+| Film | Yer | Ne var | Hak |
+|---|---|---|---|
+| gov.archives.arc.44317.9 (Sieg im Westen, 1940) | 2:24, 2:27, 3:34, 4:05 | siyah, açık haç; 324, 114, 625, 322 | CC0 |
+| gov.archives.arc.44381.2 | 6:37 ila 7:20 | Pz I ve II, kule arkasında ortası koyu haç | CC0 |
+| gov.archives.arc.44362 (Wochenschau, 1944) | 12:39 ila 13:15 | Königstiger, 300 ve 314 | CC0 |
+| 428-npc-10661 | 8:43 | haç ve 2 numara | NARA |
+| 111-adc-4218 | 7:06 ila 7:52 | Sherman: daireli yıldız, kapalı, düz yıldız | NARA |
+| 111-adc-2573 | 3:55 | ele geçirilen Panther, kule numarası | NARA |
+| 111-adc-3853 | 6:47 | ele geçirilen zırhlı araç, haç | NARA |
+Kullanılmaz: sturmpanzerwagena7v1918 (A7V, üzerinde Bundeswehr logosu, izin belirtilmemiş). 44362'de 12:22 ila 12:39 arasında gamalı haçlı standart var, alınmaz.
+
+## Boran'ın boyadığı klip (01), kontrol
+Kayma yok (fark en çok 3 piksel), hız ve kare sayısı aynı, haçlar doğru. Hatalar: 4,3. saniyeden sonra sol üstte motosikletler küçük araçlara dönüşmüş; sol üst çimen fazla yeşil; gölgeler hafif mavi. Çözüm: yalnız ilk 4 saniye kullanılır, yeşil kısılır. Açılış denemesi: `kod/giris.py`.
