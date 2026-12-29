@@ -62,10 +62,10 @@ RADB=[('krad',.900,.857,.106,.118),('krad',.100,.893,.096,.106)]
 def fahrt(z,t):
     """Beiwagengespann in voller Fahrt: vom drehenden Vorderrad hinauf zu den Schattenrissen vor dem brennenden Dorf"""
     F=Foto('beiwagen'); q=F.q(.49,.46,'krad'); s=t-75.52; g=mix(.52,1.,ss(75.75,76.5,t))
-    K=weg(F,[(75.3,(.820,.775,.40,-.09,.0,.0,.06)),(75.85,(.800,.750,.44,-.04,.0,.0,.035)),(77.0,(.605,.545,.74,-.02,-.03,.02,.0)),(79.3,(.590,.530,.78,.04,-.05,.03,-.015))],'krad',q,hand=1.0,s=231.,f=2.6)
+    K=weg(F,[(75.3,(.820,.775,.40,-.09,.0,.0,.06)),(75.85,(.800,.750,.44,-.04,.0,.0,.035)),(77.0,(.690,.585,.74,-.02,-.03,.02,.0)),(79.3,(.680,.570,.78,.04,-.05,.03,-.015))],'krad',q,hand=1.0,s=231.,f=2.6)
     je=(0,.0045*math.sin(t*47)+.003*math.sin(t*71),0); D=.16-.115*s; k=cam(z,K,t,[rl((-.35,.25,1.),(.9*g,.72*g,.46*g))]); F.hinten(hell=.9,klar=.5,ton=(1.10,1.,.80))
     F(fl=t/5.,rad=RADB,rph=-t*21.,krw=.95,vor=0,eb={'hg':dict(je=(D,0,0),hell=mix(.62,1.05,g),klar=mix(.6,.42,g),ton=(1.16,1.,.70),fern=(1.1,6.,.70*g+.15,.86)),'krad':dict(je=je,hell=.80,klar=.7,ton=(1.05,1.,.88),sil=.86*g,silf=(.016,.012,.008)),'gabel':dict(je=je,hell=.80,klar=.7,ton=(1.05,1.,.88),sil=.86*g,silf=(.016,.012,.008))})
-    teilchen(520,(3.0,2.2,2.6),mitte=tuple(k.p+k.w*1.5),vel=(-3.2,.12,.2),gr=.0055,streu=.8,farbe=(1.,.90,.70),hell=.75,basis=.5,fok=1.6,blende=9,maxc=16,wirbel=.25,saat=8,nah=.2)
+    teilchen(360,(3.4,2.4,2.6),mitte=tuple(k.p+k.w*2.6),vel=(-1.5,.10,.2),gr=.0032,streu=.8,farbe=(1.,.90,.70),hell=.55,basis=.4,fok=1.9,blende=5,maxc=8,wirbel=.25,saat=8,nah=1.3)   # nur ferner Staub: nahe Teilchen wurden zu Balken
     return dict(fok=float(np.linalg.norm(F.ort(.49,.46,'krad')-k.p))*mix(.72,.90,g),blende=mix(8,22,g),maxc=mix(15,30,g),grenze=240)
 MB=[(.452,.408),(.585,.40),(.375,.43),(.525,.385),(.640,.415),(.435,.41)]
 def ruinen(z,t):
@@ -77,7 +77,7 @@ def ruinen(z,t):
         a=t-x0; P=F.ort(x,y,'hg')*.985
         if 0<=a<.32: B.append((P,a)); L.append(pnl(P+[0,.04,.10],.55,tuple(5.*math.exp(-a*22)*c for c in (1.,.80,.56))))
     h=ss(78.9,80.3,t); d=(1.-.06*n)*(1-.9*ss(82.4,83.25,t)); k=cam(z,K,t,L); T=(mix(1.08,.98,h),1.,mix(.84,1.02,h)); e=dict(hell=mix(.86,.62,h)*d,klar=mix(.80,.44,h),ton=T,fern=(1.6,9.,.50,mix(.60,.34,h)*d)); F.hinten(hell=.6*d,klar=.4,ton=T); F(eb={x:e for x in F.namen},gam=mix(1.,1.10,h))
-    teilchen(260,(3.4,2.4,3.4),mitte=tuple(k.p+k.w*1.8),vel=(.10,-.05,.05),gr=.006,streu=.8,farbe=(.9,.88,.84),hell=.5*d,basis=.4,fok=2.2,blende=9,maxc=14,wirbel=.2,saat=12,nah=.25)
+    teilchen(260,(3.4,2.4,3.4),mitte=tuple(k.p+k.w*1.8),vel=(.10,-.05,.05),gr=.0032,streu=.8,farbe=(1.,.97,.92),hell=1.02*d,basis=.4,fok=2.2,blende=6,maxc=8,wirbel=.2,saat=12,nah=1.1)   # heller, ferner Staub: dunkle nahe Teilchen sahen am Himmel wie Schmutzflecken aus
     return dict(fok=mix(ab(F,k,.45,.42,'hg'),ab(F,k,.52,.86,'eimer'),f),blende=mix(7,10,f),maxc=mix(11,18,f),grenze=240),B,k
 def osten(z,t):
     """Aus dem Dunst rollt der Tiger frontal heran"""
@@ -87,10 +87,10 @@ def bild3(t):
     z=A; i=round(t*FPS); g={}
     if t<48.35: linse(z,**glas(z,t)); g=dict(belicht=mix(3.2,1.,aus(lin(46.25,46.75,t),2.4)),glanz=mix(.30,.07,ss(46.25,46.8,t)))
     elif t<51.24:
-        linse(z,**is2(z,t)); w=wack(t,5.,1.4)*.010; fernglas(z,.5+w[0],.52+w[1],.300,ab=.105,weich=.022,deck=.985)
+        linse(z,**is2(z,t)); w=wack(t,5.,1.4)*.010; fernglas(z,.5+w[0],.52+w[1],.300,ab=.105,weich=.022,deck=1.)
     elif t<53.07:
         linse(z,**reihe(z,t))
-        if t<51.74: w=wack(t,5.,1.4)*.010; fernglas(z,.5+w[0],.52+w[1],.300+1.4*ein(lin(51.32,51.72,t),2.),ab=.105,weich=.022,deck=.985)
+        if t<51.74: w=wack(t,5.,1.4)*.010; fernglas(z,.5+w[0],.52+w[1],.300+1.4*ein(lin(51.32,51.72,t),2.),ab=.105,weich=.022,deck=1.)
         if t>=52.80: linse(B_,**zwei(B_,t)); mische(z,B_,ss(52.80,53.07,t))
     elif t<55.03: linse(z,**zwei(z,t))
     elif t<56.32:

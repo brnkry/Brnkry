@@ -32,7 +32,7 @@ def wrack(z,t):
     k=cam(z,K,t); F.hinten(hell=.8); F(hell=.92,klar=.50,gam=.90,ton=(1.02,1.,.95),blatt=.001,eb={'hg':dict(hell=.80,gam=1.)}); return dict(fok=float(np.linalg.norm(F.ort(.45,.5,'wrack')-k.p)),blende=6,maxc=10)
 def wald(z,t):
     """Hinter dem Soldaten her auf den Panzer zu; am Ende verdeckt der Birkenstamm das Bild"""
-    F=Foto('wald'); q=F.q(.30,.52,'hg'); K=weg(F,[(40.1,(.235,.50,.84,-.11,-.02,.18)),(41.6,(.29,.50,.74,-.05,-.03,-.10)),(42.7,(.40,.48,.66,.0,-.03,-.62)),(43.15,(.462,.455,.50,.02,-.03,-1.12)),(43.6,(.492,.430,.22,.02,-.03,-1.50))],'hg',q,hand=.55,s=91.)
+    F=Foto('wald'); q=F.q(.30,.52,'hg'); K=weg(F,[(40.1,(.235,.475,.80,-.11,-.02,.14)),(41.6,(.29,.49,.73,-.05,-.03,-.10)),(42.7,(.40,.48,.66,.0,-.03,-.62)),(43.15,(.462,.455,.50,.02,-.03,-1.12)),(43.6,(.492,.430,.22,.02,-.03,-1.50))],'hg',q,hand=.55,s=91.)
     k=cam(z,K,t); F.hinten(hell=.85); F(hell=.88,klar=.84,ton=(1.03,1.,.93),blatt=.0035,eb={'soldat':dict(je=(0,.004*abs(math.sin(t*5.2)),0))}); return dict(fok=float(np.linalg.norm(F.ort(.18,.55,'soldat')-k.p)) if t<41.6 else mix(float(np.linalg.norm(F.ort(.18,.55,'soldat')-k.p)),float(np.linalg.norm(F.ort(.55,.55,'panzer')-k.p)),ss(41.6,42.2,t)),blende=7,maxc=12,grenze=240)
 def innen(z,t):
     """Im Tiger: grünes Restlicht, langsamer Schub"""
