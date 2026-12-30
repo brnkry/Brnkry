@@ -8,7 +8,7 @@ P=dict(                                                 # Datei, Kreuzmitte, hal
  _300=('k300.png',(1782,744),76,dict(quer=(1.62,2334,1164),dik=(1.9,1400,2420),story=(1.8,1400,2180),post=(1.55,1640,1560)),((1130,860),(1700,700),(2180,975)),('WARUM','DIESES KREUZ?')),
  _300n=('k300.png',(1782,744),76,dict(quer=(2.75,2180,800),dik=(2.9,1400,2300),story=(2.8,1400,2100),post=(2.6,1640,1480)),((1240,350),(1640,270),(1960,590)),('WARUM','DIESES KREUZ?')),   # nah
  _300m=('k300.png',(1782,744),76,dict(quer=(1.62,2334,1168)),((1130,860),(1700,700),(2180,975)),('WARUM','DIESES KREUZ?')),
- _t34=('T34.jpg',(691,402),100,dict(quer=(1.1,585,442),dik=(1.8,524,1724),story=(1.7,524,1600),post=(1.5,541,1190)),((1465,960),(1155,900),(785,590)),('WARUM','DIESES KREUZ?')),
+ _t34=('T34.jpg',(691,402),100,dict(quer=(1.65,440,432),dik=(1.8,524,1724),story=(1.7,524,1600),post=(1.5,541,1190)),((1310,1010),(960,1000),(690,665)),('WARUM','DIESES KREUZ?')),
  _pz4=('pz4.jpg',(753,655),50,dict(quer=(1.7,1278,481),dik=(1.55,1130,1960),story=(1.5,1130,1830),post=(1.5,1130,1330)),((1010,1010),(980,800),(1130,590)),('WARUM','DIESES KREUZ?')),
  _114=('k114.png',(617,499),66,dict(quer=(1.4,780,700),dik=(2.5,1180,2300),story=(2.1,1071,2090),post=(1.75,800,1520)),((1345,985),(1120,985),(955,835)),('WARUM','DIESES KREUZ?')),
  _p4=('k09.png',(1249,825),150,dict(quer=(1.6,1800,1040),dik=(2.6,1080,2430),story=(2.5,1080,2300),post=(2.2,1080,1600)),((700,1230),(1100,1290),(1500,1090)),('SCHUTZ','ODER ZIEL?')))['_'+MOT]
@@ -38,9 +38,10 @@ if MOT in UMRISS: NEON=()
 for q,v in NEON: o=1-(1-o)*(1-(blur(m,q*S_)*v)[...,None].clip(0,.94 if MOT!='p4' else .85)*SCHEIN*hal)
 o=o*(1-m[...,None])+(np.float32((.96,.99,1.))*(.88 if MOT not in UMRISS else .70)+.12*gr)*m[...,None]
 if MOT in UMRISS:                                      # leuchtende Linie wie an der Helmkante (lichtkante im Stahlhelm-Kapak)
-    pk=np.float64([((x-KX)*z+zx,(y-KY)*z+zy) for x,y in UMRISS[MOT]]); L_=np.zeros((H,W),'f4'); pa=pk.mean(0)+(pk-pk.mean(0))*1.035; cv2.polylines(L_,[np.int32(pa[[i,i+1,(i+2)%12]]*8) for i in (1,4,7,10)],False,1,max(8,int(S_*8)),cv2.LINE_AA,3); L_=blur(L_,.9); inn=np.zeros((H,W),'f4'); cv2.fillPoly(inn,[np.int32(pk*8)],1,cv2.LINE_AA,3); inn=1-.62*blur(inn,3)   # vier Winkel, Balkenenden bleiben offen
+    pk=np.float64([((x-KX)*z+zx,(y-KY)*z+zy) for x,y in UMRISS[MOT]]); L_=np.zeros((H,W),'f4'); pa=pk.mean(0)+(pk-pk.mean(0))*1.035; cv2.polylines(L_,[np.int32(pa[[i,i+1,(i+2)%12]]*8) for i in (1,4,7,10)],False,1,5 if MOT=='t34' else 8,cv2.LINE_AA,3); L_=blur(L_,.9); inn=np.zeros((H,W),'f4'); cv2.fillPoly(inn,[np.int32(pk*8)],1,cv2.LINE_AA,3); inn=1-.62*blur(inn,3)   # vier Winkel, Balkenenden bleiben offen
     HL=np.float32(AKZ)*np.float32([.4,.86,1.03]) if FARBE=='gelb' else SCHEIN
-    for q,v in ((60,5.),(24,2.6),(8,1.2)): o=1-(1-o.clip(0,1))*(1-((blur(L_,q*S_*.9)*v).clip(0,.85)*inn)[...,None]*HL)
+    if MOT=='t34': o=o*(1-.45*np.exp(-(((X-zx)**2+(Y-zy)**2)/(2*(z*hb*1.15)**2))**1.5)*(1-m))[...,None]      # helle Turmwand etwas dunkler, damit der Schein traegt
+    for q,v in ((60,7.),(24,4.2),(8,2.)) if MOT=='t34' else ((60,5.),(24,2.6),(8,1.2)): o=1-(1-o.clip(0,1))*(1-((blur(L_,q*S_*.9)*v).clip(0,.85)*inn)[...,None]*HL)
     o=o*(1-L_[...,None])+np.float32([.80,.97,1.] if FARBE=='gelb' else [.86,.88,1.])*L_[...,None]
 br=lambda t,h,sp:schrift(np.zeros((H,W,3),'f4'),t,0,300,h,WEISS,sp)[1]-sp
 pas=lambda t,b,sp:int(200*b/br(t,200,sp))
@@ -48,7 +49,7 @@ def balken(c,t,x,y,hm,sp=2):                            # Kasten in der Akzentfa
     p=int(hm*.17); x1=x+br(t,hm,sp); r=np.zeros((H,W),'f4'); cv2.rectangle(r,(x-p,y-p),(int(x1)+p,y+hm+p),1,-1); c=c*(1-.8*blur(np.roll(r,(12,8),(0,1)),18))[...,None]; c=c*(1-r[...,None])+np.float32(AKZ)*r[...,None]
     v=np.float32((.05,.05,.06) if FARBE=='gelb' else WEISS); a=np.asarray(schrift(np.zeros((H,W,3),'f4'),t,x,y,hm,(1,1,1),sp)[0][...,:1]).clip(0,1); return c*(1-a)+v*a
 if MOT in UMRISS and ART=='quer':                      # Schrift wie im Stahlhelm-Kapak: drei Zeilen, letzte gross in der Akzentfarbe
-    x0,y0,b3,h1,gap=dict(t34=(1568,322,900,150,46),_114=(1395,600,1085,176,54))['_114' if MOT=='114' else MOT]; h3=pas('KREUZ?',b3,6)
+    x0,y0,b3,h1,gap=dict(t34=(1395,668,1085,168,50),_114=(1395,600,1085,176,54))['_114' if MOT=='114' else MOT]; h3=pas('KREUZ?',b3,6)
     o=vig(o); o=pfeil(o,*P[4],18,34,88); y=y0
     for t,h,fa in (('WARUM',h1,WEISS),('DIESES',h1,WEISS),('KREUZ?',h3,AKZ)): o,_,y=schrift(o,t,x0,y,h,fa); y+=gap
     ende(o,f'Balkenkreuz_Kapak_{MOT}_{FARBE}')
