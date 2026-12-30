@@ -8,9 +8,9 @@ P=dict(                                                 # Datei, Kreuzmitte, hal
  _300=('k300.png',(1782,744),76,dict(quer=(1.62,2334,1164),dik=(1.9,1400,2420),story=(1.8,1400,2180),post=(1.55,1640,1560)),((1130,860),(1700,700),(2180,975)),('WARUM','DIESES KREUZ?')),
  _300n=('k300.png',(1782,744),76,dict(quer=(2.75,2180,800),dik=(2.9,1400,2300),story=(2.8,1400,2100),post=(2.6,1640,1480)),((1240,350),(1640,270),(1960,590)),('WARUM','DIESES KREUZ?')),   # nah
  _300m=('k300.png',(1782,744),76,dict(quer=(1.62,2334,1168)),((1130,860),(1700,700),(2180,975)),('WARUM','DIESES KREUZ?')),
- _t34=('T34.jpg',(691,402),100,dict(quer=(1.1,760,442),dik=(1.8,524,1724),story=(1.7,524,1600),post=(1.5,541,1190)),((1640,960),(1330,900),(960,590)),('WARUM','DIESES KREUZ?')),
+ _t34=('T34.jpg',(691,402),100,dict(quer=(1.1,585,442),dik=(1.8,524,1724),story=(1.7,524,1600),post=(1.5,541,1190)),((1465,960),(1155,900),(785,590)),('WARUM','DIESES KREUZ?')),
  _pz4=('pz4.jpg',(753,655),50,dict(quer=(1.7,1278,481),dik=(1.55,1130,1960),story=(1.5,1130,1830),post=(1.5,1130,1330)),((1010,1010),(980,800),(1130,590)),('WARUM','DIESES KREUZ?')),
- _114=('k114.png',(617,499),66,dict(quer=(1.4,780,700),dik=(2.5,1180,2300),story=(2.1,1071,2090),post=(1.75,800,1520)),((1560,860),(1240,900),(960,780)),('WARUM','DIESES KREUZ?')),
+ _114=('k114.png',(617,499),66,dict(quer=(1.4,780,700),dik=(2.5,1180,2300),story=(2.1,1071,2090),post=(1.75,800,1520)),((1470,850),(1210,895),(960,780)),('WARUM','DIESES KREUZ?')),
  _p4=('k09.png',(1249,825),150,dict(quer=(1.6,1800,1040),dik=(2.6,1080,2430),story=(2.5,1080,2300),post=(2.2,1080,1600)),((700,1230),(1100,1290),(1500,1090)),('SCHUTZ','ODER ZIEL?')))['_'+MOT]
 im=cv2.imread(BD+'/'+P[0]); (KX,KY),hb=P[1:3]; z,zx,zy=P[3][ART]; t1,t2=P[5]
 M=np.float32([[z,0,zx-KX*z],[0,z,zy-KY*z]]); w=lambda a:cv2.warpAffine(a,M,(W,H),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REFLECT_101)
@@ -40,7 +40,7 @@ def balken(c,t,x,y,hm,sp=2):                            # Kasten in der Akzentfa
     p=int(hm*.17); x1=x+br(t,hm,sp); r=np.zeros((H,W),'f4'); cv2.rectangle(r,(x-p,y-p),(int(x1)+p,y+hm+p),1,-1); c=c*(1-.8*blur(np.roll(r,(12,8),(0,1)),18))[...,None]; c=c*(1-r[...,None])+np.float32(AKZ)*r[...,None]
     v=np.float32((.05,.05,.06) if FARBE=='gelb' else WEISS); a=np.asarray(schrift(np.zeros((H,W,3),'f4'),t,x,y,hm,(1,1,1),sp)[0][...,:1]).clip(0,1); return c*(1-a)+v*a
 if ART=='quer':
-    h2=min(pas(t2,1010,2),165); h1=min(pas(t1,1000,6),215); TX,TY=dict(t34=(1722,300),pz4=(84,1010),_114=(1690,900)).get('_114' if MOT=='114' else MOT,(84,130)); (h1,h2)=(160,pas(t2,760,2)) if MOT in ('t34','114') else (h1,h2); o,_,_=schrift(o,t1,TX,TY,h1,WEISS); o=balken(o,t2,TX+4,TY+h1+int(h1*.33)+int(h2*.17),h2); o=pfeil(o,*P[4],18,34,88); ende(vig(o),f'Balkenkreuz_Kapak_{MOT}_{FARBE}')
+    h2=min(pas(t2,1010,2),165); h1=min(pas(t1,1000,6),215); TX,TY=dict(t34=(1562,318),pz4=(84,1010),_114=(1540,850)).get('_114' if MOT=='114' else MOT,(84,130)); (h1,h2)=(189,pas(t2,915,2)) if MOT in ('t34','114') else (h1,h2); o,_,_=schrift(o,t1,TX,TY,h1,WEISS); o=balken(o,t2,TX+4,TY+h1+int(h1*.33)+int(h2*.17),h2); o=pfeil(o,*P[4],18,34,88); ende(vig(o),f'Balkenkreuz_Kapak_{MOT}_{FARBE}')
 else:
     h2=pas(t2,1480,2); h1=min(int(h2*1.55),pas(t1,1250,8)); p=int(h2*.17); y1=dict(dik=640,story=520,post=110)[ART]; k=np.clip((Y-(y1+h1+(h2+60 if MOT not in ('t34','114') else -420)))/(520 if MOT not in ('t34','114') else 1000),0,1); k=k*k*(3-2*k); o=blur(o,34)*.42*(1-k)[...,None]+o*k[...,None]
     if ART!='post': u=np.clip((min(3500 if ART=='dik' else 3060,int(zy+(im.shape[0]-KY)*z)-(20 if MOT!='114' else 60))-Y)/620,0,1); e=0 if MOT=='114' else .05; o=o*(e+(1-e)*u*u*(3-2*u))[...,None]
