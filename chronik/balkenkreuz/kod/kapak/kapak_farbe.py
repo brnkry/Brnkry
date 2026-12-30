@@ -10,8 +10,10 @@ P=dict(                                                 # Datei, Kreuzmitte, hal
  _300m=('k300.png',(1782,744),76,dict(quer=(1.62,2334,1168)),((1130,860),(1700,700),(2180,975)),('WARUM','DIESES KREUZ?')),
  _t34=('T34.jpg',(691,402),100,dict(quer=(1.1,585,442),dik=(1.8,524,1724),story=(1.7,524,1600),post=(1.5,541,1190)),((1465,960),(1155,900),(785,590)),('WARUM','DIESES KREUZ?')),
  _pz4=('pz4.jpg',(753,655),50,dict(quer=(1.7,1278,481),dik=(1.55,1130,1960),story=(1.5,1130,1830),post=(1.5,1130,1330)),((1010,1010),(980,800),(1130,590)),('WARUM','DIESES KREUZ?')),
- _114=('k114.png',(617,499),66,dict(quer=(1.4,780,700),dik=(2.5,1180,2300),story=(2.1,1071,2090),post=(1.75,800,1520)),((1470,850),(1210,895),(960,780)),('WARUM','DIESES KREUZ?')),
+ _114=('k114.png',(617,499),66,dict(quer=(1.4,780,700),dik=(2.5,1180,2300),story=(2.1,1071,2090),post=(1.75,800,1520)),((1345,985),(1120,985),(955,835)),('WARUM','DIESES KREUZ?')),
  _p4=('k09.png',(1249,825),150,dict(quer=(1.6,1800,1040),dik=(2.6,1080,2430),story=(2.5,1080,2300),post=(2.2,1080,1600)),((700,1230),(1100,1290),(1500,1090)),('SCHUTZ','ODER ZIEL?')))['_'+MOT]
+UMRISS={'114':[(569,455),(602,435),(623,469),(654,445),(676,484),(645,504),(667,540),(636,561),(612,525),(580,546),(559,507),(590,490)],   # Aussenkante des Kreuzes im Foto
+ 't34':[(711,308),(756,311),(733,371),(780,377),(746,441),(697,434),(668,497),(622,487),(656,426),(610,422),(642,359),(688,363)]}
 im=cv2.imread(BD+'/'+P[0]); (KX,KY),hb=P[1:3]; z,zx,zy=P[3][ART]; t1,t2=P[5]
 M=np.float32([[z,0,zx-KX*z],[0,z,zy-KY*z]]); w=lambda a:cv2.warpAffine(a,M,(W,H),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REFLECT_101)
 c=w(im).astype('f4')/255
@@ -32,20 +34,32 @@ S_=min(1.15,z*hb/115)                                             # Schein waech
 q4=cv2.resize(m,(W//4,H//4),interpolation=3); ke=cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(int(r*(.9 if MOT=='p4' else .62)/4)|1,)*2); kern=blur(cv2.resize(cv2.morphologyEx(q4,cv2.MORPH_CLOSE,ke),(W,H))*(1-m),2).clip(0,1)   # schwarzer Kern bleibt schwarz
 hal=1-.80*kern[...,None]; o=o*(1-.45*kern[...,None])
 NEON=((190,2.6),(95,3.6),(42,3.0),(15,2.2),(6,1.2)) if MOT!='p4' else ((120,3.0),(55,2.2),(20,1.3))      # Leuchtfarbe
+if MOT in UMRISS: NEON=()
 for q,v in NEON: o=1-(1-o)*(1-(blur(m,q*S_)*v)[...,None].clip(0,.94 if MOT!='p4' else .85)*SCHEIN*hal)
-o=o*(1-m[...,None])+(np.float32((.96,.99,1.))*.88+.12*gr)*m[...,None]
+o=o*(1-m[...,None])+(np.float32((.96,.99,1.))*(.88 if MOT not in UMRISS else .70)+.12*gr)*m[...,None]
+if MOT in UMRISS:                                      # leuchtende Linie wie an der Helmkante (lichtkante im Stahlhelm-Kapak)
+    pk=np.float64([((x-KX)*z+zx,(y-KY)*z+zy) for x,y in UMRISS[MOT]]); L_=np.zeros((H,W),'f4'); pa=pk.mean(0)+(pk-pk.mean(0))*1.035; cv2.polylines(L_,[np.int32(pa[[i,i+1,(i+2)%12]]*8) for i in (1,4,7,10)],False,1,max(8,int(S_*8)),cv2.LINE_AA,3); L_=blur(L_,.9); inn=np.zeros((H,W),'f4'); cv2.fillPoly(inn,[np.int32(pk*8)],1,cv2.LINE_AA,3); inn=1-.62*blur(inn,3)   # vier Winkel, Balkenenden bleiben offen
+    HL=np.float32(AKZ)*np.float32([.4,.86,1.03]) if FARBE=='gelb' else SCHEIN
+    for q,v in ((60,5.),(24,2.6),(8,1.2)): o=1-(1-o.clip(0,1))*(1-((blur(L_,q*S_*.9)*v).clip(0,.85)*inn)[...,None]*HL)
+    o=o*(1-L_[...,None])+np.float32([.80,.97,1.] if FARBE=='gelb' else [.86,.88,1.])*L_[...,None]
 br=lambda t,h,sp:schrift(np.zeros((H,W,3),'f4'),t,0,300,h,WEISS,sp)[1]-sp
 pas=lambda t,b,sp:int(200*b/br(t,200,sp))
 def balken(c,t,x,y,hm,sp=2):                            # Kasten in der Akzentfarbe
     p=int(hm*.17); x1=x+br(t,hm,sp); r=np.zeros((H,W),'f4'); cv2.rectangle(r,(x-p,y-p),(int(x1)+p,y+hm+p),1,-1); c=c*(1-.8*blur(np.roll(r,(12,8),(0,1)),18))[...,None]; c=c*(1-r[...,None])+np.float32(AKZ)*r[...,None]
     v=np.float32((.05,.05,.06) if FARBE=='gelb' else WEISS); a=np.asarray(schrift(np.zeros((H,W,3),'f4'),t,x,y,hm,(1,1,1),sp)[0][...,:1]).clip(0,1); return c*(1-a)+v*a
-if ART=='quer':
-    h2=min(pas(t2,1010,2),165); h1=min(pas(t1,1000,6),215); TX,TY=dict(t34=(1562,318),pz4=(84,1010),_114=(1540,850)).get('_114' if MOT=='114' else MOT,(84,130)); (h1,h2)=(189,pas(t2,915,2)) if MOT in ('t34','114') else (h1,h2); o,_,_=schrift(o,t1,TX,TY,h1,WEISS); o=balken(o,t2,TX+4,TY+h1+int(h1*.33)+int(h2*.17),h2); o=pfeil(o,*P[4],18,34,88); ende(vig(o),f'Balkenkreuz_Kapak_{MOT}_{FARBE}')
+if MOT in UMRISS and ART=='quer':                      # Schrift wie im Stahlhelm-Kapak: drei Zeilen, letzte gross in der Akzentfarbe
+    x0,y0,b3,h1,gap=dict(t34=(1568,322,900,150,46),_114=(1395,600,1085,176,54))['_114' if MOT=='114' else MOT]; h3=pas('KREUZ?',b3,6)
+    o=vig(o); o=pfeil(o,*P[4],18,34,88); y=y0
+    for t,h,fa in (('WARUM',h1,WEISS),('DIESES',h1,WEISS),('KREUZ?',h3,AKZ)): o,_,y=schrift(o,t,x0,y,h,fa); y+=gap
+    ende(o,f'Balkenkreuz_Kapak_{MOT}_{FARBE}')
+elif ART=='quer':
+    h2=min(pas(t2,1010,2),165); h1=min(pas(t1,1000,6),215); TX,TY=dict(t34=(1562,318),pz4=(84,1010),_114=(1385,725)).get('_114' if MOT=='114' else MOT,(84,130)); (h1,h2)=(189,pas(t2,915,2)) if MOT=='t34' else (222,pas(t2,1075,2)) if MOT=='114' else (h1,h2); o,_,_=schrift(o,t1,TX,TY,h1,WEISS); o=balken(o,t2,TX+4,TY+h1+int(h1*.33)+int(h2*.17),h2); o=pfeil(o,*P[4],18,34,88); ende(vig(o),f'Balkenkreuz_Kapak_{MOT}_{FARBE}')
 else:
     h2=pas(t2,1480,2); h1=min(int(h2*1.55),pas(t1,1250,8)); p=int(h2*.17); y1=dict(dik=640,story=520,post=110)[ART]; k=np.clip((Y-(y1+h1+(h2+60 if MOT not in ('t34','114') else -420)))/(520 if MOT not in ('t34','114') else 1000),0,1); k=k*k*(3-2*k); o=blur(o,34)*.42*(1-k)[...,None]+o*k[...,None]
     if ART!='post': u=np.clip((min(3500 if ART=='dik' else 3060,int(zy+(im.shape[0]-KY)*z)-(20 if MOT!='114' else 60))-Y)/620,0,1); e=0 if MOT=='114' else .05; o=o*(e+(1-e)*u*u*(3-2*u))[...,None]
     a=lambda dx,dy:(int(zx+dx*r_),int(zy+dy*r_)); r_=max(z*hb,150)*1.0; o=pfeil(o,a(4.6,3.6),a(2.7,3.3),a(1.25,1.35),20,38,96)
-    o,_,_=schrift(o,t1,int((W-br(t1,h1,8))/2),y1,h1,WEISS,8); o=balken(o,t2,int((W-br(t2,h2,2))/2),y1+h1+70+p,h2)
+    if MOT in UMRISS: ha=pas('WARUM DIESES',1560,6); hb_=pas('KREUZ?',1500,6); o,_,_=schrift(o,'WARUM DIESES',int((W-br('WARUM DIESES',ha,6))/2),y1,ha,WEISS); o,_,_=schrift(o,'KREUZ?',int((W-br('KREUZ?',hb_,6))/2),y1+ha+64,hb_,AKZ)
+    else: o,_,_=schrift(o,t1,int((W-br(t1,h1,8))/2),y1,h1,WEISS,8); o=balken(o,t2,int((W-br(t2,h2,2))/2),y1+h1+70+p,h2)
     if ART=='story':
         o,_,_=schrift(o,'HIER KLICKEN',int((W-br('HIER KLICKEN',74,8))/2),3145,74,WEISS,8); r=np.zeros((H,W),'f4'); x1,a1,x2,a2=482,3294,1688,3556
         for q in np.arange(x1,x2,72): [cv2.line(r,(int(q),v),(int(min(q+42,x2)),v),1,9,16) for v in (a1,a2)]
