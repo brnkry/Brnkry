@@ -10,7 +10,7 @@ P=dict(                                                 # Datei, Kreuzmitte, hal
  _300m=('k300.png',(1782,744),76,dict(quer=(1.62,2334,1168)),((1130,860),(1700,700),(2180,975)),('WARUM','DIESES KREUZ?')),
  _t34=('T34.jpg',(691,402),100,dict(quer=(1.65,440,432),dik=(1.8,524,1724),story=(1.7,524,1600),post=(1.5,541,1190)),((1310,1010),(960,1000),(690,665)),('WARUM','DIESES KREUZ?')),
  _pz4=('pz4.jpg',(753,655),50,dict(quer=(1.7,1278,481),dik=(1.55,1130,1960),story=(1.5,1130,1830),post=(1.5,1130,1330)),((1010,1010),(980,800),(1130,590)),('WARUM','DIESES KREUZ?')),
- _114=('k114.png',(617,499),66,dict(quer=(1.4,780,700),dik=(2.5,1180,2300),story=(2.1,1071,2090),post=(1.75,800,1520)),((1345,985),(1120,985),(955,835)),('WARUM','DIESES KREUZ?')),
+ _114=('k114.png',(617,499),66,dict(quer=(1.9,892,800),dik=(2.5,1180,2300),story=(2.1,1071,2090),post=(1.75,800,1520)),((1335,1150),(1150,1160),(1035,985)),('WARUM','DIESES KREUZ?')),
  _p4=('k09.png',(1249,825),150,dict(quer=(1.6,1800,1040),dik=(2.6,1080,2430),story=(2.5,1080,2300),post=(2.2,1080,1600)),((700,1230),(1100,1290),(1500,1090)),('SCHUTZ','ODER ZIEL?')))['_'+MOT]
 UMRISS={'114':[(569,455),(602,435),(623,469),(654,445),(676,484),(645,504),(667,540),(636,561),(612,525),(580,546),(559,507),(590,490)],   # Aussenkante des Kreuzes im Foto
  't34':[(711,308),(756,311),(733,371),(780,377),(746,441),(697,434),(668,497),(622,487),(656,426),(610,422),(642,359),(688,363)]}
@@ -49,7 +49,7 @@ def balken(c,t,x,y,hm,sp=2):                            # Kasten in der Akzentfa
     p=int(hm*.17); x1=x+br(t,hm,sp); r=np.zeros((H,W),'f4'); cv2.rectangle(r,(x-p,y-p),(int(x1)+p,y+hm+p),1,-1); c=c*(1-.8*blur(np.roll(r,(12,8),(0,1)),18))[...,None]; c=c*(1-r[...,None])+np.float32(AKZ)*r[...,None]
     v=np.float32((.05,.05,.06) if FARBE=='gelb' else WEISS); a=np.asarray(schrift(np.zeros((H,W,3),'f4'),t,x,y,hm,(1,1,1),sp)[0][...,:1]).clip(0,1); return c*(1-a)+v*a
 if MOT in UMRISS and ART=='quer':                      # Schrift wie im Stahlhelm-Kapak: drei Zeilen, letzte gross in der Akzentfarbe
-    x0,y0,b3,h1,gap=dict(t34=(1395,668,1085,168,50),_114=(1395,600,1085,176,54))['_114' if MOT=='114' else MOT]; h3=pas('KREUZ?',b3,6)
+    x0,y0,b3,h1,gap=dict(t34=(1395,668,1085,168,50),_114=(1395,668,1085,168,50))['_114' if MOT=='114' else MOT]; h3=pas('KREUZ?',b3,6)
     o=vig(o); o=pfeil(o,*P[4],18,34,88); y=y0
     for t,h,fa in (('WARUM',h1,WEISS),('DIESES',h1,WEISS),('KREUZ?',h3,AKZ)): o,_,y=schrift(o,t,x0,y,h,fa); y+=gap
     ende(o,f'Balkenkreuz_Kapak_{MOT}_{FARBE}')
