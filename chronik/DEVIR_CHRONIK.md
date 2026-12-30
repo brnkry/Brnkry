@@ -111,7 +111,7 @@ Senaryo `portraets/CARIUS_SENARYO.md` (v3), kullanılan fotoğraflar ve hak duru
 - Renkli portre serisi, sinematik 3D, altyazısız, 4 dil: `portraets/STIL_PLAN.md`. İlk örnek Hans Philipp, Narben bitince.
 
 ## Balkenkreuz (CDM, 16:9, 5:00, yalnız Almanca): film bitti (30.12.2026), Boran'ın görmesi bekleniyor
-Klasör `chronik/balkenkreuz/`: metin `script_de.txt`, `script_tr.txt`, yükleme paketi `metadata.md`, altyazılar `untertitel/` (üreten `kod/film2/srt.py`), kapak kodu `kod/kapak/kapak_bk.py`. Dublaj yok (Boran).
+Klasör `chronik/balkenkreuz/`: metin `script_de.txt`, `script_tr.txt`, yükleme paketi `metadata.md`, altyazılar `untertitel/` (üreten `kod/film2/srt.py`), kapak kodu `kod/kapak/kapak_farbe.py` (Boran 30.12.2026: siyah beyaz kapağı reddetti; renkli ve net fotoğraf, tank bütün olarak tanınsın, son Balkenkreuz fosforlu gibi parlasın, sarı; seçilen: T-34). Dublaj yok (Boran).
 - Görüntü `kod/film2/`: `film.py` (ilk 31 sn, geçişler, render), `teil2.py` (kalan sahneler ve çekim listesi `ZWEI`), `panzer2.js` + `render3d.mjs` (3D Panzer II), `platte.py` (boyalı çelik), `ton.py` (ses). Render: `film.py r AUS.mp4 saniye saniye [parça başlangıçları]`; tek parça düzeltmesi için yalnız o parçalar yeniden işlenir.
 - Klipler ve fotoğraflar Boran'dan, depoda yok. Aynı görsel tekrarı: yalnız konvoy klibi (0. ve 19. saniye).
 - Dersler: 3D çekim yalnız kendi karelerinden okunur (komşu çekimin kamerası sıçrama yapar); gökyüzü önünde ince namlu olan fotoğrafta derinlik hareketi küçük tutulur, yoksa iz kalır; dalgalı maske merkezde sönmeli.

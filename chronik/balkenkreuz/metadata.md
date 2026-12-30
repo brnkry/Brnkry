@@ -90,4 +90,4 @@ Dieses weiße Kreuz sollte deutsche Panzer schützen. Im Gefecht zeigte es dem G
 ```
 Türkçesi: Bu beyaz haç Alman tanklarını koruyacaktı. Savaşta ise düşmana nereye nişan alacağını gösterdi.
 
-**Kapaklar (depoda değil):** YouTube `Balkenkreuz_Kapak_1.jpg`; Facebook 9:16 `Balkenkreuz_Facebook_9x16_DE.jpg`; YouTube gönderisi `Balkenkreuz_YouTube_Gonderi_DE.jpg`; story `Balkenkreuz_Story_Bild.jpg`. Üretim: `kod/kapak/kapak_bk.py`.
+**Kapaklar (depoda değil):** YouTube `Balkenkreuz_Kapak_1.jpg` (T-34, sarı; Boran seçti), ikinci seçenek `Balkenkreuz_Kapak_2.jpg` (tank 114); Facebook 9:16 `Balkenkreuz_Facebook_9x16_DE.jpg` (T-34) ve `Balkenkreuz_Facebook_9x16_DE_2.jpg` (114); YouTube gönderisi `Balkenkreuz_YouTube_Gonderi_DE.jpg`; story `Balkenkreuz_Story_Bild.jpg`. Üretim: `kod/kapak/kapak_farbe.py`.
