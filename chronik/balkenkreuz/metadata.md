@@ -30,7 +30,7 @@ Kapitel:
 
 Hättet ihr das Kreuz verdeckt oder sichtbar gelassen? Schreibt es in die Kommentare! 👇
 
-Bilder und Filme (Auswahl): National Archives (NARA) · Australian War Memorial (P10221.017, H13461, P02882.015, E02876, E02369, MEC0003) · Fortepan 140945 (Lajos Miklós), 131217 (Zoltán Marics), 175226 (Vörös Hadsereg), 73000 (Tivadar Lissák), CC BY-SA 3.0, bearbeitet · T-34: Wikimedia Commons, T-34_german.jpg · Leopard 2 und Panzergeräusche: DVIDS (Bild 496514; Videos 523710, Gertrud Zach; 605797 und 605368, Markus Rauchenberger). The appearance of U.S. Department of Defense visual information does not imply or constitute DoD endorsement. · Karten: Natural Earth, CShapes
+Bilder und Filme (Auswahl): National Archives (NARA) · Australian War Memorial (P10221.017, H13461, P02882.015, E02876, E02369, MEC0003) · Fortepan 140945, 140947 (Lajos Miklós), 131217 (Zoltán Marics), 175226 (Vörös Hadsereg), 73000 (Tivadar Lissák), CC BY-SA 3.0, bearbeitet · T-34: Wikimedia Commons, T-34_german.jpg · Leopard 2 und Panzergeräusche: DVIDS (Bild 496514; Videos 523710, Gertrud Zach; 605797 und 605368, Markus Rauchenberger). The appearance of U.S. Department of Defense visual information does not imply or constitute DoD endorsement. · Karten: Natural Earth, CShapes
 
 📸 Hinweis: Die historischen Originalaufnahmen wurden von uns restauriert, in der Qualität verbessert und teilweise koloriert.
 
