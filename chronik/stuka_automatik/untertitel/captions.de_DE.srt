@@ -1,0 +1,1226 @@
+1
+00:00:00,740 --> 00:00:06,456
+Neuhammer in Schlesien,
+15. August 1939, sechs Uhr morgens.
+
+2
+00:00:06,500 --> 00:00:09,736
+In viertausend Metern Höhe
+kippen Sturzkampfflugzeuge ab
+
+3
+00:00:09,780 --> 00:00:12,216
+und stürzen fast senkrecht in die Wolken.
+
+4
+00:00:12,260 --> 00:00:16,798
+Unten auf dem Übungsplatz stehen
+Generäle und warten auf eine Vorführung.
+
+5
+00:00:17,400 --> 00:00:19,766
+Die Piloten verlassen sich auf eine Zahl.
+
+6
+00:00:19,810 --> 00:00:22,286
+Der Wetterdienst hat gemeldet:
+Die Wolken enden
+
+7
+00:00:22,330 --> 00:00:25,606
+900 Meter über dem Boden,
+darunter ist gute Sicht.
+
+8
+00:00:25,650 --> 00:00:29,286
+Bei 540 Kilometern pro
+Stunde sind das sechs Sekunden.
+
+9
+00:00:29,330 --> 00:00:33,308
+Das sollte reichen, um das Ziel
+zu finden und die Maschine abzufangen.
+
+10
+00:00:34,120 --> 00:00:35,836
+Doch die Zahl stimmt nicht mehr.
+
+11
+00:00:35,880 --> 00:00:38,476
+Die Wolken hängen nur noch hundert
+Meter über dem Boden.
+
+12
+00:00:38,520 --> 00:00:41,210
+Statt sechs Sekunden
+bleibt nicht einmal eine.
+
+13
+00:00:42,780 --> 00:00:45,776
+Dreizehn Maschinen schlagen auf,
+kurz hintereinander.
+
+14
+00:00:45,820 --> 00:00:48,376
+26 Männer sterben.
+
+15
+00:00:48,420 --> 00:00:51,416
+Ihr Flugzeug ist die Junkers Ju 87,
+
+16
+00:00:51,460 --> 00:00:54,646
+das Sturzkampfflugzeug,
+das alle nur Stuka nennen.
+
+17
+00:00:54,690 --> 00:00:59,136
+Und in ihm steckt eine Technik,
+die 1939 noch neu ist.
+
+18
+00:00:59,180 --> 00:01:02,776
+Dieses Flugzeug beginnt von selbst,
+sich aus dem Sturz aufzurichten,
+
+19
+00:01:02,820 --> 00:01:05,286
+auch wenn dem Piloten
+dabei schwarz vor Augen wird.
+
+20
+00:01:05,330 --> 00:01:08,116
+Und das ganz ohne Computer.
+
+21
+00:01:08,160 --> 00:01:13,076
+Wie konnte ein Flugzeug im Jahr
+1939 von allein die Nase heben?
+
+22
+00:01:13,120 --> 00:01:17,202
+Und warum hat das den dreizehn
+Besatzungen an diesem Morgen nicht geholfen?
+
+23
+00:01:17,900 --> 00:01:20,702
+Die Antwort hat
+mit einer Mausefalle zu tun.
+
+24
+00:01:25,506 --> 00:01:30,022
+Um die Mausefalle zu verstehen, muss man
+wissen, warum man sie überhaupt brauchte.
+
+25
+00:01:30,066 --> 00:01:33,920
+Und diese Geschichte beginnt
+nicht in Deutschland, sondern in Amerika.
+
+26
+00:01:34,596 --> 00:01:38,582
+Anfang der dreißiger Jahre besucht
+Ernst Udet dort eine Flugschau.
+
+27
+00:01:38,626 --> 00:01:39,832
+Kein deutscher Jagdflieger,
+
+28
+00:01:39,876 --> 00:01:43,512
+der den Ersten Weltkrieg überlebt hat,
+war erfolgreicher als er.
+
+29
+00:01:43,556 --> 00:01:45,992
+Jetzt verdient er sein
+Geld als Kunstflieger.
+
+30
+00:01:46,036 --> 00:01:49,352
+Er sieht einen Doppeldecker
+der Firma Curtiss, der fast senkrecht
+
+31
+00:01:49,396 --> 00:01:53,802
+auf sein Ziel hinabstürzt und erst
+kurz über dem Boden wieder hochzieht.
+
+32
+00:01:53,846 --> 00:01:56,842
+Udet ist begeistert,
+und der Grund ist einfach.
+
+33
+00:01:56,886 --> 00:02:01,322
+Ein Bomber, der waagerecht fliegt, muss
+seine Bombe lange vor dem Ziel abwerfen.
+
+34
+00:02:01,366 --> 00:02:03,282
+Das ist, als würde man aus einem fahrenden
+
+35
+00:02:03,326 --> 00:02:05,962
+Zug einen Ball in einen Papierkorb werfen.
+
+36
+00:02:06,006 --> 00:02:08,642
+Im Sturz dagegen zeigt
+die Nase des Flugzeugs
+
+37
+00:02:08,686 --> 00:02:11,692
+fast genau dorthin,
+wo die Bombe einschlägt.
+
+38
+00:02:11,736 --> 00:02:14,772
+Später erwartete
+man von einem ausgebildeten Piloten,
+
+39
+00:02:14,816 --> 00:02:19,812
+dass die Hälfte seiner Bomben höchstens
+25 Meter neben dem Ziel einschlug.
+
+40
+00:02:19,856 --> 00:02:23,862
+1933 kommen zwei Curtiss-Doppeldecker
+nach Deutschland.
+
+41
+00:02:23,906 --> 00:02:27,882
+Im Mai 1934 führt Udet
+den Sturzflug vor und fängt
+
+42
+00:02:27,926 --> 00:02:30,382
+die Maschine erst
+im letzten Augenblick ab.
+
+43
+00:02:30,426 --> 00:02:33,102
+Die Führung der noch geheimen
+Luftwaffe zweifelt.
+
+44
+00:02:33,146 --> 00:02:34,622
+Ein Udet kann das.
+
+45
+00:02:34,666 --> 00:02:37,472
+Aber kann es auch
+ein durchschnittlicher Pilot?
+
+46
+00:02:37,516 --> 00:02:39,232
+Junkers baut trotzdem.
+
+47
+00:02:39,276 --> 00:02:44,272
+Am 17. September 1935
+fliegt die erste Ju 87,
+
+48
+00:02:44,316 --> 00:02:47,472
+ausgerechnet mit einem britischen
+Motor von Rolls-Royce.
+
+49
+00:02:47,516 --> 00:02:51,152
+Vier Monate später bricht
+bei einem Sturzflugversuch das Leitwerk.
+
+50
+00:02:51,196 --> 00:02:55,922
+Der Pilot Willy Neuenhofen und der
+Ingenieur Heinrich Kreft kommen ums Leben.
+
+51
+00:02:55,966 --> 00:03:00,042
+Am 9. Juni 1936 wird
+die Entwicklung sogar gestoppt.
+
+52
+00:03:00,086 --> 00:03:02,402
+Doch genau in diesen Tagen übernimmt Udet
+
+53
+00:03:02,446 --> 00:03:05,002
+das Technische Amt
+im Luftfahrtministerium.
+
+54
+00:03:05,046 --> 00:03:08,132
+Schon am nächsten Tag hebt
+er den Befehl wieder auf.
+
+55
+00:03:08,176 --> 00:03:09,812
+Der Stuka wird gebaut.
+
+56
+00:03:09,856 --> 00:03:13,082
+Die Frage nach dem durchschnittlichen
+Piloten bleibt.
+
+57
+00:03:16,240 --> 00:03:18,526
+So läuft ein Angriff ab.
+
+58
+00:03:18,570 --> 00:03:22,216
+Die Ju 87 fliegt
+in etwa viertausend Metern Höhe.
+
+59
+00:03:22,260 --> 00:03:25,216
+Vorn sitzt der Pilot,
+hinter ihm der Bordfunker,
+
+60
+00:03:25,260 --> 00:03:28,826
+mit dem Rücken zur Flugrichtung
+und einem Maschinengewehr vor sich.
+
+61
+00:03:28,870 --> 00:03:33,426
+Durch ein Fenster im Boden sieht der Pilot,
+wie das Ziel unter ihm durchwandert.
+
+62
+00:03:33,470 --> 00:03:36,396
+Dann nimmt er das Gas weg
+und legt einen Hebel um.
+
+63
+00:03:36,440 --> 00:03:39,116
+Unter den Tragflächen
+klappen zwei Bremsen aus,
+
+64
+00:03:39,160 --> 00:03:42,196
+und oben auf jeder Fläche
+springt ein roter Stift heraus.
+
+65
+00:03:42,240 --> 00:03:44,558
+Er zeigt: Die Bremse steht.
+
+66
+00:03:45,150 --> 00:03:48,256
+Jetzt kippt die Maschine ab,
+und die Nase fällt nach unten.
+
+67
+00:03:48,300 --> 00:03:51,456
+Auf der rechten Seitenscheibe
+sind Winkellinien aufgemalt.
+
+68
+00:03:51,500 --> 00:03:55,386
+Liegt die richtige Linie
+auf dem Horizont, stimmt der Sturz.
+
+69
+00:03:55,430 --> 00:03:58,796
+Der Pilot hängt in den Gurten
+und sieht den Boden auf sich zukommen.
+
+70
+00:03:58,840 --> 00:04:01,476
+Der Mann hinter ihm sieht nur Himmel.
+
+71
+00:04:01,520 --> 00:04:03,976
+Ohne Bremsen würde
+die Maschine immer schneller.
+
+72
+00:04:04,020 --> 00:04:07,816
+Mit ihnen bleibt
+sie bei etwa 540 Kilometern pro Stunde.
+
+73
+00:04:07,860 --> 00:04:10,616
+Das Prinzip kennt jeder,
+der im fahrenden Auto schon einmal
+
+74
+00:04:10,660 --> 00:04:13,516
+die flache Hand
+aus dem Fenster gehalten hat.
+
+75
+00:04:13,560 --> 00:04:15,996
+Von viertausend Metern
+bis zum Abwurf vergehen
+
+76
+00:04:16,040 --> 00:04:18,716
+nach unserer Rechnung
+rund dreißig Sekunden.
+
+77
+00:04:18,760 --> 00:04:22,796
+In der Regel fällt die Bombe
+spätestens in 450 Metern Höhe.
+
+78
+00:04:22,840 --> 00:04:26,636
+Für Übungsflüge schrieb
+das Handbuch sogar 650 vor.
+
+79
+00:04:26,680 --> 00:04:32,176
+Aus 450 Metern sind es drei Sekunden
+bis zum Aufschlag, wenn niemand zieht.
+
+80
+00:04:32,220 --> 00:04:34,636
+Die Nase muss also
+sofort wieder nach oben.
+
+81
+00:04:34,680 --> 00:04:37,396
+Und genau hier beginnt
+das eigentliche Problem.
+
+82
+00:04:37,440 --> 00:04:38,916
+Es ist nicht das Flugzeug.
+
+83
+00:04:38,960 --> 00:04:41,238
+Es ist der Mensch, der darin sitzt.
+
+84
+00:04:44,211 --> 00:04:46,687
+Wenn sich die Maschine
+aus dem Sturz aufrichtet,
+
+85
+00:04:46,731 --> 00:04:50,447
+drückt es die Besatzung mit dem Sechsfachen
+ihres Gewichts in die Sitze.
+
+86
+00:04:50,491 --> 00:04:53,097
+Fachleute sagen dazu: sechs g.
+
+87
+00:04:53,911 --> 00:04:57,443
+Aus 80 Kilo Körpergewicht
+werden in diesem Moment 480.
+
+88
+00:04:58,181 --> 00:05:02,017
+Allein der Kopf lastet
+mit rund 30 Kilo auf dem Hals.
+
+89
+00:05:02,061 --> 00:05:04,427
+Auch das Blut wird sechsmal so schwer.
+
+90
+00:05:04,471 --> 00:05:07,127
+Wer einen vollen Eimer
+im Kreis schwingt, der sieht,
+
+91
+00:05:07,171 --> 00:05:09,547
+dass das Wasser
+am Boden des Eimers bleibt.
+
+92
+00:05:09,591 --> 00:05:11,947
+Im Körper des Piloten passiert dasselbe.
+
+93
+00:05:11,991 --> 00:05:15,827
+Das Blut sackt in Bauch
+und Beine, weg vom Kopf.
+
+94
+00:05:15,871 --> 00:05:17,597
+Zuerst versagen die Augen.
+
+95
+00:05:17,641 --> 00:05:21,837
+Die Farben verschwinden, dann legt
+sich ein grauer Schleier über das Bild.
+
+96
+00:05:21,881 --> 00:05:23,437
+Danach wird es schwarz.
+
+97
+00:05:23,481 --> 00:05:27,207
+Dauert die Last zu lange,
+verliert der Mensch das Bewusstsein.
+
+98
+00:05:28,481 --> 00:05:30,757
+Junkers ließ das in Dessau untersuchen.
+
+99
+00:05:30,801 --> 00:05:33,957
+Bei weniger als vier g
+sahen die Piloten noch normal.
+
+100
+00:05:34,001 --> 00:05:37,397
+Bei mehr als sechs g hatte
+jeder Zweite Sehstörungen.
+
+101
+00:05:37,441 --> 00:05:41,357
+Manche sahen gar nichts mehr, blieben
+aber wach und konnten sich noch bewegen.
+
+102
+00:05:41,401 --> 00:05:44,317
+Erst bei den höchsten Werten,
+bis achteinhalb g,
+
+103
+00:05:44,361 --> 00:05:48,407
+wurde nach mehr als drei Sekunden
+jeder Zweite bewusstlos.
+
+104
+00:05:48,451 --> 00:05:52,807
+Ließ die Last nach, kam der Pilot nach
+zwei oder drei Sekunden wieder zu sich.
+
+105
+00:05:52,851 --> 00:05:53,967
+Das klingt kurz.
+
+106
+00:05:54,011 --> 00:05:58,767
+Doch in drei Sekunden legt
+die Maschine 450 Meter zurück.
+
+107
+00:05:58,811 --> 00:06:00,887
+Einen Udet konnte man bewundern.
+
+108
+00:06:00,931 --> 00:06:04,287
+Aber eine ganze Luftwaffe
+konnte man nicht aus Udets bauen.
+
+109
+00:06:04,331 --> 00:06:08,345
+Also musste ein Teil der Arbeit
+vom Piloten in die Maschine wandern.
+
+110
+00:06:11,272 --> 00:06:15,428
+Das klingt nach einem Autopiloten,
+nach Kreiseln und Rechengeräten.
+
+111
+00:06:15,472 --> 00:06:18,428
+Doch in der Betriebsanleitung
+der Ju 87 B-2
+
+112
+00:06:18,472 --> 00:06:22,248
+vom Juni 1940 steht
+etwas viel Einfacheres.
+
+113
+00:06:22,292 --> 00:06:26,268
+Dort heißt es Abfangvorrichtung,
+und im Kern sind es drei Dinge:
+
+114
+00:06:26,312 --> 00:06:31,148
+zwei kleine Klappen hinten am Höhenruder,
+eine Feder und ein Elektromagnet.
+
+115
+00:06:31,192 --> 00:06:35,068
+Eine solche Automatik hatten
+nach unseren Quellen alle Ju 87,
+
+116
+00:06:35,112 --> 00:06:37,882
+auch die ältere Version,
+die in Neuhammer flog.
+
+117
+00:06:38,682 --> 00:06:41,514
+Am besten stellt
+man sich eine Mausefalle vor.
+
+118
+00:06:42,262 --> 00:06:44,588
+Schritt eins, die Falle wird gespannt.
+
+119
+00:06:44,632 --> 00:06:46,548
+Sobald der Pilot die Bremsen ausfährt,
+
+120
+00:06:46,592 --> 00:06:49,778
+schwenkt die Hydraulik auch
+die beiden kleinen Klappen nach oben.
+
+121
+00:06:49,822 --> 00:06:54,428
+Sie halten die Nase der Maschine unten,
+und die Feder steht unter Spannung.
+
+122
+00:06:54,472 --> 00:06:56,758
+Schritt zwei, die Falle wartet.
+
+123
+00:06:56,802 --> 00:06:59,028
+Der Pilot hat vor
+dem Sturz an einem besonderen
+
+124
+00:06:59,072 --> 00:07:01,558
+Höhenmesser die Abwurfhöhe eingestellt.
+
+125
+00:07:01,602 --> 00:07:04,388
+Kurz bevor sie erreicht ist,
+ertönt ein Warnton.
+
+126
+00:07:04,432 --> 00:07:07,038
+Verstummt er, ist es so weit.
+
+127
+00:07:07,082 --> 00:07:09,608
+Schritt drei, die Falle schnappt zu.
+
+128
+00:07:09,652 --> 00:07:13,208
+Der Pilot drückt den Knopf am Steuerknüppel,
+und die Bombe fällt.
+
+129
+00:07:13,252 --> 00:07:17,288
+Im selben Augenblick bekommt
+der Elektromagnet Strom und löst die Sperre.
+
+130
+00:07:17,332 --> 00:07:19,508
+Die Feder zieht
+die kleinen Klappen zurück.
+
+131
+00:07:19,552 --> 00:07:23,382
+Die Maschine, die eben noch nach unten
+wollte, will jetzt nach oben.
+
+132
+00:07:24,312 --> 00:07:26,418
+Die Nase beginnt sich von selbst zu heben.
+
+133
+00:07:26,462 --> 00:07:30,528
+Im Handbuch steht, was der Pilot dabei
+spürt: einen kleinen Ruck.
+
+134
+00:07:30,572 --> 00:07:33,328
+Dieser Ruck ist das Zeichen,
+selbst weiterzuziehen.
+
+135
+00:07:33,372 --> 00:07:35,308
+Wird ihm in diesem
+Moment schwarz vor Augen,
+
+136
+00:07:35,352 --> 00:07:38,418
+ist das Abfangen
+trotzdem schon eingeleitet.
+
+137
+00:07:38,462 --> 00:07:40,368
+Es gab noch eine zweite Sicherung.
+
+138
+00:07:40,412 --> 00:07:43,618
+Im Sturz begrenzte ein Anschlag
+den Weg des Steuerknüppels,
+
+139
+00:07:43,662 --> 00:07:46,258
+damit die Belastung
+nicht über sechs g stieg.
+
+140
+00:07:46,302 --> 00:07:48,658
+So war es kaum möglich,
+vor Schreck zu stark
+
+141
+00:07:48,702 --> 00:07:51,468
+zu ziehen und das Flugzeug zu beschädigen.
+
+142
+00:07:52,092 --> 00:07:54,188
+Damit ist die erste Frage beantwortet.
+
+143
+00:07:54,232 --> 00:07:55,838
+Der Stuka war nicht klug.
+
+144
+00:07:55,882 --> 00:07:59,118
+Er war gespannt wie eine Falle,
+und der Pilot löste sie aus,
+
+145
+00:07:59,162 --> 00:08:01,708
+solange er noch bei Bewusstsein war.
+
+146
+00:08:01,752 --> 00:08:03,238
+Bleibt die zweite Frage.
+
+147
+00:08:03,282 --> 00:08:05,398
+Auch diese Falle hatte eine Schwäche.
+
+148
+00:08:05,442 --> 00:08:09,752
+Welche das war, zeigt sich am Ende,
+wieder über dem Wald von Neuhammer.
+
+149
+00:08:12,785 --> 00:08:15,861
+Wer unten stand,
+wusste von dieser Technik nichts.
+
+150
+00:08:15,905 --> 00:08:17,799
+Er hörte etwas anderes.
+
+151
+00:08:20,815 --> 00:08:23,261
+An den Fahrwerksbeinen vieler Stukas saßen
+
+152
+00:08:23,305 --> 00:08:26,301
+kleine Luftschrauben,
+siebzig Zentimeter groß.
+
+153
+00:08:26,345 --> 00:08:30,061
+Im Sturz trieb der Fahrtwind sie an,
+und sie begannen zu heulen.
+
+154
+00:08:30,105 --> 00:08:33,607
+Je schneller die Maschine wurde,
+desto höher wurde der Ton.
+
+155
+00:08:34,235 --> 00:08:37,821
+Heute nennt man sie Jericho-Trompeten,
+nach der Stadt in der Bibel,
+
+156
+00:08:37,865 --> 00:08:40,831
+deren Mauern beim Klang
+der Posaunen einstürzten.
+
+157
+00:08:40,875 --> 00:08:44,591
+In der Luftwaffe hieß das Gerät
+viel nüchterner: Lärmgerät.
+
+158
+00:08:44,635 --> 00:08:47,711
+Und Jericho-Gerät nannte
+man eigentlich etwas anderes,
+
+159
+00:08:47,755 --> 00:08:52,081
+nämlich Pfeifen aus Pappe,
+die man an die Bomben selbst montierte.
+
+160
+00:08:52,125 --> 00:08:54,641
+Für den Sturzflug
+war das Heulen nicht nötig.
+
+161
+00:08:54,685 --> 00:08:57,041
+Es sollte den Menschen
+am Boden Angst machen.
+
+162
+00:08:57,085 --> 00:08:58,961
+Und es hatte seinen Preis.
+
+163
+00:08:59,005 --> 00:09:03,471
+Die kleinen Luftschrauben kosteten
+20 bis 25 Kilometer pro Stunde,
+
+164
+00:09:03,515 --> 00:09:06,321
+und das bei einem Flugzeug,
+das ohnehin langsam war.
+
+165
+00:09:06,365 --> 00:09:08,907
+Viele Einheiten flogen später ohne sie.
+
+166
+00:09:09,505 --> 00:09:11,411
+Berühmt wurde der Ton trotzdem.
+
+167
+00:09:11,455 --> 00:09:14,051
+Die Propaganda machte ihn
+zum Zeichen einer Waffe,
+
+168
+00:09:14,095 --> 00:09:16,451
+gegen die es angeblich kein Mittel gab.
+
+169
+00:09:16,495 --> 00:09:19,091
+Und bis heute heult
+im Kino manches abstürzende
+
+170
+00:09:19,135 --> 00:09:22,981
+Flugzeug wie ein Stuka,
+auch wenn es gar keiner ist.
+
+171
+00:09:23,025 --> 00:09:25,703
+Die Besatzungen kannten die andere Seite.
+
+172
+00:09:28,855 --> 00:09:30,571
+Denn ausgerechnet die Automatik,
+
+173
+00:09:30,615 --> 00:09:34,221
+die sie schützen sollte,
+konnte ihnen gefährlich werden.
+
+174
+00:09:34,265 --> 00:09:37,941
+Der Stuka-Pilot Helmut Mahlke hat
+in seinen Erinnerungen beschrieben,
+
+175
+00:09:37,985 --> 00:09:40,741
+warum er und seine Einheit
+sie abschalteten.
+
+176
+00:09:40,785 --> 00:09:44,141
+Die Automatik zog jede
+Maschine auf dieselbe Weise hoch,
+
+177
+00:09:44,185 --> 00:09:46,741
+in derselben Höhe und im selben Bogen.
+
+178
+00:09:46,785 --> 00:09:49,391
+Wer unten an der Flak stand,
+konnte sich das merken.
+
+179
+00:09:49,435 --> 00:09:52,051
+Dann wusste er, wohin er zielen musste.
+
+180
+00:09:52,785 --> 00:09:57,771
+Was einen bewusstlosen Piloten retten
+sollte, machte den hellwachen berechenbar.
+
+181
+00:09:58,325 --> 00:09:59,961
+Dazu kam das Tempo.
+
+182
+00:10:00,005 --> 00:10:04,401
+Die Ju 87 war langsam und brauchte
+den Schutz eigener Jäger.
+
+183
+00:10:04,445 --> 00:10:09,131
+Kamen moderne Jagdflugzeuge trotzdem durch,
+hatte sie kaum eine Chance.
+
+184
+00:10:09,175 --> 00:10:14,011
+Am 18. August 1940 zeigte
+sich das über der englischen Südküste.
+
+185
+00:10:14,055 --> 00:10:17,531
+In England nennt man diesen Tag
+den härtesten der Luftschlacht.
+
+186
+00:10:17,575 --> 00:10:20,691
+Etwa sechzehn Ju 87 gingen verloren.
+
+187
+00:10:20,735 --> 00:10:26,121
+Allein eine Gruppe, die mit 28
+Maschinen gestartet war, verlor zehn davon.
+
+188
+00:10:26,165 --> 00:10:30,701
+Danach zog die Luftwaffe den Stuka aus
+den Angriffen auf England weitgehend zurück.
+
+189
+00:10:30,745 --> 00:10:34,039
+An anderen Fronten flog
+er bis zum Ende des Krieges.
+
+190
+00:10:34,725 --> 00:10:37,661
+Ein anderer Einsatz lag da
+schon fast ein Jahr zurück.
+
+191
+00:10:37,705 --> 00:10:40,495
+Er führt uns wieder
+zu der Gruppe von Neuhammer.
+
+192
+00:10:43,358 --> 00:10:47,234
+Hauptmann Walter Sigel hatte
+diese Gruppe in Neuhammer angeführt.
+
+193
+00:10:47,278 --> 00:10:50,314
+In der Untersuchung nach dem Unglück
+wurde er freigesprochen,
+
+194
+00:10:50,358 --> 00:10:52,914
+denn er durfte
+sich auf die Wettermeldung verlassen.
+
+195
+00:10:52,958 --> 00:10:56,764
+Seine Gruppe bekam neue
+Flugzeuge und neue Besatzungen.
+
+196
+00:10:57,418 --> 00:11:03,274
+Siebzehn Tage nach dem Unglück,
+am 1. September 1939, startet Sigel wieder.
+
+197
+00:11:03,318 --> 00:11:06,154
+Er führt 29 Ju 87 an.
+
+198
+00:11:06,198 --> 00:11:09,074
+Ihr Ziel ist Wieluń,
+eine polnische Kleinstadt nahe
+
+199
+00:11:09,118 --> 00:11:12,136
+der Grenze mit rund 16.000 Einwohnern.
+
+200
+00:11:12,718 --> 00:11:15,914
+Wieluń hat keine Flugabwehr
+und keine Garnison.
+
+201
+00:11:15,958 --> 00:11:19,474
+Eines der ersten Gebäude,
+die getroffen werden, ist das Krankenhaus.
+
+202
+00:11:19,518 --> 00:11:21,634
+Dort sterben 32 Menschen.
+
+203
+00:11:21,678 --> 00:11:25,584
+Im ersten Einsatzbericht steht:
+keine Feindbeobachtung.
+
+204
+00:11:26,568 --> 00:11:30,654
+Die meisten polnischen Quellen
+nennen für die ersten Bomben 4 Uhr 40,
+
+205
+00:11:30,698 --> 00:11:33,054
+also noch vor den Schüssen
+auf die Westerplatte.
+
+206
+00:11:33,098 --> 00:11:36,854
+In den deutschen Unterlagen steht
+5 Uhr 40, und auch das polnische
+
+207
+00:11:36,898 --> 00:11:41,668
+Institut für Nationales Gedenken
+nannte 2004 diese spätere Zeit.
+
+208
+00:11:42,338 --> 00:11:45,694
+Im Lauf des Tages greifen
+weitere Stuka-Gruppen die Stadt an.
+
+209
+00:11:45,738 --> 00:11:48,820
+Rund 70 Prozent
+der Gebäude werden zerstört.
+
+210
+00:11:49,588 --> 00:11:51,294
+Warum gerade diese Stadt?
+
+211
+00:11:51,338 --> 00:11:55,414
+Ein militärisches Ziel gab es dort
+nach Ansicht der meisten Historiker nicht.
+
+212
+00:11:55,458 --> 00:11:58,574
+Umstritten ist,
+warum sie trotzdem angegriffen wurde.
+
+213
+00:11:58,618 --> 00:12:00,814
+Einige verweisen
+auf Meldungen über polnische
+
+214
+00:12:00,858 --> 00:12:03,604
+Truppen in der Gegend
+und auf schlechte Sicht.
+
+215
+00:12:03,648 --> 00:12:06,294
+Andere sehen einen gezielten Angriff,
+bei dem auch
+
+216
+00:12:06,338 --> 00:12:09,804
+die Wirkung der Sturzkampfflugzeuge
+erprobt werden sollte.
+
+217
+00:12:10,408 --> 00:12:14,094
+Auch die Zahl der Toten dieses
+Tages ist nicht endgültig geklärt.
+
+218
+00:12:14,138 --> 00:12:18,814
+127 sind sicher belegt,
+wahrscheinlich waren es mehrere hundert.
+
+219
+00:12:18,858 --> 00:12:23,908
+Die oft genannte Zahl von 1.200
+halten neuere Arbeiten für zu hoch.
+
+220
+00:12:24,578 --> 00:12:29,064
+Achtzig Jahre später gedachte der deutsche
+Bundespräsident in Wieluń der Opfer.
+
+221
+00:12:29,108 --> 00:12:32,094
+Vom Schicksal dieser Stadt,
+sagte er an diesem Tag,
+
+222
+00:12:32,138 --> 00:12:35,268
+wüssten bis heute viel
+zu wenige in seinem Land.
+
+223
+00:12:38,319 --> 00:12:40,195
+Zurück zur zweiten Frage.
+
+224
+00:12:40,239 --> 00:12:43,441
+Warum hat die Automatik
+in Neuhammer nicht geholfen?
+
+225
+00:12:44,259 --> 00:12:46,375
+Weil sie nicht wusste, wo der Boden ist.
+
+226
+00:12:46,419 --> 00:12:48,295
+Auch der Höhenmesser sah ihn nicht.
+
+227
+00:12:48,339 --> 00:12:50,805
+Er maß nur den Luftdruck
+und warnte in der Höhe,
+
+228
+00:12:50,849 --> 00:12:52,935
+die ein Mensch vorher eingestellt hatte.
+
+229
+00:12:52,979 --> 00:12:55,175
+Und von allein löste die Falle nicht aus.
+
+230
+00:12:55,219 --> 00:12:57,097
+Sie wartete auf den Knopf.
+
+231
+00:12:57,669 --> 00:13:00,845
+Ob dort jemand diesen Knopf
+noch gedrückt hat, wissen wir nicht.
+
+232
+00:13:00,889 --> 00:13:04,285
+In den Wolken sah niemand
+das Ziel und niemand den Boden.
+
+233
+00:13:04,329 --> 00:13:08,045
+Und als der Wald auftauchte,
+war er nur noch hundert Meter entfernt.
+
+234
+00:13:08,089 --> 00:13:10,605
+Einige Piloten rissen
+ihre Maschinen noch hoch,
+
+235
+00:13:10,649 --> 00:13:14,165
+so hart, dass die Strömung
+an den Flügeln abriss.
+
+236
+00:13:14,209 --> 00:13:18,755
+Doch das Handbuch nennt für das Abfangen
+einen Radius von 450 Metern.
+
+237
+00:13:18,799 --> 00:13:22,675
+Wer senkrecht stürzt,
+braucht also rund 450 Meter Höhe.
+
+238
+00:13:22,719 --> 00:13:24,115
+Hundert waren da.
+
+239
+00:13:24,159 --> 00:13:29,615
+Keine Feder und kein Magnet der Welt
+kann die fehlenden 350 Meter ersetzen.
+
+240
+00:13:29,659 --> 00:13:32,625
+Die Maschine konnte dem Piloten
+einen Teil der Arbeit abnehmen,
+
+241
+00:13:32,669 --> 00:13:34,425
+wenn ihm schwarz vor Augen wurde.
+
+242
+00:13:34,469 --> 00:13:37,705
+Aber wo der Boden ist,
+das musste ihr ein Mensch sagen.
+
+243
+00:13:37,749 --> 00:13:42,163
+Und an diesem Morgen verließen sich alle
+auf eine Zahl, die nicht mehr stimmte.
+
+244
+00:13:43,189 --> 00:13:44,795
+Sigel selbst kam durch.
+
+245
+00:13:44,839 --> 00:13:47,335
+Vor ihm öffnete
+sich eine Schneise im Wald,
+
+246
+00:13:47,379 --> 00:13:50,555
+und an ihr entlang zog
+er die Maschine gerade noch hoch.
+
+247
+00:13:50,599 --> 00:13:52,505
+Über Funk rief er eine Warnung.
+
+248
+00:13:52,549 --> 00:13:56,425
+Rudolf Braun, ein Pilot der letzten Staffel,
+hörte sie rechtzeitig.
+
+249
+00:13:56,469 --> 00:14:01,307
+Er kreiste über den Wolken und sah, wie
+schwarzer Rauch durch die Wolkendecke stieg.
+
+250
+00:14:02,429 --> 00:14:07,265
+Rund 6.000 Ju 87 wurden gebaut,
+die genaue Zahl ist umstritten.
+
+251
+00:14:07,309 --> 00:14:10,625
+Weitgehend vollständig
+erhalten sind heute nur noch zwei.
+
+252
+00:14:10,669 --> 00:14:12,035
+Eine steht in London.
+
+253
+00:14:12,079 --> 00:14:17,465
+Die andere hängt in Chicago, und in ihr
+sieht man bis heute die Einschusslöcher.
+
+254
+00:14:17,509 --> 00:14:20,905
+Würdet ihr einer Automatik vertrauen,
+wenn es um Sekunden geht?
+
+255
+00:14:20,949 --> 00:14:22,505
+Schreibt es in die Kommentare.
+
+256
+00:14:22,549 --> 00:14:25,385
+Und wenn in eurer Familie
+jemand vom Stuka erzählt hat,
+
+257
+00:14:25,429 --> 00:14:29,117
+aus dem Cockpit oder vom Boden aus,
+dann erzählt uns davon.
+
+258
+00:14:29,809 --> 00:14:31,705
+Wenn ihr mehr solcher
+Geschichten sehen wollt,
+
+259
+00:14:31,749 --> 00:14:36,187
+abonniert Chronik der Macht und vergesst
+nicht, dem Video ein Like zu geben.

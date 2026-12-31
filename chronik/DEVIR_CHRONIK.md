@@ -115,3 +115,6 @@ Klasör `chronik/balkenkreuz/`: metin `script_de.txt`, `script_tr.txt`, yükleme
 - Görüntü `kod/film2/`: `film.py` (ilk 31 sn, geçişler, render), `teil2.py` (kalan sahneler ve çekim listesi `ZWEI`), `panzer2.js` + `render3d.mjs` (3D Panzer II), `platte.py` (boyalı çelik), `ton.py` (ses). Render: `film.py r AUS.mp4 saniye saniye [parça başlangıçları]`; tek parça düzeltmesi için yalnız o parçalar yeniden işlenir.
 - Klipler ve fotoğraflar Boran'dan, depoda yok. Aynı görsel tekrarı: yalnız konvoy klibi (0. ve 19. saniye).
 - Dersler: 3D çekim yalnız kendi karelerinden okunur (komşu çekimin kamerası sıçrama yapar); gökyüzü önünde ince namlu olan fotoğrafta derinlik hareketi küçük tutulur, yoksa iz kalır; dalgalı maske merkezde sönmeli.
+
+## Stuka Automatik (CDM, 16:9, 14:54, yalnız Almanca): yükleme paketi hazır (31.12.2026)
+Klasör `chronik/stuka_automatik/`: `metadata.md`, `untertitel/` (DE Boran'dan, EN burada yazıldı). Videoyu ve üç kapağı Boran başka oturumda yaptı. Eksik olabilecekler: Facebook 9:16 kapak ve YouTube gönderi görseli (Boran isterse, kapak JPG'si gerekir).

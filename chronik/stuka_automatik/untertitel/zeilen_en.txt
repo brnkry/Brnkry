@@ -1,0 +1,259 @@
+Neuhammer in Silesia, August 15, 1939, six in the morning.
+At four thousand meters, dive bombers tip over
+and plunge almost vertically into the clouds.
+Down on the training ground, generals stand waiting for a demonstration.
+The pilots are relying on one number.
+The weather service has reported: the clouds end
+900 meters above the ground, with good visibility below.
+At 540 kilometers per hour, that is six seconds.
+That should be enough to find the target and pull the aircraft out.
+But the number is no longer right.
+The clouds now hang just 100 meters above the ground.
+Instead of six seconds, there is not even one.
+Thirteen aircraft hit the ground, one shortly after another.
+26 men die.
+Their aircraft is the Junkers Ju 87,
+the dive bomber everyone simply calls the Stuka.
+And inside it is a technology that is still new in 1939.
+This aircraft begins to pull out of its dive by itself,
+even if the pilot's vision goes black.
+And all that without a computer.
+How could an aircraft in 1939 raise its nose on its own?
+And why did that not help the thirteen crews that morning?
+The answer has to do with a mousetrap.
+To understand the mousetrap, you need to know why it was needed at all.
+And that story does not begin in Germany, but in America.
+In the early 1930s, Ernst Udet visits an air show there.
+No German fighter pilot
+who survived the First World War was more successful than he was.
+Now he earns his money as a stunt pilot.
+He sees a Curtiss biplane that dives almost vertically
+at its target and pulls up again only just above the ground.
+Udet is thrilled, and the reason is simple.
+A bomber in level flight has to drop its bomb long before the target.
+It is like throwing a ball from a moving
+train into a wastepaper basket.
+In a dive, though, the nose of the aircraft
+points almost exactly to where the bomb will hit.
+Later, a trained pilot was expected
+to place half of his bombs within 25 meters of the target.
+In 1933, two Curtiss biplanes come to Germany.
+In May 1934, Udet demonstrates the dive and pulls
+the aircraft out only at the last moment.
+The leaders of the still secret Luftwaffe have doubts.
+An Udet can do that.
+But can an average pilot do it too?
+Junkers builds it anyway.
+On September 17, 1935, the first Ju 87 flies,
+with a British Rolls-Royce engine, of all things.
+Four months later, the tail breaks during a dive test.
+Pilot Willy Neuenhofen and engineer Heinrich Kreft are killed.
+On June 9, 1936, development is even halted.
+But in those very days, Udet takes over
+the Technical Office at the Air Ministry.
+The very next day, he cancels the order.
+The Stuka will be built.
+The question of the average pilot remains.
+This is how an attack unfolds.
+The Ju 87 flies at about four thousand meters.
+The pilot sits in front, the radio operator behind him,
+with his back to the direction of flight and a machine gun before him.
+Through a window in the floor, the pilot sees the target pass below him.
+Then he throttles back and moves a lever.
+Two brakes fold out beneath the wings,
+and on top of each wing, a red pin pops up.
+It shows: the brake is out.
+Now the aircraft tips over, and the nose drops.
+Angle lines are painted on the right side window.
+When the correct line sits on the horizon, the dive is right.
+The pilot hangs in his straps and sees the ground coming at him.
+The man behind him sees only sky.
+Without brakes, it would get faster and faster.
+With them, it stays at about 540 kilometers per hour.
+Everyone knows the principle who has ever held
+a flat hand out of the window of a moving car.
+From four thousand meters to the bomb release
+takes about thirty seconds, by our calculation.
+As a rule, the bomb drops at 450 meters at the latest.
+For training flights, the manual even required 650.
+From 450 meters, it is three seconds to impact if no one pulls up.
+So the nose has to come up again at once.
+And this is where the real problem begins.
+It is not the aircraft.
+It is the human being sitting in it.
+When the aircraft pulls out of the dive,
+the crew is pressed into the seats with six times their weight.
+Experts call this six g.
+80 kilos of body weight become 480 in that moment.
+The head alone weighs on the neck with around 30 kilos.
+The blood, too, becomes six times as heavy.
+If you swing a full bucket in a circle, you see
+that the water stays at the bottom.
+The same thing happens in the pilot's body.
+The blood sinks into the belly and legs, away from the head.
+The eyes fail first.
+Colors disappear, then a gray veil settles over the picture.
+After that, everything goes black.
+If the load lasts too long, the person loses consciousness.
+Junkers had this studied in Dessau.
+Below four g, the pilots could still see normally.
+Above six g, every second pilot had impaired vision.
+Some saw nothing at all, but stayed awake and could still move.
+Only at the highest loads, up to eight and a half g,
+did every second pilot pass out after more than three seconds.
+When the load eased, the pilot came to after two or three seconds.
+That sounds short.
+But in three seconds, the aircraft covers 450 meters.
+One could admire an Udet.
+But a whole air force could not be built out of Udets.
+So part of the work had to move from the pilot to the machine.
+That sounds like an autopilot, with gyroscopes and computing devices.
+But the operating manual for the Ju 87 B-2
+from June 1940 describes something much simpler.
+It is called the pull-out device, and at its core it is three things:
+two small tabs at the back on the elevator, a spring and an electromagnet.
+According to our sources, all Ju 87s had such an automatic system,
+including the older version that flew at Neuhammer.
+It is best to picture a mousetrap.
+Step one: the trap is set.
+As soon as the pilot extends the brakes,
+the hydraulics also swing the two small tabs upward.
+They hold the nose of the aircraft down, and the spring is under tension.
+Step two: the trap waits.
+Before the dive, the pilot has set
+the release height on a special altimeter.
+Shortly before it is reached, a warning tone sounds.
+When it falls silent, the moment has come.
+Step three: the trap snaps shut.
+The pilot presses the button on the control stick, and the bomb drops.
+At the same moment, the electromagnet gets power and releases the lock.
+The spring pulls the small tabs back.
+The aircraft, which just now wanted to go down, now wants to go up.
+The nose begins to rise by itself.
+The manual says what the pilot feels: a small jolt.
+That jolt is the signal to keep pulling himself.
+If his vision goes black at this moment,
+the pull-out has already begun.
+There was also a second safeguard.
+In the dive, a stop limited the travel of the control stick,
+so that the load did not rise above six g.
+That made it hardly possible to pull too hard
+in fright and damage the aircraft.
+That answers the first question.
+The Stuka was not clever.
+It was set like a trap, and the pilot triggered it
+while he was still conscious.
+That leaves the second question.
+This trap, too, had a weakness.
+What it was becomes clear at the end, back above the forest of Neuhammer.
+Those standing below knew nothing of this technology.
+They heard something else.
+On the landing gear legs of many Stukas sat
+small propellers, seventy centimeters across.
+In the dive, the airstream drove them, and they began to howl.
+The faster the aircraft became, the higher the tone rose.
+Today they are called Jericho trumpets, after the city in the Bible
+whose walls fell at the sound of the horns.
+In the Luftwaffe, the name was far more sober: noise device.
+And "Jericho device" actually meant something else,
+namely cardboard whistles that were fitted to the bombs themselves.
+The howling was not needed for the dive.
+It was meant to frighten the people on the ground.
+And it came at a price.
+The small propellers cost 20 to 25 kilometers per hour,
+on an aircraft that was slow to begin with.
+Many units later flew without them.
+The sound became famous all the same.
+Propaganda made it the mark of a weapon
+against which there was supposedly no defense.
+And to this day, many a crashing aircraft
+in the movies howls like a Stuka, even when it is not one.
+The crews knew the other side.
+For the very system
+that was meant to protect them could put them in danger.
+Stuka pilot Helmut Mahlke described in his memoirs
+why he and his unit switched it off.
+The automatic system pulled every aircraft up in the same way,
+at the same height and in the same arc.
+Any anti-aircraft gunner below could remember that.
+Then he knew where to aim.
+What was meant to save an unconscious pilot made an alert one predictable.
+Then there was the speed.
+The Ju 87 was slow and needed the protection of its own fighters.
+If modern fighters got through anyway, it had hardly a chance.
+On August 18, 1940, this became clear over England's south coast.
+In England, that day is called the Hardest Day of the Battle of Britain.
+About sixteen Ju 87s were lost.
+One group alone, which had taken off with 28 aircraft, lost ten of them.
+After that, the Luftwaffe largely withdrew the Stuka from the attacks on England.
+On other fronts, it flew until the end of the war.
+Another mission by then lay almost a year in the past.
+It takes us back to the group from Neuhammer.
+Captain Walter Sigel had led this group at Neuhammer.
+In the inquiry after the disaster, he was cleared,
+because he was entitled to rely on the weather report.
+His group received new aircraft and new crews.
+Seventeen days after the disaster, on September 1, 1939, Sigel takes off again.
+He leads 29 Ju 87s.
+Their target is Wieluń, a small Polish town near
+the border with around 16,000 inhabitants.
+Wieluń has no air defenses and no garrison.
+One of the first buildings to be hit is the hospital.
+32 people die there.
+The first mission report reads: no enemy observed.
+Most Polish sources give 4:40 a.m. for the first bombs,
+before the shots at the Westerplatte.
+The German records say 5:40, and in 2004 the Polish
+Institute of National Remembrance also gave this later time.
+In the course of the day, more Stuka groups attack the town.
+Around 70 percent of the buildings are destroyed.
+Why this town of all places?
+In the view of most historians, there was no military target there.
+Why it was attacked anyway is disputed.
+Some point to reports of Polish
+troops in the area and to poor visibility.
+Others see a deliberate attack that was also
+meant to test the effect of the dive bombers.
+The number of people killed that day has not been finally settled either.
+127 are firmly documented, but it was probably several hundred.
+More recent studies consider the often quoted figure of 1,200 too high.
+Eighty years later, the German president commemorated the victims in Wieluń.
+The fate of this town, he said that day,
+is still known to far too few people in his country.
+Back to the second question.
+Why did the automatic system not help at Neuhammer?
+Because it did not know where the ground was.
+The altimeter did not see it either.
+It only measured air pressure and warned at the height
+a human being had set beforehand.
+And the trap did not trigger by itself.
+It waited for the button.
+Whether anyone there still pressed that button, we do not know.
+In the clouds, no one saw the target and no one saw the ground.
+And when the forest appeared, it was only a hundred meters away.
+Some pilots still wrenched their aircraft up,
+so hard that the airflow over the wings broke away.
+But the manual gives a radius of 450 meters for the pull-out.
+So anyone diving vertically needs around 450 meters of height.
+There were one hundred.
+No spring and no magnet in the world can replace the missing 350 meters.
+The machine could take some of the work off the pilot
+when his vision went black.
+But where the ground was, a human being had to tell it.
+And that morning, everyone relied on a number that was no longer right.
+Sigel himself made it through.
+A clearing opened up in the forest in front of him,
+and along it he just managed to pull the aircraft up.
+He called out a warning over the radio.
+Rudolf Braun, a pilot in the last squadron, heard it in time.
+He circled above the clouds and saw black smoke rising through them.
+Around 6,000 Ju 87s were built, though the exact number is disputed.
+Only two survive largely complete today.
+One stands in London.
+The other hangs in Chicago, and its bullet holes can still be seen today.
+Would you trust an automatic system when seconds count?
+Write it in the comments.
+And if someone in your family told stories about the Stuka,
+from the cockpit or from the ground, tell us about it.
+If you want to see more stories like this,
+subscribe to Chronik der Macht and don't forget to like the video.
