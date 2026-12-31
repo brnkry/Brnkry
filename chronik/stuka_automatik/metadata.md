@@ -33,25 +33,7 @@ Wieluń: https://de.wikipedia.org/wiki/Luftangriff_auf_Wielu%C5%84
 18. August 1940: https://en.wikipedia.org/wiki/The_Hardest_Day
 Rede des Bundespräsidenten, 2019: https://www.bundesregierung.de/breg-de/service/bulletin/rede-von-bundespraesident-dr-frank-walter-steinmeier-1667326
 
-Bildnachweise (Bilder wurden bearbeitet):
-Archives New Zealand, CC BY 2.0: https://commons.wikimedia.org/wiki/File:A_New_Day_in_Samoa_Film_Reel_(8972699595).jpg
-Bundesarchiv, Bild 101I-318-0053-35 / Koll / CC BY-SA 3.0 de: https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_101I-318-0053-35,_Polen,_Flugzeuge_Junkers_Ju_87_nach_Start.jpg
-Bundesarchiv, Bild 101I-383-0338-03 / Stift / CC BY-SA 3.0 de: https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_101I-383-0338-03,_Frankreich,_Piloten_bei_Lagebesprechung_vor_Ju_87.jpg
-Bundesarchiv, Bild 101I-392-1334-04 / Wanderer, W. / CC BY-SA 3.0 de: https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_101I-392-1334-04,_Russland,_Junkers_Ju_87,_Wartung.jpg
-Bundesarchiv, Bild 101I-569-1576-30 / Stocker, Dr. / CC BY-SA 3.0 de: https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_101I-569-1576-30,_Italien,_Junkers_Ju_87.jpg
-Bundesarchiv, Bild 183-1987-1210-502 / Hoffmann, Heinrich / CC BY-SA 3.0 de: https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-1987-1210-502,_Polen,_Stukas.jpg
-Alan Wilson, CC BY-SA 2.0: https://commons.wikimedia.org/wiki/File:Curtiss_Hawk_II_%27D-IRIK%27_(14166201790).jpg
-Zala, CC BY-SA 4.0: https://commons.wikimedia.org/wiki/File:Curtiss_Hawk_II_MLP_09.jpg
-Raimond Spekking, CC BY-SA 4.0: https://commons.wikimedia.org/wiki/File:Human_centrifuge,_envihab,_DLR_Cologne-6770.jpg
-Raimond Spekking, CC BY-SA 4.0: https://commons.wikimedia.org/wiki/File:Human_centrifuge,_envihab,_DLR_Cologne-6777.jpg
-Tim Reckmann, CC BY 2.0: https://commons.wikimedia.org/wiki/File:Mausefalle_I_(12163483464).jpg
-Clemens Vasters, CC BY 2.0: https://commons.wikimedia.org/wiki/File:Royal_Air_Force_Museum_Junkers_Ju-87_%22Stuka%22_(33334270144).jpg
-Krzysztof Golik, CC BY-SA 4.0: https://commons.wikimedia.org/wiki/File:Ruins_of_the_Saint_Michael_Archangel_church_in_Wielun.jpg
-Baral, CC BY-SA 3.0: https://commons.wikimedia.org/wiki/File:Seau_%C3%A0_puits.jpg
-HReuter, CC BY-SA 4.0: https://commons.wikimedia.org/wiki/File:Siedle_Doorbell-9742.jpg
-Kevin Dooley, CC BY 2.0: https://commons.wikimedia.org/wiki/File:Sunset_clouds_over_Illinois.jpg
-EdycjomanCommons, CC BY-SA 4.0: https://commons.wikimedia.org/wiki/File:Wielu%C5%84_-_Rynek.jpg
-Weitere Bilder: gemeinfrei oder CC0, u. a. Imperial War Museums, SA-kuva, SDASM Archives, NARA, Smithsonian, Poly Haven
+Fotos (bearbeitet): Bundesarchiv (Koll, Stift, Wanderer, Stocker, Hoffmann; CC BY-SA 3.0 de) · Alan Wilson (CC BY-SA 2.0) · Zala, Raimond Spekking, Krzysztof Golik, HReuter, EdycjomanCommons (CC BY-SA 4.0) · Baral (CC BY-SA 3.0) · Archives New Zealand, Tim Reckmann, Clemens Vasters, Kevin Dooley (CC BY 2.0) · alle über Wikimedia Commons · weitere gemeinfrei
 
 📸 Hinweis: Die historischen Originalaufnahmen wurden von uns restauriert und in der Qualität verbessert. Die Flugszenen sind Bildmontagen, der Sirenenton ist nachgestellt.
 
@@ -60,7 +42,7 @@ Weitere Bilder: gemeinfrei oder CC0, u. a. Imperial War Museums, SA-kuva, SDASM 
 #ZweiterWeltkrieg #WW2 #Luftwaffe #Stuka #Ju87
 ```
 
-Bildnachweise bleiben vollständig (CC BY und CC BY-SA verlangen die Namensnennung).
+Boran istedi: fotoğraf linkleri yok, yalnız kısa isim satırı (CC BY ve CC BY-SA isim istiyor).
 
 ## Tags (479 von 500 Zeichen, nach YouTube-Zählung)
 ```
@@ -106,3 +88,15 @@ Dem Piloten wird schwarz vor Augen, und das Flugzeug hebt trotzdem die Nase. So 
 
 #ZweiterWeltkrieg #WW2 #Luftwaffe #Stuka #Ju87
 ```
+
+## Englisch (Übersetzung in YouTube Studio, Untertitel und Kapak)
+Titel: Why the Stuka Pulled Out of Its Dive by Itself (Kapak: HE SEES NOTHING)
+```
+The Stuka could begin to pull out of its dive by itself, even if the pilot's vision went black. Yet on August 15, 1939, 13 Ju 87s crashed at Neuhammer one after another, and 26 men died. This documentary explains how the system worked without a computer, why it did not help that morning, and what the same group did in Wieluń 17 days later.
+
+⚠️ This video is intended solely for historical education and documentation. It has no ideological, political or propagandistic intent.
+
+#WW2 #WorldWar2 #Luftwaffe #Stuka #Ju87
+```
+
+**Kapaklar (depoda değil):** Facebook 9:16 `Stuka_Facebook_9x16_DE_1..3.jpg`, story `Stuka_Story_Bild.jpg`, İngilizce 16:9 `Stuka_Cover_16x9_EN.jpg`. Üretim: `kod/kapak_dik.py`.

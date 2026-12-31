@@ -117,4 +117,4 @@ Klasör `chronik/balkenkreuz/`: metin `script_de.txt`, `script_tr.txt`, yükleme
 - Dersler: 3D çekim yalnız kendi karelerinden okunur (komşu çekimin kamerası sıçrama yapar); gökyüzü önünde ince namlu olan fotoğrafta derinlik hareketi küçük tutulur, yoksa iz kalır; dalgalı maske merkezde sönmeli.
 
 ## Stuka Automatik (CDM, 16:9, 14:54, yalnız Almanca): yükleme paketi hazır (31.12.2026)
-Klasör `chronik/stuka_automatik/`: `metadata.md`, `untertitel/` (DE Boran'dan, EN burada yazıldı). Videoyu ve üç kapağı Boran başka oturumda yaptı. Eksik olabilecekler: Facebook 9:16 kapak ve YouTube gönderi görseli (Boran isterse, kapak JPG'si gerekir).
+Klasör `chronik/stuka_automatik/`: `metadata.md`, `untertitel/` (DE Boran'dan, EN burada yazıldı). Videoyu ve üç kapağı Boran başka oturumda yaptı. Kapaklar tamam: 3 dikey (DE), story, İngilizce 16:9 (`kod/kapak_dik.py`).
